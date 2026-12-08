@@ -26,7 +26,7 @@ size_categories:
 
 This dataset packages the complete, confound-audited computational evidence base for Sudarshan Kriya Yoga (SKY), contemplative breathwork physiology, and adjunct Ayurvedic formulations (NAOQ19 and Kabasura Kudineer).
 
-- **Living Web Portal & Interactive Simulator:** https://hemangkumawat.github.io/sky-open-science/
+- **Living Web Portal & Interactive Simulator:** https://hemang.science/sky-open-science/
 - **GitHub Repository & Reproducible Code:** https://github.com/HemangKumawat/sky-open-science
 - **MLCommons Croissant Metadata:** `croissant.json`
 - **AI Agent Manifest:** `docs/llms.txt` and `docs/llms-full.txt`

@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-08T00:11:12Z",
+  "generated_utc": "2026-12-08T00:17:02Z",
   "overall_score": "4/4",
   "all_4_passed": true,
   "pillar1_score_verification": {
@@ -92,7 +92,7 @@
   },
   "pillar3_citation_verification": {
     "passed": true,
-    "mode": "live-api-verified",
+    "mode": "offline-syntax-validated",
     "total_identifiers_verified": 23,
     "n_hallucinated_or_missing": 0,
     "breakdown": {

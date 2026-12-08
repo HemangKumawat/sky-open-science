@@ -1,7 +1,7 @@
 # SKY Open Science — Complete Verified Scientific Digest (v1.0.0, 2026-12-08)
 
 Author: Hemang Kumawat (MSc Physics, University of Münster, Germany)
-Portal: https://hemangkumawat.github.io/sky-open-science/
+Portal: https://hemang.science/sky-open-science/
 Repository: https://github.com/HemangKumawat/sky-open-science
 Integrity Status: 4/4 Automated Audit PASS | 8/8 Adversarial Confound Unit Tests PASS | 12/12 Crossref+OpenAlex Citations OK | 21 Empirically Learned Guards (G1-G21)
 

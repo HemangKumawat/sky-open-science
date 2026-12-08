@@ -10,7 +10,7 @@
 
 ![Coupled SKY biophysics dead-space cliff, barrier-depth crossover, and PhysioNet HRV validation](papers/figures/fig2_biophysics_hrv.png)
 
-- **Living Interactive Portal & Physics Simulator:** https://hemangkumawat.github.io/sky-open-science/
+- **Living Interactive Portal & Physics Simulator:** https://hemang.science/sky-open-science/
 - **AI Agent Manifests:** [`docs/llms.txt`](docs/llms.txt) · [`docs/llms-full.txt`](docs/llms-full.txt) · [`croissant.json`](croissant.json) · [`engine/claims.json`](engine/claims.json)
 - **Challenge a Claim / Propose an Edit:** [Open a Correction or Peer-Review Issue](https://github.com/HemangKumawat/sky-open-science/issues/new?template=correction-or-review.yml)
 
@@ -55,7 +55,7 @@
 git clone https://github.com/HemangKumawat/sky-open-science.git
 cd sky-open-science
 python3 -m venv .venv && source .venv/bin/activate
-pip install numpy pandas scipy matplotlib
+pip install -r requirements.txt
 
 # 1. Run all 8 planted-confound & physics-conservation unit tests
 python engine/test_discovery_guards.py

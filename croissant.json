@@ -44,7 +44,7 @@
   "name": "sky-open-science-v1",
   "headline": "Confound-Audited Multi-Omics, Biophysics, Dual-Lab EEG/HRV & Structural Pharmacology of Sudarshan Kriya Yoga and Ayurvedic Formulations",
   "description": "Machine-readable, confound-audited scientific benchmark and living publication bundle spanning six-cohort blood transcriptomics (N=709, 11,045-gene REML), Cartan-DEC protein curvature and dual-lab EEG traveling-wave topology (N=122, 416 blocks), coupled cardiopulmonary-autonomic SKY ODE/SDE simulation, PhysioNet ECG HRV validation (N=58), 285-study SKY meta-epidemiology, ChEMBL human pharmacovigilance, CellGemma-e4b 6-cell replication and K562 CRISPRi validation, AutoDock Vina decoy-box-controlled docking, and 21 empirically learned anti-confound guards (G1-G21).",
-  "url": "https://hemangkumawat.github.io/sky-open-science/",
+  "url": "https://hemang.science/sky-open-science/",
   "sameAs": "https://github.com/HemangKumawat/sky-open-science",
   "version": "1.0.0",
   "datePublished": "2026-12-08",
