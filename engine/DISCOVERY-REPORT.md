@@ -1,0 +1,51 @@
+# AOL_Research Auto-Discovery Engine — Live Verified Ledger (v4.0)
+
+> **Generated:** `2026-12-07T20:52:06Z` · **Engine:** `v4.0` · **Active Confound Guards:** `21` (`G1`–`G21`)
+
+## 1. Verified Cross-Validated Claims
+
+- **[human_blood_6cohort_meta_N709]** `ctra_type1_ifn` (UP_LONGITUDINAL_5OF5) — `{"Z": 3.885, "p": 0.0001024, "signs": "5/5+", "neg_ctrl_T2_T1": {"t": -0.049, "decoy_p": 0.961}}`
+- **[human_blood_6cohort_meta_N709]** `ctra_proinflammatory` (DOWN_SUSTAINED_4OF4) — `{"Z": -3.386, "p": 0.000708, "signs": "0/4+", "neg_ctrl_T2_T1": {"t": 0.832, "decoy_p": 0.4036}}`
+- **[human_blood_genomewide_REML_11045genes]** `XAF1_ISG15_IFITM3_genomewide_FDR0066_plus_PARP10_SMYD5_TLR2` (IFN_UP_AND_NFKB_BRAKES_UP_TLR2_DOWN) — `{"n_shared_genes": 11045, "fdr_lt_05_genes": [{"symbol": "XAF1", "g": 0.3893, "Z": 4.894, "fdr": 0.0066332641904061525, "I2": 0.0, "loco_max_p": 0.029866274710317588}, {"symbol": "ISG15", "g": 0.3791, "Z": 4.777, "fdr": 0.0066332641904061525, "I2": 0.0, "loco_max_p": 0.020868920841468606}, {"symbol": "IFITM3", "g": 0.3784, "Z": 4.774, "fdr": 0.0066332641904061525, "I2": 0.0, "loco_max_p": 0.015431787504351634}], "reactome_interferon_ab_fdr": 1.155e-14, "leukocyte_lineage_confound": "NONE (all 6 lineages p > 0.08 in GSE10041 & GSE66824)"}`
+- **[zo1_eq11_transport_and_string_v12_expdb]** `GSE174083_retreat_to_GSE66824_IBS_immune_manifold` (CROSS_PLATFORM_CROSS_DISEASE_TRANSPORT) — `{"zo1_gamma1_r": 0.7277, "zo1_G9_perm_p": 0.0399, "string_expdb_moran_I": 0.4449, "string_expdb_perm_p": 0.002}`
+- **[physionet_meditation_hrv_N58]** `baroreflex_mayer_resonance_and_LF_HF_mechanical_trap` (MAYER_UP_3.26x_LFHF_UP_4.49x_RMSSD_FLAT) — `{"mayer_t": 6.964, "mayer_p": 2.379935410712151e-05, "lf_hf_ratio_jump": "2.175 -> 12.948 (p=0.000253)", "rmssd_paired_p": 0.31919463377303015, "peak_concentration_jump": "0.342 -> 0.677 (p=5.42e-05)"}`
+- **[meta_epidemiology_285_corpus_and_235_pubmed]** `simonsohn_pcurve_and_external_independence` (STRONG_EVIDENTIAL_VALUE_UNDERPOWERED_N) — `{"clean_pubmed_papers": 104, "clean_rcts": 37, "independent_rct_pct": 83.8, "independent_citation_pct": 90.4, "pcurve_primary_rct": {"n_exact_p_under_05": 9, "n_under_025": 7, "frac_under_025": 0.7778, "bins_0.00_to_0.05_by_0.01": [5, 1, 3, 0, 0], "binom_right_skew_p": 0.08984, "stouffer_full_Z": 2.994, "stouffer_full_p": 0.001375, "stouffer_half_Z": 1.939, "stouffer_half_p": 0.02625, "verdict": "STRONG_EVIDENTIAL_VALUE"}, "median_rct_N": 57.0, "median_power_d050_pct": 47.1}`
+
+## 2. Falsified Traps & Confounds Caught
+
+- **[human_blood_transcriptomics]** `rna_splicing_nmd_translation` — Failed T2-vs-T1 pre-meditation negative control (t=2.194, decoy_p=0.01099)
+- **[human_blood_transcriptomics]** `Cross-cohort genome-wide concordance G348_m2b vs G252_day_M2b (r=+0.3015, naive p=0)` — Failed 500 within-subject day-label permutation test (null mean=+0.0057, null SD=0.2236, q95=+0.3384, true two-sided perm_p=0.2036). Driven by shared blood co-expression PC1.
+- **[second_lab_eeg_ds001787_N24]** `age_confounded_cross_sectional_expert_vs_novice_EEG` — Experts were 8.9y younger than novices (39.17 vs 48.09y); adjusting age+sex+EMG collapsed raw LZC t=-1.89 to -0.23 (all 13 features p>0.46 at N=12v12).
+
+## 3. Experimental Human Clinician Safety Flags (`NAOQ19`, ChEMBL Live)
+
+- **Glycyrrhizic acid** (*Yashtimadhu (Glycyrrhiza glabra)*, `CHEMBL441687`): {'11-beta-hydroxysteroid dehydrogenase type 2': 'pChEMBL=9.4', '11-beta-hydroxysteroid dehydrogenase 1': 'pChEMBL=8.22'}
+- **Quercetin** (*Rasna (Pluchea lanceolata)*, `CHEMBL50`): {'CYP1A2': '1.55 uM (MODERATE_<=10uM)', 'CYP3A4': '2.11 uM (MODERATE_<=10uM)'}
+- **Piperine** (*Pippali (Piper longum)*, `CHEMBL43185`): {'MAOA': '0.483 uM (POTENT_<=1uM)', 'Amine oxidase [flavin-containing] B': 'pChEMBL=6.32'}
+- **Piperlongumine** (*Pippali (Piper longum)*, `CHEMBL465843`): {'Cytochrome P450 3A4': 'pChEMBL=7.3'}
+- **Curcumin** (*Haridra (Curcuma longa)*, `CHEMBL140`): {'CYP2C9': '4.3 uM (MODERATE_<=10uM)', 'P-gp (ABCB1)': '1.0 uM (POTENT_<=1uM)', 'MAOA': '2.56 uM (MODERATE_<=10uM)'}
+- **Ursolic acid** (*Tulsi (Ocimum sanctum)*, `CHEMBL169`): {'11-beta-hydroxysteroid dehydrogenase 1': 'pChEMBL=5.72'}
+
+## 4. Self-Improving Guard Registry (`G1`–`G21`)
+
+- **`G1_GLOBIN_DEPLETION`** *(from GSE348248)*: Remove HBA/HBB/HBD/HBG/HBM/HBQ1/ALAS2 BEFORE library-size normalization (observed 25-68% globin across GSE348248, GSE174083, GSE252632).
+- **`G2_COMPLETE_SAMPLE_AUDIT`** *(from GSE174083 v1->v2)*: Assert 100% sample alignment via !Sample_description; regex on title prefix silently dropped 95/388 well-ID samples in v1.
+- **`G3_NEGATIVE_CONTROL_DRIFT`** *(from GSE174083 T2 vs T1)*: Require pre-intervention negative control check; caught rna_splicing_nmd_translation passing decoys at T2-vs-T1 (before meditation began) as pre-analytical/handling artifact.
+- **`G4_REGRESSION_TO_MEAN`** *(from GSE174083 v1->v2)*: Never rely on (T3-T2) alone when comparing against (T2-T1) (shared T2 noise creates r=-0.384 artifact); require concordance across T3-T2, T3-T1, AND T3 vs mean(T1,T2).
+- **`G5_STRAND_VERIFICATION`** *(from GSE252632)*: Verify STAR ReadsPerGene.out.tab strand column empirically from read sums (GSE252632 is 99%+ reverse-stranded col 3).
+- **`G6_EXPRESSION_MATCHED_DECOYS`** *(from prior anti-confound audit framework)*: Every pathway/module claim must beat 1,000 expression-decile-matched decoy gene sets (empirical p < 0.05).
+- **`G7_MEAN_EXPR_SKEW`** *(from GSE348248)*: Audit r(mean_expr, t) & directional skew; >90% single-direction skew with high-expression bias indicates RIN/library-prep confound unless replicated longitudinally.
+- **`G8_DOF_OVERFIT_GUARD`** *(from GSE252632 Day7-Day0 (n=22, p=19))*: Never fit high-dimensional covariate sets when residual df < 10; pool all longitudinal timepoints (N=46, df=25) or use PC1-2 of cell composition.
+- **`G9_INTERGENE_PC1_PERMUTATION_GUARD`** *(from G348 vs G252 r=+0.3015 kill-test)*: Never trust naive n_genes Pearson p-values across two cohorts (shared whole-blood PC1 gave null SD=0.224 so r=+0.3015 had true within-subject permutation p=0.204!); ALWAYS calibrate cross-cohort concordance via >=500 sample/within-subject label permutations.
+- **`G10_SENSOR_RAIL_GUARD`** *(from ds003969 Plet sensor check)*: Validate peripheral sensors for rail/clock harmonics (1Hz/2Hz tiny-std BioSemi Plet); never emit HR/HRV from unplugged channels.
+- **`G11_MYOGENIC_SPATIAL_GUARD`** *(from ds003969 EEG)*: Always compare muscle-clean Midline/CPO against Frontal-Temporal EMG (60-90 Hz) and test intercept at delta_EMG = 0.
+- **`G12_RESP_CENTROID_GUARD`** *(from ds003969 Resp belt)*: Compute respiratory spectral centroid in 0.08-0.50 Hz (4.8-30 bpm) and test EEG intercept at delta_Resp = 0 to prove neural shifts beyond breathing rate.
+- **`G13_TRADITION_CONFOUND_GUARD`** *(from OpenNeuro ds003969 (N=40, 160 blocks, 4 traditions))*: Never pool heterogeneous contemplative traditions without stratifying by tradition AND controlling for tradition dummies when testing years_of_practice dose-response; verify residual gamma at delta_EMG=0 (raw r(gamma, EMG)=+0.944!).
+- **`G14_DEADSPACE_VENTILATION_BOUNDARY`** *(from WP4 Coupled Biophysical SKY ODE/SDE)*: Anatomical dead space (Vd=0.15L) creates a sharp clinical safety cliff at Vt~0.30L during 0.95Hz fast Kriya: Vt>=0.36L drops PaCO2<24 mmHg (alkalosis/vasospasm), whereas trained shallow fast SKY (Vt=0.255L) remains normocapnic (35.6 mmHg).
+- **`G15_BAROREFLEX_RSA_RESONANCE_GUARD`** *(from PhysioNet Meditation HRV 1.0.0 (N=58) + WP4 ODE)*: Slow breath-coupled practice (0.05-0.10 Hz) mechanically concentrates 63-77% of HRV power into LF Mayer band (p=1.6e-5, LF/HF +4.5x, RMSSD flat); true tonic vagal adaptation MUST be measured during post-practice spontaneous breathing, never during paced breathing.
+- **`G16_PCURVE_AND_POWER_AUDIT_GUARD`** *(from WP3 285-Study + 235-PubMed/OpenAlex Meta-Epidemiology)*: Distinguish small-sample underpowering (median SKY RCT N=57, 47.1% power at d=0.50) from p-hacking using Simonsohn continuous P-curve (Z_full=+2.99, p=0.0014) and independent-lab citation/RCT share (83.8% RCTs, 90.4% citations external).
+- **`G17_CROSS_LAB_AGE_AND_MONTAGE_GUARD`** *(from OpenNeuro ds001787 (N=24 Toulouse) + Zo-1 Eq.11)*: Always verify published EEG electrode pinouts (BioSemi 64-ch A1..B32 -> 10-20 bijection, 50 vs 60 Hz mains) and control age+sex+EMG in cross-sectional EEG (age gap 39.2 vs 48.1y collapsed raw LZC t=-1.89 to -0.23).
+- **`G18_OUT_OF_SAMPLE_AND_SITE_CONFOUND_GUARD`** *(from OpenNeuro ds003969 N=40->N=58->N=98 (65.3 hrs))*: Never promote N<=40 EEG subgroup/years-of-practice hits without untouched held-out replication: all 3 N=40 hits (p=0.004-0.035) collapsed on held-out N=58 (p=0.31-0.96), while r(gamma, EMG)=+0.962 replicated across both splits; flag multi-site retreat recording confounds on cross-sectional tradition differences.
+- **`G19_MULTICELL_REPLICATION_GUARD`** *(from Live RTX 5070 Ti CellGemma (111 inferences, 6 Tahoe cells + 3 K562 cells))*: Never claim virtual-cell perturbation hits from a single control cell: Echitamine attenuated 3.4x from cell-0 Dual=+1.37 to 6-cell mean=+0.403 (p=0.115 vs D-Glucose), whereas Withaferin A NRF2 (p=0.025), Glycyrrhizic acid NRF2 (p=0.037), Costunolide Dual/NFkB (p=0.029), and Piperine NFkB stress (p=0.003) replicated across 6 distinct single cells.
+- **`G20_LIGAND_EFFICIENCY_AND_DECOY_BOX_GUARD`** *(from AutoDock Vina 1.2.7 Cartan-DEC Pocket Docking (78 dockings))*: Never rank docking hits by raw DeltaG alone: always require Ligand Efficiency LE=-dG/N_heavy (caught Glycyrrhizic acid LE=0.099-0.134 MW bias), positive/negative inhibitor controls (CU-CPT22/OUL35 vs D-Glucose), and Cartan-low surface decoy-box selectivity ddG < -1.0 kcal/mol.
+- **`G21_TOPOLOGICAL_WAVE_AND_SITE_DOSE_GUARD`** *(from Cartan-DEC Dual-Lab EEG (N=122, 416 recs) & DosePFN Monotone Audit)*: Validate topological EEG wave observables against spatial-shuffle surrogates (alpha vortex suppression 0.124-0.131x, p<1e-31) AND require cross-lab replication + within-site permutation for continuous dose-response (cross-site tenure htr 24y vs sny 7.5y turned pooled monotone p=0.0020 into within-site null p=0.345).

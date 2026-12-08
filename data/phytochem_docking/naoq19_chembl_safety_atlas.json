@@ -1,0 +1,814 @@
+{
+  "formulation": "NAOQ19",
+  "source_pmid": "37976809",
+  "source_pmcid": "PMC10684801",
+  "n_compounds": 16,
+  "compounds": [
+    {
+      "compound": "Withaferin A",
+      "herb": "Ashwagandha",
+      "species": "Withania somnifera",
+      "dose_mg": "30 pwd + 30 ext",
+      "cid": 265237,
+      "smiles": "CC1=C(C(=O)OC(C1)C(C)C2CCC3C2(CCC4C3CC5C6(C4(C(=O)C=CC6O)C)O5)C)CO",
+      "inchikey": "DBRXOUCRJQVYJQ-CKNDUULBSA-N",
+      "mw": "470.6",
+      "xlogp": 3.8,
+      "tpsa": 96.4,
+      "hbd": 2,
+      "hba": 6,
+      "chembl_id": "CHEMBL517080",
+      "safety_hits": {},
+      "top_human_targets": [
+        {
+          "target_id": "CHEMBL614004",
+          "target": "A2780",
+          "max_pchembl": 7.49,
+          "n": 1
+        },
+        {
+          "target_id": "CHEMBL4296399",
+          "target": "ARPE-19",
+          "max_pchembl": 7.43,
+          "n": 1
+        },
+        {
+          "target_id": "CHEMBL2094258",
+          "target": "Nuclear factor NF-kappa-B complex",
+          "max_pchembl": 7.33,
+          "n": 1
+        },
+        {
+          "target_id": "CHEMBL4296471",
+          "target": "MM1.S",
+          "max_pchembl": 7.28,
+          "n": 1
+        },
+        {
+          "target_id": "CHEMBL614181",
+          "target": "MRC5",
+          "max_pchembl": 6.7,
+          "n": 2
+        },
+        {
+          "target_id": "CHEMBL614882",
+          "target": "RPMI-8226",
+          "max_pchembl": 6.59,
+          "n": 1
+        },
+        {
+          "target_id": "CHEMBL3706568",
+          "target": "HEK-293T",
+          "max_pchembl": 6.52,
+          "n": 1
+        },
+        {
+          "target_id": "CHEMBL390",
+          "target": "PC-3",
+          "max_pchembl": 6.39,
+          "n": 2
+        }
+      ],
+      "lipinski_violations": 0
+    },
+    {
+      "compound": "Withanoside V",
+      "herb": "Ashwagandha",
+      "species": "Withania somnifera",
+      "dose_mg": "30 pwd + 30 ext",
+      "cid": 10700345,
+      "smiles": "CC1=C(C(=O)OC(C1)C(C)C2CCC3C2(CCC4C3CC=C5C4(C(CC(C5)OC6C(C(C(C(O6)COC7C(C(C(C(O7)CO)O)O)O)O)O)O)O)C)C)C",
+      "inchikey": "ZBLWKSUMHLVXAM-KFJRISAASA-N",
+      "mw": "766.9",
+      "xlogp": 1.7,
+      "tpsa": 225,
+      "hbd": 8,
+      "hba": 14,
+      "chembl_id": null,
+      "safety_hits": {},
+      "top_human_targets": [],
+      "lipinski_violations": 3
+    },
+    {
+      "compound": "Aegeline",
+      "herb": "Bilwa",
+      "species": "Aegle marmelos",
+      "dose_mg": "30 pwd",
+      "cid": 15558419,
+      "smiles": "COC1=CC=C(C=C1)C(CNC(=O)C=CC2=CC=CC=C2)O",
+      "inchikey": "QRFDENJATPJOKG-KPKJPENVSA-N",
+      "mw": "297.3",
+      "xlogp": 2.4,
+      "tpsa": 58.6,
+      "hbd": 2,
+      "hba": 3,
+      "chembl_id": "CHEMBL5402588",
+      "safety_hits": {},
+      "top_human_targets": [],
+      "lipinski_violations": 0
+    },
+    {
+      "compound": "Glycyrrhizic acid",
+      "herb": "Yashtimadhu",
+      "species": "Glycyrrhiza glabra",
+      "dose_mg": "20 pwd + ext",
+      "cid": 14982,
+      "smiles": "CC1(C2CCC3(C(C2(CCC1OC4C(C(C(C(O4)C(=O)O)O)O)OC5C(C(C(C(O5)C(=O)O)O)O)O)C)C(=O)C=C6C3(CCC7(C6CC(CC7)(C)C(=O)O)C)C)C)C",
+      "inchikey": "LPLVUJXQOOQHMX-QWBHMCJMSA-N",
+      "mw": "822.9",
+      "xlogp": 3.7,
+      "tpsa": 267,
+      "hbd": 8,
+      "hba": 16,
+      "chembl_id": "CHEMBL441687",
+      "safety_hits": {},
+      "top_human_targets": [
+        {
+          "target_id": "CHEMBL3746",
+          "target": "11-beta-hydroxysteroid dehydrogenase type 2",
+          "max_pchembl": 9.4,
+          "n": 1
+        },
+        {
+          "target_id": "CHEMBL4235",
+          "target": "11-beta-hydroxysteroid dehydrogenase 1",
+          "max_pchembl": 8.22,
+          "n": 1
+        }
+      ],
+      "lipinski_violations": 3
+    },
+    {
+      "compound": "Liquiritigenin",
+      "herb": "Yashtimadhu",
+      "species": "Glycyrrhiza glabra",
+      "dose_mg": "20 pwd + ext",
+      "cid": 114829,
+      "smiles": "C1C(OC2=C(C1=O)C=CC(=C2)O)C3=CC=C(C=C3)O",
+      "inchikey": "FURUXTVZLHCCNA-AWEZNQCLSA-N",
+      "mw": "256.25",
+      "xlogp": 2.2,
+      "tpsa": 66.8,
+      "hbd": 2,
+      "hba": 4,
+      "chembl_id": "CHEMBL252642",
+      "safety_hits": {},
+      "top_human_targets": [
+        {
+          "target_id": "CHEMBL242",
+          "target": "Estrogen receptor beta",
+          "max_pchembl": 7.44,
+          "n": 2
+        },
+        {
+          "target_id": "CHEMBL1978",
+          "target": "Aromatase",
+          "max_pchembl": 6.47,
+          "n": 1
+        },
+        {
+          "target_id": "CHEMBL2095182",
+          "target": "Tubulin",
+          "max_pchembl": 6.47,
+          "n": 1
+        }
+      ],
+      "lipinski_violations": 0
+    },
+    {
+      "compound": "Quercetin",
+      "herb": "Rasna",
+      "species": "Pluchea lanceolata",
+      "dose_mg": "30 pwd",
+      "cid": 5280343,
+      "smiles": "C1=CC(=C(C=C1C2=C(C(=O)C3=C(C=C(C=C3O2)O)O)O)O)O",
+      "inchikey": "REFJWTPEDVJJIY-UHFFFAOYSA-N",
+      "mw": "302.23",
+      "xlogp": 1.5,
+      "tpsa": 127,
+      "hbd": 5,
+      "hba": 7,
+      "chembl_id": "CHEMBL50",
+      "safety_hits": {
+        "CYP2C9": {
+          "min_uM": 10.2,
+          "median_uM": 18.6,
+          "n_assays": 2,
+          "type": "IC50",
+          "flag": "WEAK_>10uM"
+        },
+        "MAOA": {
+          "min_uM": 38.66,
+          "median_uM": 90.0,
+          "n_assays": 3,
+          "type": "IC50",
+          "flag": "WEAK_>10uM"
+        },
+        "CYP1A2": {
+          "min_uM": 1.55,
+          "median_uM": 12.049,
+          "n_assays": 4,
+          "type": "IC50",
+          "flag": "MODERATE_<=10uM"
+        },
+        "P-gp (ABCB1)": {
+          "min_uM": 52.5,
+          "median_uM": 52.5,
+          "n_assays": 1,
+          "type": "IC50",
+          "flag": "WEAK_>10uM"
+        },
+        "CYP2D6": {
+          "min_uM": 18.8,
+          "median_uM": 20.0,
+          "n_assays": 3,
+          "type": "IC50",
+          "flag": "WEAK_>10uM"
+        },
+        "CYP2C19": {
+          "min_uM": 10.5,
+          "median_uM": 10.5,
+          "n_assays": 1,
+          "type": "IC50",
+          "flag": "WEAK_>10uM"
+        },
+        "CYP3A4": {
+          "min_uM": 2.11,
+          "median_uM": 20.0,
+          "n_assays": 3,
+          "type": "IC50",
+          "flag": "MODERATE_<=10uM"
+        }
+      },
+      "top_human_targets": [
+        {
+          "target_id": "CHEMBL1978",
+          "target": "Aromatase",
+          "max_pchembl": 7.92,
+          "n": 1
+        },
+        {
+          "target_id": "CHEMBL1900",
+          "target": "Aldo-keto reductase family 1 member B1",
+          "max_pchembl": 7.83,
+          "n": 5
+        },
+        {
+          "target_id": "CHEMBL4878",
+          "target": "Cytochrome P450 1B1",
+          "max_pchembl": 7.64,
+          "n": 7
+        },
+        {
+          "target_id": "CHEMBL2147",
+          "target": "Serine/threonine-protein kinase pim-1",
+          "max_pchembl": 7.6,
+          "n": 4
+        },
+        {
+          "target_id": "CHEMBL5393",
+          "target": "Broad substrate specificity ATP-binding cassette transporter ABCG2",
+          "max_pchembl": 7.52,
+          "n": 2
+        },
+        {
+          "target_id": "CHEMBL204",
+          "target": "Prothrombin",
+          "max_pchembl": 7.41,
+          "n": 2
+        },
+        {
+          "target_id": "CHEMBL267",
+          "target": "Proto-oncogene tyrosine-protein kinase Src",
+          "max_pchembl": 6.92,
+          "n": 1
+        },
+        {
+          "target_id": "CHEMBL4159",
+          "target": "3-hydroxyacyl-CoA dehydrogenase type-2",
+          "max_pchembl": 6.9,
+          "n": 3
+        }
+      ],
+      "lipinski_violations": 0
+    },
+    {
+      "compound": "Vasicine",
+      "herb": "Vasaka",
+      "species": "Adhatoda vasica",
+      "dose_mg": "25 pwd + ext",
+      "cid": 667496,
+      "smiles": "C1CN2CC3=CC=CC=C3N=C2C1O",
+      "inchikey": "YIICVSCAKJMMDJ-JTQLQIEISA-N",
+      "mw": "188.23",
+      "xlogp": 0.4,
+      "tpsa": 35.8,
+      "hbd": 1,
+      "hba": 2,
+      "chembl_id": "CHEMBL2163791",
+      "safety_hits": {},
+      "top_human_targets": [
+        {
+          "target_id": "CHEMBL1914",
+          "target": "Cholinesterase",
+          "max_pchembl": 5.5,
+          "n": 1
+        }
+      ],
+      "lipinski_violations": 0
+    },
+    {
+      "compound": "Piperine",
+      "herb": "Pippali",
+      "species": "Piper longum",
+      "dose_mg": "30 pwd",
+      "cid": 638024,
+      "smiles": "C1CCN(CC1)C(=O)C=CC=CC2=CC3=C(C=C2)OCO3",
+      "inchikey": "MXXWOMGUGJBKIW-YPCIICBESA-N",
+      "mw": "285.34",
+      "xlogp": 3.5,
+      "tpsa": 38.8,
+      "hbd": 0,
+      "hba": 3,
+      "chembl_id": "CHEMBL43185",
+      "safety_hits": {
+        "P-gp (ABCB1)": {
+          "min_uM": 15.5,
+          "median_uM": 44.8,
+          "n_assays": 2,
+          "type": "IC50",
+          "flag": "WEAK_>10uM"
+        },
+        "MAOA": {
+          "min_uM": 0.483,
+          "median_uM": 0.766,
+          "n_assays": 2,
+          "type": "IC50",
+          "flag": "POTENT_<=1uM"
+        }
+      },
+      "top_human_targets": [
+        {
+          "target_id": "CHEMBL2039",
+          "target": "Amine oxidase [flavin-containing] B",
+          "max_pchembl": 6.32,
+          "n": 2
+        },
+        {
+          "target_id": "CHEMBL1966",
+          "target": "Dihydroorotate dehydrogenase (quinone), mitochondrial",
+          "max_pchembl": 6.15,
+          "n": 2
+        },
+        {
+          "target_id": "CHEMBL399",
+          "target": "HeLa",
+          "max_pchembl": 6.02,
+          "n": 1
+        },
+        {
+          "target_id": "CHEMBL387",
+          "target": "MCF7",
+          "max_pchembl": 6.0,
+          "n": 1
+        },
+        {
+          "target_id": "CHEMBL1865",
+          "target": "Protein deacetylase HDAC6",
+          "max_pchembl": 5.98,
+          "n": 1
+        },
+        {
+          "target_id": "CHEMBL1293294",
+          "target": "Ras-related protein Rab-9A",
+          "max_pchembl": 5.6,
+          "n": 1
+        },
+        {
+          "target_id": "CHEMBL1293277",
+          "target": "NPC intracellular cholesterol transporter 1",
+          "max_pchembl": 5.6,
+          "n": 1
+        },
+        {
+          "target_id": "CHEMBL4794",
+          "target": "Transient receptor potential cation channel subfamily V member 1",
+          "max_pchembl": 5.5,
+          "n": 1
+        }
+      ],
+      "lipinski_violations": 0
+    },
+    {
+      "compound": "Piperlongumine",
+      "herb": "Pippali",
+      "species": "Piper longum",
+      "dose_mg": "30 pwd",
+      "cid": 637858,
+      "smiles": "COC1=CC(=CC(=C1OC)OC)C=CC(=O)N2CCC=CC2=O",
+      "inchikey": "VABYUUZNAVQNPG-BQYQJAHWSA-N",
+      "mw": "317.34",
+      "xlogp": 2.1,
+      "tpsa": 65.1,
+      "hbd": 0,
+      "hba": 5,
+      "chembl_id": "CHEMBL465843",
+      "safety_hits": {},
+      "top_human_targets": [
+        {
+          "target_id": "CHEMBL340",
+          "target": "Cytochrome P450 3A4",
+          "max_pchembl": 7.3,
+          "n": 2
+        },
+        {
+          "target_id": "CHEMBL613835",
+          "target": "MV4-11",
+          "max_pchembl": 6.54,
+          "n": 1
+        },
+        {
+          "target_id": "CHEMBL2366177",
+          "target": "CMK",
+          "max_pchembl": 6.38,
+          "n": 1
+        },
+        {
+          "target_id": "CHEMBL383",
+          "target": "HL-60",
+          "max_pchembl": 6.28,
+          "n": 2
+        },
+        {
+          "target_id": "CHEMBL384",
+          "target": "HT-29",
+          "max_pchembl": 6.27,
+          "n": 1
+        },
+        {
+          "target_id": "CHEMBL612794",
+          "target": "U-937",
+          "max_pchembl": 6.12,
+          "n": 2
+        },
+        {
+          "target_id": "CHEMBL1075463",
+          "target": "HGC-27",
+          "max_pchembl": 6.12,
+          "n": 1
+        },
+        {
+          "target_id": "CHEMBL3706572",
+          "target": "MOLM-13",
+          "max_pchembl": 6.03,
+          "n": 1
+        }
+      ],
+      "lipinski_violations": 0
+    },
+    {
+      "compound": "Phyllanthin",
+      "herb": "Bhumiamla",
+      "species": "Phyllanthus fraternus",
+      "dose_mg": "35 pwd + ext",
+      "cid": 358901,
+      "smiles": "COCC(CC1=CC(=C(C=C1)OC)OC)C(CC2=CC(=C(C=C2)OC)OC)COC",
+      "inchikey": "KFLQGJQSLUYUBF-WOJBJXKFSA-N",
+      "mw": "418.5",
+      "xlogp": 4.2,
+      "tpsa": 55.4,
+      "hbd": 0,
+      "hba": 6,
+      "chembl_id": "CHEMBL1253999",
+      "safety_hits": {},
+      "top_human_targets": [],
+      "lipinski_violations": 0
+    },
+    {
+      "compound": "Andrographolide",
+      "herb": "Bhunimba",
+      "species": "Andrographis paniculata",
+      "dose_mg": "30 pwd + ext",
+      "cid": 5318517,
+      "smiles": "CC12CCC(C(C1CCC(=C)C2CC=C3C(COC3=O)O)(C)CO)O",
+      "inchikey": "BOJKULTULYSRAS-OTESTREVSA-N",
+      "mw": "350.4",
+      "xlogp": 2.2,
+      "tpsa": 87,
+      "hbd": 3,
+      "hba": 5,
+      "chembl_id": "CHEMBL186141",
+      "safety_hits": {},
+      "top_human_targets": [
+        {
+          "target_id": "CHEMBL2083",
+          "target": "Fatty acid-binding protein, adipocyte",
+          "max_pchembl": 6.05,
+          "n": 1
+        },
+        {
+          "target_id": "CHEMBL383",
+          "target": "HL-60",
+          "max_pchembl": 5.62,
+          "n": 1
+        }
+      ],
+      "lipinski_violations": 0
+    },
+    {
+      "compound": "Echitamine",
+      "herb": "Saptaparna",
+      "species": "Alstonia scholaris",
+      "dose_mg": "30 pwd",
+      "cid": 124841315,
+      "smiles": "CC=C1C[N+]2(CCC34C2(C(CC1C3(CO)C(=O)OC)O)NC5=CC=CC=C45)C",
+      "inchikey": "AFJPGVUCVDCFPM-BBFZNYENSA-N",
+      "mw": "385.5",
+      "xlogp": 0.7,
+      "tpsa": 78.8,
+      "hbd": 3,
+      "hba": 5,
+      "chembl_id": null,
+      "safety_hits": {},
+      "top_human_targets": [],
+      "lipinski_violations": 0
+    },
+    {
+      "compound": "Curcumin",
+      "herb": "Haridra",
+      "species": "Curcuma longa",
+      "dose_mg": "25 pwd",
+      "cid": 969516,
+      "smiles": "COC1=C(C=CC(=C1)C=CC(=O)CC(=O)C=CC2=CC(=C(C=C2)O)OC)O",
+      "inchikey": "VFLDPWHFBUODDF-FCXRPNKRSA-N",
+      "mw": "368.4",
+      "xlogp": 3.2,
+      "tpsa": 93.1,
+      "hbd": 2,
+      "hba": 6,
+      "chembl_id": "CHEMBL140",
+      "safety_hits": {
+        "CYP2C9": {
+          "min_uM": 4.3,
+          "median_uM": 4.3,
+          "n_assays": 1,
+          "type": "IC50",
+          "flag": "MODERATE_<=10uM"
+        },
+        "CYP3A4": {
+          "min_uM": 16.3,
+          "median_uM": 16.3,
+          "n_assays": 1,
+          "type": "IC50",
+          "flag": "WEAK_>10uM"
+        },
+        "CYP1A2": {
+          "min_uM": 40.0,
+          "median_uM": 40.0,
+          "n_assays": 1,
+          "type": "IC50",
+          "flag": "WEAK_>10uM"
+        },
+        "CYP2D6": {
+          "min_uM": 50.3,
+          "median_uM": 50.3,
+          "n_assays": 1,
+          "type": "IC50",
+          "flag": "WEAK_>10uM"
+        },
+        "P-gp (ABCB1)": {
+          "min_uM": 1.0,
+          "median_uM": 31.5,
+          "n_assays": 2,
+          "type": "IC50",
+          "flag": "POTENT_<=1uM"
+        },
+        "MAOA": {
+          "min_uM": 2.56,
+          "median_uM": 2.58,
+          "n_assays": 4,
+          "type": "IC50",
+          "flag": "MODERATE_<=10uM"
+        }
+      },
+      "top_human_targets": [
+        {
+          "target_id": "CHEMBL2487",
+          "target": "Amyloid-beta precursor protein",
+          "max_pchembl": 9.68,
+          "n": 11
+        },
+        {
+          "target_id": "CHEMBL4376",
+          "target": "Dual specificity tyrosine-phosphorylation-regulated kinase 2",
+          "max_pchembl": 8.6,
+          "n": 4
+        },
+        {
+          "target_id": "CHEMBL2424",
+          "target": "Lactoylglutathione lyase",
+          "max_pchembl": 8.3,
+          "n": 1
+        },
+        {
+          "target_id": "CHEMBL2111421",
+          "target": "Transcription factor AP1",
+          "max_pchembl": 8.16,
+          "n": 1
+        },
+        {
+          "target_id": "CHEMBL4081",
+          "target": "Tissue factor",
+          "max_pchembl": 7.88,
+          "n": 1
+        },
+        {
+          "target_id": "CHEMBL387",
+          "target": "MCF7",
+          "max_pchembl": 7.06,
+          "n": 1
+        },
+        {
+          "target_id": "CHEMBL1795168",
+          "target": "CDGSH iron-sulfur domain-containing protein 1",
+          "max_pchembl": 7.0,
+          "n": 1
+        },
+        {
+          "target_id": "CHEMBL5543",
+          "target": "Dual specificity tyrosine-phosphorylation-regulated kinase 1B",
+          "max_pchembl": 6.83,
+          "n": 1
+        }
+      ],
+      "lipinski_violations": 0
+    },
+    {
+      "compound": "Berberine",
+      "herb": "Patha / Guduchi",
+      "species": "Cissampelos pareira / Tinospora cordifolia",
+      "dose_mg": "25 + 20 pwd + ext",
+      "cid": 2353,
+      "smiles": "COC1=C(C2=C[N+]3=C(C=C2C=C1)C4=CC5=C(C=C4CC3)OCO5)OC",
+      "inchikey": "YBHILYKTIRIUTE-UHFFFAOYSA-N",
+      "mw": "336.4",
+      "xlogp": 3.6,
+      "tpsa": 40.8,
+      "hbd": 0,
+      "hba": 4,
+      "chembl_id": "CHEMBL295124",
+      "safety_hits": {
+        "hERG (KCNH2)": {
+          "min_uM": 66.069,
+          "median_uM": 66.069,
+          "n_assays": 1,
+          "type": "IC50",
+          "flag": "WEAK_>10uM"
+        }
+      },
+      "top_human_targets": [
+        {
+          "target_id": "CHEMBL2140",
+          "target": "Tryptophan 2,3-dioxygenase",
+          "max_pchembl": 7.52,
+          "n": 1
+        },
+        {
+          "target_id": "CHEMBL4878",
+          "target": "Cytochrome P450 1B1",
+          "max_pchembl": 7.36,
+          "n": 4
+        },
+        {
+          "target_id": "CHEMBL3832741",
+          "target": "dsDNA",
+          "max_pchembl": 7.0,
+          "n": 7
+        },
+        {
+          "target_id": "CHEMBL220",
+          "target": "Acetylcholinesterase",
+          "max_pchembl": 7.0,
+          "n": 3
+        },
+        {
+          "target_id": "CHEMBL4685",
+          "target": "Indoleamine 2,3-dioxygenase 1",
+          "max_pchembl": 6.58,
+          "n": 1
+        },
+        {
+          "target_id": "CHEMBL239",
+          "target": "Peroxisome proliferator-activated receptor alpha",
+          "max_pchembl": 6.24,
+          "n": 2
+        },
+        {
+          "target_id": "CHEMBL1914",
+          "target": "Cholinesterase",
+          "max_pchembl": 5.96,
+          "n": 1
+        },
+        {
+          "target_id": "CHEMBL3832742",
+          "target": "Quadruplex DNA",
+          "max_pchembl": 5.78,
+          "n": 4
+        }
+      ],
+      "lipinski_violations": 0
+    },
+    {
+      "compound": "Ursolic acid",
+      "herb": "Tulsi",
+      "species": "Ocimum sanctum",
+      "dose_mg": "20 pwd",
+      "cid": 64945,
+      "smiles": "CC1CCC2(CCC3(C(=CCC4C3(CCC5C4(CCC(C5(C)C)O)C)C)C2C1C)C)C(=O)O",
+      "inchikey": "WCGUUGGRBIKTOS-GPOJBZKASA-N",
+      "mw": "456.7",
+      "xlogp": 7.3,
+      "tpsa": 57.5,
+      "hbd": 2,
+      "hba": 3,
+      "chembl_id": "CHEMBL169",
+      "safety_hits": {},
+      "top_human_targets": [
+        {
+          "target_id": "CHEMBL1741186",
+          "target": "Nuclear receptor ROR-gamma",
+          "max_pchembl": 9.12,
+          "n": 1
+        },
+        {
+          "target_id": "CHEMBL1909484",
+          "target": "Sentrin-specific protease 1",
+          "max_pchembl": 8.19,
+          "n": 3
+        },
+        {
+          "target_id": "CHEMBL5533",
+          "target": "Transcription factor p65",
+          "max_pchembl": 7.51,
+          "n": 1
+        },
+        {
+          "target_id": "CHEMBL2265",
+          "target": "Liver carboxylesterase 1",
+          "max_pchembl": 7.0,
+          "n": 1
+        },
+        {
+          "target_id": "CHEMBL1293236",
+          "target": "ATP-dependent DNA helicase Q1",
+          "max_pchembl": 6.8,
+          "n": 1
+        },
+        {
+          "target_id": "CHEMBL5409",
+          "target": "G-protein coupled bile acid receptor 1",
+          "max_pchembl": 5.96,
+          "n": 1
+        },
+        {
+          "target_id": "CHEMBL4235",
+          "target": "11-beta-hydroxysteroid dehydrogenase 1",
+          "max_pchembl": 5.72,
+          "n": 1
+        },
+        {
+          "target_id": "CHEMBL335",
+          "target": "Tyrosine-protein phosphatase non-receptor type 1",
+          "max_pchembl": 5.7,
+          "n": 4
+        }
+      ],
+      "lipinski_violations": 1
+    },
+    {
+      "compound": "Eugenol",
+      "herb": "Tulsi",
+      "species": "Ocimum sanctum",
+      "dose_mg": "20 pwd",
+      "cid": 3314,
+      "smiles": "COC1=C(C=CC(=C1)CC=C)O",
+      "inchikey": "RRAFCDWBNXTKKO-UHFFFAOYSA-N",
+      "mw": "164.20",
+      "xlogp": 2,
+      "tpsa": 29.5,
+      "hbd": 1,
+      "hba": 2,
+      "chembl_id": "CHEMBL42710",
+      "safety_hits": {},
+      "top_human_targets": [
+        {
+          "target_id": "CHEMBL390",
+          "target": "PC-3",
+          "max_pchembl": 6.0,
+          "n": 1
+        }
+      ],
+      "lipinski_violations": 0
+    }
+  ]
+}

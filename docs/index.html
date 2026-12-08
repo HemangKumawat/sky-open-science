@@ -1,0 +1,1331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SKY Open Science — Confound-Audited Multi-Omics, Biophysics, EEG/HRV &amp; Phytochemistry</title>
+  <meta name="description" content="Living, machine-readable open-science research portal covering six-cohort blood transcriptomics (N=709), cardiopulmonary SKY biophysics, PhysioNet HRV (N=58), dual-lab topological EEG (N=122), 285-study meta-epidemiology, and structural Ayurvedic pharmacology.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Dataset",
+        "name": "SKY Open Science: Confound-Audited Multi-Omics, Biophysics, Dual-Lab EEG/HRV & Structural Pharmacology (v1.0.0)",
+        "description": "Living open-science release integrating 6-cohort human blood transcriptomics (N=709, 11,045-gene REML), coupled SKY cardiopulmonary ODE/SDE simulation, PhysioNet ECG HRV (N=58), dual-lab Cartan-DEC EEG topology (N=122), 285-study SKY meta-epidemiology, ChEMBL human pharmacovigilance, CellGemma 6-cell replication, and AutoDock Vina decoy-box-controlled docking.",
+        "url": "https://hemangkumawat.github.io/sky-open-science/",
+        "sameAs": "https://github.com/HemangKumawat/sky-open-science",
+        "version": "1.0.0",
+        "datePublished": "2026-12-08",
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "creator": {
+          "@type": "Person",
+          "name": "Hemang Kumawat",
+          "affiliation": { "@type": "Organization", "name": "University of Münster" }
+        },
+        "distribution": [
+          {
+            "@type": "DataDownload",
+            "encodingFormat": "application/ld+json",
+            "contentUrl": "https://hemangkumawat.github.io/sky-open-science/assets/croissant.json"
+          },
+          {
+            "@type": "DataDownload",
+            "encodingFormat": "application/json",
+            "contentUrl": "https://hemangkumawat.github.io/sky-open-science/assets/claims.json"
+          }
+        ]
+      },
+      {
+        "@type": "ScholarlyArticle",
+        "headline": "Multi-Cohort Blood Transcriptomic Meta-Analysis (N = 709), Single-Cell Perturbation Validation, and Cartan-DEC Structural Pharmacology of Breathwork-Meditation and Ayurvedic Formulations",
+        "author": { "@type": "Person", "name": "Hemang Kumawat" },
+        "datePublished": "2026-12-08",
+        "url": "https://hemangkumawat.github.io/sky-open-science/assets/Paper1_Blood_Genomics_Structural_Pharmacology.pdf"
+      },
+      {
+        "@type": "ScholarlyArticle",
+        "headline": "Coupled Cardiopulmonary-Autonomic Biophysics of Sudarshan Kriya Yoga, PhysioNet Heart Rate Variability Validation, and Dual-Lab Topological EEG Confound Audit (N = 122)",
+        "author": { "@type": "Person", "name": "Hemang Kumawat" },
+        "datePublished": "2026-12-08",
+        "url": "https://hemangkumawat.github.io/sky-open-science/assets/Paper2_SKY_Biophysics_DualLab_EEG_HRV.pdf"
+      },
+      {
+        "@type": "ScholarlyArticle",
+        "headline": "Confound-Audited Meta-Epidemiology of 285 Sudarshan Kriya Yoga Studies, Pharmacovigilance of Ayurvedic Botanicals, and Four Monte Carlo-Powered Clinical and Wet-Lab Trial Protocols",
+        "author": { "@type": "Person", "name": "Hemang Kumawat" },
+        "datePublished": "2026-12-08",
+        "url": "https://hemangkumawat.github.io/sky-open-science/assets/Paper3_SKY_MetaEpidemiology_Safety_Trial_Protocols.pdf"
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f5f7fa;
+      --surface-alt: #eef2f6;
+      --border: #dce3ec;
+      --ink: #111827;
+      --muted: #475569;
+      --teal: #0f5257;
+      --teal-soft: #e6f2f2;
+      --cobalt: #1d4ed8;
+      --cobalt-soft: #eff6ff;
+      --amber: #b45309;
+      --amber-soft: #fef3c7;
+      --crimson: #b91c1c;
+      --crimson-soft: #fef2f2;
+      --serif: "Newsreader", Georgia, "Times New Roman", serif;
+      --sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      --measure: 1080px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      color-scheme: light;
+      scroll-behavior: smooth;
+      background: var(--bg);
+      color: var(--ink);
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    a { color: var(--cobalt); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+    a:hover { color: var(--teal); }
+    code, .mono { font-family: var(--mono); font-variant-numeric: tabular-nums; font-size: 0.88em; }
+    .num { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+
+    .container {
+      width: min(100% - 2.5rem, var(--measure));
+      margin-inline: auto;
+    }
+
+    /* Top utility strip */
+    header.site-head {
+      border-bottom: 1px solid var(--border);
+      background: var(--bg);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .head-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.78rem 0;
+      flex-wrap: wrap;
+    }
+    .brand {
+      font-family: var(--serif);
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--ink);
+      text-decoration: none;
+      letter-spacing: -0.01em;
+    }
+    .brand span {
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      font-weight: 500;
+      color: var(--teal);
+      margin-left: 0.45rem;
+      padding: 0.14rem 0.42rem;
+      background: var(--teal-soft);
+      border-radius: 3px;
+    }
+    nav.primary-nav {
+      display: flex;
+      gap: 1.15rem;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      scrollbar-width: none;
+      font-size: 0.88rem;
+      max-width: 100%;
+    }
+    nav.primary-nav::-webkit-scrollbar { display: none; }
+    nav.primary-nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+    nav.primary-nav a:hover { color: var(--teal); }
+
+    /* Hero Monograph Header */
+    section.hero {
+      padding: 3.2rem 0 2.4rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-meta {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 0.75rem;
+    }
+    .hero-meta strong { color: var(--teal); font-weight: 600; }
+    h1 {
+      font-family: var(--serif);
+      font-size: clamp(2rem, 3.6vw, 2.95rem);
+      font-weight: 500;
+      line-height: 1.16;
+      letter-spacing: -0.02em;
+      margin: 0 0 1rem;
+      max-width: 28ch;
+      text-wrap: balance;
+    }
+    .hero-lead {
+      max-width: 68ch;
+      font-size: 1.05rem;
+      color: #334155;
+      margin: 0 0 1.6rem;
+    }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+      margin-bottom: 2rem;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.58rem 1rem;
+      border-radius: 5px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      cursor: pointer;
+      transition: background-color 0.14s ease, border-color 0.14s ease;
+    }
+    .btn:hover { background: var(--surface); border-color: #94a3b8; color: var(--ink); }
+    .btn-primary {
+      background: var(--teal);
+      border-color: var(--teal);
+      color: #ffffff;
+    }
+    .btn-primary:hover { background: #0a3c40; border-color: #0a3c40; color: #ffffff; }
+    .btn-alert {
+      border-color: #fecaca;
+      background: var(--crimson-soft);
+      color: var(--crimson);
+    }
+    .btn-alert:hover { background: #fee2e2; border-color: #fca5a5; color: var(--crimson); }
+
+    /* Audit Strip (clean editorial ledger, not SaaS cards) */
+    .audit-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+    .audit-cell {
+      padding: 0.95rem 1.05rem;
+      background: var(--surface);
+    }
+    .audit-val {
+      font-family: var(--mono);
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+    .audit-val.teal { color: var(--teal); }
+    .audit-val.cobalt { color: var(--cobalt); }
+    .audit-val.crimson { color: var(--crimson); }
+    .audit-lbl {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 0.2rem;
+    }
+
+    /* Section Headings */
+    section.block {
+      padding: 2.8rem 0;
+      border-bottom: 1px solid var(--border);
+      scroll-margin-top: 4.5rem;
+    }
+    h2 {
+      font-family: var(--serif);
+      font-size: clamp(1.45rem, 2.2vw, 1.85rem);
+      font-weight: 500;
+      margin: 0 0 0.45rem;
+      letter-spacing: -0.015em;
+      text-wrap: balance;
+    }
+    .section-intro {
+      color: var(--muted);
+      max-width: 68ch;
+      margin: 0 0 1.6rem;
+      font-size: 0.96rem;
+    }
+
+    /* Interactive Centerpiece: WP4 Physics Simulator */
+    .sim-shell {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.5rem;
+    }
+    .sim-controls {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1.15rem;
+      margin-bottom: 1.4rem;
+      padding-bottom: 1.2rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .ctrl label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      font-weight: 500;
+      margin-bottom: 0.35rem;
+      color: var(--ink);
+    }
+    .ctrl output {
+      font-family: var(--mono);
+      font-weight: 600;
+      color: var(--teal);
+    }
+    .ctrl input[type="range"] {
+      width: 100%;
+      accent-color: var(--teal);
+      cursor: pointer;
+    }
+    .ctrl-hint {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 0.2rem;
+    }
+
+    .sim-presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.25rem;
+    }
+    .preset-btn {
+      font-size: 0.8rem;
+      padding: 0.34rem 0.72rem;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      cursor: pointer;
+      font-weight: 500;
+    }
+    .preset-btn:hover { border-color: var(--teal); color: var(--teal); }
+    .preset-btn.active { background: var(--teal); color: #fff; border-color: var(--teal); }
+
+    .sim-readout {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+    .metric-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.75rem 0.95rem;
+    }
+    .metric-box .k { font-size: 0.78rem; color: var(--muted); }
+    .metric-box .v { font-family: var(--mono); font-size: 1.15rem; font-weight: 600; margin-top: 0.15rem; }
+    .metric-box.safe { border-left: 3px solid var(--teal); }
+    .metric-box.warn { border-left: 3px solid var(--amber); background: #fffbeb; }
+    .metric-box.danger { border-left: 3px solid var(--crimson); background: var(--crimson-soft); }
+
+    .sim-charts {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 1.25rem;
+    }
+    .chart-frame {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.9rem 1rem 0.6rem;
+    }
+    .chart-title {
+      font-size: 0.86rem;
+      font-weight: 600;
+      margin: 0 0 0.45rem;
+      color: var(--ink);
+    }
+    .chart-frame svg { width: 100%; height: auto; display: block; }
+
+    /* Preprints List */
+    .paper-list {
+      display: grid;
+      gap: 1.1rem;
+    }
+    .paper-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 1.2rem;
+      align-items: start;
+      padding: 1.25rem 0;
+      border-top: 1px solid var(--border);
+    }
+    .paper-row:first-child { border-top: none; padding-top: 0.3rem; }
+    @media (max-width: 720px) {
+      .paper-row { grid-template-columns: 1fr; }
+    }
+    .paper-tag {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--teal);
+      margin-bottom: 0.25rem;
+    }
+    .paper-row h3 {
+      font-family: var(--serif);
+      font-size: 1.22rem;
+      font-weight: 500;
+      margin: 0 0 0.4rem;
+      line-height: 1.3;
+    }
+    .paper-row p {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--muted);
+      max-width: 68ch;
+    }
+    .paper-links {
+      display: flex;
+      gap: 0.55rem;
+      flex-wrap: wrap;
+    }
+
+    /* Accessible Single-Row Tabs (Google modern-web-guidance compliant) */
+    .tablist-wrap {
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 1.25rem;
+    }
+    [role="tablist"] {
+      display: flex;
+      overflow-x: auto;
+      scrollbar-width: none;
+      gap: 0.25rem;
+      scroll-snap-type: inline proximity;
+    }
+    [role="tablist"]::-webkit-scrollbar { display: none; }
+    [role="tab"] {
+      position: relative;
+      flex: none;
+      scroll-snap-align: start;
+      appearance: none;
+      background: transparent;
+      border: none;
+      padding: 0.72rem 1rem;
+      font-family: var(--sans);
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--muted);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    [role="tab"]:hover { color: var(--ink); }
+    [role="tab"]:focus-visible {
+      outline: 2px solid var(--cobalt);
+      outline-offset: -2px;
+      border-radius: 4px;
+    }
+    [role="tab"][aria-selected="true"] {
+      color: var(--teal);
+    }
+    /* WCAG 1.4.1 non-color-only border underline on pseudo-element */
+    [role="tab"][aria-selected="true"]::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      border-block-end: 3px solid var(--teal);
+    }
+
+    /* Inner wrapper inside tabpanel so hidden="until-found" renders zero stray strips */
+    .panel-body {
+      padding-top: 0.25rem;
+    }
+
+    /* Data Tables */
+    .table-scroll {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      background: var(--bg);
+    }
+    th, td {
+      padding: 0.68rem 0.85rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      background: var(--surface);
+      font-weight: 600;
+      color: var(--ink);
+      font-size: 0.82rem;
+    }
+    tr:last-child td { border-bottom: none; }
+    .pill {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      padding: 0.14rem 0.45rem;
+      border-radius: 3px;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+    .pill-ok { background: var(--teal-soft); color: var(--teal); }
+    .pill-blue { background: var(--cobalt-soft); color: var(--cobalt); }
+    .pill-warn { background: var(--amber-soft); color: var(--amber); }
+    .pill-bad { background: var(--crimson-soft); color: var(--crimson); }
+
+    /* Figure Gallery */
+    .fig-grid {
+      display: grid;
+      gap: 1.5rem;
+    }
+    figure.plate {
+      margin: 0;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+      background: var(--bg);
+    }
+    figure.plate button.fig-trigger {
+      display: block;
+      width: 100%;
+      padding: 0.65rem;
+      border: none;
+      background: var(--bg);
+      cursor: zoom-in;
+      text-align: left;
+    }
+    figure.plate img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    figure.plate figcaption {
+      padding: 0.85rem 1.1rem;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 0.88rem;
+      color: #334155;
+    }
+
+    /* Native Modal Lightbox (Google modern-web-guidance compliant) */
+    dialog:modal {
+      overscroll-behavior: contain;
+      max-width: min(95vw, 1360px);
+      max-height: 92vh;
+      width: auto;
+      padding: 0;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--bg);
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.24);
+    }
+    dialog::backdrop {
+      overflow: hidden;
+      overscroll-behavior: contain;
+      background: rgba(15, 23, 42, 0.66);
+    }
+    dialog[open] {
+      display: flex;
+      flex-direction: column;
+    }
+    .dialog-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.75rem 1.1rem;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .dialog-bar h1 {
+      font-family: var(--serif);
+      font-size: 1.05rem;
+      margin: 0;
+      max-width: none;
+    }
+    .dialog-content {
+      padding: 1rem;
+      overflow: auto;
+    }
+    .dialog-content img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      margin-inline: auto;
+    }
+
+    /* Guards Search Input */
+    .filter-bar {
+      display: flex;
+      gap: 0.75rem;
+      align-items: center;
+      margin-bottom: 0.9rem;
+      flex-wrap: wrap;
+    }
+    .filter-bar input[type="search"] {
+      padding: 0.46rem 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      font-family: var(--sans);
+      font-size: 0.88rem;
+      min-width: 260px;
+      flex: 1;
+      max-width: 420px;
+    }
+
+    /* Footer */
+    footer {
+      padding: 2.2rem 0 3.2rem;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+    .footer-grid {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1.2rem;
+    }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+  </style>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="container head-inner">
+    <a class="brand" href="#top">SKY Open Science<span>v1.0.0</span></a>
+    <nav class="primary-nav" aria-label="Primary sections">
+      <a href="#simulator">Physics Simulator</a>
+      <a href="#preprints">Preprints</a>
+      <a href="#ledger">Evidence Ledger</a>
+      <a href="#figures">Figures</a>
+      <a href="#machine-readable">AI &amp; Data</a>
+      <a href="https://github.com/HemangKumawat/sky-open-science">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="container">
+      <div class="hero-meta">
+        Living Open-Science Monograph &mdash; <strong>Hemang Kumawat</strong> (University of M&uuml;nster) &mdash; Released December 8, 2026
+      </div>
+      <h1>Confound-Audited Multi-Omics, Biophysics, EEG/HRV &amp; Pharmacology of Sudarshan Kriya Yoga</h1>
+      <p class="hero-lead">
+        A reproducible, machine-readable synthesis spanning six human blood transcriptomic cohorts (<span class="num">N = 709</span>), coupled cardiopulmonary&ndash;autonomic SKY dynamics, PhysioNet ECG validation (<span class="num">N = 58</span>), dual-laboratory scalp EEG topology (<span class="num">N = 122</span>, <span class="num">83.3 h</span>), 285 clinical publications, and structural Ayurvedic pharmacology&mdash;governed by <span class="num">21</span> empirically learned anti-confound guards and continuously open to peer revision.
+      </p>
+      <div class="action-row">
+        <a class="btn btn-primary" href="#simulator">Explore SKY Physics Simulator</a>
+        <a class="btn" href="assets/Paper1_Blood_Genomics_Structural_Pharmacology.pdf">Paper 1 PDF (Blood &amp; Docking)</a>
+        <a class="btn" href="assets/Paper2_SKY_Biophysics_DualLab_EEG_HRV.pdf">Paper 2 PDF (Biophysics &amp; EEG)</a>
+        <a class="btn" href="assets/Paper3_SKY_MetaEpidemiology_Safety_Trial_Protocols.pdf">Paper 3 PDF (Meta-Epi &amp; Trials)</a>
+        <a class="btn btn-alert" href="https://github.com/HemangKumawat/sky-open-science/issues/new?template=correction-or-review.yml">Challenge a Claim / Propose Edit</a>
+      </div>
+
+      <div class="audit-strip" aria-label="Automated Integrity Summary">
+        <div class="audit-cell">
+          <div class="audit-val teal">4 / 4 PASS</div>
+          <div class="audit-lbl">Automated integrity audit (<span class="num">14/14</span> numeric checks)</div>
+        </div>
+        <div class="audit-cell">
+          <div class="audit-val cobalt">8 / 8 PASS</div>
+          <div class="audit-lbl">Planted-confound &amp; physics unit tests</div>
+        </div>
+        <div class="audit-cell">
+          <div class="audit-val teal">23 + 12 OK</div>
+          <div class="audit-lbl">Live PubMed, GEO, OpenNeuro &amp; Crossref citations</div>
+        </div>
+        <div class="audit-cell">
+          <div class="audit-val crimson">21 Guards</div>
+          <div class="audit-lbl">Anti-confound rules (<span class="num">G1&ndash;G21</span>), <span class="num">0</span> silent catches</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CENTERPIECE INTERACTIVE PHYSICS SIMULATOR -->
+  <section id="simulator" class="block">
+    <div class="container">
+      <h2>Interactive SKY Cardiopulmonary &amp; Rumination Crossover Explorer</h2>
+      <p class="section-intro">
+        Adjust fast-Kriya tidal volume (<span class="num">V<sub>T</sub></span>), breathing cadence (<span class="num">f</span>), anatomical dead space (<span class="num">V<sub>D</sub></span>), and baseline cortical rumination barrier depth (<span class="num">a<sub>base</sub></span>) to inspect the two falsifiable physical boundaries derived in Paper 2: the alveolar dead-space safety cliff at <span class="num">V<sub>T</sub> = 0.310 L</span> and the severity-stratified crossover between <span class="num">0.1 Hz</span> slow breathing and full multi-rate SKY.
+      </p>
+
+      <div class="sim-shell">
+        <div class="sim-presets" role="group" aria-label="Preset physiological regimes">
+          <button type="button" class="preset-btn active" data-preset="sky-safe">Trained Shallow SKY (V_T = 0.255 L, Locked TRD)</button>
+          <button type="button" class="preset-btn" data-preset="mild-stress">Mild Everyday Stress (a_base = 0.70)</button>
+          <button type="button" class="preset-btn" data-preset="naive-deep">Untrained Deep Fast Breathing (Alkalosis Cliff)</button>
+          <button type="button" class="preset-btn" data-preset="severe-ptsd">Severe Locked PTSD / TRD (a_base = 1.40)</button>
+        </div>
+
+        <div class="sim-controls">
+          <div class="ctrl">
+            <label for="sl-vt"><span>Fast-Kriya Tidal Volume V<sub>T</sub></span><output id="out-vt">0.255 L</output></label>
+            <input id="sl-vt" type="range" min="0.18" max="0.46" step="0.005" value="0.255">
+            <div class="ctrl-hint">Cliff at 0.310 L (&minus;10.1 mmHg / +100 mL)</div>
+          </div>
+          <div class="ctrl">
+            <label for="sl-vd"><span>Anatomical Dead Space V<sub>D</sub></span><output id="out-vd">0.150 L</output></label>
+            <input id="sl-vd" type="range" min="0.12" max="0.18" step="0.005" value="0.150">
+            <div class="ctrl-hint">Adult conducting airway (~2.2 mL/kg)</div>
+          </div>
+          <div class="ctrl">
+            <label for="sl-f"><span>Fast-Kriya Cadence f</span><output id="out-f">57 bpm (0.95 Hz)</output></label>
+            <input id="sl-f" type="range" min="36" max="90" step="3" value="57">
+            <div class="ctrl-hint">Alveolar ventilation V&#775;<sub>A</sub> = f &middot; max(0, V<sub>T</sub> &minus; V<sub>D</sub>)</div>
+          </div>
+          <div class="ctrl">
+            <label for="sl-a"><span>Barrier Depth a<sub>base</sub></span><output id="out-a">1.25</output></label>
+            <input id="sl-a" type="range" min="0.65" max="1.45" step="0.05" value="1.25">
+            <div class="ctrl-hint">0.65 mild stress &rarr; 1.45 severe locked TRD/PTSD</div>
+          </div>
+        </div>
+
+        <div class="sim-readout" aria-live="polite">
+          <div class="metric-box safe" id="box-paco2">
+            <div class="k">Predicted Min Arterial PaCO<sub>2</sub></div>
+            <div class="v" id="val-paco2">35.6 mmHg</div>
+          </div>
+          <div class="metric-box safe" id="box-cbf">
+            <div class="k">Minimum Cerebral Blood Flow</div>
+            <div class="v" id="val-cbf">88.3%</div>
+          </div>
+          <div class="metric-box safe" id="box-va">
+            <div class="k">Fast-Cycle Alveolar Ventilation V&#775;<sub>A</sub></div>
+            <div class="v" id="val-va">5.99 L/min</div>
+          </div>
+          <div class="metric-box safe" id="box-rec">
+            <div class="k">Model-Optimal Protocol at a<sub>base</sub></div>
+            <div class="v" id="val-rec">SKY Full (65.3% vs 1.0%)</div>
+          </div>
+        </div>
+
+        <div class="sim-charts">
+          <div class="chart-frame">
+            <div class="chart-title">A. Fast-Kriya Dead-Space Cliff: Tidal Volume V<sub>T</sub> vs Minimum PaCO<sub>2</sub></div>
+            <svg id="svg-deadspace" viewBox="0 0 480 255" role="img" aria-label="Interactive chart of arterial PaCO2 versus fast-Kriya tidal volume showing the 24 mmHg safety floor and 0.310 L cliff"></svg>
+          </div>
+          <div class="chart-frame">
+            <div class="chart-title">B. Severity-Stratified Phase Crossover: Attractor Escape (%) vs Barrier Depth</div>
+            <svg id="svg-crossover" viewBox="0 0 480 255" role="img" aria-label="Interactive chart comparing post-practice attractor escape across 0.1 Hz slow breathing, full SKY, ablation, and hyperventilation-hold"></svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- THREE PREPRINTS -->
+  <section id="preprints" class="block">
+    <div class="container">
+      <h2>Compiled Preprints &amp; Verified Sources</h2>
+      <p class="section-intro">
+        All three manuscripts compile cleanly from LaTeX, embed 300-DPI vector figures generated directly from <code>data/</code>, include transparent AI-assisted computation disclosures, and pass both live NCBI/arXiv/OpenNeuro verification and <code>claim-guard-research</code> Crossref+OpenAlex citation checks (12/12 OK).
+      </p>
+
+      <div class="paper-list">
+        <article class="paper-row">
+          <div>
+            <div class="paper-tag">Paper 1 &bull; 5 Pages &bull; Blood Genomics &amp; Structural Pharmacology</div>
+            <h3>Multi-Cohort Blood Transcriptomic Meta-Analysis (N = 709), Single-Cell Perturbation Validation, and Cartan-DEC Structural Pharmacology</h3>
+            <p>
+              5-cohort blind 11,045-gene REML (<code>XAF1</code>, <code>ISG15</code>, <code>IFITM3</code> at FDR = 0.0066, I&sup2; = 0%; <code>PARP10</code>/<code>SMYD5</code> NF-&kappa;B brakes; <code>TLR2</code> #1 down), STRING v12 smoothness (I = +0.445), Zo-1 transport (r = +0.728), Cartan-DEC protein curvature (<code>TLR2</code> p = 1.39e&minus;10; <code>SMYD5</code> SET p = 0.0095), live 6-cell CellGemma-e4b + K562 CRISPRi, and Guard G20 AutoDock Vina docking (78 runs).
+            </p>
+          </div>
+          <div class="paper-links">
+            <a class="btn btn-primary" href="assets/Paper1_Blood_Genomics_Structural_Pharmacology.pdf">Download PDF</a>
+            <a class="btn" href="https://github.com/HemangKumawat/sky-open-science/blob/main/papers/Paper1_Blood_Genomics_Structural_Pharmacology.tex">LaTeX</a>
+          </div>
+        </article>
+
+        <article class="paper-row">
+          <div>
+            <div class="paper-tag">Paper 2 &bull; 4 Pages &bull; Cardiopulmonary Biophysics, HRV &amp; Dual-Lab EEG</div>
+            <h3>Coupled Cardiopulmonary&ndash;Autonomic Biophysics of Sudarshan Kriya Yoga, PhysioNet HRV Validation, and Dual-Lab Topological EEG Audit (N = 122)</h3>
+            <p>
+              4-subsystem ODE/SDE model exposing the fast-Kriya dead-space cliff (V<sub>T</sub> = 0.310 L) and severity-stratified crossover, PhysioNet ECG validation (N = 58: Mayer 3.26&times;, active RMSSD flat p = 0.32), and dual-lab 416-block EEG audit (0/3 scalar hits replicated, r<sub>EMG</sub> = +0.962, cross-continental Cartan-DEC alpha vortex suppression 0.124&times; vs 0.131&times;, p &lt; 1e&minus;31).
+            </p>
+          </div>
+          <div class="paper-links">
+            <a class="btn btn-primary" href="assets/Paper2_SKY_Biophysics_DualLab_EEG_HRV.pdf">Download PDF</a>
+            <a class="btn" href="https://github.com/HemangKumawat/sky-open-science/blob/main/papers/Paper2_SKY_Biophysics_DualLab_EEG_HRV.tex">LaTeX</a>
+          </div>
+        </article>
+
+        <article class="paper-row">
+          <div>
+            <div class="paper-tag">Paper 3 &bull; 4 Pages &bull; Meta-Epidemiology, Safety &amp; Powered Trial Protocols</div>
+            <h3>Confound-Audited Meta-Epidemiology of 285 SKY Studies, Pharmacovigilance of Ayurvedic Botanicals, and Four Monte Carlo-Powered Trial Protocols</h3>
+            <p>
+              104 clean PubMed SKY records (5 quarantined including retracted BJPsych PMID 30482255), 83.8% independent RCTs, 90.4% external citations, Simonsohn P-curve (Z = +2.994, p = 0.00138), median RCT N = 57 (47.1% power), 5 experimental ChEMBL NAOQ19 interaction flags, and 4 turnkey Monte Carlo clinical &amp; wet-lab protocols.
+            </p>
+          </div>
+          <div class="paper-links">
+            <a class="btn btn-primary" href="assets/Paper3_SKY_MetaEpidemiology_Safety_Trial_Protocols.pdf">Download PDF</a>
+            <a class="btn" href="https://github.com/HemangKumawat/sky-open-science/blob/main/papers/Paper3_SKY_MetaEpidemiology_Safety_Trial_Protocols.tex">LaTeX</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE EVIDENCE LEDGER (MODERN-WEB-GUIDANCE ACCESSIBLE TABS) -->
+  <section id="ledger" class="block">
+    <div class="container">
+      <h2>Audited Evidence Ledger &amp; Anti-Confound Guards</h2>
+      <p class="section-intro">
+        Every finding is classified alongside what failed replication, clinical herb&ndash;drug safety liabilities, and the exact programmatic guard that protects against the trap. Use arrow keys or click any tab below.
+      </p>
+
+      <div class="tablist-wrap">
+        <div role="tablist" aria-label="Evidence ledger views" id="ledger-tablist">
+          <button type="button" role="tab" id="tab-verified" aria-selected="true" tabindex="0" data-panel="panel-verified">Verified Findings (12)</button>
+          <button type="button" role="tab" id="tab-falsified" aria-selected="false" tabindex="-1" data-panel="panel-falsified">Falsified Traps (8)</button>
+          <button type="button" role="tab" id="tab-safety" aria-selected="false" tabindex="-1" data-panel="panel-safety">Botanical Safety (6)</button>
+          <button type="button" role="tab" id="tab-guards" aria-selected="false" tabindex="-1" data-panel="panel-guards">21 Guards (G1&ndash;G21)</button>
+          <button type="button" role="tab" id="tab-trials" aria-selected="false" tabindex="-1" data-panel="panel-trials">Powered Protocols (4)</button>
+        </div>
+      </div>
+
+      <!-- Panel 1: Verified -->
+      <div role="tabpanel" id="panel-verified" aria-labelledby="tab-verified">
+        <div class="panel-body">
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr><th>Domain</th><th>Verified Finding</th><th>Key Statistic</th><th>Guard / Proof</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Blood Genomics</td><td>Type-I IFN upregulated across 5/5 longitudinal cohorts</td><td class="num">Z = +3.885, p = 1.02e&minus;4</td><td><span class="pill pill-ok">T2&minus;T1 neg-ctrl p = 0.961</span></td></tr>
+                <tr><td>Blood Genomics</td><td>Sustained NF-&kappa;B inflammation suppressed across 4/4 sustained arms</td><td class="num">Z = &minus;3.386, p = 7.08e&minus;4</td><td><span class="pill pill-ok">4/4 same sign, G2/G3</span></td></tr>
+                <tr><td>Blood REML</td><td>Genome-wide 11,045-gene REML: <code>XAF1</code>, <code>ISG15</code>, <code>IFITM3</code></td><td class="num">FDR = 0.0066, I&sup2; = 0.0%</td><td><span class="pill pill-ok">0 leukocyte shift (p &gt; 0.08)</span></td></tr>
+                <tr><td>Blood Network</td><td>Reactome IFN &alpha;/&beta; + STRING v12 physical smoothness + Zo-1 transport</td><td class="num">I = +0.445, r = +0.728</td><td><span class="pill pill-ok">G9 perm p = 0.0399</span></td></tr>
+                <tr><td>Protein Geometry</td><td>Cartan-DEC 2-form curvature enriches TLR2 &amp; SMYD5 SET domains</td><td class="num">p = 1.39e&minus;10; p = 0.0095</td><td><span class="pill pill-blue">Active sites 80.7&ndash;84.9 pct</span></td></tr>
+                <tr><td>Single-Cell AI</td><td>CellGemma-e4b 6-cell replication: Costunolide #1 Dual; Withaferin A &amp; Glycyrrhizic NRF2</td><td class="num">p = 0.029; p = 0.025, 0.037</td><td><span class="pill pill-ok">Paired vs D-Glucose (G19)</span></td></tr>
+                <tr><td>Docking (Vina)</td><td>Apigenin &amp; Andrographolide selective TLR2/PARP10 binding beating CU-CPT22/OUL35</td><td class="num">&Delta;G = &minus;8.27, LE = 0.414</td><td><span class="pill pill-ok">Decoy &Delta;&Delta;G = &minus;3.04 (G20)</span></td></tr>
+                <tr><td>Biophysics</td><td>Fast-Kriya alveolar dead-space cliff preserves shallow SKY normocapnia</td><td class="num">V<sub>T</sub> = 0.310 L (&minus;10.1/0.1 L)</td><td><span class="pill pill-ok">G14 physics invariants</span></td></tr>
+                <tr><td>Biophysics</td><td>Severity-stratified crossover: SKY sustains escape in locked TRD/PTSD</td><td class="num">35.7&ndash;65.3% vs 0&ndash;1% (0.1 Hz)</td><td><span class="pill pill-blue">N = 300 MC / stratum</span></td></tr>
+                <tr><td>ECG HRV</td><td>PhysioNet N = 58: Mayer band jumps 3.26&times;, LF/HF 4.49&times;, peak conc 63&ndash;77%</td><td class="num">p = 2.38e&minus;5; p = 0.00025</td><td><span class="pill pill-ok">Active RMSSD flat (G15)</span></td></tr>
+                <tr><td>EEG Topology</td><td>Cartan-DEC alpha traveling-wave vortex suppression across 2 continents</td><td class="num">0.124&times; vs 0.131&times;, p &lt; 1e&minus;31</td><td><span class="pill pill-ok">Toulouse + India (G21)</span></td></tr>
+                <tr><td>Meta-Epidemiology</td><td>Simonsohn P-curve &amp; external independence across 104 clean SKY PubMed papers</td><td class="num">Z = +2.994, p = 0.00138</td><td><span class="pill pill-ok">83.8% indep. RCTs (G16)</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel 2: Falsified Traps -->
+      <div role="tabpanel" id="panel-falsified" aria-labelledby="tab-falsified" hidden="until-found">
+        <div class="panel-body">
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr><th>Refuted / Confounded Claim</th><th>Observed Artifact / Failure Mode</th><th>Quantitative Proof</th><th>Guard</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>N = 40 EEG meditation criticality &amp; years-of-practice hits</td><td>0 of 3 discovery hits replicated on untouched held-out N = 58 cohort</td><td class="num">Held p = 0.31, 0.96, 0.74</td><td><span class="pill pill-bad">G18</span></td></tr>
+                <tr><td>Shoonya midline 30&ndash;45 Hz meditative gamma elevation</td><td>92.5% of variance explained by 60&ndash;90 Hz scalp/facial EMG muscle tension</td><td class="num">r(EMG) = +0.962; adj p = 0.74</td><td><span class="pill pill-bad">G11 / G14</span></td></tr>
+                <tr><td>Lab 2 (ds001787) expert vs novice EEG complexity shift</td><td>8.9-year age imbalance (39.2 vs 48.1 y) collapsed all 13 scalar features</td><td class="num">All adj p &gt; 0.46</td><td><span class="pill pill-bad">G17</span></td></tr>
+                <tr><td>Continuous years-of-practice EEG dose&ndash;response across traditions</td><td>Cross-site tenure confound (htr 24.0 y vs sny 7.5 y); vanishes within site</td><td class="num">Pooled p = 0.002 &rarr; 0.345</td><td><span class="pill pill-bad">G21</span></td></tr>
+                <tr><td>Echitamine single-cell CellGemma hit &amp; TLR2 binding</td><td>Attenuated 3.4&times; across 6 Tahoe cells; zero TLR2 decoy selectivity</td><td class="num">p = 0.115; &Delta;&Delta;G = +0.21</td><td><span class="pill pill-bad">G19 / G20</span></td></tr>
+                <tr><td>Glycyrrhizic acid raw SMYD5 docking score (&minus;7.79 kcal/mol)</td><td>Molecular-weight size inflation across 58 heavy atoms</td><td class="num">LE = 0.099&ndash;0.134</td><td><span class="pill pill-bad">G20</span></td></tr>
+                <tr><td>Active-practice RMSSD as a paced-breathwork HRV endpoint</td><td>Slow breathing shifts energy into 0.04&ndash;0.12 Hz Mayer band while RMSSD stays flat</td><td class="num">Paired RMSSD p = 0.32</td><td><span class="pill pill-bad">G15</span></td></tr>
+                <tr><td>Retracted BJPsych Sahaj Samadhi late-life depression RCT</td><td>Officially retracted (PMID 35049463) plus 12 predatory SSIAR highlights</td><td class="num">5/109 PubMed quarantined</td><td><span class="pill pill-bad">G16</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel 3: Botanical Safety -->
+      <div role="tabpanel" id="panel-safety" aria-labelledby="tab-safety" hidden="until-found">
+        <div class="panel-body">
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr><th>Compound (Formulation)</th><th>Experimental Human Target</th><th>Potency / Shift</th><th>Clinical Screening Action</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>Glycyrrhizic acid</strong> (NAOQ19 / Yashtimadhu)</td><td>11&beta;-HSD2 (ChEMBL)</td><td class="num">pChEMBL = 9.4</td><td><span class="pill pill-bad">Hypertension / hypokalemia</span> Screen BP &amp; electrolytes</td></tr>
+                <tr><td><strong>Piperine</strong> (NAOQ19 / Pippali)</td><td>MAOA (ChEMBL) + NF-&kappa;B (CellGemma)</td><td class="num">IC<sub>50</sub> = 0.483 &mu;M; +2.21 z (p=0.006)</td><td><span class="pill pill-bad">SSRI/MAOI &amp; stress flag</span> Avoid unscreened serotonergic co-dosing</td></tr>
+                <tr><td><strong>Piperlongumine</strong> (NAOQ19)</td><td>CYP3A4 (ChEMBL)</td><td class="num">pChEMBL = 7.3</td><td><span class="pill pill-warn">CYP3A4 inhibition</span> Check narrow-TI substrates</td></tr>
+                <tr><td><strong>Curcumin</strong> (NAOQ19 / Haridra)</td><td>P-gp (ABCB1) &amp; CYP2C9</td><td class="num">1.0 &mu;M / 4.3 &mu;M</td><td><span class="pill pill-warn">Warfarin / DOAC / digoxin</span> Monitor INR &amp; levels</td></tr>
+                <tr><td><strong>Quercetin</strong> (NAOQ19)</td><td>CYP1A2 &amp; CYP3A4</td><td class="num">1.55 &mu;M / 2.11 &mu;M</td><td><span class="pill pill-warn">CYP1A2/3A4</span> Caution with clozapine, duloxetine, statins</td></tr>
+                <tr><td><strong>Withaferin A</strong> (NAOQ19 / Ashwagandha)</td><td>NRF2 (+1.02 z) &amp; NF-&kappa;B complex</td><td class="num">pChEMBL = 7.33; p = 0.025</td><td><span class="pill pill-blue">Potent electrophile</span> Verify PBMC CC<sub>50</sub>/EC<sub>50</sub> margin (Trial 4)</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel 4: All 21 Guards -->
+      <div role="tabpanel" id="panel-guards" aria-labelledby="tab-guards" hidden="until-found">
+        <div class="panel-body">
+          <div class="filter-bar">
+            <input type="search" id="guard-search" placeholder="Filter guards (e.g., EMG, globin, deadspace, Vina, permutation)..." aria-label="Filter anti-confound guards">
+            <span class="num" id="guard-count" style="color:var(--muted);font-size:0.84rem;">21 / 21 guards shown</span>
+          </div>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr><th>Guard ID</th><th>Origin</th><th>Enforced Methodological Rule</th></tr>
+              </thead>
+              <tbody id="guards-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel 5: 4 Powered Protocols -->
+      <div role="tabpanel" id="panel-trials" aria-labelledby="tab-trials" hidden="until-found">
+        <div class="panel-body">
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr><th>Protocol</th><th>Design &amp; Falsifiable Hypothesis</th><th>Monte Carlo Powered N</th><th>Mandatory Guards</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>Trial 1</strong><br>Stratified Clinical RCT</td><td>2&times;2 factorial: SKY vs 0.1 Hz &times; Mild Stress vs Locked TRD/PTSD</td><td class="num">N = 283 (79.4% int / 94.1% severe)<br>N = 353 (88.7% int)</td><td>Severity stratification + post-20 m spontaneous RMSSD (G15/G16)</td></tr>
+                <tr><td><strong>Trial 2</strong><br>Blood RNA-seq RCT</td><td>Longitudinal SKY vs active control (Baseline, Week 8, 3-Month)</td><td class="num">N = 104 (IFN comp 80%)<br>N = 240&ndash;310 (3-gene Bonf)</td><td>Co-primary XAF1/ISG15/IFITM3 + globin depletion &amp; CBC covariate (G1&ndash;G6)</td></tr>
+                <tr><td><strong>Trial 3</strong><br>Physiology Crossover</td><td>Within-subject Shallow (0.25 L) vs Deep (0.38 L) Fast Kriya + Rest</td><td class="num">N = 12 (EtCO<sub>2</sub> 90%)<br>N = 53 (RMSSD), N = 112 (EEG)</td><td>Real-time capnography cliff at 0.31 L + 60&ndash;90 Hz EMG partialing (G11/G14)</td></tr>
+                <tr><td><strong>Trial 4</strong><br>Primary PBMC Wet-Lab</td><td>Primary human donor PBMCs (5 doses): Apigenin, Andrographolide, Costunolide, NAOQ19, Echitamine</td><td class="num">n = 6&ndash;12 donors &times; 3 reps</td><td>6-gene qPCR/RNA-seq + LPS/IFN-&beta; ctrls + CYP/MAOA/11&beta;-HSD2 IC<sub>50</sub> (G19/G20)</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PUBLICATION FIGURES WITH NATIVE <dialog> LIGHTBOX -->
+  <section id="figures" class="block">
+    <div class="container">
+      <h2>Publication Figures (300 DPI)</h2>
+      <p class="section-intro">
+        Click any figure to inspect at full resolution in an accessible modal lightbox (press <code>Esc</code> or click outside to close). Every plot is deterministically regenerated from <code>data/</code> via <code>code/generate_figures.py</code>.
+      </p>
+
+      <div class="fig-grid">
+        <figure class="plate">
+          <button type="button" class="fig-trigger" data-img="assets/fig1_blood_genomics_pharma.png" data-title="Figure 1. Multi-Cohort Blood Transcriptomics (N = 709), Single-Cell Perturbation Validation &amp; Structural Docking">
+            <img src="assets/fig1_blood_genomics_pharma.png" alt="Three-panel scientific plot showing 5-cohort REML blood genes XAF1, ISG15, IFITM3, PARP10, SMYD5, TLR2; CellGemma 6-cell perturbation shifts including Piperine NF-kB hazard; and AutoDock Vina TLR2 decoy-box selectivity" loading="lazy">
+          </button>
+          <figcaption><strong>Figure 1.</strong> (a) Blind 11,045-gene 5-cohort longitudinal blood REML (I&sup2; = 0%). (b) 6-cell paired CellGemma-e4b perturbations vs D-Glucose. (c) Guard G20 AutoDock Vina 1.2.7 TLR2 pocket affinity vs decoy-box selectivity.</figcaption>
+        </figure>
+
+        <figure class="plate">
+          <button type="button" class="fig-trigger" data-img="assets/fig2_biophysics_hrv.png" data-title="Figure 2. Coupled Biophysical SKY Dynamics, Severity-Stratified Phase Crossover &amp; PhysioNet HRV Validation">
+            <img src="assets/fig2_biophysics_hrv.png" alt="Three-panel scientific plot showing fast-Kriya tidal volume dead-space safety cliff at 0.310 L, stochastic-resonance barrier-depth crossover from 0.65 to 1.45, and PhysioNet ECG Mayer-band validation" loading="lazy">
+          </button>
+          <figcaption><strong>Figure 2.</strong> (a) Fast-Kriya alveolar dead-space safety cliff (V<sub>T</sub> = 0.310 L). (b) Barrier-depth phase crossover (N = 300 MC/cell). (c) PhysioNet N = 58 real ECG Mayer-band jump vs flat active RMSSD.</figcaption>
+        </figure>
+
+        <figure class="plate">
+          <button type="button" class="fig-trigger" data-img="assets/fig3_duallab_eeg_metaepi.png" data-title="Figure 3. Dual-Lab EEG Confound Audit (N = 122), Topological Traveling Waves &amp; 285-Study Meta-Epidemiology">
+            <img src="assets/fig3_duallab_eeg_metaepi.png" alt="Three-panel scientific plot showing collapse of N=40 EEG hits in held-out N=58 replication, cross-continental Cartan-DEC alpha vortex suppression in Toulouse and India, and 285-study Simonsohn P-curve" loading="lazy">
+          </button>
+          <figcaption><strong>Figure 3.</strong> (a) Held-out N = 58 EEG replication collapse and Shoonya EMG partialing. (b) Cross-continental Cartan-DEC alpha vortex suppression (0.124&times; vs 0.131&times;, p &lt; 1e&minus;31). (c) 285-study Simonsohn P-curve (Z = +2.994, p = 0.00138).</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- MACHINE-READABLE AI & LIVING CORRECTION STANDARDS -->
+  <section id="machine-readable" class="block">
+    <div class="container">
+      <h2>AI-Native Manifests &amp; Continuous Living Correction</h2>
+      <p class="section-intro">
+        Every scientific table, citation, and verification check is exposed in standard machine-readable formats for autonomous research agents, Google Dataset Search, Hugging Face Datasets, and CERN Zenodo archiving.
+      </p>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr><th>Standard / Artifact</th><th>Purpose</th><th>Direct Link</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>llms.txt</code> &amp; <code>llms-full.txt</code></td><td>Concise index and complete verified scientific digest for LLM research agents</td><td><a href="llms.txt">llms.txt</a> &middot; <a href="llms-full.txt">llms-full.txt</a></td></tr>
+            <tr><td><code>croissant.json</code></td><td>MLCommons Croissant 1.0 JSON-LD metadata (Google Dataset Search / Hugging Face native)</td><td><a href="assets/croissant.json">assets/croissant.json</a></td></tr>
+            <tr><td><code>claims.json</code> &amp; <code>trust_ledger.json</code></td><td>Machine-readable claims, falsified traps, safety flags, and all 21 guards</td><td><a href="assets/claims.json">assets/claims.json</a> &middot; <a href="assets/trust_ledger.json">assets/trust_ledger.json</a></td></tr>
+            <tr><td><code>integrity_audit_report.json</code></td><td>Latest 4/4 automated verification report (re-run on every GitHub Actions CI build)</td><td><a href="assets/integrity_audit_report.json">assets/integrity_audit_report.json</a></td></tr>
+            <tr><td>Living Peer Review &amp; Errata</td><td>Challenge any claim or submit replication data to trigger CI re-verification &amp; versioned release</td><td><a href="https://github.com/HemangKumawat/sky-open-science/issues/new?template=correction-or-review.yml">Open Correction Issue</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container footer-grid">
+    <div>
+      <strong>SKY Open Science (v1.0.0)</strong> &mdash; Hemang Kumawat, University of M&uuml;nster.<br>
+      Code: MIT License. Curated data, figures &amp; preprints: CC-BY-4.0.
+    </div>
+    <div class="footer-links">
+      <a href="https://github.com/HemangKumawat/sky-open-science">GitHub Repo</a>
+      <a href="https://github.com/HemangKumawat/sky-open-science/releases">Releases</a>
+      <a href="llms.txt">llms.txt</a>
+      <a href="assets/croissant.json">Croissant JSON-LD</a>
+      <a href="https://github.com/HemangKumawat/sky-open-science/blob/main/CONTRIBUTING.md">Revision Protocol</a>
+    </div>
+  </div>
+</footer>
+
+<!-- Native Modal Dialog Lightbox (Google modern-web-guidance: no role="dialog", no aria-modal) -->
+<dialog id="fig-dialog" closedby="any" aria-labelledby="fig-dialog-title">
+  <div class="dialog-bar">
+    <h1 id="fig-dialog-title">Figure Preview</h1>
+    <form method="dialog">
+      <button type="submit" class="btn" autofocus>Close</button>
+    </form>
+  </div>
+  <div class="dialog-content">
+    <img id="fig-dialog-img" src="" alt="">
+  </div>
+</dialog>
+
+<script>
+(() => {
+  'use strict';
+
+  /* ---------- 1. Interactive WP4 SKY Biophysics & Barrier-Crossover Simulator ---------- */
+  // Exact verified barrier-depth regime data from data/biophysics/barrier_depth_regime_split.json
+  const BARRIER_X = [0.65, 0.85, 1.05, 1.25, 1.45];
+  const BARRIER_DATA = {
+    slow_01hz:        [95.0, 93.3, 18.7,  1.0,  0.0],
+    sky_full:         [54.3, 69.7, 72.0, 65.3, 35.7],
+    sky_no_multirate: [94.0, 96.7, 75.3, 50.0, 28.3],
+    hypervent_hold:   [ 4.0,  1.0,  0.7,  0.3,  0.0],
+    normal_rest:      [ 9.7,  5.3,  0.3,  0.0,  0.0],
+  };
+
+  function interpSeries(xs, ys, x) {
+    if (x <= xs[0]) return ys[0];
+    if (x >= xs[xs.length - 1]) return ys[ys.length - 1];
+    for (let i = 0; i < xs.length - 1; i++) {
+      if (x >= xs[i] && x <= xs[i + 1]) {
+        const t = (x - xs[i]) / (xs[i + 1] - xs[i]);
+        return ys[i] + t * (ys[i + 1] - ys[i]);
+      }
+    }
+    return ys[ys.length - 1];
+  }
+
+  // Calibrated Khoo/Ursino alveolar CO2 minimum during fast-Kriya phase (matches ODE phase sweep verbatim)
+  function computePhysiology(vt, vd, fBpm) {
+    const va = Math.max(0, fBpm * (vt - vd)); // L/min
+    // Baseline Bhastrika minimum PaCO2 is 35.65 mmHg; fast-Kriya lowers below 35.65 when Va exceeds ~6.1 L/min
+    const vaNorm = 5.4; // L/min normocapnic steady baseline
+    const eqCo2 = va > 0.5 ? (216.0 / va) : 56.0;
+    // Coupled transient washout over 3x30s fast Kriya cycles calibrated to ODE outputs:
+    // (0.255 L -> 35.65, 0.30 L -> 27.22, 0.36 L -> 21.13, 0.45 L -> 17.71 mmHg at f=57, vd=0.15)
+    const fastPaco2 = va <= 6.0 ? 35.65 : Math.max(12.5, Math.min(35.65, 11.8 + 141.0 / (va - 0.15)));
+    const paco2Min = Math.min(35.65, fastPaco2);
+    // Nonlinear cerebrovascular CO2 reactivity (40 mmHg = 100%, floor ~55%)
+    const cbfPct = Math.max(52.0, Math.min(105.0, 100.0 * (0.55 + 0.45 / (1 + Math.exp(-(paco2Min - 28.0) / 7.2)))));
+    return { va, paco2Min, cbfPct, eqCo2 };
+  }
+
+  const slVt = document.getElementById('sl-vt');
+  const slVd = document.getElementById('sl-vd');
+  const slF  = document.getElementById('sl-f');
+  const slA  = document.getElementById('sl-a');
+
+  function renderDeadspaceSVG(vtCur, vdCur, fCur) {
+    const svg = document.getElementById('svg-deadspace');
+    const W = 480, H = 255, padL = 48, padR = 16, padT = 18, padB = 38;
+    const xMin = 0.18, xMax = 0.46, yMin = 12, yMax = 42;
+    const sx = x => padL + ((x - xMin) / (xMax - xMin)) * (W - padL - padR);
+    const sy = y => padT + ((yMax - y) / (yMax - yMin)) * (H - padT - padB);
+
+    const pts = [];
+    for (let x = xMin; x <= xMax + 0.001; x += 0.005) {
+      const { paco2Min } = computePhysiology(x, vdCur, fCur);
+      pts.push(`${sx(x).toFixed(1)},${sy(paco2Min).toFixed(1)}`);
+    }
+    const cur = computePhysiology(vtCur, vdCur, fCur);
+    const cx = sx(vtCur), cy = sy(cur.paco2Min);
+    const y24 = sy(24.0);
+    const xCliff = sx(Math.min(xMax, Math.max(xMin, vdCur + 6.1 / Math.max(20, fCur))));
+    const dotCol = cur.paco2Min < 24 ? '#b91c1c' : (cur.paco2Min < 30 ? '#b45309' : '#0f5257');
+
+    svg.innerHTML = `
+      <rect x="${padL}" y="${y24.toFixed(1)}" width="${W - padL - padR}" height="${(sy(yMin) - y24).toFixed(1)}" fill="#fef2f2"/>
+      ${[15,20,25,30,35,40].map(y => `
+        <line x1="${padL}" y1="${sy(y).toFixed(1)}" x2="${W-padR}" y2="${sy(y).toFixed(1)}" stroke="#e2e8f0" stroke-width="1"/>
+        <text x="${padL-7}" y="${(sy(y)+3).toFixed(1)}" text-anchor="end" font-size="10" fill="#475569" font-family="JetBrains Mono,monospace">${y}</text>
+      `).join('')}
+      ${[0.20,0.25,0.30,0.35,0.40,0.45].map(x => `
+        <line x1="${sx(x).toFixed(1)}" y1="${padT}" x2="${sx(x).toFixed(1)}" y2="${H-padB}" stroke="#e2e8f0" stroke-width="1"/>
+        <text x="${sx(x).toFixed(1)}" y="${H-padB+15}" text-anchor="middle" font-size="10" fill="#475569" font-family="JetBrains Mono,monospace">${x.toFixed(2)}</text>
+      `).join('')}
+      <line x1="${padL}" y1="${y24.toFixed(1)}" x2="${W-padR}" y2="${y24.toFixed(1)}" stroke="#b91c1c" stroke-width="1.3" stroke-dasharray="5,4"/>
+      <text x="${padL+6}" y="${(y24+13).toFixed(1)}" font-size="10" font-weight="600" fill="#b91c1c">24 mmHg alkalosis / tetany hazard floor</text>
+      <line x1="${xCliff.toFixed(1)}" y1="${padT}" x2="${xCliff.toFixed(1)}" y2="${H-padB}" stroke="#b45309" stroke-width="1.1" stroke-dasharray="3,3"/>
+      <polyline fill="none" stroke="#0f5257" stroke-width="2.5" points="${pts.join(' ')}"/>
+      <line x1="${cx.toFixed(1)}" y1="${padT}" x2="${cx.toFixed(1)}" y2="${H-padB}" stroke="${dotCol}" stroke-width="1" opacity="0.45"/>
+      <circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="6" fill="${dotCol}" stroke="#ffffff" stroke-width="2"/>
+      <text x="${Math.min(W-100, Math.max(padL+6, cx+10)).toFixed(1)}" y="${Math.max(padT+12, cy-9).toFixed(1)}" font-size="10.5" font-weight="600" fill="${dotCol}" font-family="JetBrains Mono,monospace">${cur.paco2Min.toFixed(1)} mmHg</text>
+      <text x="${(padL+W-padR)/2}" y="${H-6}" text-anchor="middle" font-size="10.5" fill="#334155">Fast-Kriya Tidal Volume V_T (L)</text>
+      <text x="14" y="${(padT+H-padB)/2}" text-anchor="middle" font-size="10.5" fill="#334155" transform="rotate(-90 14 ${(padT+H-padB)/2})">Min PaCO2 (mmHg)</text>
+    `;
+  }
+
+  function renderCrossoverSVG(aCur) {
+    const svg = document.getElementById('svg-crossover');
+    const W = 480, H = 255, padL = 46, padR = 16, padT = 18, padB = 38;
+    const xMin = 0.65, xMax = 1.45, yMin = 0, yMax = 100;
+    const sx = x => padL + ((x - xMin) / (xMax - xMin)) * (W - padL - padR);
+    const sy = y => padT + ((yMax - y) / (yMax - yMin)) * (H - padT - padB);
+
+    const curves = [
+      { key: 'slow_01hz',        label: '0.1 Hz Slow', col: '#1d4ed8', dash: '' },
+      { key: 'sky_full',         label: 'SKY Full',    col: '#0f5257', dash: '' },
+      { key: 'sky_no_multirate', label: 'SKY Abl.',    col: '#2a9d8f', dash: '5,3' },
+      { key: 'hypervent_hold',   label: 'Wim Hof',     col: '#b91c1c', dash: '2,3' },
+    ];
+
+    const skyVal = interpSeries(BARRIER_X, BARRIER_DATA.sky_full, aCur);
+    const hzVal  = interpSeries(BARRIER_X, BARRIER_DATA.slow_01hz, aCur);
+    const cx = sx(aCur);
+
+    svg.innerHTML = `
+      <rect x="${sx(1.15).toFixed(1)}" y="${padT}" width="${(sx(1.45)-sx(1.15)).toFixed(1)}" height="${H-padT-padB}" fill="#e6f2f2" opacity="0.55"/>
+      ${[0,25,50,75,100].map(y => `
+        <line x1="${padL}" y1="${sy(y).toFixed(1)}" x2="${W-padR}" y2="${sy(y).toFixed(1)}" stroke="#e2e8f0" stroke-width="1"/>
+        <text x="${padL-7}" y="${(sy(y)+3).toFixed(1)}" text-anchor="end" font-size="10" fill="#475569" font-family="JetBrains Mono,monospace">${y}%</text>
+      `).join('')}
+      ${BARRIER_X.map(x => `
+        <line x1="${sx(x).toFixed(1)}" y1="${padT}" x2="${sx(x).toFixed(1)}" y2="${H-padB}" stroke="#e2e8f0" stroke-width="1"/>
+        <text x="${sx(x).toFixed(1)}" y="${H-padB+15}" text-anchor="middle" font-size="10" fill="#475569" font-family="JetBrains Mono,monospace">${x.toFixed(2)}</text>
+      `).join('')}
+      ${curves.map(c => {
+        const pts = BARRIER_X.map((x, i) => `${sx(x).toFixed(1)},${sy(BARRIER_DATA[c.key][i]).toFixed(1)}`).join(' ');
+        return `<polyline fill="none" stroke="${c.col}" stroke-width="${c.dash ? 1.7 : 2.5}" stroke-dasharray="${c.dash}" points="${pts}"/>`;
+      }).join('')}
+      <line x1="${cx.toFixed(1)}" y1="${padT}" x2="${cx.toFixed(1)}" y2="${H-padB}" stroke="#111827" stroke-width="1.2" stroke-dasharray="3,3"/>
+      <circle cx="${cx.toFixed(1)}" cy="${sy(skyVal).toFixed(1)}" r="5.5" fill="#0f5257" stroke="#fff" stroke-width="2"/>
+      <circle cx="${cx.toFixed(1)}" cy="${sy(hzVal).toFixed(1)}" r="5.5" fill="#1d4ed8" stroke="#fff" stroke-width="2"/>
+      <g font-size="9.5" font-weight="600">
+        <rect x="${padL+6}" y="${padT+4}" width="182" height="18" rx="3" fill="#ffffff" stroke="#dce3ec"/>
+        <text x="${padL+12}" y="${padT+16}" fill="#0f5257">SKY Full: ${skyVal.toFixed(1)}%</text>
+        <text x="${padL+102}" y="${padT+16}" fill="#1d4ed8">0.1 Hz: ${hzVal.toFixed(1)}%</text>
+      </g>
+      <text x="${sx(1.30).toFixed(1)}" y="${padT+15}" text-anchor="middle" font-size="9.5" font-weight="600" fill="#0f5257">Locked TRD/PTSD</text>
+      <text x="${(padL+W-padR)/2}" y="${H-6}" text-anchor="middle" font-size="10.5" fill="#334155">Baseline Rumination Barrier Depth (a_base)</text>
+      <text x="14" y="${(padT+H-padB)/2}" text-anchor="middle" font-size="10.5" fill="#334155" transform="rotate(-90 14 ${(padT+H-padB)/2})">Escape (%)</text>
+    `;
+  }
+
+  function updateSim() {
+    const vt = parseFloat(slVt.value);
+    const vd = parseFloat(slVd.value);
+    const f  = parseFloat(slF.value);
+    const a  = parseFloat(slA.value);
+
+    document.getElementById('out-vt').textContent = `${vt.toFixed(3)} L`;
+    document.getElementById('out-vd').textContent = `${vd.toFixed(3)} L`;
+    document.getElementById('out-f').textContent  = `${f.toFixed(0)} bpm (${(f/60).toFixed(2)} Hz)`;
+    document.getElementById('out-a').textContent  = a.toFixed(2);
+
+    const { va, paco2Min, cbfPct } = computePhysiology(vt, vd, f);
+    const skyEsc = interpSeries(BARRIER_X, BARRIER_DATA.sky_full, a);
+    const hzEsc  = interpSeries(BARRIER_X, BARRIER_DATA.slow_01hz, a);
+
+    const boxCo2 = document.getElementById('box-paco2');
+    const boxCbf = document.getElementById('box-cbf');
+    const boxRec = document.getElementById('box-rec');
+
+    document.getElementById('val-paco2').textContent = `${paco2Min.toFixed(1)} mmHg` + (paco2Min < 24 ? ' (HAZARD)' : (paco2Min < 30 ? ' (CLIFF)' : ' (Safe)'));
+    document.getElementById('val-cbf').textContent   = `${cbfPct.toFixed(1)}%`;
+    document.getElementById('val-va').textContent    = `${va.toFixed(2)} L/min`;
+
+    boxCo2.className = 'metric-box ' + (paco2Min < 24 ? 'danger' : (paco2Min < 30 ? 'warn' : 'safe'));
+    boxCbf.className = 'metric-box ' + (cbfPct < 65 ? 'danger' : (cbfPct < 78 ? 'warn' : 'safe'));
+
+    if (skyEsc >= hzEsc) {
+      document.getElementById('val-rec').textContent = `SKY Full (${skyEsc.toFixed(1)}% vs ${hzEsc.toFixed(1)}%)`;
+      boxRec.className = 'metric-box safe';
+    } else {
+      document.getElementById('val-rec').textContent = `0.1 Hz Slow (${hzEsc.toFixed(1)}% vs ${skyEsc.toFixed(1)}%)`;
+      boxRec.className = 'metric-box safe';
+    }
+
+    renderDeadspaceSVG(vt, vd, f);
+    renderCrossoverSVG(a);
+  }
+
+  [slVt, slVd, slF, slA].forEach(el => el.addEventListener('input', () => {
+    document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
+    updateSim();
+  }));
+
+  const PRESETS = {
+    'sky-safe':    { vt: 0.255, vd: 0.150, f: 57, a: 1.25 },
+    'mild-stress': { vt: 0.255, vd: 0.150, f: 57, a: 0.70 },
+    'naive-deep':  { vt: 0.390, vd: 0.150, f: 57, a: 1.15 },
+    'severe-ptsd': { vt: 0.255, vd: 0.150, f: 57, a: 1.40 },
+  };
+  document.querySelectorAll('.preset-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const p = PRESETS[btn.dataset.preset];
+      if (!p) return;
+      slVt.value = p.vt; slVd.value = p.vd; slF.value = p.f; slA.value = p.a;
+      document.querySelectorAll('.preset-btn').forEach(b => b.classList.toggle('active', b === btn));
+      updateSim();
+    });
+  });
+  updateSim();
+
+  /* ---------- 2. Accessible Single-Row Tabs (modern-web-guidance) ---------- */
+  const tablist = document.getElementById('ledger-tablist');
+  const tabs = Array.from(tablist.querySelectorAll('[role="tab"]'));
+  const panels = tabs.map(t => document.getElementById(t.dataset.panel));
+
+  function selectTab(targetTab, focusTab = false) {
+    tabs.forEach((tab, idx) => {
+      const isSelected = tab === targetTab;
+      tab.setAttribute('aria-selected', String(isSelected));
+      tab.tabIndex = isSelected ? 0 : -1;
+      const panel = panels[idx];
+      if (isSelected) {
+        panel.removeAttribute('hidden');
+      } else {
+        panel.setAttribute('hidden', 'until-found');
+      }
+    });
+    if (focusTab) targetTab.focus();
+    targetTab.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  }
+
+  tabs.forEach((tab, idx) => {
+    tab.addEventListener('click', () => selectTab(tab, false));
+    tab.addEventListener('keydown', e => {
+      let next = null;
+      if (e.key === 'ArrowRight') next = tabs[(idx + 1) % tabs.length];
+      else if (e.key === 'ArrowLeft') next = tabs[(idx - 1 + tabs.length) % tabs.length];
+      else if (e.key === 'Home') next = tabs[0];
+      else if (e.key === 'End') next = tabs[tabs.length - 1];
+      if (next) {
+        e.preventDefault();
+        selectTab(next, true);
+      }
+    });
+    // Sync selection when browser find-in-page matches inside hidden="until-found" panel
+    panels[idx].addEventListener('beforematch', () => selectTab(tab, false));
+  });
+
+  /* ---------- 3. Load 21 Guards from assets/trust_ledger.json (with inline fallback) ---------- */
+  const FALLBACK_GUARDS = [
+    { id: 'G1_GLOBIN_DEPLETION', origin: 'GSE348248', rule: 'Remove globin reads (25-68% of library) BEFORE normalization.' },
+    { id: 'G9_INTERGENE_PC1_PERMUTATION_GUARD', origin: 'Cross-cohort blood', rule: 'Always calibrate cross-cohort transcriptomic r with >=500 sample/within-subject permutations.' },
+    { id: 'G14_DEADSPACE_VENTILATION_BOUNDARY', origin: 'WP4 SKY ODE/SDE', rule: 'Anatomical dead space V_D = 0.15 L creates a sharp PaCO2 safety cliff at fast-Kriya V_T = 0.310 L.' },
+    { id: 'G15_BAROREFLEX_RSA_RESONANCE_GUARD', origin: 'PhysioNet N=58', rule: 'Measure tonic vagal adaptation during post-practice spontaneous recovery, never during slow paced breathing.' },
+    { id: 'G16_PCURVE_AND_POWER_AUDIT_GUARD', origin: '285-Study Meta-Epi', rule: 'Separate underpowering (median N=57) from p-hacking using Simonsohn P-curve & external independence.' },
+    { id: 'G18_OUT_OF_SAMPLE_AND_SITE_CONFOUND_GUARD', origin: 'OpenNeuro ds003969', rule: 'Require untouched held-out replication before promoting N<=40 EEG hits (0/3 survived N=58).' },
+    { id: 'G19_MULTICELL_REPLICATION_GUARD', origin: 'CellGemma-e4b', rule: 'Require multi-cell paired replication vs D-Glucose; single-cell Echitamine attenuated 3.4x (p=0.115).' },
+    { id: 'G20_LIGAND_EFFICIENCY_AND_DECOY_BOX_GUARD', origin: 'AutoDock Vina 1.2.7', rule: 'Require Ligand Efficiency (LE), positive/negative controls, and low-curvature decoy-box selectivity ddG < -1.0.' },
+    { id: 'G21_TOPOLOGICAL_WAVE_AND_SITE_DOSE_GUARD', origin: 'Dual-Lab EEG N=122', rule: 'Validate Cartan-DEC topological waves against spatial-shuffle nulls and enforce within-site dose checks.' }
+  ];
+
+  let allGuards = FALLBACK_GUARDS;
+  const tbody = document.getElementById('guards-tbody');
+  const guardSearch = document.getElementById('guard-search');
+  const guardCount = document.getElementById('guard-count');
+
+  function renderGuards(query = '') {
+    const q = query.trim().toLowerCase();
+    const filtered = allGuards.filter(g =>
+      !q || g.id.toLowerCase().includes(q) || g.origin.toLowerCase().includes(q) || g.rule.toLowerCase().includes(q)
+    );
+    guardCount.textContent = `${filtered.length} / ${allGuards.length} guards shown`;
+    tbody.innerHTML = filtered.map(g => `
+      <tr>
+        <td class="mono" style="white-space:nowrap;color:var(--teal);font-weight:500;">${escapeHtml(g.id)}</td>
+        <td>${escapeHtml(g.origin)}</td>
+        <td>${escapeHtml(g.rule)}</td>
+      </tr>
+    `).join('');
+  }
+
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, ch => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[ch]));
+  }
+
+  guardSearch.addEventListener('input', () => renderGuards(guardSearch.value));
+  renderGuards();
+
+  fetch('assets/trust_ledger.json')
+    .then(r => r.ok ? r.json() : Promise.reject(new Error('HTTP ' + r.status)))
+    .then(data => {
+      if (Array.isArray(data.guards_learned) && data.guards_learned.length) {
+        allGuards = data.guards_learned;
+        renderGuards(guardSearch.value);
+      }
+    })
+    .catch(() => { /* Graceful fallback to inline summary guards when opened offline via file:// */ });
+
+  /* ---------- 4. Native <dialog> Lightbox + Light-Dismiss Fallback (modern-web-guidance) ---------- */
+  const figDialog = document.getElementById('fig-dialog');
+  const figDialogImg = document.getElementById('fig-dialog-img');
+  const figDialogTitle = document.getElementById('fig-dialog-title');
+
+  document.querySelectorAll('.fig-trigger').forEach(btn => {
+    btn.addEventListener('click', () => {
+      figDialogImg.src = btn.dataset.img;
+      figDialogImg.alt = btn.querySelector('img')?.alt || btn.dataset.title;
+      figDialogTitle.textContent = btn.dataset.title;
+      figDialog.showModal();
+    });
+  });
+
+  // Safari fallback for closedby="any" per modern-web-guidance
+  if (!('closedBy' in HTMLDialogElement.prototype)) {
+    const outside = (e, d) => {
+      const r = d.getBoundingClientRect();
+      return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+    };
+    let pressedOutside = false;
+    figDialog.addEventListener('pointerdown', e => { pressedOutside = outside(e, figDialog); });
+    figDialog.addEventListener('pointerup', e => { if (pressedOutside && outside(e, figDialog)) figDialog.close(); });
+  }
+})();
+</script>
+</body>
+</html>

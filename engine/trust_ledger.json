@@ -1,0 +1,277 @@
+{
+  "version": "4.0",
+  "updated_utc": "2026-12-06",
+  "guards_learned": [
+    {
+      "id": "G1_GLOBIN_DEPLETION",
+      "origin": "GSE348248",
+      "rule": "Remove HBA/HBB/HBD/HBG/HBM/HBQ1/ALAS2 BEFORE library-size normalization (observed 25-68% globin across GSE348248, GSE174083, GSE252632)."
+    },
+    {
+      "id": "G2_COMPLETE_SAMPLE_AUDIT",
+      "origin": "GSE174083 v1->v2",
+      "rule": "Assert 100% sample alignment via !Sample_description; regex on title prefix silently dropped 95/388 well-ID samples in v1."
+    },
+    {
+      "id": "G3_NEGATIVE_CONTROL_DRIFT",
+      "origin": "GSE174083 T2 vs T1",
+      "rule": "Require pre-intervention negative control check; caught rna_splicing_nmd_translation passing decoys at T2-vs-T1 (before meditation began) as pre-analytical/handling artifact."
+    },
+    {
+      "id": "G4_REGRESSION_TO_MEAN",
+      "origin": "GSE174083 v1->v2",
+      "rule": "Never rely on (T3-T2) alone when comparing against (T2-T1) (shared T2 noise creates r=-0.384 artifact); require concordance across T3-T2, T3-T1, AND T3 vs mean(T1,T2)."
+    },
+    {
+      "id": "G5_STRAND_VERIFICATION",
+      "origin": "GSE252632",
+      "rule": "Verify STAR ReadsPerGene.out.tab strand column empirically from read sums (GSE252632 is 99%+ reverse-stranded col 3)."
+    },
+    {
+      "id": "G6_EXPRESSION_MATCHED_DECOYS",
+      "origin": "prior anti-confound audit framework",
+      "rule": "Every pathway/module claim must beat 1,000 expression-decile-matched decoy gene sets (empirical p < 0.05)."
+    },
+    {
+      "id": "G7_MEAN_EXPR_SKEW",
+      "origin": "GSE348248",
+      "rule": "Audit r(mean_expr, t) & directional skew; >90% single-direction skew with high-expression bias indicates RIN/library-prep confound unless replicated longitudinally."
+    },
+    {
+      "id": "G8_DOF_OVERFIT_GUARD",
+      "origin": "GSE252632 Day7-Day0 (n=22, p=19)",
+      "rule": "Never fit high-dimensional covariate sets when residual df < 10; pool all longitudinal timepoints (N=46, df=25) or use PC1-2 of cell composition."
+    },
+    {
+      "id": "G9_INTERGENE_PC1_PERMUTATION_GUARD",
+      "origin": "G348 vs G252 r=+0.3015 kill-test",
+      "rule": "Never trust naive n_genes Pearson p-values across two cohorts (shared whole-blood PC1 gave null SD=0.224 so r=+0.3015 had true within-subject permutation p=0.204!); ALWAYS calibrate cross-cohort concordance via >=500 sample/within-subject label permutations."
+    },
+    {
+      "id": "G10_SENSOR_RAIL_GUARD",
+      "origin": "ds003969 Plet sensor check",
+      "rule": "Validate peripheral sensors for rail/clock harmonics (1Hz/2Hz tiny-std BioSemi Plet); never emit HR/HRV from unplugged channels."
+    },
+    {
+      "id": "G11_MYOGENIC_SPATIAL_GUARD",
+      "origin": "ds003969 EEG",
+      "rule": "Always compare muscle-clean Midline/CPO against Frontal-Temporal EMG (60-90 Hz) and test intercept at delta_EMG = 0."
+    },
+    {
+      "id": "G12_RESP_CENTROID_GUARD",
+      "origin": "ds003969 Resp belt",
+      "rule": "Compute respiratory spectral centroid in 0.08-0.50 Hz (4.8-30 bpm) and test EEG intercept at delta_Resp = 0 to prove neural shifts beyond breathing rate."
+    },
+    {
+      "id": "G13_TRADITION_CONFOUND_GUARD",
+      "origin": "OpenNeuro ds003969 (N=40, 160 blocks, 4 traditions)",
+      "rule": "Never pool heterogeneous contemplative traditions without stratifying by tradition AND controlling for tradition dummies when testing years_of_practice dose-response; verify residual gamma at delta_EMG=0 (raw r(gamma, EMG)=+0.944!)."
+    },
+    {
+      "id": "G14_DEADSPACE_VENTILATION_BOUNDARY",
+      "origin": "WP4 Coupled Biophysical SKY ODE/SDE",
+      "rule": "Anatomical dead space (Vd=0.15L) creates a sharp clinical safety cliff at Vt~0.30L during 0.95Hz fast Kriya: Vt>=0.36L drops PaCO2<24 mmHg (alkalosis/vasospasm), whereas trained shallow fast SKY (Vt=0.255L) remains normocapnic (35.6 mmHg).",
+      "added_utc": "2026-12-07T11:44:33Z"
+    },
+    {
+      "id": "G15_BAROREFLEX_RSA_RESONANCE_GUARD",
+      "origin": "PhysioNet Meditation HRV 1.0.0 (N=58) + WP4 ODE",
+      "rule": "Slow breath-coupled practice (0.05-0.10 Hz) mechanically concentrates 63-77% of HRV power into LF Mayer band (p=1.6e-5, LF/HF +4.5x, RMSSD flat); true tonic vagal adaptation MUST be measured during post-practice spontaneous breathing, never during paced breathing.",
+      "added_utc": "2026-12-07T11:44:33Z"
+    },
+    {
+      "id": "G16_PCURVE_AND_POWER_AUDIT_GUARD",
+      "origin": "WP3 285-Study + 235-PubMed/OpenAlex Meta-Epidemiology",
+      "rule": "Distinguish small-sample underpowering (median SKY RCT N=57, 47.1% power at d=0.50) from p-hacking using Simonsohn continuous P-curve (Z_full=+2.99, p=0.0014) and independent-lab citation/RCT share (83.8% RCTs, 90.4% citations external).",
+      "added_utc": "2026-12-07T11:44:33Z"
+    },
+    {
+      "id": "G17_CROSS_LAB_AGE_AND_MONTAGE_GUARD",
+      "origin": "OpenNeuro ds001787 (N=24 Toulouse) + Zo-1 Eq.11",
+      "rule": "Always verify published EEG electrode pinouts (BioSemi 64-ch A1..B32 -> 10-20 bijection, 50 vs 60 Hz mains) and control age+sex+EMG in cross-sectional EEG (age gap 39.2 vs 48.1y collapsed raw LZC t=-1.89 to -0.23).",
+      "added_utc": "2026-12-07T11:44:34Z"
+    },
+    {
+      "id": "G18_OUT_OF_SAMPLE_AND_SITE_CONFOUND_GUARD",
+      "origin": "OpenNeuro ds003969 N=40->N=58->N=98 (65.3 hrs)",
+      "rule": "Never promote N<=40 EEG subgroup/years-of-practice hits without untouched held-out replication: all 3 N=40 hits (p=0.004-0.035) collapsed on held-out N=58 (p=0.31-0.96), while r(gamma, EMG)=+0.962 replicated across both splits; flag multi-site retreat recording confounds on cross-sectional tradition differences.",
+      "added_utc": "2026-12-07T11:53:15Z"
+    },
+    {
+      "id": "G19_MULTICELL_REPLICATION_GUARD",
+      "origin": "Live RTX 5070 Ti CellGemma (111 inferences, 6 Tahoe cells + 3 K562 cells)",
+      "rule": "Never claim virtual-cell perturbation hits from a single control cell: Echitamine attenuated 3.4x from cell-0 Dual=+1.37 to 6-cell mean=+0.403 (p=0.115 vs D-Glucose), whereas Withaferin A NRF2 (p=0.025), Glycyrrhizic acid NRF2 (p=0.037), Costunolide Dual/NFkB (p=0.029), and Piperine NFkB stress (p=0.003) replicated across 6 distinct single cells.",
+      "added_utc": "2026-12-07T12:08:58Z"
+    },
+    {
+      "id": "G20_LIGAND_EFFICIENCY_AND_DECOY_BOX_GUARD",
+      "origin": "AutoDock Vina 1.2.7 Cartan-DEC Pocket Docking (78 dockings)",
+      "rule": "Never rank docking hits by raw DeltaG alone: always require Ligand Efficiency LE=-dG/N_heavy (caught Glycyrrhizic acid LE=0.099-0.134 MW bias), positive/negative inhibitor controls (CU-CPT22/OUL35 vs D-Glucose), and Cartan-low surface decoy-box selectivity ddG < -1.0 kcal/mol.",
+      "added_utc": "2026-12-07T20:52:06Z"
+    },
+    {
+      "id": "G21_TOPOLOGICAL_WAVE_AND_SITE_DOSE_GUARD",
+      "origin": "Cartan-DEC Dual-Lab EEG (N=122, 416 recs) & DosePFN Monotone Audit",
+      "rule": "Validate topological EEG wave observables against spatial-shuffle surrogates (alpha vortex suppression 0.124-0.131x, p<1e-31) AND require cross-lab replication + within-site permutation for continuous dose-response (cross-site tenure htr 24y vs sny 7.5y turned pooled monotone p=0.0020 into within-site null p=0.345).",
+      "added_utc": "2026-12-07T20:52:06Z"
+    }
+  ],
+  "graded_verdicts": {
+    "CLAIMS_REPLICATED": [
+      {
+        "module": "ctra_type1_ifn",
+        "direction": "UP",
+        "G174_T3avg_t": 6.233,
+        "G174_decoy_p": 0.000999,
+        "G174_NEG_t": -0.049,
+        "G174_NEG_decoy_p": 0.961,
+        "G252_Day7_t": 0.054,
+        "G252_decoy_p": 0.994,
+        "G447_SKY_DiD_t": 1.28,
+        "G348_chronic_t": -1.089
+      }
+    ],
+    "OBSERVATIONS_PENDING": [
+      {
+        "module": "ctra_proinflammatory",
+        "G174_T3avg_t": 3.157,
+        "G174_decoy_p": 0.07293,
+        "G174_T4avg_t": -1.607,
+        "G174_T4_decoy_p": 0.1349,
+        "G252_Day7_t": 0.635,
+        "G252_decoy_p": 0.9051,
+        "G348_chronic_t": 2.115,
+        "G348_decoy_p": 0.3417,
+        "G447_SKY_DiD_t": 0.229
+      },
+      {
+        "module": "antioxidant_nrf2",
+        "G174_T3avg_t": 1.927,
+        "G174_decoy_p": 0.4216,
+        "G174_T4avg_t": 0.832,
+        "G174_T4_decoy_p": 0.4815,
+        "G252_Day7_t": -1.502,
+        "G252_decoy_p": 0.7562,
+        "G348_chronic_t": -0.065,
+        "G348_decoy_p": 0.99,
+        "G447_SKY_DiD_t": -0.868
+      },
+      {
+        "module": "dna_repair_telomere",
+        "G174_T3avg_t": 1.602,
+        "G174_decoy_p": 0.6324,
+        "G174_T4avg_t": -0.678,
+        "G174_T4_decoy_p": 0.5734,
+        "G252_Day7_t": -2.77,
+        "G252_decoy_p": 0.1289,
+        "G348_chronic_t": -0.194,
+        "G348_decoy_p": 0.97,
+        "G447_SKY_DiD_t": -0.351
+      },
+      {
+        "module": "mitochondrial_cgas_sting",
+        "G174_T3avg_t": 0.89,
+        "G174_decoy_p": 0.8681,
+        "G174_T4avg_t": -1.276,
+        "G174_T4_decoy_p": 0.2637,
+        "G252_Day7_t": -1.362,
+        "G252_decoy_p": 0.7972,
+        "G348_chronic_t": -2.348,
+        "G348_decoy_p": 0.3077,
+        "G447_SKY_DiD_t": 0.078
+      },
+      {
+        "module": "hpa_glucocorticoid_vagal",
+        "G174_T3avg_t": 0.357,
+        "G174_decoy_p": 0.9021,
+        "G174_T4avg_t": -0.434,
+        "G174_T4_decoy_p": 0.6663,
+        "G252_Day7_t": -0.608,
+        "G252_decoy_p": 0.8032,
+        "G348_chronic_t": 1.573,
+        "G348_decoy_p": 0.5015,
+        "G447_SKY_DiD_t": 0.44
+      },
+      {
+        "module": "circadian_epigenetic",
+        "G174_T3avg_t": 0.194,
+        "G174_decoy_p": 0.988,
+        "G174_T4avg_t": -1.075,
+        "G174_T4_decoy_p": 0.3636,
+        "G252_Day7_t": -3.216,
+        "G252_decoy_p": 0.04196,
+        "G348_chronic_t": -0.649,
+        "G348_decoy_p": 0.8631,
+        "G447_SKY_DiD_t": -0.744
+      },
+      {
+        "module": "senescence_sasp",
+        "G174_T3avg_t": 1.078,
+        "G174_decoy_p": 0.5664,
+        "G174_T4avg_t": -1.338,
+        "G174_T4_decoy_p": 0.2238,
+        "G252_Day7_t": -0.044,
+        "G252_decoy_p": 0.989,
+        "G348_chronic_t": -0.827,
+        "G348_decoy_p": 0.7233,
+        "G447_SKY_DiD_t": -0.341
+      }
+    ],
+    "FALSIFIED_OR_CONFOUNDED": [
+      {
+        "module": "rna_splicing_nmd_translation",
+        "reason": "Failed T2-vs-T1 pre-meditation negative control (t=2.194, decoy_p=0.01099)",
+        "G348_chronic_t": -2.555,
+        "G174_T3avg_t": 1.087,
+        "G252_Day7_t": -2.344
+      },
+      {
+        "claim": "Cross-cohort genome-wide concordance G348_m2b vs G252_day_M2b (r=+0.3015, naive p=0)",
+        "reason": "Failed 500 within-subject day-label permutation test (null mean=+0.0057, null SD=0.2236, q95=+0.3384, true two-sided perm_p=0.2036). Driven by shared blood co-expression PC1."
+      }
+    ]
+  },
+  "eeg_ds003969_verdicts": {
+    "OUT_OF_SAMPLE_REPLICATION_N40_TO_N58_TO_N98": {
+      "total_subjects": 98,
+      "total_recordings": 392,
+      "total_hours": 65.3,
+      "FAILED_OUT_OF_SAMPLE_REPLICATION": [
+        {
+          "hypothesis": "H1 interhemi_coh_theta ~ years (meditators)",
+          "disc40": "t=-2.94, p=0.0074",
+          "held58": "t=+1.03, p=0.315 (sign flip)",
+          "all98": "t=-1.43, p=0.158"
+        },
+        {
+          "hypothesis": "H2 dfa_theta_cpo ~ years (meditators)",
+          "disc40": "t=-3.18, p=0.0042",
+          "held58": "t=-0.05, p=0.962 (null)",
+          "all98": "t=-1.49, p=0.142"
+        },
+        {
+          "hypothesis": "H3 Shoonya midline gamma @ dEMG=0",
+          "disc40": "n=10 t=+2.53, p=0.035",
+          "held58": "n=10 t=-0.35, p=0.736 (null)",
+          "all98": "n=20 t=+1.55, p=0.140"
+        }
+      ],
+      "REPLICATED_ARTIFACT_PROOF": {
+        "shoonya_gamma_emg_correlation": {
+          "disc40_r": 0.944,
+          "held58_r": 0.959,
+          "all98_r": 0.962,
+          "variance_explained_by_EMG_pct": 92.5
+        },
+        "pooled_and_tradition_state_FDR_lt_05": "0/28 metrics across ALL N=98 and every single tradition (htr, sny, vip, ctr)"
+      },
+      "REPLICATED_SITE_PENDING_OBSERVATION": {
+        "metric": "htr_resting_dfa_theta_cpo",
+        "disc40": "htr=0.6838 lowest of 4 groups (adj t=-1.17)",
+        "held58": "htr=0.6575 lowest of 4 groups (adj t=-3.05, p=0.00367)",
+        "all98": "htr=0.6684 vs ctr=0.7119/sny=0.7459/vip=0.7022 (adj t=-3.30, p=0.00140)",
+        "caveat": "Cross-sectional tradition confounded with retreat recording site (Swami Rama Sadhaka Grama vs Isha vs Igatpuri) -> requires single-site randomized validation (Trial 3)."
+      }
+    }
+  }
+}

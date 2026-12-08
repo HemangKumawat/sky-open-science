@@ -1,0 +1,131 @@
+{
+  "trial1_stratified_sky_vs_01hz_crossover": {
+    "hypothesis": "WP4 Stochastic-Resonance Annealing Crossover: SKY matches 0.1Hz in mild stress (50% vs 55%) but breaks locked rumination/TRD/PTSD (50% vs 20%).",
+    "power_curve": [
+      {
+        "n_completers_per_cell": 25,
+        "total_N_enrolled_4cells_15pct_drop": 118,
+        "interaction_power_2000mc": 0.451,
+        "severe_stratum_superiority_power": 0.625
+      },
+      {
+        "n_completers_per_cell": 35,
+        "total_N_enrolled_4cells_15pct_drop": 165,
+        "interaction_power_2000mc": 0.586,
+        "severe_stratum_superiority_power": 0.772
+      },
+      {
+        "n_completers_per_cell": 45,
+        "total_N_enrolled_4cells_15pct_drop": 212,
+        "interaction_power_2000mc": 0.691,
+        "severe_stratum_superiority_power": 0.862
+      },
+      {
+        "n_completers_per_cell": 60,
+        "total_N_enrolled_4cells_15pct_drop": 283,
+        "interaction_power_2000mc": 0.794,
+        "severe_stratum_superiority_power": 0.941
+      },
+      {
+        "n_completers_per_cell": 75,
+        "total_N_enrolled_4cells_15pct_drop": 353,
+        "interaction_power_2000mc": 0.887,
+        "severe_stratum_superiority_power": 0.975
+      },
+      {
+        "n_completers_per_cell": 90,
+        "total_N_enrolled_4cells_15pct_drop": 424,
+        "interaction_power_2000mc": 0.931,
+        "severe_stratum_superiority_power": 0.991
+      }
+    ]
+  },
+  "trial2_longitudinal_blood_rnaseq_endpoints": {
+    "ctra_type1_ifn_composite_d050_80pct": {
+      "raw_effect_d": 0.5,
+      "r_pre_post": 0.55,
+      "alpha": 0.05,
+      "target_power": 0.8,
+      "n_completers_per_arm": 44,
+      "n_enroll_per_arm_15pct_dropout": 52,
+      "total_N_enrolled_2arms": 104,
+      "mc_verified_power_2000": 0.792
+    },
+    "single_gene_ISG15_XAF1_IFITM3_g038_80pct_bonf3": {
+      "raw_effect_d": 0.38,
+      "r_pre_post": 0.55,
+      "alpha": 0.016666666666666666,
+      "target_power": 0.8,
+      "n_completers_per_arm": 102,
+      "n_enroll_per_arm_15pct_dropout": 120,
+      "total_N_enrolled_2arms": 240,
+      "mc_verified_power_2000": 0.795
+    },
+    "single_gene_ISG15_XAF1_IFITM3_g038_90pct_bonf3": {
+      "raw_effect_d": 0.38,
+      "r_pre_post": 0.55,
+      "alpha": 0.016666666666666666,
+      "target_power": 0.9,
+      "n_completers_per_arm": 131,
+      "n_enroll_per_arm_15pct_dropout": 155,
+      "total_N_enrolled_2arms": 310,
+      "mc_verified_power_2000": 0.886
+    },
+    "single_gene_PARP10_SMYD5_TLR2_g028_80pct_bonf3": {
+      "raw_effect_d": 0.28,
+      "r_pre_post": 0.55,
+      "alpha": 0.016666666666666666,
+      "target_power": 0.8,
+      "n_completers_per_arm": 187,
+      "n_enroll_per_arm_15pct_dropout": 220,
+      "total_N_enrolled_2arms": 440,
+      "mc_verified_power_2000": 0.808
+    },
+    "ctra_nfkb_sustained_8wk_d045_80pct": {
+      "raw_effect_d": 0.45,
+      "r_pre_post": 0.6,
+      "alpha": 0.05,
+      "target_power": 0.8,
+      "n_completers_per_arm": 50,
+      "n_enroll_per_arm_15pct_dropout": 59,
+      "total_N_enrolled_2arms": 118,
+      "mc_verified_power_2000": 0.781
+    }
+  },
+  "trial3_capnography_eeg_hrv_crossover": {
+    "capnography_shallow_vs_deep_fast_EtCO2_drop_d120": {
+      "within_subject_d": 1.2,
+      "alpha": 0.05,
+      "power": 0.9,
+      "n_completers_crossover": 10,
+      "n_enroll_15pct_drop": 12
+    },
+    "post20m_spontaneous_RMSSD_gain_SKY_vs_rest_d050": {
+      "within_subject_d": 0.5,
+      "alpha": 0.05,
+      "power": 0.9,
+      "n_completers_crossover": 45,
+      "n_enroll_15pct_drop": 53
+    },
+    "post20m_EEG_criticality_shift_vs_active_01hz_d040": {
+      "within_subject_d": 0.4,
+      "alpha": 0.01,
+      "power": 0.9,
+      "n_completers_crossover": 95,
+      "n_enroll_15pct_drop": 112
+    }
+  },
+  "trial4_wetlab_pbmc_echitamine_naoq19": {
+    "design": "Primary human donor PBMCs (n=6 healthy donors x 3 technical reps) across 5 doses (0.05, 0.25, 1.0, 5.0, 20 uM) + DMSO vehicle + IFN-beta (100 U/mL pos ctrl) + LPS (10 ng/mL NF-kB challenge).",
+    "primary_readouts": [
+      "RT-qPCR / bulk RNA-seq 6-gene verified blood panel (XAF1, ISG15, IFITM3, PARP10, SMYD5, TLR2) + TNF/IL1B/IL6 ELISA",
+      "Cell viability (CellTiter-Glo EC50/CC50 selectivity index) + Hemolysis assay",
+      "Recombinant human CYP3A4, CYP1A2, CYP2C9, MAOA, 11b-HSD2 IC50 panel (validating ChEMBL clinical flags for whole NAOQ19 extract vs isolated Echitamine!)"
+    ],
+    "power_6_donors_paired_d150_90pct": {
+      "n_human_donors": 6,
+      "minimum_detectable_paired_d_at_80pct": 1.43,
+      "recommended_donors_for_d100_90pct": 12
+    }
+  }
+}

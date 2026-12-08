@@ -1,0 +1,173 @@
+{
+  "method": "DosePFN-Inspired Continuous GPS-IPW Monotone Quadrature & Analytical MTE",
+  "ds003969_continuous_years_dose_response": {
+    "ALL_meditators_N64_GPS_weighted": {
+      "dfa_theta_cpo_decreasing": {
+        "n": 64,
+        "direction_enforced": "monotone_decreasing",
+        "monotonicity_violation_pct": 0.0,
+        "dose_range": [
+          3.15,
+          43.4
+        ],
+        "y_at_low_dose": 0.7401,
+        "y_at_high_dose": 0.6557,
+        "total_dose_shift": -0.0844,
+        "total_shift_95ci": [
+          -0.1226,
+          -0.0476
+        ],
+        "perm500_p": 0.002,
+        "peak_mte_dose": 7.278,
+        "peak_mte_slope": -0.00531,
+        "peak_mte_95ci": [
+          -0.00854,
+          -0.00069
+        ]
+      },
+      "interhemi_coh_theta_decreasing": {
+        "n": 64,
+        "direction_enforced": "monotone_decreasing",
+        "monotonicity_violation_pct": 0.0,
+        "dose_range": [
+          3.15,
+          43.4
+        ],
+        "y_at_low_dose": 0.2668,
+        "y_at_high_dose": 0.1615,
+        "total_dose_shift": -0.1053,
+        "total_shift_95ci": [
+          -0.2287,
+          -0.0383
+        ],
+        "perm500_p": 0.0379,
+        "peak_mte_dose": 3.15,
+        "peak_mte_slope": -0.01627,
+        "peak_mte_95ci": [
+          -0.03291,
+          -4e-05
+        ]
+      }
+    },
+    "HTR_Kriya_ONLY_single_site_N24": {
+      "dfa_theta_cpo_decreasing": {
+        "n": 23,
+        "direction_enforced": "monotone_decreasing",
+        "monotonicity_violation_pct": 0.0,
+        "dose_range": [
+          3.4,
+          49.6
+        ],
+        "y_at_low_dose": 0.69,
+        "y_at_high_dose": 0.6407,
+        "total_dose_shift": -0.0494,
+        "total_shift_95ci": [
+          -0.0862,
+          -0.0064
+        ],
+        "perm500_p": 0.1297,
+        "peak_mte_dose": 6.954,
+        "peak_mte_slope": -0.0028,
+        "peak_mte_95ci": [
+          -0.00383,
+          0.0
+        ]
+      },
+      "interhemi_coh_theta_decreasing": {
+        "n": 23,
+        "direction_enforced": "monotone_decreasing",
+        "monotonicity_violation_pct": 0.0,
+        "dose_range": [
+          3.4,
+          49.6
+        ],
+        "y_at_low_dose": 0.2417,
+        "y_at_high_dose": 0.1418,
+        "total_dose_shift": -0.1,
+        "total_shift_95ci": [
+          -0.1875,
+          -0.0392
+        ],
+        "perm500_p": 0.0938,
+        "peak_mte_dose": 15.246,
+        "peak_mte_slope": -0.00591,
+        "peak_mte_95ci": [
+          -0.00788,
+          -0.00122
+        ]
+      }
+    },
+    "SITE_FREE_WITHIN_TRADITION_CONFOUND_CHECK": {
+      "dfa_theta_sitefree": {
+        "n": 64,
+        "site_demeaned_shift": -0.0288,
+        "within_site_perm1000_p": 0.3447,
+        "mean_years_by_site": {
+          "htr": 24.0,
+          "vip": 15.1,
+          "sny": 7.5
+        }
+      },
+      "interhemi_coh_theta_sitefree": {
+        "n": 64,
+        "site_demeaned_shift": -0.0732,
+        "within_site_perm1000_p": 0.1379,
+        "mean_years_by_site": {
+          "htr": 24.0,
+          "vip": 15.1,
+          "sny": 7.5
+        }
+      }
+    }
+  },
+  "biophysical_sky_continuous_mte": {
+    "fast_kriya_Vt_vs_PaCO2_cliff": {
+      "n": 7,
+      "direction_enforced": "monotone_decreasing",
+      "monotonicity_violation_pct": 0.0,
+      "dose_range": [
+        0.18,
+        0.58
+      ],
+      "y_at_low_dose": 35.2776,
+      "y_at_high_dose": 17.7343,
+      "total_dose_shift": -17.5433,
+      "total_shift_95ci": [
+        -17.7164,
+        -8.0829
+      ],
+      "perm500_p": 0.005,
+      "peak_mte_dose": 0.31,
+      "peak_mte_slope": -101.34642,
+      "peak_mte_95ci": [
+        -101.34642,
+        -43.19582
+      ],
+      "peak_mte_mmHg_per_100mL": -10.13
+    },
+    "bhastrika_breaths_vs_PaCO2": {
+      "n": 10,
+      "direction_enforced": "monotone_decreasing",
+      "monotonicity_violation_pct": 0.0,
+      "dose_range": [
+        0.0,
+        45.0
+      ],
+      "y_at_low_dose": 36.3485,
+      "y_at_high_dose": 25.6692,
+      "total_dose_shift": -10.6793,
+      "total_shift_95ci": [
+        -10.6793,
+        -5.8032
+      ],
+      "perm500_p": 0.005,
+      "peak_mte_dose": 30.0,
+      "peak_mte_slope": -0.43446,
+      "peak_mte_95ci": [
+        -0.43585,
+        -0.23519
+      ],
+      "peak_mte_mmHg_per_10breaths": -4.34
+    }
+  }
+}

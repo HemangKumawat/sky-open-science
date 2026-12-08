@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use these preprints, curated datasets, biophysical models, or anti-confound verification guards, please cite this living release."
+type: dataset
+title: "SKY Open Science: Confound-Audited Multi-Omics, Biophysics, Dual-Lab EEG/HRV & Structural Pharmacology of Sudarshan Kriya Yoga and Ayurvedic Formulations"
+version: 1.0.0
+date-released: 2026-12-08
+url: "https://hemangkumawat.github.io/sky-open-science/"
+repository-code: "https://github.com/HemangKumawat/sky-open-science"
+license: MIT
+authors:
+  - family-names: "Kumawat"
+    given-names: "Hemang"
+    affiliation: "University of Münster, Germany"
+keywords:
+  - Sudarshan Kriya Yoga
+  - breathwork biophysics
+  - blood transcriptomics
+  - Type-I interferon
+  - Cartan Discrete Exterior Calculus
+  - EEG confound audit
+  - heart rate variability
+  - Ayurvedic pharmacology
+  - AutoDock Vina
+  - open science
+  - MLCommons Croissant

@@ -1,0 +1,844 @@
+{
+  "n_verified_longitudinal": 30,
+  "n_up": 26,
+  "n_down": 4,
+  "top_genes": [
+    {
+      "ensembl": "ENSG00000126709",
+      "delta": 0.7647642916586728,
+      "t": 6.4120389737256245,
+      "pval": 5.540383061414573e-09,
+      "fdr": 0.00016403966168236268,
+      "mean_expr": 8.042985360698927,
+      "n_pairs": 96,
+      "symbol": "IFI6",
+      "t32_t": 5.202130744934191
+    },
+    {
+      "ensembl": "ENSG00000119917",
+      "delta": 0.7294360072935592,
+      "t": 5.631573021131584,
+      "pval": 1.8104964534429637e-07,
+      "fdr": 0.0019008526101536162,
+      "mean_expr": 7.740609385396327,
+      "n_pairs": 96,
+      "symbol": "IFIT3",
+      "t32_t": 4.232881937163291
+    },
+    {
+      "ensembl": "ENSG00000157601",
+      "delta": 0.7024831140278613,
+      "t": 5.607532317753733,
+      "pval": 2.0096749321765993e-07,
+      "fdr": 0.0019008526101536162,
+      "mean_expr": 7.790078070570188,
+      "n_pairs": 96,
+      "symbol": "MX1",
+      "t32_t": 4.150267488554725
+    },
+    {
+      "ensembl": "ENSG00000185745",
+      "delta": 0.6710285424333856,
+      "t": 5.5508786743426315,
+      "pval": 2.568025682455574e-07,
+      "fdr": 0.0019008526101536162,
+      "mean_expr": 6.018995251564551,
+      "n_pairs": 96,
+      "symbol": "IFIT1",
+      "t32_t": 4.528171863332366
+    },
+    {
+      "ensembl": "ENSG00000100225",
+      "delta": -0.39072962621113216,
+      "t": -5.3605385913663675,
+      "pval": 5.802996714300082e-07,
+      "fdr": 0.0034363025343399365,
+      "mean_expr": 9.293087348208807,
+      "n_pairs": 96,
+      "symbol": "FBXO7",
+      "t32_t": -4.882857533137463
+    },
+    {
+      "ensembl": "ENSG00000138646",
+      "delta": 0.6840349616444351,
+      "t": 5.198927449647167,
+      "pval": 1.1471399947295008e-06,
+      "fdr": 0.0052763140393104185,
+      "mean_expr": 6.992396460654551,
+      "n_pairs": 96,
+      "symbol": "HERC5",
+      "t32_t": 5.401055819462669
+    },
+    {
+      "ensembl": "ENSG00000121858",
+      "delta": 0.5341424267671767,
+      "t": 5.178880100106886,
+      "pval": 1.2474398228577726e-06,
+      "fdr": 0.0052763140393104185,
+      "mean_expr": 8.366093591447182,
+      "n_pairs": 96,
+      "symbol": "TNFSF10",
+      "t32_t": 3.6152732559856595
+    },
+    {
+      "ensembl": "ENSG00000119922",
+      "delta": 0.6002309877974016,
+      "t": 5.085355370917757,
+      "pval": 1.8404133202875855e-06,
+      "fdr": 0.006811369698384354,
+      "mean_expr": 7.9514132565458375,
+      "n_pairs": 96,
+      "symbol": "IFIT2",
+      "t32_t": 3.991944509984882
+    },
+    {
+      "ensembl": "ENSG00000162747",
+      "delta": 0.2844621598256374,
+      "t": 5.053385095495583,
+      "pval": 2.100355294890521e-06,
+      "fdr": 0.006909702174568727,
+      "mean_expr": 11.90578447692381,
+      "n_pairs": 96,
+      "symbol": "FCGR3B",
+      "t32_t": 2.6549779033271728
+    },
+    {
+      "ensembl": "ENSG00000132530",
+      "delta": 0.5821749213507535,
+      "t": 5.006034228258977,
+      "pval": 2.552307911543605e-06,
+      "fdr": 0.007556873264498306,
+      "mean_expr": 6.296656993438476,
+      "n_pairs": 96,
+      "symbol": "XAF1",
+      "t32_t": 3.6477143645853918
+    },
+    {
+      "ensembl": "ENSG00000177409",
+      "delta": 0.5107894530579659,
+      "t": 4.960296905521417,
+      "pval": 3.0782066887203225e-06,
+      "fdr": 0.007625013020828417,
+      "mean_expr": 6.16053967916859,
+      "n_pairs": 96,
+      "symbol": "SAMD9L",
+      "t32_t": 2.0165703031851225
+    },
+    {
+      "ensembl": "ENSG00000111331",
+      "delta": 0.5553510411889514,
+      "t": 4.955361937415989,
+      "pval": 3.140896703486231e-06,
+      "fdr": 0.007625013020828417,
+      "mean_expr": 6.155287275312073,
+      "n_pairs": 96,
+      "symbol": "OAS3",
+      "t32_t": 4.518358020488148
+    },
+    {
+      "ensembl": "ENSG00000100342",
+      "delta": 0.4174054677835775,
+      "t": 4.9397208098319165,
+      "pval": 3.3479184433521152e-06,
+      "fdr": 0.007625013020828417,
+      "mean_expr": 5.601222830284728,
+      "n_pairs": 96,
+      "symbol": "APOL1",
+      "t32_t": 3.733333142427603
+    },
+    {
+      "ensembl": "ENSG00000117228",
+      "delta": 0.49340109975144175,
+      "t": 4.900024134570481,
+      "pval": 3.934810537447719e-06,
+      "fdr": 0.008321562170910863,
+      "mean_expr": 6.3904280778755425,
+      "n_pairs": 96,
+      "symbol": "GBP1",
+      "t32_t": 2.2268455826008875
+    },
+    {
+      "ensembl": "ENSG00000137959",
+      "delta": 0.6272702985593004,
+      "t": 4.746753130124719,
+      "pval": 7.293442333429879e-06,
+      "fdr": 0.013496515038011992,
+      "mean_expr": 6.297705786228447,
+      "n_pairs": 96,
+      "symbol": "IFI44L",
+      "t32_t": 4.060180620575903
+    },
+    {
+      "ensembl": "ENSG00000105993",
+      "delta": -0.34204532589051856,
+      "t": -4.687685698747972,
+      "pval": 9.22535214537659e-06,
+      "fdr": 0.014309147196537047,
+      "mean_expr": 5.461407518023147,
+      "n_pairs": 96,
+      "symbol": "DNAJB6",
+      "t32_t": -2.519684980338331
+    },
+    {
+      "ensembl": "ENSG00000187608",
+      "delta": 0.6699416680127049,
+      "t": 4.646998244651547,
+      "pval": 1.0836001875646007e-05,
+      "fdr": 0.014309147196537047,
+      "mean_expr": 6.816807999464667,
+      "n_pairs": 96,
+      "symbol": "ISG15",
+      "t32_t": 4.276069535339033
+    },
+    {
+      "ensembl": "ENSG00000142089",
+      "delta": 0.6194413713408492,
+      "t": 4.518203537160624,
+      "pval": 1.7940808368325634e-05,
+      "fdr": 0.014755318171371814,
+      "mean_expr": 8.868929151518998,
+      "n_pairs": 96,
+      "symbol": "IFITM3",
+      "t32_t": 4.370467333090371
+    },
+    {
+      "ensembl": "ENSG00000028116",
+      "delta": 0.28905878453990075,
+      "t": 4.445346702744315,
+      "pval": 2.3777332524335984e-05,
+      "fdr": 0.019027007064338915,
+      "mean_expr": 4.482658119927599,
+      "n_pairs": 96,
+      "symbol": "VRK2",
+      "t32_t": 1.7978616310090116
+    },
+    {
+      "ensembl": "ENSG00000102524",
+      "delta": 0.4104770329058121,
+      "t": 4.409722746037325,
+      "pval": 2.7261962310195815e-05,
+      "fdr": 0.02124137316000731,
+      "mean_expr": 9.9954832323909,
+      "n_pairs": 96,
+      "symbol": "TNFSF13B",
+      "t32_t": 2.780459793167607
+    },
+    {
+      "ensembl": "ENSG00000089127",
+      "delta": 0.4123958002695291,
+      "t": 4.383701955257856,
+      "pval": 3.0113796795845715e-05,
+      "fdr": 0.022861776808497433,
+      "mean_expr": 5.63777889695055,
+      "n_pairs": 96,
+      "symbol": "OAS1",
+      "t32_t": 4.0085364609456455
+    },
+    {
+      "ensembl": "ENSG00000162645",
+      "delta": 0.4085141525792157,
+      "t": 4.375491176793958,
+      "pval": 3.107198423285166e-05,
+      "fdr": 0.0229994827291568,
+      "mean_expr": 8.37064139175912,
+      "n_pairs": 96,
+      "symbol": "GBP2",
+      "t32_t": 2.8362996137933454
+    },
+    {
+      "ensembl": "ENSG00000111335",
+      "delta": 0.47361664123566444,
+      "t": 4.3664033856205196,
+      "pval": 3.2166824204384616e-05,
+      "fdr": 0.023229154415693166,
+      "mean_expr": 5.551334584033062,
+      "n_pairs": 96,
+      "symbol": "OAS2",
+      "t32_t": 5.678921731189276
+    },
+    {
+      "ensembl": "ENSG00000134321",
+      "delta": 0.6024144557717567,
+      "t": 4.344458562047654,
+      "pval": 3.4966249274795836e-05,
+      "fdr": 0.024649540679241785,
+      "mean_expr": 6.144553663459757,
+      "n_pairs": 96,
+      "symbol": "RSAD2",
+      "t32_t": 3.5606616031160594
+    },
+    {
+      "ensembl": "ENSG00000112343",
+      "delta": 0.34064668460912634,
+      "t": 4.31899555585914,
+      "pval": 3.8509344722236935e-05,
+      "fdr": 0.026515922756650958,
+      "mean_expr": 7.471198197585758,
+      "n_pairs": 96,
+      "symbol": "TRIM38",
+      "t32_t": 1.9824323032813784
+    },
+    {
+      "ensembl": "ENSG00000204252",
+      "delta": 0.2803896902435478,
+      "t": 4.311635563801755,
+      "pval": 3.9596353190949006e-05,
+      "fdr": 0.026644746029036777,
+      "mean_expr": 4.463973812009717,
+      "n_pairs": 96,
+      "symbol": "HLA-DOA",
+      "t32_t": 3.9149628272003554
+    },
+    {
+      "ensembl": "ENSG00000132819",
+      "delta": -0.3705524686304534,
+      "t": -4.294432771812551,
+      "pval": 4.225363934255303e-05,
+      "fdr": 0.02780101674787356,
+      "mean_expr": 9.122421296024495,
+      "n_pairs": 96,
+      "symbol": "RBM38",
+      "t32_t": -4.41932415803276
+    },
+    {
+      "ensembl": "ENSG00000013306",
+      "delta": -0.4163091929950216,
+      "t": -4.28146336379234,
+      "pval": 4.436977861977991e-05,
+      "fdr": 0.028558704464661817,
+      "mean_expr": 12.106181488629515,
+      "n_pairs": 96,
+      "symbol": "SLC25A39",
+      "t32_t": -4.1268961744345445
+    },
+    {
+      "ensembl": "ENSG00000240065",
+      "delta": 0.318933137012487,
+      "t": 4.245760017247756,
+      "pval": 5.073597406691069e-05,
+      "fdr": 0.03196150468453387,
+      "mean_expr": 7.75751550029378,
+      "n_pairs": 96,
+      "symbol": "PSMB9",
+      "t32_t": 2.2553505744181352
+    },
+    {
+      "ensembl": "ENSG00000183486",
+      "delta": 0.36528177766064296,
+      "t": 4.14314955361315,
+      "pval": 7.430890157810649e-05,
+      "fdr": 0.04490077465152198,
+      "mean_expr": 7.791024899343183,
+      "n_pairs": 96,
+      "symbol": "MX2",
+      "t32_t": 2.731116983766317
+    }
+  ],
+  "reactome_up_pathways": [
+    {
+      "stId": "R-HSA-1169410",
+      "name": "Antimicrobial mechanism of IFN-stimulated genes",
+      "found": 19,
+      "total": 288,
+      "fdr": 2e-15
+    },
+    {
+      "stId": "R-HSA-913531",
+      "name": "Interferon Signaling",
+      "found": 42,
+      "total": 511,
+      "fdr": 2e-15
+    },
+    {
+      "stId": "R-HSA-1280215",
+      "name": "Cytokine Signaling in Immune system",
+      "found": 44,
+      "total": 1197,
+      "fdr": 2e-15
+    },
+    {
+      "stId": "R-HSA-909733",
+      "name": "Interferon alpha/beta signaling",
+      "found": 29,
+      "total": 129,
+      "fdr": 2e-15
+    },
+    {
+      "stId": "R-HSA-168256",
+      "name": "Immune System",
+      "found": 47,
+      "total": 3040,
+      "fdr": 2e-15
+    },
+    {
+      "stId": "R-HSA-877300",
+      "name": "Interferon gamma signaling",
+      "found": 13,
+      "total": 177,
+      "fdr": 1.92e-13
+    },
+    {
+      "stId": "R-HSA-9684482",
+      "name": "IFIT antiviral response",
+      "found": 9,
+      "total": 93,
+      "fdr": 2.49e-10
+    },
+    {
+      "stId": "R-HSA-9909505",
+      "name": "Modulation of host responses by IFN-stimulated genes",
+      "found": 4,
+      "total": 22,
+      "fdr": 9.44e-06
+    },
+    {
+      "stId": "R-HSA-1169408",
+      "name": "ISG15 antiviral mechanism",
+      "found": 5,
+      "total": 83,
+      "fdr": 7.34e-05
+    },
+    {
+      "stId": "R-HSA-9948001",
+      "name": "CASP4 inflammasome assembly",
+      "found": 3,
+      "total": 13,
+      "fdr": 9.84e-05
+    },
+    {
+      "stId": "R-HSA-9686114",
+      "name": "Non-canonical inflammasome activation",
+      "found": 3,
+      "total": 18,
+      "fdr": 0.00023
+    },
+    {
+      "stId": "R-HSA-9956593",
+      "name": "Enterobacterial factors antagonize host defense ",
+      "found": 3,
+      "total": 24,
+      "fdr": 0.00047
+    }
+  ],
+  "string_v12_exp_db_edges": [
+    {
+      "a": "OAS3",
+      "b": "GBP2",
+      "escore": 0.0,
+      "dscore": 0.5,
+      "exp_db_score": 0.5
+    },
+    {
+      "a": "OAS3",
+      "b": "GBP1",
+      "escore": 0.0,
+      "dscore": 0.5,
+      "exp_db_score": 0.5
+    },
+    {
+      "a": "OAS3",
+      "b": "OAS1",
+      "escore": 0.0,
+      "dscore": 0.9,
+      "exp_db_score": 0.9
+    },
+    {
+      "a": "OAS3",
+      "b": "OAS2",
+      "escore": 0.0,
+      "dscore": 0.9,
+      "exp_db_score": 0.9
+    },
+    {
+      "a": "HERC5",
+      "b": "ISG15",
+      "escore": 0.802,
+      "dscore": 0.8,
+      "exp_db_score": 0.96
+    },
+    {
+      "a": "MX2",
+      "b": "GBP2",
+      "escore": 0.0,
+      "dscore": 0.5,
+      "exp_db_score": 0.5
+    },
+    {
+      "a": "MX2",
+      "b": "ISG15",
+      "escore": 0.101,
+      "dscore": 0.5,
+      "exp_db_score": 0.55
+    },
+    {
+      "a": "MX2",
+      "b": "MX1",
+      "escore": 0.0,
+      "dscore": 0.9,
+      "exp_db_score": 0.9
+    },
+    {
+      "a": "OAS2",
+      "b": "GBP2",
+      "escore": 0.0,
+      "dscore": 0.5,
+      "exp_db_score": 0.5
+    },
+    {
+      "a": "OAS2",
+      "b": "GBP1",
+      "escore": 0.0,
+      "dscore": 0.5,
+      "exp_db_score": 0.5
+    },
+    {
+      "a": "OAS2",
+      "b": "OAS1",
+      "escore": 0.0,
+      "dscore": 0.9,
+      "exp_db_score": 0.9
+    },
+    {
+      "a": "IFI6",
+      "b": "GBP2",
+      "escore": 0.0,
+      "dscore": 0.5,
+      "exp_db_score": 0.5
+    },
+    {
+      "a": "TRIM38",
+      "b": "GBP1",
+      "escore": 0.0,
+      "dscore": 0.5,
+      "exp_db_score": 0.5
+    },
+    {
+      "a": "TRIM38",
+      "b": "GBP2",
+      "escore": 0.0,
+      "dscore": 0.5,
+      "exp_db_score": 0.5
+    },
+    {
+      "a": "XAF1",
+      "b": "GBP2",
+      "escore": 0.0,
+      "dscore": 0.5,
+      "exp_db_score": 0.5
+    },
+    {
+      "a": "GBP2",
+      "b": "OAS1",
+      "escore": 0.0,
+      "dscore": 0.5,
+      "exp_db_score": 0.5
+    },
+    {
+      "a": "GBP2",
+      "b": "IFITM3",
+      "escore": 0.049,
+      "dscore": 0.5,
+      "exp_db_score": 0.524
+    },
+    {
+      "a": "GBP2",
+      "b": "RSAD2",
+      "escore": 0.0,
+      "dscore": 0.5,
+      "exp_db_score": 0.5
+    },
+    {
+      "a": "GBP2",
+      "b": "IFIT1",
+      "escore": 0.0,
+      "dscore": 0.5,
+      "exp_db_score": 0.5
+    },
+    {
+      "a": "GBP2",
+      "b": "ISG15",
+      "escore": 0.0,
+      "dscore": 0.5,
+      "exp_db_score": 0.5
+    },
+    {
+      "a": "GBP2",
+      "b": "MX1",
+      "escore": 0.0,
+      "dscore": 0.5,
+      "exp_db_score": 0.5
+    },
+    {
+      "a": "GBP2",
+      "b": "IFIT3",
+      "escore": 0.0,
+      "dscore": 0.5,
+      "exp_db_score": 0.5
+    },
+    {
+      "a": "GBP2",
+      "b": "IFIT2",
+      "escore": 0.0,
+      "dscore": 0.5,
+      "exp_db_score": 0.5
+    },
+    {
+      "a": "GBP2",
+      "b": "GBP1",
+      "escore": 0.987,
+      "dscore": 0.5,
+      "exp_db_score": 0.994
+    },
+    {
+      "a": "GBP1",
+      "b": "OAS1",
+      "escore": 0.0,
+      "dscore": 0.5,
+      "exp_db_score": 0.5
+    },
+    {
+      "a": "IFIT1",
+      "b": "ISG15",
+      "escore": 0.099,
+      "dscore": 0.5,
+      "exp_db_score": 0.549
+    },
+    {
+      "a": "IFIT1",
+      "b": "IFIT3",
+      "escore": 0.999,
+      "dscore": 0.0,
+      "exp_db_score": 0.999
+    },
+    {
+      "a": "IFIT1",
+      "b": "IFIT2",
+      "escore": 0.996,
+      "dscore": 0.0,
+      "exp_db_score": 0.996
+    },
+    {
+      "a": "IFIT3",
+      "b": "IFIT2",
+      "escore": 0.999,
+      "dscore": 0.0,
+      "exp_db_score": 0.999
+    },
+    {
+      "a": "MX1",
+      "b": "ISG15",
+      "escore": 0.101,
+      "dscore": 0.5,
+      "exp_db_score": 0.55
+    }
+  ],
+  "string_top_hubs": [
+    [
+      "GBP2",
+      15
+    ],
+    [
+      "GBP1",
+      5
+    ],
+    [
+      "ISG15",
+      5
+    ],
+    [
+      "OAS3",
+      4
+    ],
+    [
+      "OAS1",
+      4
+    ],
+    [
+      "OAS2",
+      4
+    ],
+    [
+      "IFIT1",
+      4
+    ],
+    [
+      "MX2",
+      3
+    ],
+    [
+      "MX1",
+      3
+    ],
+    [
+      "IFIT3",
+      3
+    ],
+    [
+      "IFIT2",
+      3
+    ],
+    [
+      "TRIM38",
+      2
+    ]
+  ],
+  "opentargets_top8": [],
+  "acute_sky_gse44777_overlap_check": {
+    "n_shared": 26,
+    "same_dir_up_frac": 0.5769,
+    "mean_t_in_gse44777": 0.29,
+    "p_val": 0.1219
+  },
+  "opentargets_top6_verified": [
+    {
+      "ensembl": "ENSG00000126709",
+      "symbol": "IFI6",
+      "name": "interferon alpha inducible protein 6",
+      "diseases": [
+        [
+          "neurodegenerative disease",
+          0.232
+        ],
+        [
+          "breast cancer",
+          0.098
+        ],
+        [
+          "breast carcinoma",
+          0.098
+        ],
+        [
+          "esophageal squamous cell carcinoma",
+          0.095
+        ]
+      ],
+      "n_drugs": 0,
+      "drugs": []
+    },
+    {
+      "ensembl": "ENSG00000119917",
+      "symbol": "IFIT3",
+      "name": "interferon induced protein with tetratricopeptide repeats 3",
+      "diseases": [
+        [
+          "systemic lupus erythematosus",
+          0.108
+        ],
+        [
+          "neoplasm",
+          0.104
+        ],
+        [
+          "systemic sclerosis",
+          0.09
+        ],
+        [
+          "esophageal squamous cell carcinoma",
+          0.087
+        ]
+      ],
+      "n_drugs": 0,
+      "drugs": []
+    },
+    {
+      "ensembl": "ENSG00000157601",
+      "symbol": "MX1",
+      "name": "MX dynamin like GTPase 1",
+      "diseases": [
+        [
+          "salivary gland disorder",
+          0.217
+        ],
+        [
+          "prostate cancer",
+          0.137
+        ],
+        [
+          "Familial prostate cancer",
+          0.12
+        ],
+        [
+          "cancer",
+          0.108
+        ]
+      ],
+      "n_drugs": 0,
+      "drugs": []
+    },
+    {
+      "ensembl": "ENSG00000185745",
+      "symbol": "IFIT1",
+      "name": "interferon induced protein with tetratricopeptide repeats 1",
+      "diseases": [
+        [
+          "neurodegenerative disease",
+          0.276
+        ],
+        [
+          "Abnormal nasolacrimal system morphology",
+          0.18
+        ],
+        [
+          "infection",
+          0.104
+        ],
+        [
+          "systemic lupus erythematosus",
+          0.097
+        ]
+      ],
+      "n_drugs": 0,
+      "drugs": []
+    },
+    {
+      "ensembl": "ENSG00000138646",
+      "symbol": "HERC5",
+      "name": "HECT and RLD domain containing E3 ubiquitin protein ligase 5",
+      "diseases": [
+        [
+          "type 2 diabetes mellitus",
+          0.185
+        ],
+        [
+          "Nephropathy",
+          0.152
+        ],
+        [
+          "nephritis",
+          0.152
+        ],
+        [
+          "hepatocellular carcinoma",
+          0.086
+        ]
+      ],
+      "n_drugs": 0,
+      "drugs": []
+    },
+    {
+      "ensembl": "ENSG00000121858",
+      "symbol": "TNFSF10",
+      "name": "TNF superfamily member 10",
+      "diseases": [
+        [
+          "breast carcinoma",
+          0.45
+        ],
+        [
+          "gout",
+          0.45
+        ],
+        [
+          "triple-negative breast carcinoma",
+          0.446
+        ],
+        [
+          "luminal A breast carcinoma",
+          0.387
+        ]
+      ],
+      "n_drugs": 0,
+      "drugs": []
+    }
+  ]
+}

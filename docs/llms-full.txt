@@ -1,0 +1,79 @@
+# SKY Open Science — Complete Verified Scientific Digest (v1.0.0, 2026-12-08)
+
+Author: Hemang Kumawat (MSc Physics, University of Münster, Germany)
+Portal: https://hemangkumawat.github.io/sky-open-science/
+Repository: https://github.com/HemangKumawat/sky-open-science
+Integrity Status: 4/4 Automated Audit PASS | 8/8 Adversarial Confound Unit Tests PASS | 12/12 Crossref+OpenAlex Citations OK | 21 Empirically Learned Guards (G1-G21)
+
+## 1. Blood Transcriptomics (N = 709, 6 Independent Labs)
+- Cohorts: GSE174083 (N=388 retreat T1/T2/T3/T4), GSE44777 (Oslo SKY 2h RCT), GSE10041 (Harvard 8wk + chronic), GSE66824 (9wk IBS/IBD clinical), GSE252632 (7d twins), GSE348248 (chronic SKY, separated from longitudinal REML under Guard G2).
+- Module CTRA Meta-Analysis:
+  - Type-I IFN: 5/5 longitudinal cohorts UP (unweighted Stouffer Z = +3.885, p = 0.000102; N-weighted Z = +5.284, p = 1.26e-7; pre-intervention negative control T2-T1 t = -0.05, decoy p = 0.961).
+  - Pro-inflammatory NF-kB: acute retreat transient bump (t = +3.16), followed by 4/4 sustained interventions DOWN (unweighted Z = -3.386, p = 0.000708; N-weighted Z = -3.475, p = 0.000511).
+- Blind 11,045-Gene 5-Cohort REML Meta-Analysis:
+  - Leukocyte lineage shifts: ZERO significant shifts in GSE10041 or GSE66824 (all 6 lineages p > 0.087).
+  - Genome-wide FDR < 0.05 genes (all I^2 = 0.0%, FDR = 0.0066):
+    1. XAF1: Hedges' g = +0.389, Z = +4.89, LOCO max p = 0.0299
+    2. ISG15: Hedges' g = +0.379, Z = +4.78, LOCO max p = 0.0209
+    3. IFITM3: Hedges' g = +0.378, Z = +4.77, LOCO max p = 0.0149
+  - 6/6-cohort consistent NF-kB brakes: PARP10 (g = +0.289, Z = +3.81, LOCO p = 0.0027) and SMYD5 (g = +0.251, SKY t = +1.99, LOCO p = 0.046).
+  - Top downregulated receptor: TLR2 (g = -0.276, Z = -3.51, p = 0.00044, LOCO p = 0.0031).
+- Pathway & Network Coherence:
+  - Reactome Interferon alpha/beta signaling: FDR = 1.16e-14.
+  - STRING v12 experimental+database physical Moran's I = +0.445 (10,000-perm p = 0.0020).
+  - Zo-1 Eq. 11 exact multiplicative transport (arXiv:2612.04139): GSE174083 -> GSE66824 52-gene immune manifold r = +0.728 (Guard G9 perm p = 0.0399).
+- Cartan-DEC AlphaFold Curvature 2-Forms:
+  - TLR2 (O60603): domain enrichment Mann-Whitney p = 1.39e-10; active site res 349 at 80.7th pct.
+  - SMYD5 (Q6GMV2): SET domain enrichment p = 0.00952; top-3 peaks res 56, 96, 94 all inside SET; active site res 351 at 84.3rd pct.
+  - ISG15 (P05161): ligation site res 153 at 84.9th pct.
+  - IFITM3 (Q01628): #1 peak res 130 maps to VAPA interaction motif.
+
+## 2. Structural Phytochemistry, CellGemma & AutoDock Vina
+- CellGemma-e4b (111 live GPU inferences, 6 Tahoe A549 cells paired vs D-Glucose + K562 CRISPRi):
+  - Withaferin A: NRF2 +1.020 (p = 0.025).
+  - Glycyrrhizic acid: NRF2 +0.830 (p = 0.037).
+  - Costunolide (Kabasura Kudineer): #1 Dual IFN-NFkB +0.757 (p = 0.029); NF-kB -0.745 (p = 0.040).
+  - Eugenol (p = 0.012) & Apigenin (p = 0.041): replicated IFN lift.
+  - Piperine: acute NF-kB pro-inflammatory stress hazard (+2.211, p = 0.006; Dual -2.361, p = 0.003).
+  - Echitamine (Guard G19 catch): single-cell +1.37 attenuated 3.4x across 6 cells to +0.403 (p = 0.115).
+  - K562 CRISPRi: STAT1 KD self-rank #1 (IFN -0.389); PARP10/XAF1/IFITM3 KD released NF-kB (+0.31/+0.38/+1.23); SMYD5 KD collapsed REML13 (-0.445).
+- AutoDock Vina 1.2.7 (78 dockings, Guard G20 decoy-box selectivity):
+  - Apigenin (Kabasura): TLR2 -8.27 kcal/mol (ddG = -3.04, LE = 0.414), PARP10 -8.58 (LE = 0.429), SMYD5 -6.74 (ddG = -2.43, LE = 0.337) — beats CU-CPT22 (-7.39) and OUL35 (-7.96).
+  - Andrographolide (NAOQ19): TLR2 -7.95 (ddG = -2.50, LE = 0.318), PARP10 -8.87 (LE = 0.355).
+  - Withaferin A: PARP10 -10.47, TLR2 -9.18 (ddG = -3.75), SMYD5 -7.84.
+  - Refuted/Flagged: Echitamine non-TLR2 binder (ddG = +0.21); Costunolide weak TLR2 (-5.79, acts via covalent IKKbeta); Glycyrrhizic acid low ligand efficiency heavy-atom artifact (LE = 0.099-0.134).
+- ChEMBL Experimental Human Pharmacovigilance Flags (NAOQ19):
+  - Glycyrrhizic acid: 11beta-HSD2 pChEMBL = 9.4 (pseudoaldosteronism/hypertension).
+  - Piperine: MAOA IC50 = 0.483 uM (serotonergic/SSRI/MAOI interaction + NF-kB spike).
+  - Piperlongumine: CYP3A4 pChEMBL = 7.3.
+  - Curcumin: P-gp 1.0 uM, CYP2C9 4.3 uM.
+  - Quercetin: CYP1A2 1.55 uM, CYP3A4 2.11 uM.
+
+## 3. Cardiopulmonary Biophysics & PhysioNet HRV (N = 58)
+- Dead-Space Safety Cliff: Fast-Kriya tidal volume cliff at Vt = 0.310 L (DosePFN peak MTE = -10.13 mmHg PaCO2 per +100 mL). Shallow fast SKY (Vt = 0.255 L) maintains safe PaCO2 = 35.65 mmHg and 88.3% CBF (5.79x CSF Windkessel impulse); deep fast breathing (Vt >= 0.36 L) drops below 24 mmHg tetany floor (<= 21.1 mmHg).
+- Barrier-Depth Phase Crossover (N = 300 MC/cell):
+  - Mild stress (a_base = 0.65-0.85): 0.1 Hz slow breathing 95.0%/93.3% > SKY Full 54.3%/69.7%.
+  - Locked TRD/PTSD (a_base = 1.25-1.45): 0.1 Hz collapses to 1.0%/0.0% and Wim Hof hypervent-hold to 0.3%/0.0%, while SKY Full sustains 65.3%/35.7% escape.
+- PhysioNet Meditation HRV v1.0.0 (N = 58 real ECG recordings):
+  - Paired Meditation vs Pre (N = 12): Mayer band (0.04-0.12 Hz) jumps 3.26x (p = 2.38e-5), LF/HF jumps 4.49x (p = 0.00025), peak concentration 63-77% (p = 5.4e-5), active RMSSD flat (p = 0.32).
+
+## 4. Dual-Lab EEG Confound Audit & Cartan-DEC Wave Topology (N = 122, 416 Blocks = 83.3 h)
+- Lab 1 (OpenNeuro ds003969 India, N = 98; split Discovery N = 40 vs Held-Out N = 58):
+  - 0/3 Discovery scalar hits replicated in Held-Out N = 58 (H1 p = 0.315, H2 p = 0.962, H3 EMG-partialed p = 0.736).
+  - Shoonya 30-45 Hz gamma correlated with 60-90 Hz scalp EMG at r = +0.962 (92.5% shared variance, Guard G14).
+  - DosePFN site-free audit: pooled practice-years p = 0.0020 collapsed within-site to p = 0.345 due to htr 24.0y vs sny 7.5y tenure confound (Guard G18).
+- Lab 2 (OpenNeuro ds001787 Toulouse, N = 24): 8.9-year age imbalance collapsed all 13 scalar features after adjustment (all p > 0.46, Guard G15).
+- Cartan-DEC Topological Alpha Traveling Waves:
+  - Cross-continental replication of vortex suppression vs shuffled null: 0.124x Toulouse (p = 2.31e-32) vs 0.131x India (p < 1e-31); PGD excess +0.221 vs +0.212.
+  - 0/49 total EEG observables (28 scalar + 21 Cartan-DEC) survived FDR < 0.05 for silent meditation vs silent thinking.
+
+## 5. Meta-Epidemiology (285 Studies) & Turnkey Powered Clinical Protocols
+- 104 clean PubMed SKY papers (5 quarantined: retracted BJPsych PMID 30482255 / Retraction 35049463 + 3 collisions); 12/162 SSIAR highlights in predatory/non-indexed outlets.
+- 37 clean RCTs (30 active-controlled, 28 independent active-controlled); 83.8% of RCTs independent external (31/37); 90.4% of OpenAlex citations external (5,781/6,398).
+- Simonsohn P-curve: STRONG_EVIDENTIAL_VALUE (primary 1/RCT Z_full = +2.994, p = 0.00138, p_half = 0.0263; all-exact Z_full = +4.086, p = 2.19e-5).
+- Chronic underpowering: median RCT N = 57 (IQR 41.8-85.0), median power 47.1% at d = 0.50 (only 11.5% >= 80%).
+- Powered Prospective Protocols (2,000 MC runs, 15% attrition):
+  - Trial 1 (Stratified SKY vs 0.1 Hz 2x2 RCT): N = 283 (79.4% int / 94.1% severe) to N = 353 (88.7% int).
+  - Trial 2 (Longitudinal Blood RNA-seq RCT): N = 104 (IFN composite 80%) to N = 240-310 (3-gene XAF1/ISG15/IFITM3 Bonf).
+  - Trial 3 (Capnography + HRV + EEG Crossover): N = 12 (EtCO2 cliff 90%), N = 53 (post-20m RMSSD), N = 112 (post-20m EEG).
+  - Trial 4 (Primary Human Donor PBMC + CYP/MAOA/11b-HSD2 Assay): n = 6-12 donors x 3 technical reps.

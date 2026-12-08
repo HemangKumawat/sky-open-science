@@ -1,0 +1,116 @@
+{
+  "generated_utc": "2026-12-08T00:11:12Z",
+  "overall_score": "4/4",
+  "all_4_passed": true,
+  "pillar1_score_verification": {
+    "passed": true,
+    "n_passed": 14,
+    "n_total": 14,
+    "checks": [
+      {
+        "check": "Blood 6-cohort N=709 & IFN Z=+3.88",
+        "passed": true,
+        "detail": "N=709, Z=3.885"
+      },
+      {
+        "check": "Blood sustained NF-kB Z=-3.39",
+        "passed": true,
+        "detail": "Z=-3.386"
+      },
+      {
+        "check": "Genome-wide 11,045-gene REML top 3 FDR<0.05 = XAF1,ISG15,IFITM3",
+        "passed": true,
+        "detail": "shared=11045, fdr05=3, top3=['XAF1', 'ISG15', 'IFITM3']"
+      },
+      {
+        "check": "Zo-1 Eq.11 r=+0.728 (perm p=0.0399) & STRING Moran I=+0.445 (p=0.002)",
+        "passed": true,
+        "detail": "zo1_r=0.7277, moran=0.4449"
+      },
+      {
+        "check": "Meta-epi 104 clean PubMed, 37 RCTs, 28 gold, P-curve STRONG",
+        "passed": true,
+        "detail": "clean=104, rcts=37"
+      },
+      {
+        "check": "PhysioNet N=58 Mayer p<3e-5 & RMSSD flat p>0.3",
+        "passed": true,
+        "detail": "N=58, mayer_p=2.38e-05"
+      },
+      {
+        "check": "WP4 physics invariants passed & barrier crossover at a=1.25 (SKY 65.3% vs 0.1Hz 1.0%)",
+        "passed": true,
+        "detail": "a=1.25 SKY=65.3% vs 0.1Hz=1.0%"
+      },
+      {
+        "check": "EEG ds003969 N=98 (392 recs) & Shoonya r(EMG)=+0.962",
+        "passed": true,
+        "detail": "N=98, recs=392"
+      },
+      {
+        "check": "EEG ds001787 N=24 Toulouse age confound audited",
+        "passed": true,
+        "detail": "N=24, age_gap=8.9y"
+      },
+      {
+        "check": "CellGemma 6-cell Costunolide Dual p<0.05 & Piperine NFkB p<0.01",
+        "passed": true,
+        "detail": "Costunolide p=0.02871, Piperine p=0.006007"
+      },
+      {
+        "check": "Cartan-DEC TLR2 p<1e-9 & SMYD5 SET p<0.01",
+        "passed": true,
+        "detail": "TLR2 p=1.393e-10, SMYD5 p=0.00952"
+      },
+      {
+        "check": "Vina TLR2 selective Apigenin ddG<-3.0 & CU-CPT22 pos ctrl ddG<-2.5 & Glucose>-1.0",
+        "passed": true,
+        "detail": "Apig=-3.04, CU=-2.76, Gluc=-0.74"
+      },
+      {
+        "check": "Cartan-DEC EEG N=122 (392+24 recs) & alpha vortex suppression <0.15x both labs",
+        "passed": true,
+        "detail": "L1=0.1314, L2=0.1245"
+      },
+      {
+        "check": "DosePFN 0% monotonicity violation & Vt cliff MTE<-9 mmHg/100mL & site-free check",
+        "passed": true,
+        "detail": "cliff=-10.13"
+      }
+    ]
+  },
+  "pillar2_spec_and_code_audit": {
+    "passed": true,
+    "adversarial_guard_suite_passed": true,
+    "adversarial_output_tail": [
+      "PASS: test_g17_biosemi64_pinout_bijection_and_zo1_identity_invariance",
+      "PASS: test_g21_cartan_dec_eeg_wave_and_vortex_topology",
+      "ALL 8 ADVERSARIAL PLANTED-CONFOUND & PHYSICS INVARIANT TESTS PASSED!"
+    ],
+    "n_python_files_scanned": 21,
+    "dark_silent_catches": []
+  },
+  "pillar3_citation_verification": {
+    "passed": true,
+    "mode": "live-api-verified",
+    "total_identifiers_verified": 23,
+    "n_hallucinated_or_missing": 0,
+    "breakdown": {
+      "PMIDs": "13/13",
+      "PMCIDs": "1/1",
+      "GEO_GSEs": "6/6",
+      "arXiv_IDs": "1/1",
+      "OpenNeuro_ds": "2/2",
+      "ClinicalTrials_NCT": "0/0"
+    },
+    "missing_ids": []
+  },
+  "pillar4_method_code_and_privacy_parity": {
+    "passed": true,
+    "n_links_checked": 33,
+    "n_broken": 0,
+    "broken": [],
+    "json_errors": [],
+    "privacy_leaks": []
+  }
+}

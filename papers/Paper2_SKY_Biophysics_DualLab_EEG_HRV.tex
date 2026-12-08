@@ -1,0 +1,137 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=2.1cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{caption}
+\usepackage{float}
+
+\definecolor{primary}{HTML}{0F5257}
+\definecolor{accent}{HTML}{1D4ED8}
+\definecolor{alert}{HTML}{B91C1C}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=primary,
+  citecolor=accent,
+  urlcolor=accent,
+  pdftitle={Coupled Cardiopulmonary-Autonomic Biophysics of Sudarshan Kriya Yoga, PhysioNet HRV Validation, and Dual-Lab Topological EEG Confound Audit (N=122)},
+  pdfauthor={Hemang Kumawat}
+}
+
+\captionsetup{font=small,labelfont=bf}
+\setlength{\parskip}{0.45em}
+\setlength{\parindent}{0pt}
+
+\title{\vspace{-1.2cm}\Large\bfseries\color{primary} Coupled Cardiopulmonary--Autonomic Biophysics of Sudarshan Kriya Yoga, PhysioNet Heart Rate Variability Validation, and Dual-Lab Topological EEG Confound Audit ($N = 122$)}
+
+\author{
+  \textbf{Hemang Kumawat}\thanks{MSc Physics, University of M\"unster, Germany. Living open-science release \texttt{v1.0.0}. Code, data, and interactive physics simulator: \url{https://hemangkumawat.github.io/sky-open-science/}.}
+}
+\date{December 2026 \quad|\quad Version 1.0.0 (Living Preprint)}
+
+\begin{document}
+\maketitle
+\vspace{-0.5cm}
+
+\begin{abstract}
+\noindent\textbf{Background.} Sudarshan Kriya Yoga (SKY) combines slow resistance breathing (Ujjayi), bellows breathing (Bhastrika), and multi-rate rhythmic cycles (slow, medium, fast Kriya) followed by silent rest. Despite clinical efficacy in depression and post-traumatic stress, no unified dynamical model explains (i) how rapid Kriya cycles avoid hypocapnic tetany, (ii) when multi-rate breathwork outperforms 0.1\,Hz slow coherent breathing, and (iii) whether contemplative practice leaves a reproducible scalp EEG signature once electromyographic (EMG), age, and site confounds are removed.
+
+\noindent\textbf{Methods.} We formulated a coupled 4-subsystem biophysical ODE/SDE model linking Khoo/Ursino alveolar $\mathrm{CO}_2$--cerebral blood flow (CBF) kinetics, 0.1\,Hz baroreflex--vagal resonance, thoracic Windkessel CSF pumping, and a bistable Pre-B\"otzinger--locus coeruleus--cortical rumination attractor ($N = 200$--$300$ Monte Carlo trajectories per regime). We validated autonomic spectral predictions against 58 real ECG recordings from the PhysioNet Meditation HRV Database and audited 416 EEG blocks (83.3\,h) from two independent laboratories on two continents (India OpenNeuro \texttt{ds003969}, $N = 98$; Toulouse \texttt{ds001787}, $N = 24$) across 28 scalar criticality features and 21 Discrete Exterior Calculus (\emph{Cartan-DEC}) topological traveling-wave observables, plus site-stratified continuous dose--response auditing (\emph{DosePFN}).
+
+\noindent\textbf{Results.} Alveolar dead-space physics ($\dot{V}_A = 60 f (V_T - V_D)$, $V_D = 0.15$\,L) generates a sharp safety cliff at fast-Kriya tidal volume $V_T = 0.310$\,L (marginal treatment effect $-10.13$\,mmHg $\mathrm{PaCO}_2$ per $+100$\,mL): traditional shallow fast Kriya ($V_T = 0.255$\,L) preserves safe $\mathrm{PaCO}_2 \ge 35.65$\,mmHg and $88.3\%$ CBF, whereas deep fast breathing ($V_T \ge 0.36$\,L) drops below the 24\,mmHg alkalosis/tetany floor ($\le 21.1$\,mmHg). Across rumination barrier depths ($a_{\text{base}} = 0.65$--$1.45$), the model predicts a phase crossover: 0.1\,Hz breathing dominates mild stress ($93.3\%$--$95.0\%$ vs SKY $54.3\%$--$69.7\%$), whereas in deeply locked states ($a_{\text{base}} = 1.25$--$1.45$) 0.1\,Hz collapses to $0.0\%$--$1.0\%$ and hyperventilation-hold collapses to $0.0\%$--$0.3\%$, while full multi-rate SKY sustains $35.7\%$--$65.3\%$ escape. PhysioNet ECG ($N = 58$) confirms active Mayer-band (0.04--0.12\,Hz) power jumps $3.26\times$ ($p = 2.38 \times 10^{-5}$) and LF/HF jumps $4.49\times$ ($p = 2.5 \times 10^{-4}$) while active RMSSD remains flat ($p = 0.32$), confirming a measurement trap for trial designers. In dual-lab EEG ($N = 122$), all three $N = 40$ scalar discovery hits failed held-out $N = 58$ replication ($p = 0.31$--$0.96$), 30--45\,Hz gamma tracked 60--90\,Hz scalp EMG at $r = +0.962$ ($92.5\%$ shared variance), Lab~2's 8.9-year age imbalance collapsed all 13 features ($p > 0.46$), and \emph{DosePFN} exposed a cross-site practice-tenure confound (pooled $p = 0.0020 \to$ within-site $p = 0.345$). Conversely, \emph{Cartan-DEC} detected robust cortical alpha traveling-wave vortex suppression across both continents ($0.124\times$ Toulouse vs $0.131\times$ India vs shuffled null, $p < 10^{-31}$), while 0/49 EEG features survived $\mathrm{FDR} < 0.05$ for silent meditation vs silent thinking.
+
+\noindent\textbf{Conclusions.} SKY's clinical fingerprint is best explained by cardiopulmonary dead-space protection and severity-dependent stochastic-resonance annealing, whereas scalp EEG studies of silent meditation are overwhelmingly vulnerable to EMG, age, and site confounding unless rigorously controlled.
+\end{abstract}
+
+\section{Introduction}
+A central paradox of paced breathwork research is why multi-rate practices such as Sudarshan Kriya Yoga (SKY) show notable antidepressant and anxiolytic clinical effects \cite{sharma2017,seppala2014}, yet share neither the purely hyperventilatory hypocapnia of Wim Hof breathing nor the strictly constant 0.1\,Hz pace of HRV biofeedback. Equally puzzling is the proliferation of small-sample meditative EEG biomarkers (elevated gamma power, elevated alpha/theta coherence, shifts in detrended fluctuation analysis) that rarely replicate across laboratories. Here we unite first-principles biophysical modeling, real ECG spectral validation, and a strictly out-of-sample, dual-laboratory scalp EEG audit ($N = 122$) incorporating Discrete Exterior Calculus (\emph{Cartan-DEC}) wave topology.
+
+\section{Methods}
+\subsection{Coupled 4-Subsystem Biophysical SKY Simulator}
+We modeled five 25-minute breathing schedules---Normal Rest, 0.1\,Hz Slow Coherent, Full Multi-Rate SKY (Ujjayi + Bhastrika + Slow/Medium/Fast Kriya + Rest), SKY No-Multi-Rate Ablation, and Hyperventilation+Breath-Hold (Wim Hof style)---followed by 20 minutes of quiet recovery:
+\begin{enumerate}
+  \item \textbf{Alveolar $\mathrm{CO}_2$ and CBF:} Effective alveolar ventilation is strictly bounded by anatomical dead space ($V_D = 0.15$\,L):
+  \begin{equation}
+    \dot{V}_A(t) = 60\, f(t)\, \max\!\big(0,\, V_T(t) - V_D\big), \qquad
+    \frac{dP_{a\mathrm{CO}_2}}{dt} = \frac{\dot{V}_{\mathrm{CO}_2} \cdot 863 - \dot{V}_A(t)\, P_{a\mathrm{CO}_2}(t)}{V_L},
+  \end{equation}
+  coupled to nonlinear cerebral autoregulation $\mathrm{CBF}_{\text{rel}}(P_{a\mathrm{CO}_2})$ with clinical safety floor $P_{a\mathrm{CO}_2} = 24$\,mmHg (alkalosis/tetany threshold).
+  \item \textbf{Baroreflex--Vagal 0.1\,Hz Resonance:} Second-order damped harmonic transfer tuned to the Mayer frequency ($f_0 = 0.10$\,Hz) driving phasic respiratory sinus arrhythmia (RSA) and slow post-practice tonic vagal gain.
+  \item \textbf{Thoracic Windkessel CSF Impulse:} Intrapleural respiratory pumping integrated across low-frequency diaphragmatic excursions relative to normal rest.
+  \item \textbf{Bistable Cortical Rumination SDE:} Double-well Langevin dynamics with baseline barrier depth $a_{\text{base}} \in [0.65, 1.45]$, vagal barrier lowering, and Pre-B\"otzinger--locus coeruleus (LC) stochastic annealing drive:
+  \begin{equation}
+    dx = \Big[a(t)\, x - b\, x^3 + h_{\text{vagal}}(t)\Big] dt + \sigma_{\text{LC}}(t)\, dW_t.
+  \end{equation}
+\end{enumerate}
+All physical conservation laws (zero-ventilation $\mathrm{CO}_2$ rise, dead-space cutoff, Mayer resonance peaking, and deterministic RNG reproducibility) were unit-tested (\texttt{engine/test\_discovery\_guards.py}).
+
+\subsection{PhysioNet HRV Validation and Dual-Lab EEG Topology ($N = 122$)}
+We analyzed all 58 ECG recordings in the PhysioNet Meditation HRV Database v1.0.0 \cite{peng1999} (Chi Pre/Med, Yoga Pre/Med, Metronomic 0.25\,Hz, Normal Rest), computing Welch PSD in the Mayer band (0.04--0.12\,Hz), LF/HF ratio, spectral peak concentration, RMSSD, and DFA $\alpha_1$.
+
+For EEG, we analyzed 416 blocks (83.3\,h) from two independent public OpenNeuro archives: Lab~1 (\texttt{ds003969}, India, $N = 98$ across Himalayan/Isha/Vipassana/TM/Controls; split strictly into Discovery $N = 40$ and untouched Held-Out Replication $N = 58$) \cite{braboszcz2017} and Lab~2 (\texttt{ds001787}, Toulouse, $N = 24$ expert vs novice Vipassana, 8.9-year age gap) \cite{brandmeyer2018}. We evaluated 28 scalar criticality/spectral features (including 60--90\,Hz scalp EMG partialing) and 21 \emph{Cartan-DEC} topological phase-vorticity features over the 64-channel Delaunay scalp mesh (winding-number vortex density, chirality, Dirichlet energy, phase gradient directionality PGD, anterior--posterior flux, and 100-iteration channel-shuffled null surrogates).
+
+\section{Results}
+\subsection{Dead-Space Safety Cliff, Phase Crossover, and PhysioNet HRV}
+The alveolar dead-space sweep revealed a steep phase transition at $V_T = 0.310$\,L (marginal slope $-10.13$\,mmHg per $+100$\,mL; Figure~\ref{fig:bio}a). Shallow fast Kriya ($V_T \le 0.255$\,L) stayed safely buffered at $\mathrm{PaCO}_2 \ge 35.65$\,mmHg and $88.3\%$ CBF while delivering $5.79\times$ rest CSF Windkessel impulse; increasing fast-Kriya tidal volume to $V_T \ge 0.36$\,L breached the 24\,mmHg safety floor ($\le 21.1$\,mmHg, CBF $\le 61.5\%$).
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig2_biophysics_hrv.pdf}
+  \caption{\textbf{(a)} Fast-Kriya alveolar dead-space safety cliff at $V_T = 0.310$\,L separating safe shallow SKY ($V_T = 0.255$\,L) from hypocapnic alkalosis ($<24$\,mmHg). \textbf{(b)} Barrier-depth phase crossover ($N = 300$ Monte Carlo runs per cell): 0.1\,Hz dominates mild stress, while SKY Full dominates deeply locked rumination ($a_{\text{base}} = 1.25$--$1.45$). \textbf{(c)} PhysioNet ECG validation ($N = 58$) confirming the $3.26\times$ Mayer-band jump vs flat active RMSSD.}
+  \label{fig:bio}
+\end{figure}
+
+Across barrier depths ($N = 300$ MC trajectories/cell; Figure~\ref{fig:bio}b, Table~\ref{tab:crossover}), 0.1\,Hz breathing yielded the highest escape in mild stress ($a_{\text{base}} = 0.65$--$0.85$: $95.0\%$ and $93.3\%$ vs SKY Full $54.3\%$ and $69.7\%$), whereas in locked rumination/TRD regimes ($a_{\text{base}} = 1.25$--$1.45$), 0.1\,Hz collapsed to $1.0\%$ and $0.0\%$ and hyperventilation-hold collapsed to $0.3\%$ and $0.0\%$, while SKY Full maintained $65.3\%$ and $35.7\%$ attractor escape (outperforming the No-Multi-Rate ablation at $50.0\%$ and $28.3\%$).
+
+\begin{table}[H]
+\centering
+\caption{Post-practice cortical attractor escape (\%) across baseline barrier depths $a_{\text{base}}$ ($N = 300$ Monte Carlo runs per cell).}
+\label{tab:crossover}
+\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+\textbf{Protocol} & \textbf{$a=0.65$ (Mild)} & \textbf{$a=0.85$} & \textbf{$a=1.05$} & \textbf{$a=1.25$ (Locked)} & \textbf{$a=1.45$ (Severe)} \\
+\midrule
+0.1\,Hz Slow Coherent    & \textbf{95.0\%} & 93.3\% & 18.7\% & 1.0\%  & 0.0\%  \\
+SKY Full Multi-Rate      & 54.3\% & 69.7\% & 72.0\% & \textbf{65.3\%} & \textbf{35.7\%} \\
+SKY No-Multi-Rate Abl.   & 94.0\% & \textbf{96.7\%} & \textbf{75.3\%} & 50.0\% & 28.3\% \\
+Hypervent + Hold         & 4.0\%  & 1.0\%  & 0.7\%  & 0.3\%  & 0.0\%  \\
+Normal Rest Control      & 9.7\%  & 5.3\%  & 0.3\%  & 0.0\%  & 0.0\%  \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+PhysioNet ECG ($N = 58$; Figure~\ref{fig:bio}c) corroborated the baroreflex mechanism: paired Meditation vs Pre ($N = 12$) raised Mayer-band power $3.26\times$ ($p = 2.38 \times 10^{-5}$), LF/HF $4.49\times$ ($p = 2.5 \times 10^{-4}$), and peak concentration to $63\%$--$77\%$ ($p = 5.4 \times 10^{-5}$), while active RMSSD remained flat ($p = 0.32$), proving that active-practice HRV trials must measure Mayer-band resonance during practice and RMSSD only during post-practice spontaneous recovery.
+
+\subsection{Dual-Lab EEG Confound Audit and Cartan-DEC Traveling Waves ($N = 122$)}
+In \texttt{ds003969}, all three $N = 40$ discovery hits failed held-out $N = 58$ replication (Figure~\ref{fig:eeg}a): theta interhemispheric coherence reversed ($t = -2.94 \to +1.03$, $p = 0.315$), theta DFA collapsed ($t = -3.18 \to -0.05$, $p = 0.962$), and Shoonya midline gamma reversed ($t = +3.46 \to -1.77$, EMG-partialed $p = 0.736$). Across all $N = 20$ Shoonya meditators, 30--45\,Hz gamma correlated with 60--90\,Hz scalp EMG at $r = +0.962$ ($92.5\%$ shared variance; Guard \texttt{G14}). In Lab~2 (\texttt{ds001787}, $N = 24$), adjusting for the 8.9-year age gap between experts and novices collapsed all 13 scalar features ($p > 0.46$; Guard \texttt{G15}). Site-stratified \emph{DosePFN} auditing further showed that an apparent continuous practice-years dose--response across traditions (pooled $p = 0.0020$) was driven by cross-site tenure imbalance (Himalayan 24.0\,y vs Shoonya 7.5\,y) and vanished within site ($p = 0.345$; Guard \texttt{G18}).
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig3_duallab_eeg_metaepi.pdf}
+  \caption{\textbf{(a)} Failure of all 3 $N = 40$ EEG discovery hits in held-out $N = 58$ replication (Guard \texttt{G13}). \textbf{(b)} Cross-continental replication of \emph{Cartan-DEC} cortical alpha traveling-wave vortex suppression ($0.124\times$ Toulouse vs $0.131\times$ India, $p < 10^{-31}$). \textbf{(c)} 285-study meta-epidemiology Simonsohn P-curve (detailed in Paper~3).}
+  \label{fig:eeg}
+\end{figure}
+
+In contrast, \emph{Cartan-DEC} traveling-wave topology replicated tightly across continents (Figure~\ref{fig:eeg}b): real human scalp alpha waves exhibited $0.124\times$ (Toulouse, $p = 2.31 \times 10^{-32}$) and $0.131\times$ (India, $p < 10^{-31}$) vortex density relative to channel-shuffled nulls, with nearly identical PGD excess ($+0.221$ vs $+0.212$). Yet across all 49 total EEG observables (28 scalar + 21 \emph{Cartan-DEC}), $0/49$ survived $\mathrm{FDR} < 0.05$ for silent meditation vs silent thinking (resting Himalayan \texttt{dfa\_theta\_cpo} replicated in $N = 58$ at $p = 0.0037$ and full $N = 98$ at $p = 0.0014$, but remains held as site-pending under Guard \texttt{G18}).
+
+\section{Discussion and Integrity Disclosure}
+Our model generates two immediately falsifiable clinical predictions tested in Paper~3 (Trials~1 and 3): (1) capnography during shallow vs deep fast Kriya will reproduce the $V_T = 0.310$\,L $\mathrm{EtCO}_2$ cliff within $N = 12$ crossover subjects; and (2) stratifying patients by rumination severity will reveal a treatment $\times$ severity crossover favoring 0.1\,Hz in mild stress and SKY in locked TRD/PTSD. Simultaneously, our $N = 122$ EEG audit demonstrates that silent meditation produces no reliable FDR-corrected scalp EEG difference over silent thinking when EMG, age, and site are controlled.
+
+\textbf{AI-Assisted Computation \& Integrity Disclosure.} All equations, simulations, and EEG/HRV statistics were executed deterministically on public datasets and verified under the automated 4/4 integrity audit (\texttt{engine/integrity\_audit.py}) and 8/8 guard unit tests (\url{https://github.com/HemangKumawat/sky-open-science}).
+
+\begin{thebibliography}{9}
+\bibitem{sharma2017} Sharma A, Barrett MS, Cucchiara AJ, Gooneratne NS, Thase ME. A breathing-based meditation intervention for patients with major depressive disorder following inadequate response to antidepressants: a randomized pilot study. \textit{J Clin Psychiatry}. 2017;78(1):e59--e63. doi:10.4088/JCP.16m10819; PMID: 27898207.
+\bibitem{seppala2014} Sepp\"al\"a EM, Nitschke JB, Tudorascu DL, et al. Breathing-based meditation decreases posttraumatic stress disorder symptoms in U.S.\ military veterans: a randomized controlled longitudinal study. \textit{J Trauma Stress}. 2014;27(4):397--405. doi:10.1002/jts.21936; PMID: 25158633.
+\bibitem{peng1999} Peng CK, Mietus JE, Liu Y, et al. Exaggerated heart rate oscillations during two meditation techniques. \textit{Int J Cardiol}. 1999;70(2):101--107. doi:10.1016/s0167-5273(99)00066-2; PMID: 10454297; PhysioNet Meditation HRV v1.0.0.
+\bibitem{braboszcz2017} Braboszcz C, Cahn BR, Levy J, Fernandez M, Delorme A. Increased gamma brainwave amplitude compared to control in three different meditation traditions. \textit{PLoS One}. 2017;12(1):e0170647. doi:10.1371/journal.pone.0170647; PMID: 28118405; OpenNeuro: ds003969.
+\bibitem{brandmeyer2018} Brandmeyer T, Delorme A. Reduced mind wandering in experienced meditators and associated EEG correlates. \textit{Exp Brain Res}. 2018;236(9):2519--2528. doi:10.1007/s00221-016-4811-5; PMID: 27815577; OpenNeuro: ds001787.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,18 @@
+# SKY Open Science (v1.0.0)
+
+> Confound-audited multi-omics (N=709 blood transcriptomics), cardiopulmonary-autonomic biophysics, PhysioNet ECG HRV (N=58), dual-lab topological EEG (N=122, 416 blocks), 285-study meta-epidemiology, and structural Ayurvedic pharmacology for Sudarshan Kriya Yoga (SKY) and botanical formulations (NAOQ19, Kabasura Kudineer). Audited under a 4/4 automated integrity harness, 8/8 adversarial confound unit tests, 21 empirically learned guards (G1-G21), and 12/12 Crossref+OpenAlex verified citations.
+
+## Machine-Readable Artifacts
+- [Full Verified Digest (llms-full.txt)](https://hemangkumawat.github.io/sky-open-science/llms-full.txt): Complete numeric summary of verified claims, falsified traps, safety flags, and trial designs.
+- [MLCommons Croissant 1.0 Metadata (croissant.json)](https://hemangkumawat.github.io/sky-open-science/assets/croissant.json): Schema.org/Croissant JSON-LD dataset definition.
+- [Structured Claim Ledger (claims.json)](https://hemangkumawat.github.io/sky-open-science/assets/claims.json): Every scientific claim, falsified trap, guard, and provenance pointer.
+- [Automated 4/4 Integrity Audit Report](https://hemangkumawat.github.io/sky-open-science/assets/integrity_audit_report.json): Live verification output across all 4 pillars.
+
+## Compiled Preprints (PDF)
+- [Paper 1: Blood Genomics (N=709), CellGemma Replication & Cartan-DEC Vina Docking](https://hemangkumawat.github.io/sky-open-science/assets/Paper1_Blood_Genomics_Structural_Pharmacology.pdf)
+- [Paper 2: SKY Cardiopulmonary Biophysics, PhysioNet HRV (N=58) & Dual-Lab EEG Topology (N=122)](https://hemangkumawat.github.io/sky-open-science/assets/Paper2_SKY_Biophysics_DualLab_EEG_HRV.pdf)
+- [Paper 3: 285-Study SKY Meta-Epidemiology, NAOQ19 Pharmacovigilance & 4 Trial Protocols](https://hemangkumawat.github.io/sky-open-science/assets/Paper3_SKY_MetaEpidemiology_Safety_Trial_Protocols.pdf)
+
+## Source Repository & Living Correction Intake
+- [GitHub Repository](https://github.com/HemangKumawat/sky-open-science): Full reproducible Python code, curated data (1.2 MB), LaTeX sources, and CI workflow.
+- [Submit Correction or Replication](https://github.com/HemangKumawat/sky-open-science/issues/new?template=correction-or-review.yml): Structured living-science peer review and errata intake.

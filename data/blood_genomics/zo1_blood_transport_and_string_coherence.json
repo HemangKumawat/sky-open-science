@@ -1,0 +1,137 @@
+{
+  "method": "Zo-1 Eq. 11 Exact Multiplicative Baseline-Rescaling Transport (arXiv:2612.04139) + STRING v12 Exp+DB Moran Smoothness",
+  "shared_genes_10041_66824": 20500,
+  "GSE10041_to_GSE66824_full_transcriptome": {
+    "n_genes": 20500,
+    "gamma_0.0": {
+      "pearson_delta": 0.0393,
+      "null_sd": 0.0282,
+      "perm_p_G9": 0.1776
+    },
+    "gamma_0.5": {
+      "pearson_delta": 0.0445,
+      "null_sd": 0.0322,
+      "perm_p_G9": 0.1916
+    },
+    "gamma_1.0": {
+      "pearson_delta": 0.0483,
+      "null_sd": 0.0349,
+      "perm_p_G9": 0.1876
+    }
+  },
+  "GSE10041_to_GSE66824_immune_manifold": {
+    "n_genes": 52,
+    "gamma_0.0": {
+      "pearson_delta": 0.2529,
+      "null_sd": 0.2115,
+      "perm_p_G9": 0.2814
+    },
+    "gamma_0.5": {
+      "pearson_delta": 0.2482,
+      "null_sd": 0.223,
+      "perm_p_G9": 0.3234
+    },
+    "gamma_1.0": {
+      "pearson_delta": 0.2387,
+      "null_sd": 0.2251,
+      "perm_p_G9": 0.3373
+    }
+  },
+  "GSE66824_to_GSE10041_full_transcriptome": {
+    "n_genes": 20500,
+    "gamma_0.0": {
+      "pearson_delta": 0.0393,
+      "null_sd": 0.0862,
+      "perm_p_G9": 0.6547
+    },
+    "gamma_0.5": {
+      "pearson_delta": 0.0334,
+      "null_sd": 0.0823,
+      "perm_p_G9": 0.6946
+    },
+    "gamma_1.0": {
+      "pearson_delta": 0.027,
+      "null_sd": 0.0783,
+      "perm_p_G9": 0.7705
+    }
+  },
+  "GSE66824_to_GSE10041_immune_manifold": {
+    "n_genes": 52,
+    "gamma_0.0": {
+      "pearson_delta": 0.2529,
+      "null_sd": 0.3404,
+      "perm_p_G9": 0.5389
+    },
+    "gamma_0.5": {
+      "pearson_delta": 0.25,
+      "null_sd": 0.3283,
+      "perm_p_G9": 0.5289
+    },
+    "gamma_1.0": {
+      "pearson_delta": 0.2479,
+      "null_sd": 0.3336,
+      "perm_p_G9": 0.5389
+    }
+  },
+  "GSE174083_retreat_to_GSE66824_IBS_immune": {
+    "n_genes": 50,
+    "gamma_0.0": {
+      "pearson_delta": 0.7177,
+      "null_sd": 0.4518,
+      "perm_p_G9": 0.0439
+    },
+    "gamma_0.5": {
+      "pearson_delta": 0.7246,
+      "null_sd": 0.458,
+      "perm_p_G9": 0.0399
+    },
+    "gamma_1.0": {
+      "pearson_delta": 0.7277,
+      "null_sd": 0.4448,
+      "perm_p_G9": 0.0399
+    }
+  },
+  "GSE174083_retreat_to_GSE10041_8wk_immune": {
+    "n_genes": 50,
+    "gamma_0.0": {
+      "pearson_delta": 0.206,
+      "null_sd": 0.2914,
+      "perm_p_G9": 0.5689
+    },
+    "gamma_0.5": {
+      "pearson_delta": 0.1954,
+      "null_sd": 0.2884,
+      "perm_p_G9": 0.5788
+    },
+    "gamma_1.0": {
+      "pearson_delta": 0.1867,
+      "null_sd": 0.2863,
+      "perm_p_G9": 0.5768
+    }
+  },
+  "string_v12_expdb_physical_coherence": {
+    "n_nodes": 17,
+    "n_clean_expdb_edges": 56,
+    "moran_I_reml_z": 0.4449,
+    "perm2000_p": 0.002,
+    "nodes_and_reml_z": {
+      "HERC5": 3.23,
+      "IFI35": 3.63,
+      "IFI6": 1.78,
+      "IFIT1": 1.7,
+      "IFIT3": 1.65,
+      "IFITM3": 4.77,
+      "IL1B": 0.97,
+      "IRF7": 2.56,
+      "ISG15": 4.78,
+      "ISG20": 3.65,
+      "MX1": 2.29,
+      "NFKB1": -0.59,
+      "RELA": 0.78,
+      "STAT1": 2.54,
+      "TLR2": -3.51,
+      "TNF": -0.21,
+      "XAF1": 4.89
+    }
+  }
+}

@@ -1,0 +1,636 @@
+{
+  "XAF1": {
+    "uniprot": "Q6GPH4",
+    "protein_name": "XIAP-associated factor 1",
+    "length": 301,
+    "alphafold_pdb": "https://alphafold.ebi.ac.uk/files/AF-Q6GPH4-F1-model_v6.pdb",
+    "n_structured_plddt70": 190,
+    "n_contact_edges_8A": 1078,
+    "n_contact_triangles_8A": 1420,
+    "global_mean_curv_2form_plddt70": 3.851,
+    "domain_enrichment_test": {
+      "n_in_domain": 78,
+      "n_out_domain": 112,
+      "mean_curv_in_domain": 3.7753,
+      "mean_curv_out_domain": 3.9038,
+      "mannwhitney_p": 0.7875
+    },
+    "annotated_active_binding_sites_curvature_pct": [],
+    "top8_cartan_curvature_hotspots": [
+      {
+        "residue": 118,
+        "plddt": 91.1,
+        "mean_curv_2form": 6.76,
+        "curv_energy_sum": 121.69,
+        "n_triangles": 18,
+        "uniprot_annotations": []
+      },
+      {
+        "residue": 159,
+        "plddt": 85.6,
+        "mean_curv_2form": 6.639,
+        "curv_energy_sum": 119.51,
+        "n_triangles": 18,
+        "uniprot_annotations": []
+      },
+      {
+        "residue": 150,
+        "plddt": 85.8,
+        "mean_curv_2form": 6.631,
+        "curv_energy_sum": 119.36,
+        "n_triangles": 18,
+        "uniprot_annotations": []
+      },
+      {
+        "residue": 109,
+        "plddt": 91.5,
+        "mean_curv_2form": 6.417,
+        "curv_energy_sum": 115.51,
+        "n_triangles": 18,
+        "uniprot_annotations": []
+      },
+      {
+        "residue": 5,
+        "plddt": 92.2,
+        "mean_curv_2form": 6.21,
+        "curv_energy_sum": 111.77,
+        "n_triangles": 18,
+        "uniprot_annotations": []
+      },
+      {
+        "residue": 92,
+        "plddt": 94.3,
+        "mean_curv_2form": 6.112,
+        "curv_energy_sum": 110.02,
+        "n_triangles": 18,
+        "uniprot_annotations": [
+          "Zinc finger:TRAF-type"
+        ]
+      },
+      {
+        "residue": 153,
+        "plddt": 88.0,
+        "mean_curv_2form": 6.078,
+        "curv_energy_sum": 127.64,
+        "n_triangles": 21,
+        "uniprot_annotations": []
+      },
+      {
+        "residue": 264,
+        "plddt": 81.1,
+        "mean_curv_2form": 6.016,
+        "curv_energy_sum": 132.36,
+        "n_triangles": 22,
+        "uniprot_annotations": []
+      }
+    ],
+    "uniprot_key_domains": [
+      {
+        "type": "Zinc finger",
+        "desc": "TRAF-type",
+        "start": 22,
+        "end": 99
+      }
+    ]
+  },
+  "ISG15": {
+    "uniprot": "P05161",
+    "protein_name": "Ubiquitin-like protein ISG15",
+    "length": 165,
+    "alphafold_pdb": "https://alphafold.ebi.ac.uk/files/AF-P05161-F1-model_v6.pdb",
+    "n_structured_plddt70": 152,
+    "n_contact_edges_8A": 723,
+    "n_contact_triangles_8A": 1072,
+    "global_mean_curv_2form_plddt70": 4.6232,
+    "domain_enrichment_test": null,
+    "annotated_active_binding_sites_curvature_pct": [
+      {
+        "residue": 153,
+        "curv": 5.686,
+        "percentile": 84.9
+      }
+    ],
+    "top8_cartan_curvature_hotspots": [
+      {
+        "residue": 95,
+        "plddt": 95.5,
+        "mean_curv_2form": 6.982,
+        "curv_energy_sum": 125.68,
+        "n_triangles": 18,
+        "uniprot_annotations": [
+          "Domain:Ubiquitin-like 2"
+        ]
+      },
+      {
+        "residue": 54,
+        "plddt": 87.5,
+        "mean_curv_2form": 6.905,
+        "curv_energy_sum": 124.29,
+        "n_triangles": 18,
+        "uniprot_annotations": [
+          "Domain:Ubiquitin-like 1"
+        ]
+      },
+      {
+        "residue": 154,
+        "plddt": 74.3,
+        "mean_curv_2form": 6.885,
+        "curv_energy_sum": 41.31,
+        "n_triangles": 6,
+        "uniprot_annotations": [
+          "Domain:Ubiquitin-like 2",
+          "Region:Involved in the ligation of specific target proteins"
+        ]
+      },
+      {
+        "residue": 14,
+        "plddt": 91.4,
+        "mean_curv_2form": 6.765,
+        "curv_energy_sum": 115.0,
+        "n_triangles": 17,
+        "uniprot_annotations": [
+          "Domain:Ubiquitin-like 1"
+        ]
+      },
+      {
+        "residue": 96,
+        "plddt": 95.0,
+        "mean_curv_2form": 6.619,
+        "curv_energy_sum": 119.14,
+        "n_triangles": 18,
+        "uniprot_annotations": [
+          "Domain:Ubiquitin-like 2"
+        ]
+      },
+      {
+        "residue": 93,
+        "plddt": 94.6,
+        "mean_curv_2form": 6.594,
+        "curv_energy_sum": 112.1,
+        "n_triangles": 17,
+        "uniprot_annotations": [
+          "Domain:Ubiquitin-like 2"
+        ]
+      },
+      {
+        "residue": 94,
+        "plddt": 94.4,
+        "mean_curv_2form": 6.563,
+        "curv_energy_sum": 91.88,
+        "n_triangles": 14,
+        "uniprot_annotations": [
+          "Domain:Ubiquitin-like 2"
+        ]
+      },
+      {
+        "residue": 16,
+        "plddt": 90.4,
+        "mean_curv_2form": 6.485,
+        "curv_energy_sum": 116.72,
+        "n_triangles": 18,
+        "uniprot_annotations": [
+          "Domain:Ubiquitin-like 1"
+        ]
+      }
+    ],
+    "uniprot_key_domains": [
+      {
+        "type": "Domain",
+        "desc": "Ubiquitin-like 1",
+        "start": 2,
+        "end": 78
+      },
+      {
+        "type": "Domain",
+        "desc": "Ubiquitin-like 2",
+        "start": 79,
+        "end": 157
+      }
+    ]
+  },
+  "IFITM3": {
+    "uniprot": "Q01628",
+    "protein_name": "Interferon-induced transmembrane protein 3",
+    "length": 133,
+    "alphafold_pdb": "https://alphafold.ebi.ac.uk/files/AF-Q01628-F1-model_v6.pdb",
+    "n_structured_plddt70": 39,
+    "n_contact_edges_8A": 430,
+    "n_contact_triangles_8A": 534,
+    "global_mean_curv_2form_plddt70": 3.0049,
+    "domain_enrichment_test": null,
+    "annotated_active_binding_sites_curvature_pct": [],
+    "top8_cartan_curvature_hotspots": [
+      {
+        "residue": 130,
+        "plddt": 84.0,
+        "mean_curv_2form": 3.662,
+        "curv_energy_sum": 54.93,
+        "n_triangles": 15,
+        "uniprot_annotations": [
+          "Region:Interaction with VAPA"
+        ]
+      },
+      {
+        "residue": 58,
+        "plddt": 70.9,
+        "mean_curv_2form": 3.63,
+        "curv_energy_sum": 65.34,
+        "n_triangles": 18,
+        "uniprot_annotations": []
+      },
+      {
+        "residue": 122,
+        "plddt": 82.4,
+        "mean_curv_2form": 3.124,
+        "curv_energy_sum": 56.23,
+        "n_triangles": 18,
+        "uniprot_annotations": [
+          "Transmembrane:Helical",
+          "Region:Interaction with VAPA"
+        ]
+      },
+      {
+        "residue": 123,
+        "plddt": 82.5,
+        "mean_curv_2form": 3.124,
+        "curv_energy_sum": 56.22,
+        "n_triangles": 18,
+        "uniprot_annotations": [
+          "Transmembrane:Helical",
+          "Region:Interaction with VAPA"
+        ]
+      },
+      {
+        "residue": 124,
+        "plddt": 79.6,
+        "mean_curv_2form": 3.12,
+        "curv_energy_sum": 56.17,
+        "n_triangles": 18,
+        "uniprot_annotations": [
+          "Transmembrane:Helical",
+          "Region:Interaction with VAPA"
+        ]
+      },
+      {
+        "residue": 121,
+        "plddt": 75.9,
+        "mean_curv_2form": 3.11,
+        "curv_energy_sum": 55.97,
+        "n_triangles": 18,
+        "uniprot_annotations": [
+          "Transmembrane:Helical",
+          "Region:Interaction with VAPA"
+        ]
+      },
+      {
+        "residue": 125,
+        "plddt": 78.1,
+        "mean_curv_2form": 3.1,
+        "curv_energy_sum": 55.8,
+        "n_triangles": 18,
+        "uniprot_annotations": [
+          "Transmembrane:Helical",
+          "Region:Interaction with VAPA"
+        ]
+      },
+      {
+        "residue": 129,
+        "plddt": 83.8,
+        "mean_curv_2form": 3.088,
+        "curv_energy_sum": 55.58,
+        "n_triangles": 18,
+        "uniprot_annotations": [
+          "Region:Interaction with VAPA"
+        ]
+      }
+    ],
+    "uniprot_key_domains": []
+  },
+  "PARP10": {
+    "uniprot": "Q53GL7",
+    "protein_name": "Protein mono-ADP-ribosyltransferase PARP10",
+    "length": 1025,
+    "alphafold_pdb": "https://alphafold.ebi.ac.uk/files/AF-Q53GL7-F1-model_v6.pdb",
+    "n_structured_plddt70": 614,
+    "n_contact_edges_8A": 4008,
+    "n_contact_triangles_8A": 5605,
+    "global_mean_curv_2form_plddt70": 4.5247,
+    "domain_enrichment_test": {
+      "n_in_domain": 182,
+      "n_out_domain": 432,
+      "mean_curv_in_domain": 4.592,
+      "mean_curv_out_domain": 4.4963,
+      "mannwhitney_p": 0.2465
+    },
+    "annotated_active_binding_sites_curvature_pct": [],
+    "top8_cartan_curvature_hotspots": [
+      {
+        "residue": 44,
+        "plddt": 89.2,
+        "mean_curv_2form": 8.342,
+        "curv_energy_sum": 133.48,
+        "n_triangles": 16,
+        "uniprot_annotations": []
+      },
+      {
+        "residue": 218,
+        "plddt": 92.9,
+        "mean_curv_2form": 7.445,
+        "curv_energy_sum": 238.24,
+        "n_triangles": 32,
+        "uniprot_annotations": []
+      },
+      {
+        "residue": 488,
+        "plddt": 87.6,
+        "mean_curv_2form": 7.409,
+        "curv_energy_sum": 281.55,
+        "n_triangles": 38,
+        "uniprot_annotations": []
+      },
+      {
+        "residue": 477,
+        "plddt": 83.4,
+        "mean_curv_2form": 7.381,
+        "curv_energy_sum": 155.0,
+        "n_triangles": 21,
+        "uniprot_annotations": []
+      },
+      {
+        "residue": 128,
+        "plddt": 84.4,
+        "mean_curv_2form": 7.31,
+        "curv_energy_sum": 146.21,
+        "n_triangles": 20,
+        "uniprot_annotations": []
+      },
+      {
+        "residue": 852,
+        "plddt": 95.1,
+        "mean_curv_2form": 7.239,
+        "curv_energy_sum": 152.03,
+        "n_triangles": 21,
+        "uniprot_annotations": [
+          "Domain:PARP catalytic",
+          "Region:Myc binding"
+        ]
+      },
+      {
+        "residue": 217,
+        "plddt": 91.2,
+        "mean_curv_2form": 7.173,
+        "curv_energy_sum": 243.87,
+        "n_triangles": 34,
+        "uniprot_annotations": []
+      },
+      {
+        "residue": 966,
+        "plddt": 87.1,
+        "mean_curv_2form": 7.163,
+        "curv_energy_sum": 157.58,
+        "n_triangles": 22,
+        "uniprot_annotations": [
+          "Domain:PARP catalytic"
+        ]
+      }
+    ],
+    "uniprot_key_domains": [
+      {
+        "type": "Domain",
+        "desc": "PARP catalytic",
+        "start": 806,
+        "end": 1025
+      }
+    ]
+  },
+  "SMYD5": {
+    "uniprot": "Q6GMV2",
+    "protein_name": "Protein-lysine N-trimethyltransferase SMYD5",
+    "length": 418,
+    "alphafold_pdb": "https://alphafold.ebi.ac.uk/files/AF-Q6GMV2-F1-model_v6.pdb",
+    "n_structured_plddt70": 376,
+    "n_contact_edges_8A": 1931,
+    "n_contact_triangles_8A": 2888,
+    "global_mean_curv_2form_plddt70": 4.1474,
+    "domain_enrichment_test": {
+      "n_in_domain": 325,
+      "n_out_domain": 51,
+      "mean_curv_in_domain": 4.217,
+      "mean_curv_out_domain": 3.7043,
+      "mannwhitney_p": 0.00952
+    },
+    "annotated_active_binding_sites_curvature_pct": [
+      {
+        "residue": 351,
+        "curv": 5.321,
+        "percentile": 84.3
+      }
+    ],
+    "top8_cartan_curvature_hotspots": [
+      {
+        "residue": 56,
+        "plddt": 98.2,
+        "mean_curv_2form": 7.338,
+        "curv_energy_sum": 286.17,
+        "n_triangles": 39,
+        "uniprot_annotations": [
+          "Domain:SET"
+        ]
+      },
+      {
+        "residue": 96,
+        "plddt": 95.9,
+        "mean_curv_2form": 7.255,
+        "curv_energy_sum": 29.02,
+        "n_triangles": 4,
+        "uniprot_annotations": [
+          "Domain:SET"
+        ]
+      },
+      {
+        "residue": 94,
+        "plddt": 95.6,
+        "mean_curv_2form": 7.22,
+        "curv_energy_sum": 36.1,
+        "n_triangles": 5,
+        "uniprot_annotations": [
+          "Domain:SET"
+        ]
+      },
+      {
+        "residue": 41,
+        "plddt": 97.6,
+        "mean_curv_2form": 7.091,
+        "curv_energy_sum": 191.46,
+        "n_triangles": 27,
+        "uniprot_annotations": [
+          "Domain:SET"
+        ]
+      },
+      {
+        "residue": 42,
+        "plddt": 97.6,
+        "mean_curv_2form": 6.92,
+        "curv_energy_sum": 214.53,
+        "n_triangles": 31,
+        "uniprot_annotations": [
+          "Domain:SET"
+        ]
+      },
+      {
+        "residue": 375,
+        "plddt": 91.4,
+        "mean_curv_2form": 6.901,
+        "curv_energy_sum": 89.72,
+        "n_triangles": 13,
+        "uniprot_annotations": []
+      },
+      {
+        "residue": 27,
+        "plddt": 91.8,
+        "mean_curv_2form": 6.851,
+        "curv_energy_sum": 102.76,
+        "n_triangles": 15,
+        "uniprot_annotations": [
+          "Domain:SET"
+        ]
+      },
+      {
+        "residue": 342,
+        "plddt": 98.4,
+        "mean_curv_2form": 6.737,
+        "curv_energy_sum": 188.64,
+        "n_triangles": 28,
+        "uniprot_annotations": [
+          "Domain:SET"
+        ]
+      }
+    ],
+    "uniprot_key_domains": [
+      {
+        "type": "Domain",
+        "desc": "SET",
+        "start": 21,
+        "end": 352
+      },
+      {
+        "type": "Zinc finger",
+        "desc": "MYND-type",
+        "start": 98,
+        "end": 136
+      },
+      {
+        "type": "Binding site",
+        "desc": "",
+        "start": 351,
+        "end": 351
+      }
+    ]
+  },
+  "TLR2": {
+    "uniprot": "O60603",
+    "protein_name": "Toll-like receptor 2",
+    "length": 784,
+    "alphafold_pdb": "https://alphafold.ebi.ac.uk/files/AF-O60603-F1-model_v6.pdb",
+    "n_structured_plddt70": 694,
+    "n_contact_edges_8A": 3851,
+    "n_contact_triangles_8A": 6162,
+    "global_mean_curv_2form_plddt70": 3.4089,
+    "domain_enrichment_test": {
+      "n_in_domain": 178,
+      "n_out_domain": 516,
+      "mean_curv_in_domain": 3.8495,
+      "mean_curv_out_domain": 3.2569,
+      "mannwhitney_p": 1.393e-10
+    },
+    "annotated_active_binding_sites_curvature_pct": [
+      {
+        "residue": 349,
+        "curv": 4.186,
+        "percentile": 80.7
+      }
+    ],
+    "top8_cartan_curvature_hotspots": [
+      {
+        "residue": 240,
+        "plddt": 85.2,
+        "mean_curv_2form": 9.04,
+        "curv_energy_sum": 27.12,
+        "n_triangles": 3,
+        "uniprot_annotations": []
+      },
+      {
+        "residue": 241,
+        "plddt": 79.8,
+        "mean_curv_2form": 9.01,
+        "curv_energy_sum": 27.03,
+        "n_triangles": 3,
+        "uniprot_annotations": []
+      },
+      {
+        "residue": 29,
+        "plddt": 88.6,
+        "mean_curv_2form": 7.545,
+        "curv_energy_sum": 98.09,
+        "n_triangles": 13,
+        "uniprot_annotations": []
+      },
+      {
+        "residue": 579,
+        "plddt": 88.6,
+        "mean_curv_2form": 7.416,
+        "curv_energy_sum": 29.67,
+        "n_triangles": 4,
+        "uniprot_annotations": [
+          "Domain:LRRCT"
+        ]
+      },
+      {
+        "residue": 31,
+        "plddt": 91.6,
+        "mean_curv_2form": 7.151,
+        "curv_energy_sum": 100.11,
+        "n_triangles": 14,
+        "uniprot_annotations": []
+      },
+      {
+        "residue": 48,
+        "plddt": 88.8,
+        "mean_curv_2form": 7.133,
+        "curv_energy_sum": 49.93,
+        "n_triangles": 7,
+        "uniprot_annotations": []
+      },
+      {
+        "residue": 242,
+        "plddt": 76.1,
+        "mean_curv_2form": 7.087,
+        "curv_energy_sum": 49.61,
+        "n_triangles": 7,
+        "uniprot_annotations": []
+      },
+      {
+        "residue": 492,
+        "plddt": 95.0,
+        "mean_curv_2form": 6.818,
+        "curv_energy_sum": 68.18,
+        "n_triangles": 10,
+        "uniprot_annotations": []
+      }
+    ],
+    "uniprot_key_domains": [
+      {
+        "type": "Domain",
+        "desc": "LRRCT",
+        "start": 525,
+        "end": 579
+      },
+      {
+        "type": "Domain",
+        "desc": "TIR",
+        "start": 639,
+        "end": 782
+      }
+    ]
+  }
+}

@@ -1,0 +1,48 @@
+name: "Peer Review, Correction, or Replication Submission"
+description: "Challenge a claim, flag a methodological confound, report an error, or submit a replication dataset."
+title: "[Correction / Review]: "
+labels: ["peer-review", "living-correction"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This repository is maintained as a **living, self-correcting open-science publication**.
+        Every verified correction updates the underlying dataset/code, passes our 4/4 automated integrity audit, and ships in a tagged release with full reviewer credit in `CHANGELOG.md`.
+
+  - type: dropdown
+    id: category
+    attributes:
+      label: Submission Type
+      options:
+        - Methodological confound / new anti-confound guard (G22+)
+        - Numeric, statistical, or citation correction
+        - New replication cohort or wet-lab dataset
+        - Clinical / pharmacovigilance safety update
+        - Manuscript clarity or figure edit
+    validations:
+      required: true
+
+  - type: input
+    id: target
+    attributes:
+      label: Target Claim ID, Paper, Table, or Figure
+      placeholder: "e.g., Paper 1 Table 2, Guard G20, or Claim C-04"
+    validations:
+      required: true
+
+  - type: textarea
+    id: details
+    attributes:
+      label: Specific Evidence, Flaw, or Proposed Edit
+      description: Include equations, code snippet, DOI/PMID/accession, or quantitative discrepancy.
+      placeholder: "Describe the exact issue and the verifiable correction..."
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Verification Checklist
+      options:
+        - label: I checked the underlying JSON/CSV artifact in `./data/` or `./engine/claims.json`
+        - label: I would like to be credited by name/handle in `CHANGELOG.md` if merged

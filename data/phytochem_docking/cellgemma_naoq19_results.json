@@ -1,0 +1,2538 @@
+{
+  "model": "google/cellgemma-e4b (Q6_K GGUF via llama-server on ROG RTX 5070 Ti)",
+  "small_molecules_tahoe": [
+    {
+      "compound": "Panobinostat",
+      "herb": "POS_CONTROL_HDACi",
+      "conc": "0.5 uM",
+      "smiles": "Cc1[nH]c2ccccc2c1CCNCc1ccc(/C=C/C(=O)NO)cc1",
+      "elapsed_s": 12.9,
+      "n_up_residual": 373,
+      "n_down_residual": 370,
+      "top15_up": [
+        "HSPA5",
+        "HSP90B1",
+        "H1-0",
+        "H3-3B",
+        "CALR",
+        "SAT1",
+        "JPT1",
+        "HSP90AA1",
+        "MYH9",
+        "ARL6IP1",
+        "DHRS2",
+        "AREG",
+        "CALM1",
+        "CALM2",
+        "CRISPLD2"
+      ],
+      "top15_down": [
+        "MDM2",
+        "SMAD3",
+        "CA12",
+        "PTPRJ",
+        "FNDC3B",
+        "GRB10",
+        "NDRG1",
+        "PDE4D",
+        "GBE1",
+        "SOD2",
+        "SERPINE1",
+        "SPTBN1",
+        "NRIP1",
+        "USP34",
+        "PTK2"
+      ],
+      "module_residual_scores": {
+        "ctra_type1_ifn": {
+          "mean_residual": 0.0,
+          "mean_z": 0.008,
+          "n_present": 16
+        },
+        "ctra_proinflammatory": {
+          "mean_residual": 0.0145,
+          "mean_z": 0.773,
+          "n_present": 18
+        },
+        "antioxidant_nrf2": {
+          "mean_residual": -0.0154,
+          "mean_z": -0.801,
+          "n_present": 16
+        },
+        "mitochondrial_cgas_sting": {
+          "mean_residual": -0.024,
+          "mean_z": -1.255,
+          "n_present": 16
+        },
+        "dna_repair_telomere": {
+          "mean_residual": 0.0003,
+          "mean_z": 0.022,
+          "n_present": 14
+        },
+        "hpa_glucocorticoid_vagal": {
+          "mean_residual": -0.0037,
+          "mean_z": -0.186,
+          "n_present": 10
+        }
+      },
+      "module_lfc_scores": {
+        "ctra_type1_ifn": {
+          "mean_residual": -0.003,
+          "mean_z": -0.159,
+          "n_present": 16
+        },
+        "ctra_proinflammatory": {
+          "mean_residual": 0.014,
+          "mean_z": 0.632,
+          "n_present": 18
+        },
+        "antioxidant_nrf2": {
+          "mean_residual": -0.006,
+          "mean_z": -0.297,
+          "n_present": 16
+        },
+        "mitochondrial_cgas_sting": {
+          "mean_residual": -0.0186,
+          "mean_z": -0.883,
+          "n_present": 16
+        },
+        "dna_repair_telomere": {
+          "mean_residual": -0.0014,
+          "mean_z": -0.086,
+          "n_present": 14
+        },
+        "hpa_glucocorticoid_vagal": {
+          "mean_residual": 0.0043,
+          "mean_z": 0.178,
+          "n_present": 10
+        }
+      },
+      "raw_preview": "+HSPA5 -MDM2 +HSP90B1 -SMAD3 +H1-0 -CA12 +H3-3B -PTPRJ +CALR -FNDC3B +SAT1 -GRB10 +JPT1 -NDRG1 +HSP90AA1 -PDE4D +MYH9 -GBE1 +ARL6IP1 -SOD2 +DHRS2 -SERPINE1 +AREG -SPTBN1 +CALM1 -NRIP1 +CALM2 -USP34 +C"
+    },
+    {
+      "compound": "D-Glucose",
+      "herb": "NEG_CONTROL_INERT",
+      "conc": "0.5 uM",
+      "smiles": "C(C1C(C(C(C(O1)O)O)O)O)O",
+      "elapsed_s": 6.7,
+      "n_up_residual": 264,
+      "n_down_residual": 121,
+      "top15_up": [
+        "MT2A",
+        "RPS27A",
+        "RPS17",
+        "RPL18",
+        "RPS6",
+        "RPS19",
+        "NPM1",
+        "RPL23",
+        "RPL31",
+        "RPL7",
+        "PPP1R15A",
+        "RPL7A",
+        "HSP90AB1",
+        "RPS4X",
+        "HNRNPDL"
+      ],
+      "top15_down": [
+        "ETNK1",
+        "MT-CO3",
+        "TMEM165",
+        "AHI1",
+        "MKLN1",
+        "APPBP2",
+        "MT-ND1",
+        "EPS8",
+        "TAPBP",
+        "MT-CO1",
+        "LPGAT1",
+        "ZBTB20",
+        "CDKL5",
+        "CRK",
+        "VCL"
+      ],
+      "module_residual_scores": {
+        "ctra_type1_ifn": {
+          "mean_residual": 0.0,
+          "mean_z": -0.021,
+          "n_present": 16
+        },
+        "ctra_proinflammatory": {
+          "mean_residual": -0.0012,
+          "mean_z": -0.128,
+          "n_present": 18
+        },
+        "antioxidant_nrf2": {
+          "mean_residual": 0.0034,
+          "mean_z": 0.287,
+          "n_present": 16
+        },
+        "mitochondrial_cgas_sting": {
+          "mean_residual": 0.0,
+          "mean_z": -0.021,
+          "n_present": 16
+        },
+        "dna_repair_telomere": {
+          "mean_residual": 0.0,
+          "mean_z": -0.021,
+          "n_present": 14
+        },
+        "hpa_glucocorticoid_vagal": {
+          "mean_residual": 0.0,
+          "mean_z": -0.021,
+          "n_present": 10
+        }
+      },
+      "module_lfc_scores": {
+        "ctra_type1_ifn": {
+          "mean_residual": -0.003,
+          "mean_z": -0.233,
+          "n_present": 16
+        },
+        "ctra_proinflammatory": {
+          "mean_residual": -0.0017,
+          "mean_z": -0.151,
+          "n_present": 18
+        },
+        "antioxidant_nrf2": {
+          "mean_residual": 0.0128,
+          "mean_z": 0.734,
+          "n_present": 16
+        },
+        "mitochondrial_cgas_sting": {
+          "mean_residual": 0.0054,
+          "mean_z": 0.278,
+          "n_present": 16
+        },
+        "dna_repair_telomere": {
+          "mean_residual": -0.0017,
+          "mean_z": -0.154,
+          "n_present": 14
+        },
+        "hpa_glucocorticoid_vagal": {
+          "mean_residual": 0.0079,
+          "mean_z": 0.435,
+          "n_present": 10
+        }
+      },
+      "raw_preview": "+MT2A -ETNK1 +RPS27A -MT-CO3 +RPS17 -TMEM165 +RPL18 -AHI1 +RPS6 -MKLN1 +RPS19 -APPBP2 +NPM1 -MT-ND1 +RPL23 -EPS8 +RPL31 -TAPBP +RPL7 -MT-CO1 +PPP1R15A -LPGAT1 +RPL7A -ZBTB20 +HSP90AB1 -CDKL5 +RPS4X -C"
+    },
+    {
+      "compound": "Withaferin A",
+      "herb": "Ashwagandha",
+      "conc": "5.0 uM",
+      "smiles": "CC1=C(C(=O)OC(C1)C(C)C2CCC3C2(CCC4C3CC5C6(C4(C(=O)C=CC6O)C)O5)C)CO",
+      "elapsed_s": 12.8,
+      "n_up_residual": 370,
+      "n_down_residual": 373,
+      "top15_up": [
+        "KYNU",
+        "DCBLD2",
+        "TM4SF1",
+        "ASPH",
+        "CXCL5",
+        "SRGAP1",
+        "WWC1",
+        "TXNRD1",
+        "SEMA3C",
+        "SLC4A7",
+        "PLOD2",
+        "EREG",
+        "PLPP3",
+        "MARCHF4",
+        "NCL"
+      ],
+      "top15_down": [
+        "NDRG1",
+        "NAV2",
+        "P4HB",
+        "LRP1",
+        "SCD",
+        "FA2H",
+        "ACBD3",
+        "PTPRJ",
+        "SLC41A2",
+        "TMSB10",
+        "VIM",
+        "UBC",
+        "EIF2AK3",
+        "TDRD7",
+        "NDEL1"
+      ],
+      "module_residual_scores": {
+        "ctra_type1_ifn": {
+          "mean_residual": -0.0095,
+          "mean_z": -0.547,
+          "n_present": 16
+        },
+        "ctra_proinflammatory": {
+          "mean_residual": -0.0016,
+          "mean_z": -0.094,
+          "n_present": 18
+        },
+        "antioxidant_nrf2": {
+          "mean_residual": 0.0109,
+          "mean_z": 0.63,
+          "n_present": 16
+        },
+        "mitochondrial_cgas_sting": {
+          "mean_residual": -0.0206,
+          "mean_z": -1.19,
+          "n_present": 16
+        },
+        "dna_repair_telomere": {
+          "mean_residual": 0.0176,
+          "mean_z": 1.015,
+          "n_present": 14
+        },
+        "hpa_glucocorticoid_vagal": {
+          "mean_residual": 0.0,
+          "mean_z": 0.0,
+          "n_present": 10
+        }
+      },
+      "module_lfc_scores": {
+        "ctra_type1_ifn": {
+          "mean_residual": -0.0125,
+          "mean_z": -0.662,
+          "n_present": 16
+        },
+        "ctra_proinflammatory": {
+          "mean_residual": -0.0021,
+          "mean_z": -0.135,
+          "n_present": 18
+        },
+        "antioxidant_nrf2": {
+          "mean_residual": 0.0203,
+          "mean_z": 1.001,
+          "n_present": 16
+        },
+        "mitochondrial_cgas_sting": {
+          "mean_residual": -0.0153,
+          "mean_z": -0.804,
+          "n_present": 16
+        },
+        "dna_repair_telomere": {
+          "mean_residual": 0.0159,
+          "mean_z": 0.777,
+          "n_present": 14
+        },
+        "hpa_glucocorticoid_vagal": {
+          "mean_residual": 0.0079,
+          "mean_z": 0.373,
+          "n_present": 10
+        }
+      },
+      "raw_preview": "+KYNU -NDRG1 +DCBLD2 -NAV2 +TM4SF1 -P4HB +ASPH -LRP1 +CXCL5 -SCD +SRGAP1 -FA2H +WWC1 -ACBD3 +TXNRD1 -PTPRJ +SEMA3C -SLC41A2 +SLC4A7 -TMSB10 +PLOD2 -VIM +EREG -UBC +PLPP3 -EIF2AK3 +MARCHF4 -TDRD7 +NCL "
+    },
+    {
+      "compound": "Withanoside V",
+      "herb": "Ashwagandha",
+      "conc": "5.0 uM",
+      "smiles": "CC1=C(C(=O)OC(C1)C(C)C2CCC3C2(CCC4C3CC=C5C4(C(CC(C5)OC6C(C(C(C(O6)COC7C(C(C(C(O7)CO)O)O)O)O)O)O)O)C)C)C",
+      "elapsed_s": 13.9,
+      "n_up_residual": 373,
+      "n_down_residual": 377,
+      "top15_up": [
+        "USP3",
+        "NUP58",
+        "WAC",
+        "UBA2",
+        "OLA1",
+        "KDM3A",
+        "KMT2E",
+        "NAP1L1",
+        "RBPJ",
+        "UPP1",
+        "PDK1",
+        "SPAG9",
+        "FGFR1",
+        "WDR45B",
+        "CCNL1"
+      ],
+      "top15_down": [
+        "MYO1E",
+        "TNFAIP8",
+        "TDRD7",
+        "ETNK1",
+        "NPC1",
+        "ZBTB20",
+        "SP100",
+        "RIGI",
+        "OSMR",
+        "STAT1",
+        "EXT1",
+        "NCOA7",
+        "DDX60L",
+        "PLD1",
+        "NBEAL1"
+      ],
+      "module_residual_scores": {
+        "ctra_type1_ifn": {
+          "mean_residual": -0.0333,
+          "mean_z": -1.99,
+          "n_present": 16
+        },
+        "ctra_proinflammatory": {
+          "mean_residual": 0.0006,
+          "mean_z": 0.027,
+          "n_present": 18
+        },
+        "antioxidant_nrf2": {
+          "mean_residual": 0.0041,
+          "mean_z": 0.236,
+          "n_present": 16
+        },
+        "mitochondrial_cgas_sting": {
+          "mean_residual": 0.004,
+          "mean_z": 0.228,
+          "n_present": 16
+        },
+        "dna_repair_telomere": {
+          "mean_residual": 0.0,
+          "mean_z": -0.007,
+          "n_present": 14
+        },
+        "hpa_glucocorticoid_vagal": {
+          "mean_residual": 0.0,
+          "mean_z": -0.007,
+          "n_present": 10
+        }
+      },
+      "module_lfc_scores": {
+        "ctra_type1_ifn": {
+          "mean_residual": -0.0363,
+          "mean_z": -1.822,
+          "n_present": 16
+        },
+        "ctra_proinflammatory": {
+          "mean_residual": 0.0001,
+          "mean_z": -0.029,
+          "n_present": 18
+        },
+        "antioxidant_nrf2": {
+          "mean_residual": 0.0135,
+          "mean_z": 0.629,
+          "n_present": 16
+        },
+        "mitochondrial_cgas_sting": {
+          "mean_residual": 0.0093,
+          "mean_z": 0.424,
+          "n_present": 16
+        },
+        "dna_repair_telomere": {
+          "mean_residual": -0.0017,
+          "mean_z": -0.118,
+          "n_present": 14
+        },
+        "hpa_glucocorticoid_vagal": {
+          "mean_residual": 0.0079,
+          "mean_z": 0.356,
+          "n_present": 10
+        }
+      },
+      "raw_preview": "+USP3 -MYO1E +NUP58 -TNFAIP8 +WAC -TDRD7 +UBA2 -ETNK1 +OLA1 -NPC1 +KDM3A -ZBTB20 +KMT2E -SP100 +NAP1L1 -RIGI +RBPJ -OSMR +UPP1 -STAT1 +PDK1 -EXT1 +SPAG9 -NCOA7 +FGFR1 -DDX60L +WDR45B -PLD1 +CCNL1 -NBE"
+    },
+    {
+      "compound": "Aegeline",
+      "herb": "Bilwa",
+      "conc": "5.0 uM",
+      "smiles": "COC1=CC=C(C=C1)C(CNC(=O)C=CC2=CC=CC=C2)O",
+      "elapsed_s": 11.5,
+      "n_up_residual": 333,
+      "n_down_residual": 156,
+      "top15_up": [
+        "PFKFB3",
+        "PLEC",
+        "GPI",
+        "ACTG1",
+        "MSN",
+        "PABPC1",
+        "BHLHE40",
+        "FGFR1",
+        "RPS17",
+        "SET",
+        "FBL",
+        "RPS6",
+        "NPM1",
+        "PGK1",
+        "RPL18"
+      ],
+      "top15_down": [
+        "ETNK1",
+        "ZBTB20",
+        "TDRD7",
+        "NPC1",
+        "NBEAL1",
+        "PDLIM5",
+        "TRIP12",
+        "OSMR",
+        "HGSNAT",
+        "SLCO1B3-SLCO1B7",
+        "GOLGB1",
+        "SP100",
+        "RRBP1",
+        "VCL",
+        "NCOA7"
+      ],
+      "module_residual_scores": {
+        "ctra_type1_ifn": {
+          "mean_residual": 0.0004,
+          "mean_z": 0.012,
+          "n_present": 16
+        },
+        "ctra_proinflammatory": {
+          "mean_residual": -0.0025,
+          "mean_z": -0.204,
+          "n_present": 18
+        },
+        "antioxidant_nrf2": {
+          "mean_residual": 0.0006,
+          "mean_z": 0.027,
+          "n_present": 16
+        },
+        "mitochondrial_cgas_sting": {
+          "mean_residual": -0.0047,
+          "mean_z": -0.375,
+          "n_present": 16
+        },
+        "dna_repair_telomere": {
+          "mean_residual": 0.0,
+          "mean_z": -0.016,
+          "n_present": 14
+        },
+        "hpa_glucocorticoid_vagal": {
+          "mean_residual": -0.0012,
+          "mean_z": -0.104,
+          "n_present": 10
+        }
+      },
+      "module_lfc_scores": {
+        "ctra_type1_ifn": {
+          "mean_residual": -0.0026,
+          "mean_z": -0.194,
+          "n_present": 16
+        },
+        "ctra_proinflammatory": {
+          "mean_residual": -0.0029,
+          "mean_z": -0.211,
+          "n_present": 18
+        },
+        "antioxidant_nrf2": {
+          "mean_residual": 0.01,
+          "mean_z": 0.521,
+          "n_present": 16
+        },
+        "mitochondrial_cgas_sting": {
+          "mean_residual": 0.0006,
+          "mean_z": -0.009,
+          "n_present": 16
+        },
+        "dna_repair_telomere": {
+          "mean_residual": -0.0017,
+          "mean_z": -0.141,
+          "n_present": 14
+        },
+        "hpa_glucocorticoid_vagal": {
+          "mean_residual": 0.0068,
+          "mean_z": 0.34,
+          "n_present": 10
+        }
+      },
+      "raw_preview": "+PFKFB3 -ETNK1 +PLEC -ZBTB20 +GPI -TDRD7 +ACTG1 -NPC1 +MSN -NBEAL1 +PABPC1 -PDLIM5 +BHLHE40 -TRIP12 +FGFR1 -OSMR +RPS17 -HGSNAT +SET -SLCO1B3-SLCO1B7 +FBL -GOLGB1 +RPS6 -SP100 +NPM1 -RRBP1 +PGK1 -VCL "
+    },
+    {
+      "compound": "Glycyrrhizic acid",
+      "herb": "Yashtimadhu",
+      "conc": "5.0 uM",
+      "smiles": "CC1(C2CCC3(C(C2(CCC1OC4C(C(C(C(O4)C(=O)O)O)O)OC5C(C(C(C(O5)C(=O)O)O)O)O)C)C(=O)C=C6C3(CCC7(C6CC(CC7)(C)C(=O)O)C)C)C)C",
+      "elapsed_s": 16.4,
+      "n_up_residual": 380,
+      "n_down_residual": 378,
+      "top15_up": [
+        "RPS27A",
+        "RPS17",
+        "NCL",
+        "RPS16",
+        "RPL26",
+        "MT2A",
+        "FTL",
+        "RPLP2",
+        "PFN1",
+        "RPS19",
+        "PTMA",
+        "RPL23",
+        "RPL18",
+        "RPL31",
+        "RPS5"
+      ],
+      "top15_down": [
+        "ANXA2",
+        "GRB10",
+        "ETNK1",
+        "NAV2",
+        "TDRD7",
+        "SLC41A2",
+        "ELL2",
+        "FLNB",
+        "MYO1E",
+        "GOLGB1",
+        "TJP1",
+        "FNDC3B",
+        "CMIP",
+        "RASA2",
+        "PDLIM5"
+      ],
+      "module_residual_scores": {
+        "ctra_type1_ifn": {
+          "mean_residual": -0.0185,
+          "mean_z": -1.062,
+          "n_present": 16
+        },
+        "ctra_proinflammatory": {
+          "mean_residual": -0.0033,
+          "mean_z": -0.191,
+          "n_present": 18
+        },
+        "antioxidant_nrf2": {
+          "mean_residual": 0.0174,
+          "mean_z": 0.985,
+          "n_present": 16
+        },
+        "mitochondrial_cgas_sting": {
+          "mean_residual": 0.0055,
+          "mean_z": 0.311,
+          "n_present": 16
+        },
+        "dna_repair_telomere": {
+          "mean_residual": 0.0,
+          "mean_z": -0.005,
+          "n_present": 14
+        },
+        "hpa_glucocorticoid_vagal": {
+          "mean_residual": 0.0,
+          "mean_z": -0.005,
+          "n_present": 10
+        }
+      },
+      "module_lfc_scores": {
+        "ctra_type1_ifn": {
+          "mean_residual": -0.0215,
+          "mean_z": -1.073,
+          "n_present": 16
+        },
+        "ctra_proinflammatory": {
+          "mean_residual": -0.0037,
+          "mean_z": -0.212,
+          "n_present": 18
+        },
+        "antioxidant_nrf2": {
+          "mean_residual": 0.0268,
+          "mean_z": 1.261,
+          "n_present": 16
+        },
+        "mitochondrial_cgas_sting": {
+          "mean_residual": 0.0109,
+          "mean_z": 0.495,
+          "n_present": 16
+        },
+        "dna_repair_telomere": {
+          "mean_residual": -0.0017,
+          "mean_z": -0.115,
+          "n_present": 14
+        },
+        "hpa_glucocorticoid_vagal": {
+          "mean_residual": 0.0079,
+          "mean_z": 0.351,
+          "n_present": 10
+        }
+      },
+      "raw_preview": "+RPS27A -ANXA2 +RPS17 -GRB10 +NCL -ETNK1 +RPS16 -NAV2 +RPL26 -TDRD7 +MT2A -SLC41A2 +FTL -ELL2 +RPLP2 -FLNB +PFN1 -MYO1E +RPS19 -GOLGB1 +PTMA -TJP1 +RPL23 -FNDC3B +RPL18 -CMIP +RPL31 -RASA2 +RPS5 -PDLI"
+    },
+    {
+      "compound": "Liquiritigenin",
+      "herb": "Yashtimadhu",
+      "conc": "5.0 uM",
+      "smiles": "C1C(OC2=C(C1=O)C=CC(=C2)O)C3=CC=C(C=C3)O",
+      "elapsed_s": 8.3,
+      "n_up_residual": 201,
+      "n_down_residual": 162,
+      "top15_up": [
+        "DCBLD2",
+        "MYH9",
+        "MSN",
+        "SMAD3",
+        "SHB",
+        "AHNAK2",
+        "PLEC",
+        "KLF7",
+        "PALM2AKAP2",
+        "COL7A1",
+        "MAP4K4",
+        "MET",
+        "KIRREL3",
+        "EFR3A",
+        "VCL"
+      ],
+      "top15_down": [
+        "P4HB",
+        "BTG1",
+        "HSP90B1",
+        "EIF1",
+        "TPT1",
+        "RPS19",
+        "FTL",
+        "RPS23",
+        "RPS13",
+        "RPS12",
+        "MT-ATP6",
+        "RPLP2",
+        "RPS24",
+        "RPL37A",
+        "MT-CO3"
+      ],
+      "module_residual_scores": {
+        "ctra_type1_ifn": {
+          "mean_residual": 0.0,
+          "mean_z": 0.001,
+          "n_present": 16
+        },
+        "ctra_proinflammatory": {
+          "mean_residual": -0.0002,
+          "mean_z": -0.013,
+          "n_present": 18
+        },
+        "antioxidant_nrf2": {
+          "mean_residual": -0.0012,
+          "mean_z": -0.094,
+          "n_present": 16
+        },
+        "mitochondrial_cgas_sting": {
+          "mean_residual": -0.0002,
+          "mean_z": -0.019,
+          "n_present": 16
+        },
+        "dna_repair_telomere": {
+          "mean_residual": 0.0,
+          "mean_z": 0.001,
+          "n_present": 14
+        },
+        "hpa_glucocorticoid_vagal": {
+          "mean_residual": 0.0,
+          "mean_z": 0.001,
+          "n_present": 10
+        }
+      },
+      "module_lfc_scores": {
+        "ctra_type1_ifn": {
+          "mean_residual": -0.003,
+          "mean_z": -0.236,
+          "n_present": 16
+        },
+        "ctra_proinflammatory": {
+          "mean_residual": -0.0006,
+          "mean_z": -0.079,
+          "n_present": 18
+        },
+        "antioxidant_nrf2": {
+          "mean_residual": 0.0082,
+          "mean_z": 0.507,
+          "n_present": 16
+        },
+        "mitochondrial_cgas_sting": {
+          "mean_residual": 0.0051,
+          "mean_z": 0.301,
+          "n_present": 16
+        },
+        "dna_repair_telomere": {
+          "mean_residual": -0.0017,
+          "mean_z": -0.15,
+          "n_present": 14
+        },
+        "hpa_glucocorticoid_vagal": {
+          "mean_residual": 0.0079,
+          "mean_z": 0.487,
+          "n_present": 10
+        }
+      },
+      "raw_preview": "+DCBLD2 -P4HB +MYH9 -BTG1 +MSN -HSP90B1 +SMAD3 -EIF1 +SHB -TPT1 +AHNAK2 -RPS19 +PLEC -FTL +KLF7 -RPS23 +PALM2AKAP2 -RPS13 +COL7A1 -RPS12 +MAP4K4 -MT-ATP6 +MET -RPLP2 +KIRREL3 -RPS24 +EFR3A -RPL37A +VC"
+    },
+    {
+      "compound": "Quercetin",
+      "herb": "Rasna",
+      "conc": "5.0 uM",
+      "smiles": "C1=CC(=C(C=C1C2=C(C(=O)C3=C(C=C(C=C3O2)O)O)O)O)O",
+      "elapsed_s": 9.2,
+      "n_up_residual": 287,
+      "n_down_residual": 113,
+      "top15_up": [
+        "MDM2",
+        "CSNK1G1",
+        "TNFRSF10B",
+        "COL7A1",
+        "UBASH3B",
+        "CEP95",
+        "TLE4",
+        "ASAP1",
+        "FAT1",
+        "MON2",
+        "BTBD10",
+        "HSPA4L",
+        "GPHN",
+        "AXL",
+        "MICAL2"
+      ],
+      "top15_down": [
+        "TMSB10",
+        "HSP90B1",
+        "SCD",
+        "GAPDH",
+        "TPT1",
+        "FTL",
+        "STRN3",
+        "UBC",
+        "IGFBP4",
+        "S100A6",
+        "RPL23",
+        "VIM",
+        "RPS8",
+        "RPS3",
+        "RPS13"
+      ],
+      "module_residual_scores": {
+        "ctra_type1_ifn": {
+          "mean_residual": 0.0,
+          "mean_z": -0.018,
+          "n_present": 16
+        },
+        "ctra_proinflammatory": {
+          "mean_residual": -0.0006,
+          "mean_z": -0.072,
+          "n_present": 18
+        },
+        "antioxidant_nrf2": {
+          "mean_residual": 0.0,
+          "mean_z": -0.018,
+          "n_present": 16
+        },
+        "mitochondrial_cgas_sting": {
+          "mean_residual": 0.0,
+          "mean_z": -0.015,
+          "n_present": 16
+        },
+        "dna_repair_telomere": {
+          "mean_residual": 0.0,
+          "mean_z": -0.018,
+          "n_present": 14
+        },
+        "hpa_glucocorticoid_vagal": {
+          "mean_residual": 0.0,
+          "mean_z": -0.018,
+          "n_present": 10
+        }
+      },
+      "module_lfc_scores": {
+        "ctra_type1_ifn": {
+          "mean_residual": -0.003,
+          "mean_z": -0.266,
+          "n_present": 16
+        },
+        "ctra_proinflammatory": {
+          "mean_residual": -0.0011,
+          "mean_z": -0.131,
+          "n_present": 18
+        },
+        "antioxidant_nrf2": {
+          "mean_residual": 0.0094,
+          "mean_z": 0.604,
+          "n_present": 16
+        },
+        "mitochondrial_cgas_sting": {
+          "mean_residual": 0.0054,
+          "mean_z": 0.324,
+          "n_present": 16
+        },
+        "dna_repair_telomere": {
+          "mean_residual": -0.0017,
+          "mean_z": -0.175,
+          "n_present": 14
+        },
+        "hpa_glucocorticoid_vagal": {
+          "mean_residual": 0.0079,
+          "mean_z": 0.502,
+          "n_present": 10
+        }
+      },
+      "raw_preview": "+MDM2 -TMSB10 +CSNK1G1 -HSP90B1 +TNFRSF10B -SCD +COL7A1 -GAPDH +UBASH3B -TPT1 +CEP95 -FTL +TLE4 -STRN3 +ASAP1 -UBC +FAT1 -IGFBP4 +MON2 -S100A6 +BTBD10 -RPL23 +HSPA4L -VIM +GPHN -RPS8 +AXL -RPS3 +MICAL"
+    },
+    {
+      "compound": "Vasicine",
+      "herb": "Vasaka",
+      "conc": "5.0 uM",
+      "smiles": "C1CN2CC3=CC=CC=C3N=C2C1O",
+      "elapsed_s": 13.1,
+      "n_up_residual": 398,
+      "n_down_residual": 180,
+      "top15_up": [
+        "AHNAK",
+        "VIM",
+        "RPS6",
+        "RPS27A",
+        "MT2A",
+        "RPL23",
+        "RPL7",
+        "RPS17",
+        "RPL19",
+        "NPM1",
+        "RPL18",
+        "FBL",
+        "RPL26",
+        "RPS16",
+        "RPL35"
+      ],
+      "top15_down": [
+        "ETNK1",
+        "ZBTB20",
+        "TDRD7",
+        "TRIP12",
+        "VCL",
+        "NCOA7",
+        "SLCO1B3-SLCO1B7",
+        "LPGAT1",
+        "OSMR",
+        "NBEAL1",
+        "ZFAND6",
+        "DAPK1",
+        "NFAT5",
+        "TVP23C",
+        "LRBA"
+      ],
+      "module_residual_scores": {
+        "ctra_type1_ifn": {
+          "mean_residual": 0.0006,
+          "mean_z": 0.028,
+          "n_present": 16
+        },
+        "ctra_proinflammatory": {
+          "mean_residual": 0.0019,
+          "mean_z": 0.117,
+          "n_present": 18
+        },
+        "antioxidant_nrf2": {
+          "mean_residual": 0.0042,
+          "mean_z": 0.277,
+          "n_present": 16
+        },
+        "mitochondrial_cgas_sting": {
+          "mean_residual": 0.0083,
+          "mean_z": 0.566,
+          "n_present": 16
+        },
+        "dna_repair_telomere": {
+          "mean_residual": 0.0,
+          "mean_z": -0.016,
+          "n_present": 14
+        },
+        "hpa_glucocorticoid_vagal": {
+          "mean_residual": -0.0072,
+          "mean_z": -0.519,
+          "n_present": 10
+        }
+      },
+      "module_lfc_scores": {
+        "ctra_type1_ifn": {
+          "mean_residual": -0.0024,
+          "mean_z": -0.174,
+          "n_present": 16
+        },
+        "ctra_proinflammatory": {
+          "mean_residual": 0.0014,
+          "mean_z": 0.034,
+          "n_present": 18
+        },
+        "antioxidant_nrf2": {
+          "mean_residual": 0.0136,
+          "mean_z": 0.698,
+          "n_present": 16
+        },
+        "mitochondrial_cgas_sting": {
+          "mean_residual": 0.0137,
+          "mean_z": 0.703,
+          "n_present": 16
+        },
+        "dna_repair_telomere": {
+          "mean_residual": -0.0017,
+          "mean_z": -0.137,
+          "n_present": 14
+        },
+        "hpa_glucocorticoid_vagal": {
+          "mean_residual": 0.0007,
+          "mean_z": -0.005,
+          "n_present": 10
+        }
+      },
+      "raw_preview": "+AHNAK -ETNK1 +VIM -ZBTB20 +RPS6 -TDRD7 +RPS27A -TRIP12 +MT2A -VCL +RPL23 -NCOA7 +RPL7 -SLCO1B3-SLCO1B7 +RPS17 -LPGAT1 +RPL19 -OSMR +NPM1 -NBEAL1 +RPL18 -ZFAND6 +FBL -DAPK1 +RPL26 -NFAT5 +RPS16 -TVP23"
+    },
+    {
+      "compound": "Piperine",
+      "herb": "Pippali",
+      "conc": "5.0 uM",
+      "smiles": "C1CCN(CC1)C(=O)C=CC=CC2=CC3=C(C=C2)OCO3",
+      "elapsed_s": 17.1,
+      "n_up_residual": 375,
+      "n_down_residual": 379,
+      "top15_up": [
+        "PPP1R15A",
+        "ZFP36",
+        "EGR1",
+        "NFKBIA",
+        "JUN",
+        "PER1",
+        "ZBTB10",
+        "ANKRD33B",
+        "FAT1",
+        "KLF10",
+        "FOSL1",
+        "ATF3",
+        "QKI",
+        "TNFAIP3",
+        "NFKBIZ"
+      ],
+      "top15_down": [
+        "CA12",
+        "NDRG1",
+        "MYO1E",
+        "CBLB",
+        "HERC4",
+        "IGFBP3",
+        "VPS13C",
+        "ZCCHC7",
+        "FTH1",
+        "P4HA1",
+        "SPTBN1",
+        "FA2H",
+        "LRP1",
+        "TTC3",
+        "INSIG2"
+      ],
+      "module_residual_scores": {
+        "ctra_type1_ifn": {
+          "mean_residual": -0.0098,
+          "mean_z": -0.529,
+          "n_present": 16
+        },
+        "ctra_proinflammatory": {
+          "mean_residual": 0.064,
+          "mean_z": 3.511,
+          "n_present": 18
+        },
+        "antioxidant_nrf2": {
+          "mean_residual": -0.0003,
+          "mean_z": -0.011,
+          "n_present": 16
+        },
+        "mitochondrial_cgas_sting": {
+          "mean_residual": 0.0,
+          "mean_z": 0.006,
+          "n_present": 16
+        },
+        "dna_repair_telomere": {
+          "mean_residual": -0.0,
+          "mean_z": 0.005,
+          "n_present": 14
+        },
+        "hpa_glucocorticoid_vagal": {
+          "mean_residual": 0.0777,
+          "mean_z": 4.257,
+          "n_present": 10
+        }
+      },
+      "module_lfc_scores": {
+        "ctra_type1_ifn": {
+          "mean_residual": -0.0128,
+          "mean_z": -0.618,
+          "n_present": 16
+        },
+        "ctra_proinflammatory": {
+          "mean_residual": 0.0636,
+          "mean_z": 2.941,
+          "n_present": 18
+        },
+        "antioxidant_nrf2": {
+          "mean_residual": 0.0091,
+          "mean_z": 0.402,
+          "n_present": 16
+        },
+        "mitochondrial_cgas_sting": {
+          "mean_residual": 0.0054,
+          "mean_z": 0.228,
+          "n_present": 16
+        },
+        "dna_repair_telomere": {
+          "mean_residual": -0.0017,
+          "mean_z": -0.102,
+          "n_present": 14
+        },
+        "hpa_glucocorticoid_vagal": {
+          "mean_residual": 0.0856,
+          "mean_z": 3.968,
+          "n_present": 10
+        }
+      },
+      "raw_preview": "+PPP1R15A -CA12 +ZFP36 -NDRG1 +EGR1 -MYO1E +NFKBIA -CBLB +JUN -HERC4 +PER1 -IGFBP3 +ZBTB10 -VPS13C +ANKRD33B -ZCCHC7 +FAT1 -FTH1 +KLF10 -P4HA1 +FOSL1 -SPTBN1 +ATF3 -FA2H +QKI -LRP1 +TNFAIP3 -TTC3 +NFK"
+    },
+    {
+      "compound": "Piperlongumine",
+      "herb": "Pippali",
+      "conc": "5.0 uM",
+      "smiles": "COC1=CC(=CC(=C1OC)OC)C=CC(=O)N2CCC=CC2=O",
+      "elapsed_s": 12.3,
+      "n_up_residual": 345,
+      "n_down_residual": 191,
+      "top15_up": [
+        "RPS27A",
+        "PLEC",
+        "MSN",
+        "MYH9",
+        "NPM1",
+        "RPL7",
+        "HSP90AB1",
+        "PABPC1",
+        "NCL",
+        "RPS6",
+        "PTMA",
+        "KRT8",
+        "SET",
+        "RPL26",
+        "TNIP1"
+      ],
+      "top15_down": [
+        "TDRD7",
+        "ZBTB20",
+        "NBEAL1",
+        "TAS2R14",
+        "BCAS3",
+        "NCOA7",
+        "SLCO1B3-SLCO1B7",
+        "NCOA1",
+        "NF1",
+        "OSMR",
+        "BTG1",
+        "MT-CO3",
+        "MT-ND1",
+        "TRIP12",
+        "EFNA5"
+      ],
+      "module_residual_scores": {
+        "ctra_type1_ifn": {
+          "mean_residual": 0.0002,
+          "mean_z": 0.009,
+          "n_present": 16
+        },
+        "ctra_proinflammatory": {
+          "mean_residual": -0.0064,
+          "mean_z": -0.452,
+          "n_present": 18
+        },
+        "antioxidant_nrf2": {
+          "mean_residual": 0.0008,
+          "mean_z": 0.045,
+          "n_present": 16
+        },
+        "mitochondrial_cgas_sting": {
+          "mean_residual": 0.0,
+          "mean_z": -0.009,
+          "n_present": 16
+        },
+        "dna_repair_telomere": {
+          "mean_residual": 0.0,
+          "mean_z": -0.009,
+          "n_present": 14
+        },
+        "hpa_glucocorticoid_vagal": {
+          "mean_residual": 0.0014,
+          "mean_z": 0.092,
+          "n_present": 10
+        }
+      },
+      "module_lfc_scores": {
+        "ctra_type1_ifn": {
+          "mean_residual": -0.0027,
+          "mean_z": -0.182,
+          "n_present": 16
+        },
+        "ctra_proinflammatory": {
+          "mean_residual": -0.0068,
+          "mean_z": -0.397,
+          "n_present": 18
+        },
+        "antioxidant_nrf2": {
+          "mean_residual": 0.0102,
+          "mean_z": 0.498,
+          "n_present": 16
+        },
+        "mitochondrial_cgas_sting": {
+          "mean_residual": 0.0054,
+          "mean_z": 0.245,
+          "n_present": 16
+        },
+        "dna_repair_telomere": {
+          "mean_residual": -0.0017,
+          "mean_z": -0.127,
+          "n_present": 14
+        },
+        "hpa_glucocorticoid_vagal": {
+          "mean_residual": 0.0094,
+          "mean_z": 0.457,
+          "n_present": 10
+        }
+      },
+      "raw_preview": "+RPS27A -TDRD7 +PLEC -ZBTB20 +MSN -NBEAL1 +MYH9 -TAS2R14 +NPM1 -BCAS3 +RPL7 -NCOA7 +HSP90AB1 -SLCO1B3-SLCO1B7 +PABPC1 -NCOA1 +NCL -NF1 +RPS6 -OSMR +PTMA -BTG1 +KRT8 -MT-CO3 +SET -MT-ND1 +RPL26 -TRIP12"
+    },
+    {
+      "compound": "Phyllanthin",
+      "herb": "Bhumiamla",
+      "conc": "5.0 uM",
+      "smiles": "COCC(CC1=CC(=C(C=C1)OC)OC)C(CC2=CC(=C(C=C2)OC)OC)COC",
+      "elapsed_s": 9.0,
+      "n_up_residual": 272,
+      "n_down_residual": 125,
+      "top15_up": [
+        "RPS27A",
+        "RPL18",
+        "RPS6",
+        "RPS17",
+        "NPM1",
+        "PTMA",
+        "RPS19",
+        "RPL26",
+        "RPL19",
+        "RPL31",
+        "NAP1L1",
+        "RPS8",
+        "NCL",
+        "HSP90AB1",
+        "RPL4"
+      ],
+      "top15_down": [
+        "ETNK1",
+        "ZBTB20",
+        "NCOA7",
+        "SOD2",
+        "VCL",
+        "SLCO1B3-SLCO1B7",
+        "OSMR",
+        "MT-ND1",
+        "MT-CO3",
+        "ABLIM1",
+        "RHOQ",
+        "SLC38A2",
+        "INTS6",
+        "MT-CO1",
+        "ZSWIM6"
+      ],
+      "module_residual_scores": {
+        "ctra_type1_ifn": {
+          "mean_residual": 0.0011,
+          "mean_z": 0.07,
+          "n_present": 16
+        },
+        "ctra_proinflammatory": {
+          "mean_residual": -0.0049,
+          "mean_z": -0.436,
+          "n_present": 18
+        },
+        "antioxidant_nrf2": {
+          "mean_residual": -0.015,
+          "mean_z": -1.304,
+          "n_present": 16
+        },
+        "mitochondrial_cgas_sting": {
+          "mean_residual": -0.0155,
+          "mean_z": -1.346,
+          "n_present": 16
+        },
+        "dna_repair_telomere": {
+          "mean_residual": 0.0,
+          "mean_z": -0.02,
+          "n_present": 14
+        },
+        "hpa_glucocorticoid_vagal": {
+          "mean_residual": 0.0,
+          "mean_z": -0.02,
+          "n_present": 10
+        }
+      },
+      "module_lfc_scores": {
+        "ctra_type1_ifn": {
+          "mean_residual": -0.0019,
+          "mean_z": -0.167,
+          "n_present": 16
+        },
+        "ctra_proinflammatory": {
+          "mean_residual": -0.0053,
+          "mean_z": -0.371,
+          "n_present": 18
+        },
+        "antioxidant_nrf2": {
+          "mean_residual": -0.0056,
+          "mean_z": -0.388,
+          "n_present": 16
+        },
+        "mitochondrial_cgas_sting": {
+          "mean_residual": -0.0101,
+          "mean_z": -0.662,
+          "n_present": 16
+        },
+        "dna_repair_telomere": {
+          "mean_residual": -0.0017,
+          "mean_z": -0.152,
+          "n_present": 14
+        },
+        "hpa_glucocorticoid_vagal": {
+          "mean_residual": 0.0079,
+          "mean_z": 0.431,
+          "n_present": 10
+        }
+      },
+      "raw_preview": "+RPS27A -ETNK1 +RPL18 -ZBTB20 +RPS6 -NCOA7 +RPS17 -SOD2 +NPM1 -VCL +PTMA -SLCO1B3-SLCO1B7 +RPS19 -OSMR +RPL26 -MT-ND1 +RPL19 -MT-CO3 +RPL31 -ABLIM1 +NAP1L1 -RHOQ +RPS8 -SLC38A2 +NCL -INTS6 +HSP90AB1 -"
+    },
+    {
+      "compound": "Andrographolide",
+      "herb": "Bhunimba",
+      "conc": "5.0 uM",
+      "smiles": "CC12CCC(C(C1CCC(=C)C2CC=C3C(COC3=O)O)(C)CO)O",
+      "elapsed_s": 17.1,
+      "n_up_residual": 380,
+      "n_down_residual": 374,
+      "top15_up": [
+        "AHNAK",
+        "PLEC",
+        "EIF4G2",
+        "MYH9",
+        "PPP1R15A",
+        "KRT18",
+        "TNFAIP2",
+        "KRT8",
+        "HNRNPA2B1",
+        "SET",
+        "NCL",
+        "HNRNPM",
+        "FLNA",
+        "HNRNPA3",
+        "RPL18"
+      ],
+      "top15_down": [
+        "P4HB",
+        "SCD",
+        "FTH1",
+        "MT-CO3",
+        "MT-ND1",
+        "MT-ATP6",
+        "MT-CO1",
+        "RRBP1",
+        "SLCO1B3-SLCO1B7",
+        "HSPA5",
+        "CAST",
+        "FBXL2",
+        "MSI2",
+        "MT-ND2",
+        "GOLGB1"
+      ],
+      "module_residual_scores": {
+        "ctra_type1_ifn": {
+          "mean_residual": 0.0,
+          "mean_z": -0.002,
+          "n_present": 16
+        },
+        "ctra_proinflammatory": {
+          "mean_residual": 0.0062,
+          "mean_z": 0.359,
+          "n_present": 18
+        },
+        "antioxidant_nrf2": {
+          "mean_residual": 0.0178,
+          "mean_z": 1.026,
+          "n_present": 16
+        },
+        "mitochondrial_cgas_sting": {
+          "mean_residual": -0.0002,
+          "mean_z": -0.015,
+          "n_present": 16
+        },
+        "dna_repair_telomere": {
+          "mean_residual": -0.001,
+          "mean_z": -0.059,
+          "n_present": 14
+        },
+        "hpa_glucocorticoid_vagal": {
+          "mean_residual": 0.0,
+          "mean_z": -0.002,
+          "n_present": 10
+        }
+      },
+      "module_lfc_scores": {
+        "ctra_type1_ifn": {
+          "mean_residual": -0.003,
+          "mean_z": -0.165,
+          "n_present": 16
+        },
+        "ctra_proinflammatory": {
+          "mean_residual": 0.0058,
+          "mean_z": 0.236,
+          "n_present": 18
+        },
+        "antioxidant_nrf2": {
+          "mean_residual": 0.0272,
+          "mean_z": 1.214,
+          "n_present": 16
+        },
+        "mitochondrial_cgas_sting": {
+          "mean_residual": 0.0051,
+          "mean_z": 0.207,
+          "n_present": 16
+        },
+        "dna_repair_telomere": {
+          "mean_residual": -0.0027,
+          "mean_z": -0.151,
+          "n_present": 14
+        },
+        "hpa_glucocorticoid_vagal": {
+          "mean_residual": 0.0079,
+          "mean_z": 0.334,
+          "n_present": 10
+        }
+      },
+      "raw_preview": "+AHNAK -P4HB +PLEC -SCD +EIF4G2 -FTH1 +MYH9 -MT-CO3 +PPP1R15A -MT-ND1 +KRT18 -MT-ATP6 +TNFAIP2 -MT-CO1 +KRT8 -RRBP1 +HNRNPA2B1 -SLCO1B3-SLCO1B7 +SET -HSPA5 +NCL -CAST +HNRNPM -FBXL2 +FLNA -MSI2 +HNRNP"
+    },
+    {
+      "compound": "Echitamine",
+      "herb": "Saptaparna",
+      "conc": "5.0 uM",
+      "smiles": "CC=C1C[N+]2(CCC34C2(C(CC1C3(CO)C(=O)OC)O)NC5=CC=CC=C45)C",
+      "elapsed_s": 17.0,
+      "n_up_residual": 362,
+      "n_down_residual": 370,
+      "top15_up": [
+        "CYP24A1",
+        "CP",
+        "TGFBI",
+        "TNS3",
+        "PLPP3",
+        "AKR1C2",
+        "GPI",
+        "MTUS1",
+        "MYO1B",
+        "PLOD2",
+        "GRAMD1A",
+        "WWC1",
+        "BABAM2",
+        "PGD",
+        "MCU"
+      ],
+      "top15_down": [
+        "NDRG1",
+        "GRB10",
+        "COPA",
+        "IRAK2",
+        "ARL5B",
+        "ACBD3",
+        "RICTOR",
+        "ARHGAP26",
+        "FBXL2",
+        "P4HB",
+        "DNAJC25",
+        "ENTPD7",
+        "ANKRD11",
+        "MAP2K1",
+        "MCL1"
+      ],
+      "module_residual_scores": {
+        "ctra_type1_ifn": {
+          "mean_residual": 0.0119,
+          "mean_z": 0.721,
+          "n_present": 16
+        },
+        "ctra_proinflammatory": {
+          "mean_residual": -0.0105,
+          "mean_z": -0.653,
+          "n_present": 18
+        },
+        "antioxidant_nrf2": {
+          "mean_residual": -0.0006,
+          "mean_z": -0.048,
+          "n_present": 16
+        },
+        "mitochondrial_cgas_sting": {
+          "mean_residual": 0.0,
+          "mean_z": -0.01,
+          "n_present": 16
+        },
+        "dna_repair_telomere": {
+          "mean_residual": 0.0,
+          "mean_z": -0.01,
+          "n_present": 14
+        },
+        "hpa_glucocorticoid_vagal": {
+          "mean_residual": -0.0015,
+          "mean_z": -0.104,
+          "n_present": 10
+        }
+      },
+      "module_lfc_scores": {
+        "ctra_type1_ifn": {
+          "mean_residual": 0.0089,
+          "mean_z": 0.446,
+          "n_present": 16
+        },
+        "ctra_proinflammatory": {
+          "mean_residual": -0.011,
+          "mean_z": -0.638,
+          "n_present": 18
+        },
+        "antioxidant_nrf2": {
+          "mean_residual": 0.0088,
+          "mean_z": 0.438,
+          "n_present": 16
+        },
+        "mitochondrial_cgas_sting": {
+          "mean_residual": 0.0054,
+          "mean_z": 0.252,
+          "n_present": 16
+        },
+        "dna_repair_telomere": {
+          "mean_residual": -0.0017,
+          "mean_z": -0.133,
+          "n_present": 14
+        },
+        "hpa_glucocorticoid_vagal": {
+          "mean_residual": 0.0064,
+          "mean_z": 0.309,
+          "n_present": 10
+        }
+      },
+      "raw_preview": "+CYP24A1 -NDRG1 +CP -GRB10 +TGFBI -COPA +TNS3 -IRAK2 +PLPP3 -ARL5B +AKR1C2 -ACBD3 +GPI -RICTOR +MTUS1 -ARHGAP26 +MYO1B -FBXL2 +PLOD2 -P4HB +GRAMD1A -DNAJC25 +WWC1 -ENTPD7 +BABAM2 -ANKRD11 +PGD -MAP2K1"
+    },
+    {
+      "compound": "Curcumin",
+      "herb": "Haridra",
+      "conc": "5.0 uM",
+      "smiles": "COC1=C(C=CC(=C1)C=CC(=O)CC(=O)C=CC2=CC(=C(C=C2)O)OC)O",
+      "elapsed_s": 17.2,
+      "n_up_residual": 369,
+      "n_down_residual": 373,
+      "top15_up": [
+        "MYH9",
+        "PPP1R15A",
+        "PLEC",
+        "FGFR1",
+        "ADAM9",
+        "COL7A1",
+        "SF3B2",
+        "MSN",
+        "ACTB",
+        "TNIP1",
+        "AHNAK",
+        "PKM",
+        "ENO1",
+        "ITGA5",
+        "RPL3"
+      ],
+      "top15_down": [
+        "MYO1E",
+        "ZBTB20",
+        "TDRD7",
+        "NBEAL1",
+        "MT-CO3",
+        "RRBP1",
+        "MT-CO1",
+        "MT-ATP6",
+        "MT-ND4",
+        "MT-ND1",
+        "BTG1",
+        "MT-ND2",
+        "EXT1",
+        "MT-ND5",
+        "EFNA5"
+      ],
+      "module_residual_scores": {
+        "ctra_type1_ifn": {
+          "mean_residual": -0.0204,
+          "mean_z": -1.21,
+          "n_present": 16
+        },
+        "ctra_proinflammatory": {
+          "mean_residual": -0.0104,
+          "mean_z": -0.617,
+          "n_present": 18
+        },
+        "antioxidant_nrf2": {
+          "mean_residual": 0.0002,
+          "mean_z": 0.006,
+          "n_present": 16
+        },
+        "mitochondrial_cgas_sting": {
+          "mean_residual": 0.0,
+          "mean_z": -0.004,
+          "n_present": 16
+        },
+        "dna_repair_telomere": {
+          "mean_residual": -0.0005,
+          "mean_z": -0.036,
+          "n_present": 14
+        },
+        "hpa_glucocorticoid_vagal": {
+          "mean_residual": 0.0079,
+          "mean_z": 0.461,
+          "n_present": 10
+        }
+      },
+      "module_lfc_scores": {
+        "ctra_type1_ifn": {
+          "mean_residual": -0.0234,
+          "mean_z": -1.12,
+          "n_present": 16
+        },
+        "ctra_proinflammatory": {
+          "mean_residual": -0.0108,
+          "mean_z": -0.534,
+          "n_present": 18
+        },
+        "antioxidant_nrf2": {
+          "mean_residual": 0.0096,
+          "mean_z": 0.415,
+          "n_present": 16
+        },
+        "mitochondrial_cgas_sting": {
+          "mean_residual": 0.0054,
+          "mean_z": 0.219,
+          "n_present": 16
+        },
+        "dna_repair_telomere": {
+          "mean_residual": -0.0022,
+          "mean_z": -0.134,
+          "n_present": 14
+        },
+        "hpa_glucocorticoid_vagal": {
+          "mean_residual": 0.0158,
+          "mean_z": 0.705,
+          "n_present": 10
+        }
+      },
+      "raw_preview": "+MYH9 -MYO1E +PPP1R15A -ZBTB20 +PLEC -TDRD7 +FGFR1 -NBEAL1 +ADAM9 -MT-CO3 +COL7A1 -RRBP1 +SF3B2 -MT-CO1 +MSN -MT-ATP6 +ACTB -MT-ND4 +TNIP1 -MT-ND1 +AHNAK -BTG1 +PKM -MT-ND2 +ENO1 -EXT1 +ITGA5 -MT-ND5 "
+    },
+    {
+      "compound": "Berberine",
+      "herb": "Patha / Guduchi",
+      "conc": "5.0 uM",
+      "smiles": "COC1=C(C2=C[N+]3=C(C=C2C=C1)C4=CC5=C(C=C4CC3)OCO5)OC",
+      "elapsed_s": 16.9,
+      "n_up_residual": 374,
+      "n_down_residual": 377,
+      "top15_up": [
+        "PPP1R15A",
+        "FAT1",
+        "PER1",
+        "KLF10",
+        "ANKRD33B",
+        "JUN",
+        "ZBTB10",
+        "PLEC",
+        "FOSL1",
+        "JAG1",
+        "ATF3",
+        "HNRNPH3",
+        "EREG",
+        "HIVEP2",
+        "QKI"
+      ],
+      "top15_down": [
+        "NDRG1",
+        "CA12",
+        "GBE1",
+        "P4HA1",
+        "CBLB",
+        "TTC3",
+        "IGFBP3",
+        "HERC4",
+        "ZCCHC7",
+        "FA2H",
+        "TMSB10",
+        "P4HB",
+        "INSIG2",
+        "SCD",
+        "FTH1"
+      ],
+      "module_residual_scores": {
+        "ctra_type1_ifn": {
+          "mean_residual": -0.0082,
+          "mean_z": -0.457,
+          "n_present": 16
+        },
+        "ctra_proinflammatory": {
+          "mean_residual": 0.0307,
+          "mean_z": 1.701,
+          "n_present": 18
+        },
+        "antioxidant_nrf2": {
+          "mean_residual": 0.0,
+          "mean_z": 0.0,
+          "n_present": 16
+        },
+        "mitochondrial_cgas_sting": {
+          "mean_residual": -0.0004,
+          "mean_z": -0.02,
+          "n_present": 16
+        },
+        "dna_repair_telomere": {
+          "mean_residual": 0.007,
+          "mean_z": 0.388,
+          "n_present": 14
+        },
+        "hpa_glucocorticoid_vagal": {
+          "mean_residual": 0.0566,
+          "mean_z": 3.136,
+          "n_present": 10
+        }
+      },
+      "module_lfc_scores": {
+        "ctra_type1_ifn": {
+          "mean_residual": -0.0112,
+          "mean_z": -0.554,
+          "n_present": 16
+        },
+        "ctra_proinflammatory": {
+          "mean_residual": 0.0302,
+          "mean_z": 1.388,
+          "n_present": 18
+        },
+        "antioxidant_nrf2": {
+          "mean_residual": 0.0094,
+          "mean_z": 0.413,
+          "n_present": 16
+        },
+        "mitochondrial_cgas_sting": {
+          "mean_residual": 0.005,
+          "mean_z": 0.207,
+          "n_present": 16
+        },
+        "dna_repair_telomere": {
+          "mean_residual": 0.0053,
+          "mean_z": 0.221,
+          "n_present": 14
+        },
+        "hpa_glucocorticoid_vagal": {
+          "mean_residual": 0.0645,
+          "mean_z": 2.994,
+          "n_present": 10
+        }
+      },
+      "raw_preview": "+PPP1R15A -NDRG1 +FAT1 -CA12 +PER1 -GBE1 +KLF10 -P4HA1 +ANKRD33B -CBLB +JUN -TTC3 +ZBTB10 -IGFBP3 +PLEC -HERC4 +FOSL1 -ZCCHC7 +JAG1 -FA2H +ATF3 -TMSB10 +HNRNPH3 -P4HB +EREG -INSIG2 +HIVEP2 -SCD +QKI -"
+    },
+    {
+      "compound": "Ursolic acid",
+      "herb": "Tulsi",
+      "conc": "5.0 uM",
+      "smiles": "CC1CCC2(CCC3(C(=CCC4C3(CCC5C4(CCC(C5(C)C)O)C)C)C2C1C)C)C(=O)O",
+      "elapsed_s": 7.4,
+      "n_up_residual": 179,
+      "n_down_residual": 124,
+      "top15_up": [
+        "RPS17",
+        "NCL",
+        "SET",
+        "EEF1A1",
+        "PABPC1",
+        "NPM1",
+        "RPL4",
+        "HSPD1",
+        "NAP1L1",
+        "RPS27A",
+        "RPL26",
+        "RPL11",
+        "RPL17",
+        "RPS8",
+        "RPS27"
+      ],
+      "top15_down": [
+        "TM4SF1",
+        "ETNK1",
+        "TDRD7",
+        "ARIH1",
+        "MT-CO3",
+        "SP100",
+        "PNPT1",
+        "ELL2",
+        "NCOA7",
+        "ABLIM1",
+        "GOLGB1",
+        "ZSWIM6",
+        "KATNIP",
+        "SFMBT2",
+        "VCL"
+      ],
+      "module_residual_scores": {
+        "ctra_type1_ifn": {
+          "mean_residual": -0.0105,
+          "mean_z": -1.034,
+          "n_present": 16
+        },
+        "ctra_proinflammatory": {
+          "mean_residual": -0.0052,
+          "mean_z": -0.518,
+          "n_present": 18
+        },
+        "antioxidant_nrf2": {
+          "mean_residual": 0.0002,
+          "mean_z": 0.016,
+          "n_present": 16
+        },
+        "mitochondrial_cgas_sting": {
+          "mean_residual": 0.0,
+          "mean_z": -0.009,
+          "n_present": 16
+        },
+        "dna_repair_telomere": {
+          "mean_residual": 0.0,
+          "mean_z": -0.009,
+          "n_present": 14
+        },
+        "hpa_glucocorticoid_vagal": {
+          "mean_residual": 0.0,
+          "mean_z": -0.009,
+          "n_present": 10
+        }
+      },
+      "module_lfc_scores": {
+        "ctra_type1_ifn": {
+          "mean_residual": -0.0135,
+          "mean_z": -0.949,
+          "n_present": 16
+        },
+        "ctra_proinflammatory": {
+          "mean_residual": -0.0057,
+          "mean_z": -0.425,
+          "n_present": 18
+        },
+        "antioxidant_nrf2": {
+          "mean_residual": 0.0096,
+          "mean_z": 0.6,
+          "n_present": 16
+        },
+        "mitochondrial_cgas_sting": {
+          "mean_residual": 0.0054,
+          "mean_z": 0.314,
+          "n_present": 16
+        },
+        "dna_repair_telomere": {
+          "mean_residual": -0.0017,
+          "mean_z": -0.159,
+          "n_present": 14
+        },
+        "hpa_glucocorticoid_vagal": {
+          "mean_residual": 0.0079,
+          "mean_z": 0.486,
+          "n_present": 10
+        }
+      },
+      "raw_preview": "+RPS17 -TM4SF1 +NCL -ETNK1 +SET -TDRD7 +EEF1A1 -ARIH1 +PABPC1 -MT-CO3 +NPM1 -SP100 +RPL4 -PNPT1 +HSPD1 -ELL2 +NAP1L1 -NCOA7 +RPS27A -ABLIM1 +RPL26 -GOLGB1 +RPL11 -ZSWIM6 +RPL17 -KATNIP +RPS8 -SFMBT2 +"
+    },
+    {
+      "compound": "Eugenol",
+      "herb": "Tulsi",
+      "conc": "5.0 uM",
+      "smiles": "COC1=C(C=CC(=C1)CC=C)O",
+      "elapsed_s": 10.6,
+      "n_up_residual": 245,
+      "n_down_residual": 196,
+      "top15_up": [
+        "MSN",
+        "COL7A1",
+        "MYH9",
+        "MCL1",
+        "PLEC",
+        "SHB",
+        "DCBLD2",
+        "DDX5",
+        "CDH4",
+        "AHNAK2",
+        "UBR4",
+        "MAFK",
+        "LAMC2",
+        "JAG1",
+        "PFKP"
+      ],
+      "top15_down": [
+        "FTL",
+        "EIF1",
+        "TPT1",
+        "RPS13",
+        "RPS19",
+        "RPL36",
+        "RPLP2",
+        "TKT",
+        "RPLP1",
+        "RPS27L",
+        "RPS25",
+        "RPS8",
+        "RPL13",
+        "RPS3",
+        "RPL9"
+      ],
+      "module_residual_scores": {
+        "ctra_type1_ifn": {
+          "mean_residual": 0.0004,
+          "mean_z": 0.034,
+          "n_present": 16
+        },
+        "ctra_proinflammatory": {
+          "mean_residual": 0.0011,
+          "mean_z": 0.088,
+          "n_present": 18
+        },
+        "antioxidant_nrf2": {
+          "mean_residual": -0.0086,
+          "mean_z": -0.665,
+          "n_present": 16
+        },
+        "mitochondrial_cgas_sting": {
+          "mean_residual": -0.0007,
+          "mean_z": -0.05,
+          "n_present": 16
+        },
+        "dna_repair_telomere": {
+          "mean_residual": 0.0,
+          "mean_z": 0.001,
+          "n_present": 14
+        },
+        "hpa_glucocorticoid_vagal": {
+          "mean_residual": 0.0,
+          "mean_z": 0.001,
+          "n_present": 10
+        }
+      },
+      "module_lfc_scores": {
+        "ctra_type1_ifn": {
+          "mean_residual": -0.0026,
+          "mean_z": -0.201,
+          "n_present": 16
+        },
+        "ctra_proinflammatory": {
+          "mean_residual": 0.0007,
+          "mean_z": 0.007,
+          "n_present": 18
+        },
+        "antioxidant_nrf2": {
+          "mean_residual": 0.0008,
+          "mean_z": 0.013,
+          "n_present": 16
+        },
+        "mitochondrial_cgas_sting": {
+          "mean_residual": 0.0047,
+          "mean_z": 0.265,
+          "n_present": 16
+        },
+        "dna_repair_telomere": {
+          "mean_residual": -0.0017,
+          "mean_z": -0.145,
+          "n_present": 14
+        },
+        "hpa_glucocorticoid_vagal": {
+          "mean_residual": 0.0079,
+          "mean_z": 0.471,
+          "n_present": 10
+        }
+      },
+      "raw_preview": "+MSN -FTL +COL7A1 -EIF1 +MYH9 -TPT1 +MCL1 -RPS13 +PLEC -RPS19 +SHB -RPL36 +DCBLD2 -RPLP2 +DDX5 -TKT +CDH4 -RPLP1 +AHNAK2 -RPS27L +UBR4 -RPS25 +MAFK -RPS8 +LAMC2 -RPL13 +JAG1 -RPS3 +PFKP -RPL9 +UBASH3B"
+    },
+    {
+      "compound": "Voxelotor",
+      "herb": "Sailin-HbS_CLINICAL_COMP",
+      "conc": "5.0 uM",
+      "smiles": "CC(C)N1C(=CC=N1)C2=C(C=CC=N2)COC3=CC=CC(=C3C=O)O",
+      "elapsed_s": 16.9,
+      "n_up_residual": 380,
+      "n_down_residual": 379,
+      "top15_up": [
+        "PLEC",
+        "ARHGEF1",
+        "NCOR2",
+        "AHNAK2",
+        "SNRNP70",
+        "HNRNPA2B1",
+        "NCL",
+        "HDAC4",
+        "LENG8",
+        "RAB10",
+        "FLNA",
+        "BIN1",
+        "CLTB",
+        "LRP4",
+        "ACTN1"
+      ],
+      "top15_down": [
+        "GBE1",
+        "FNDC3B",
+        "FTH1",
+        "SCD",
+        "BTG1",
+        "ATP2B1",
+        "KLF6",
+        "IRAK2",
+        "CD55",
+        "TM4SF1",
+        "FAM107B",
+        "PTGS2",
+        "GOLGB1",
+        "TRIP12",
+        "NCOA7"
+      ],
+      "module_residual_scores": {
+        "ctra_type1_ifn": {
+          "mean_residual": 0.0,
+          "mean_z": -0.016,
+          "n_present": 16
+        },
+        "ctra_proinflammatory": {
+          "mean_residual": -0.0227,
+          "mean_z": -1.44,
+          "n_present": 18
+        },
+        "antioxidant_nrf2": {
+          "mean_residual": -0.0089,
+          "mean_z": -0.572,
+          "n_present": 16
+        },
+        "mitochondrial_cgas_sting": {
+          "mean_residual": 0.0,
+          "mean_z": -0.016,
+          "n_present": 16
+        },
+        "dna_repair_telomere": {
+          "mean_residual": 0.0047,
+          "mean_z": 0.279,
+          "n_present": 14
+        },
+        "hpa_glucocorticoid_vagal": {
+          "mean_residual": 0.0003,
+          "mean_z": 0.002,
+          "n_present": 10
+        }
+      },
+      "module_lfc_scores": {
+        "ctra_type1_ifn": {
+          "mean_residual": -0.003,
+          "mean_z": -0.208,
+          "n_present": 16
+        },
+        "ctra_proinflammatory": {
+          "mean_residual": -0.0231,
+          "mean_z": -1.302,
+          "n_present": 18
+        },
+        "antioxidant_nrf2": {
+          "mean_residual": 0.0005,
+          "mean_z": -0.016,
+          "n_present": 16
+        },
+        "mitochondrial_cgas_sting": {
+          "mean_residual": 0.0054,
+          "mean_z": 0.246,
+          "n_present": 16
+        },
+        "dna_repair_telomere": {
+          "mean_residual": 0.003,
+          "mean_z": 0.117,
+          "n_present": 14
+        },
+        "hpa_glucocorticoid_vagal": {
+          "mean_residual": 0.0082,
+          "mean_z": 0.401,
+          "n_present": 10
+        }
+      },
+      "raw_preview": "+PLEC -GBE1 +ARHGEF1 -FNDC3B +NCOR2 -FTH1 +AHNAK2 -SCD +SNRNP70 -BTG1 +HNRNPA2B1 -ATP2B1 +NCL -KLF6 +HDAC4 -IRAK2 +LENG8 -CD55 +RAB10 -TM4SF1 +FLNA -FAM107B +BIN1 -PTGS2 +CLTB -GOLGB1 +LRP4 -TRIP12 +A"
+    },
+    {
+      "compound": "5-Hydroxymethylfurfural",
+      "herb": "Sailin-HbS_CLINICAL_COMP",
+      "conc": "5.0 uM",
+      "smiles": "C1=C(OC(=C1)C=O)CO",
+      "elapsed_s": 17.2,
+      "n_up_residual": 423,
+      "n_down_residual": 327,
+      "top15_up": [
+        "PPP1R15A",
+        "PLEC",
+        "FAT1",
+        "TNFAIP2",
+        "HIVEP2",
+        "HNRNPU",
+        "IER2",
+        "SFPQ",
+        "NCL",
+        "HNRNPA2B1",
+        "JAG1",
+        "NUAK2",
+        "TNFAIP3",
+        "UBA2",
+        "KRT7"
+      ],
+      "top15_down": [
+        "NDRG1",
+        "FTH1",
+        "P4HB",
+        "SCD",
+        "GAPDH",
+        "IGFBP3",
+        "FBXL2",
+        "COPA",
+        "SEC24A",
+        "KCTD9",
+        "MT-ND1",
+        "SEC31A",
+        "ACBD3",
+        "NBEAL1",
+        "FA2H"
+      ],
+      "module_residual_scores": {
+        "ctra_type1_ifn": {
+          "mean_residual": 0.0028,
+          "mean_z": 0.156,
+          "n_present": 16
+        },
+        "ctra_proinflammatory": {
+          "mean_residual": 0.0177,
+          "mean_z": 1.009,
+          "n_present": 18
+        },
+        "antioxidant_nrf2": {
+          "mean_residual": 0.0082,
+          "mean_z": 0.468,
+          "n_present": 16
+        },
+        "mitochondrial_cgas_sting": {
+          "mean_residual": 0.0019,
+          "mean_z": 0.104,
+          "n_present": 16
+        },
+        "dna_repair_telomere": {
+          "mean_residual": -0.0009,
+          "mean_z": -0.055,
+          "n_present": 14
+        },
+        "hpa_glucocorticoid_vagal": {
+          "mean_residual": 0.0,
+          "mean_z": -0.004,
+          "n_present": 10
+        }
+      },
+      "module_lfc_scores": {
+        "ctra_type1_ifn": {
+          "mean_residual": -0.0002,
+          "mean_z": -0.039,
+          "n_present": 16
+        },
+        "ctra_proinflammatory": {
+          "mean_residual": 0.0173,
+          "mean_z": 0.768,
+          "n_present": 18
+        },
+        "antioxidant_nrf2": {
+          "mean_residual": 0.0176,
+          "mean_z": 0.785,
+          "n_present": 16
+        },
+        "mitochondrial_cgas_sting": {
+          "mean_residual": 0.0072,
+          "mean_z": 0.305,
+          "n_present": 16
+        },
+        "dna_repair_telomere": {
+          "mean_residual": -0.0026,
+          "mean_z": -0.15,
+          "n_present": 14
+        },
+        "hpa_glucocorticoid_vagal": {
+          "mean_residual": 0.0079,
+          "mean_z": 0.337,
+          "n_present": 10
+        }
+      },
+      "raw_preview": "+PPP1R15A -NDRG1 +PLEC -FTH1 +FAT1 -P4HB +TNFAIP2 -SCD +HIVEP2 -GAPDH +HNRNPU -IGFBP3 +IER2 -FBXL2 +SFPQ -COPA +NCL -SEC24A +HNRNPA2B1 -KCTD9 +JAG1 -MT-ND1 +NUAK2 -SEC31A +TNFAIP3 -ACBD3 +UBA2 -NBEAL1"
+    }
+  ],
+  "human_pbmc_cytokines_parse": [
+    {
+      "cytokine": "IFNB1",
+      "elapsed_s": 12.6,
+      "n_up_residual": 361,
+      "n_down_residual": 368,
+      "top20_up": [
+        "ISG15",
+        "IFI6",
+        "TNFSF10",
+        "CXCL10",
+        "APOBEC3A",
+        "IFIT3",
+        "IFIH1",
+        "RSAD2",
+        "CXCL11",
+        "IL1RN",
+        "GBP1",
+        "CALHM6",
+        "IFITM3",
+        "ATF5",
+        "IFITM1",
+        "IL4I1",
+        "MARCKS",
+        "LY6E",
+        "SERPING1",
+        "IFIT1"
+      ],
+      "top20_down": [
+        "SORL1",
+        "S100A9",
+        "ADIPOR1",
+        "FLNA",
+        "EEF2",
+        "RASSF2",
+        "JAML",
+        "SERPINA1",
+        "COTL1",
+        "FPR1",
+        "ITGAX",
+        "PREX1",
+        "VCAN",
+        "LYST",
+        "TGOLN2",
+        "PTPRJ",
+        "DOCK5",
+        "FMNL1",
+        "LCP1",
+        "ITGAL"
+      ],
+      "module_residual_scores": {
+        "ctra_type1_ifn": {
+          "mean_residual": 0.7607,
+          "mean_z": 5.703,
+          "n_present": 16
+        },
+        "ctra_proinflammatory": {
+          "mean_residual": 0.0111,
+          "mean_z": 0.099,
+          "n_present": 18
+        },
+        "antioxidant_nrf2": {
+          "mean_residual": 0.0108,
+          "mean_z": 0.097,
+          "n_present": 16
+        },
+        "mitochondrial_cgas_sting": {
+          "mean_residual": -0.0343,
+          "mean_z": -0.241,
+          "n_present": 16
+        },
+        "dna_repair_telomere": {
+          "mean_residual": 0.0,
+          "mean_z": 0.016,
+          "n_present": 14
+        },
+        "hpa_glucocorticoid_vagal": {
+          "mean_residual": 0.0,
+          "mean_z": 0.016,
+          "n_present": 10
+        }
+      }
+    },
+    {
+      "cytokine": "IFNG",
+      "elapsed_s": 0.6,
+      "n_up_residual": 2,
+      "n_down_residual": 0,
+      "top20_up": [
+        "CXCL9",
+        "CXCL10"
+      ],
+      "top20_down": [],
+      "module_residual_scores": {
+        "ctra_type1_ifn": {
+          "mean_residual": 0.0,
+          "mean_z": -0.01,
+          "n_present": 16
+        },
+        "ctra_proinflammatory": {
+          "mean_residual": 0.0,
+          "mean_z": -0.01,
+          "n_present": 18
+        },
+        "antioxidant_nrf2": {
+          "mean_residual": 0.0,
+          "mean_z": -0.01,
+          "n_present": 16
+        },
+        "mitochondrial_cgas_sting": {
+          "mean_residual": 0.0,
+          "mean_z": -0.01,
+          "n_present": 16
+        },
+        "dna_repair_telomere": {
+          "mean_residual": 0.0,
+          "mean_z": -0.01,
+          "n_present": 14
+        },
+        "hpa_glucocorticoid_vagal": {
+          "mean_residual": 0.0,
+          "mean_z": -0.01,
+          "n_present": 10
+        }
+      }
+    },
+    {
+      "cytokine": "IL10",
+      "elapsed_s": 12.3,
+      "n_up_residual": 372,
+      "n_down_residual": 381,
+      "top20_up": [
+        "TMSB10",
+        "PDIA3",
+        "CD63",
+        "B2M",
+        "LILRB5",
+        "CCL18",
+        "S100A6",
+        "CD68",
+        "PRLR",
+        "BAG2",
+        "APC2",
+        "RGS7BP",
+        "DTWD2",
+        "LSMEM1",
+        "ITGBL1",
+        "RPS28",
+        "TAP1",
+        "DTWD1",
+        "EGFL8",
+        "NPPA"
+      ],
+      "top20_down": [
+        "S100A9",
+        "RASSF2",
+        "VCAN",
+        "AQP9",
+        "FPR1",
+        "ACTB",
+        "MYH9",
+        "SLC11A1",
+        "CD300E",
+        "S100A8",
+        "EEF2",
+        "MT-ND1",
+        "SBNO2",
+        "LILRB3",
+        "ST8SIA4",
+        "TGOLN2",
+        "PRELID1",
+        "DUSP1",
+        "PA2G4",
+        "BLOC1S1"
+      ],
+      "module_residual_scores": {
+        "ctra_type1_ifn": {
+          "mean_residual": -0.1761,
+          "mean_z": -1.275,
+          "n_present": 16
+        },
+        "ctra_proinflammatory": {
+          "mean_residual": -0.0997,
+          "mean_z": -0.72,
+          "n_present": 18
+        },
+        "antioxidant_nrf2": {
+          "mean_residual": -0.05,
+          "mean_z": -0.36,
+          "n_present": 16
+        },
+        "mitochondrial_cgas_sting": {
+          "mean_residual": -0.0985,
+          "mean_z": -0.711,
+          "n_present": 16
+        },
+        "dna_repair_telomere": {
+          "mean_residual": 0.0,
+          "mean_z": 0.003,
+          "n_present": 14
+        },
+        "hpa_glucocorticoid_vagal": {
+          "mean_residual": -0.186,
+          "mean_z": -1.347,
+          "n_present": 10
+        }
+      }
+    },
+    {
+      "cytokine": "TNF",
+      "elapsed_s": 2.2,
+      "n_up_residual": 41,
+      "n_down_residual": 68,
+      "top20_up": [
+        "B2M",
+        "USP8",
+        "RNF111",
+        "BOLA3",
+        "SEC61G",
+        "COX7A2",
+        "ATP6V0C",
+        "TCERG1",
+        "HACD2",
+        "PTMA",
+        "HSP90AA1",
+        "TMEM258",
+        "SNX10",
+        "ARPC3",
+        "PDIA3",
+        "VAMP5",
+        "S100A11",
+        "CTSL",
+        "ARPC5",
+        "VIPR1"
+      ],
+      "top20_down": [
+        "FLNA",
+        "MYH9",
+        "MSN",
+        "EEF2",
+        "HLA-C",
+        "SIRPA",
+        "ARHGAP27",
+        "UBC",
+        "IL10RA",
+        "PLEC",
+        "FCGR3A",
+        "CSF1R",
+        "KMT2D",
+        "SRRM2",
+        "SRC",
+        "MT-ND1",
+        "PTPN6",
+        "GRK2",
+        "ADAR",
+        "RELT"
+      ],
+      "module_residual_scores": {
+        "ctra_type1_ifn": {
+          "mean_residual": 0.0036,
+          "mean_z": 0.132,
+          "n_present": 16
+        },
+        "ctra_proinflammatory": {
+          "mean_residual": 0.0187,
+          "mean_z": 0.612,
+          "n_present": 18
+        },
+        "antioxidant_nrf2": {
+          "mean_residual": 0.0,
+          "mean_z": 0.017,
+          "n_present": 16
+        },
+        "mitochondrial_cgas_sting": {
+          "mean_residual": 0.0,
+          "mean_z": 0.017,
+          "n_present": 16
+        },
+        "dna_repair_telomere": {
+          "mean_residual": 0.0,
+          "mean_z": 0.017,
+          "n_present": 14
+        },
+        "hpa_glucocorticoid_vagal": {
+          "mean_residual": -0.0027,
+          "mean_z": -0.069,
+          "n_present": 10
+        }
+      }
+    },
+    {
+      "cytokine": "TGFB1",
+      "elapsed_s": 12.3,
+      "n_up_residual": 626,
+      "n_down_residual": 80,
+      "top20_up": [
+        "SLC23A2",
+        "LHFPL2",
+        "HTR1D",
+        "ROR1",
+        "LILRB5",
+        "VWA3B",
+        "HLA-DRB5",
+        "TMEM64",
+        "RAMAC",
+        "AP3B1",
+        "SEMA4G",
+        "SLC25A10",
+        "PTCHD4",
+        "RNF112",
+        "SLC52A2",
+        "RIC3",
+        "AEN",
+        "LRPPRC",
+        "SGMS1",
+        "CD2AP"
+      ],
+      "top20_down": [
+        "S100A9",
+        "FPR1",
+        "NCOA4",
+        "S100A8",
+        "GPX4",
+        "ACTB",
+        "UBC",
+        "ACTG1",
+        "HLA-C",
+        "FCER1G",
+        "MYL6",
+        "CFL1",
+        "MYL12A",
+        "CAP1",
+        "ARPC1B",
+        "TMSB4X",
+        "LILRB3",
+        "IFI30",
+        "S100A11",
+        "AIF1"
+      ],
+      "module_residual_scores": {
+        "ctra_type1_ifn": {
+          "mean_residual": 0.0068,
+          "mean_z": -0.002,
+          "n_present": 16
+        },
+        "ctra_proinflammatory": {
+          "mean_residual": -0.1008,
+          "mean_z": -0.748,
+          "n_present": 18
+        },
+        "antioxidant_nrf2": {
+          "mean_residual": -0.0651,
+          "mean_z": -0.5,
+          "n_present": 16
+        },
+        "mitochondrial_cgas_sting": {
+          "mean_residual": 0.0,
+          "mean_z": -0.05,
+          "n_present": 16
+        },
+        "dna_repair_telomere": {
+          "mean_residual": -0.0204,
+          "mean_z": -0.191,
+          "n_present": 14
+        },
+        "hpa_glucocorticoid_vagal": {
+          "mean_residual": -0.0374,
+          "mean_z": -0.309,
+          "n_present": 10
+        }
+      }
+    }
+  ]
+}

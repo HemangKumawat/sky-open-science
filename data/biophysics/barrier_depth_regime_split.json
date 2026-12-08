@@ -1,0 +1,37 @@
+{
+  "0.65": {
+    "normal_rest": 9.7,
+    "slow_01hz": 95.0,
+    "sky_full": 54.3,
+    "sky_no_multirate": 94.0,
+    "hypervent_hold": 4.0
+  },
+  "0.85": {
+    "normal_rest": 5.3,
+    "slow_01hz": 93.3,
+    "sky_full": 69.7,
+    "sky_no_multirate": 96.7,
+    "hypervent_hold": 1.0
+  },
+  "1.05": {
+    "normal_rest": 0.3,
+    "slow_01hz": 18.7,
+    "sky_full": 72.0,
+    "sky_no_multirate": 75.3,
+    "hypervent_hold": 0.7
+  },
+  "1.25": {
+    "normal_rest": 0.0,
+    "slow_01hz": 1.0,
+    "sky_full": 65.3,
+    "sky_no_multirate": 50.0,
+    "hypervent_hold": 0.3
+  },
+  "1.45": {
+    "normal_rest": 0.0,
+    "slow_01hz": 0.0,
+    "sky_full": 35.7,
+    "sky_no_multirate": 28.3,
+    "hypervent_hold": 0.0
+  }
+}

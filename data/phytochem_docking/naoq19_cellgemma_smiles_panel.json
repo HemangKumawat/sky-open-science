@@ -1,0 +1,182 @@
+[
+  {
+    "compound": "Withaferin A",
+    "herb": "Ashwagandha",
+    "species": "Withania somnifera",
+    "smiles": "CC1=C(C(=O)OC(C1)C(C)C2CCC3C2(CCC4C3CC5C6(C4(C(=O)C=CC6O)C)O5)C)CO",
+    "concentrations_uM": [
+      0.5,
+      5.0
+    ]
+  },
+  {
+    "compound": "Withanoside V",
+    "herb": "Ashwagandha",
+    "species": "Withania somnifera",
+    "smiles": "CC1=C(C(=O)OC(C1)C(C)C2CCC3C2(CCC4C3CC=C5C4(C(CC(C5)OC6C(C(C(C(O6)COC7C(C(C(C(O7)CO)O)O)O)O)O)O)O)C)C)C",
+    "concentrations_uM": [
+      0.5,
+      5.0
+    ]
+  },
+  {
+    "compound": "Aegeline",
+    "herb": "Bilwa",
+    "species": "Aegle marmelos",
+    "smiles": "COC1=CC=C(C=C1)C(CNC(=O)C=CC2=CC=CC=C2)O",
+    "concentrations_uM": [
+      0.5,
+      5.0
+    ]
+  },
+  {
+    "compound": "Glycyrrhizic acid",
+    "herb": "Yashtimadhu",
+    "species": "Glycyrrhiza glabra",
+    "smiles": "CC1(C2CCC3(C(C2(CCC1OC4C(C(C(C(O4)C(=O)O)O)O)OC5C(C(C(C(O5)C(=O)O)O)O)O)C)C(=O)C=C6C3(CCC7(C6CC(CC7)(C)C(=O)O)C)C)C)C",
+    "concentrations_uM": [
+      0.5,
+      5.0
+    ]
+  },
+  {
+    "compound": "Liquiritigenin",
+    "herb": "Yashtimadhu",
+    "species": "Glycyrrhiza glabra",
+    "smiles": "C1C(OC2=C(C1=O)C=CC(=C2)O)C3=CC=C(C=C3)O",
+    "concentrations_uM": [
+      0.5,
+      5.0
+    ]
+  },
+  {
+    "compound": "Quercetin",
+    "herb": "Rasna",
+    "species": "Pluchea lanceolata",
+    "smiles": "C1=CC(=C(C=C1C2=C(C(=O)C3=C(C=C(C=C3O2)O)O)O)O)O",
+    "concentrations_uM": [
+      0.5,
+      5.0
+    ]
+  },
+  {
+    "compound": "Vasicine",
+    "herb": "Vasaka",
+    "species": "Adhatoda vasica",
+    "smiles": "C1CN2CC3=CC=CC=C3N=C2C1O",
+    "concentrations_uM": [
+      0.5,
+      5.0
+    ]
+  },
+  {
+    "compound": "Piperine",
+    "herb": "Pippali",
+    "species": "Piper longum",
+    "smiles": "C1CCN(CC1)C(=O)C=CC=CC2=CC3=C(C=C2)OCO3",
+    "concentrations_uM": [
+      0.5,
+      5.0
+    ]
+  },
+  {
+    "compound": "Piperlongumine",
+    "herb": "Pippali",
+    "species": "Piper longum",
+    "smiles": "COC1=CC(=CC(=C1OC)OC)C=CC(=O)N2CCC=CC2=O",
+    "concentrations_uM": [
+      0.5,
+      5.0
+    ]
+  },
+  {
+    "compound": "Phyllanthin",
+    "herb": "Bhumiamla",
+    "species": "Phyllanthus fraternus",
+    "smiles": "COCC(CC1=CC(=C(C=C1)OC)OC)C(CC2=CC(=C(C=C2)OC)OC)COC",
+    "concentrations_uM": [
+      0.5,
+      5.0
+    ]
+  },
+  {
+    "compound": "Andrographolide",
+    "herb": "Bhunimba",
+    "species": "Andrographis paniculata",
+    "smiles": "CC12CCC(C(C1CCC(=C)C2CC=C3C(COC3=O)O)(C)CO)O",
+    "concentrations_uM": [
+      0.5,
+      5.0
+    ]
+  },
+  {
+    "compound": "Echitamine",
+    "herb": "Saptaparna",
+    "species": "Alstonia scholaris",
+    "smiles": "CC=C1C[N+]2(CCC34C2(C(CC1C3(CO)C(=O)OC)O)NC5=CC=CC=C45)C",
+    "concentrations_uM": [
+      0.5,
+      5.0
+    ]
+  },
+  {
+    "compound": "Curcumin",
+    "herb": "Haridra",
+    "species": "Curcuma longa",
+    "smiles": "COC1=C(C=CC(=C1)C=CC(=O)CC(=O)C=CC2=CC(=C(C=C2)O)OC)O",
+    "concentrations_uM": [
+      0.5,
+      5.0
+    ]
+  },
+  {
+    "compound": "Berberine",
+    "herb": "Patha / Guduchi",
+    "species": "Cissampelos pareira / Tinospora cordifolia",
+    "smiles": "COC1=C(C2=C[N+]3=C(C=C2C=C1)C4=CC5=C(C=C4CC3)OCO5)OC",
+    "concentrations_uM": [
+      0.5,
+      5.0
+    ]
+  },
+  {
+    "compound": "Ursolic acid",
+    "herb": "Tulsi",
+    "species": "Ocimum sanctum",
+    "smiles": "CC1CCC2(CCC3(C(=CCC4C3(CCC5C4(CCC(C5(C)C)O)C)C)C2C1C)C)C(=O)O",
+    "concentrations_uM": [
+      0.5,
+      5.0
+    ]
+  },
+  {
+    "compound": "Eugenol",
+    "herb": "Tulsi",
+    "species": "Ocimum sanctum",
+    "smiles": "COC1=C(C=CC(=C1)CC=C)O",
+    "concentrations_uM": [
+      0.5,
+      5.0
+    ]
+  },
+  {
+    "compound": "Voxelotor",
+    "herb": "Sailin-HbS_CLINICAL_COMP",
+    "species": "GBT440 reference",
+    "smiles": "CC(C)N1C(=CC=N1)C2=C(C=CC=N2)COC3=CC=CC(=C3C=O)O",
+    "concentrations_uM": [
+      0.5,
+      5.0
+    ]
+  },
+  {
+    "compound": "5-Hydroxymethylfurfural",
+    "herb": "Sailin-HbS_CLINICAL_COMP",
+    "species": "AES-103 reference",
+    "smiles": "C1=C(OC(=C1)C=O)CO",
+    "concentrations_uM": [
+      0.5,
+      5.0
+    ]
+  }
+]

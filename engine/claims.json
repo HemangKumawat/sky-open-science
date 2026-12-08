@@ -1,0 +1,3870 @@
+{
+  "schema": "aol-research-discovery-ledger/v4",
+  "generated_utc": "2026-12-07T20:52:06Z",
+  "engine_version": "4.0",
+  "n_guards_active": 21,
+  "guards_learned": [
+    {
+      "id": "G1_GLOBIN_DEPLETION",
+      "origin": "GSE348248",
+      "rule": "Remove HBA/HBB/HBD/HBG/HBM/HBQ1/ALAS2 BEFORE library-size normalization (observed 25-68% globin across GSE348248, GSE174083, GSE252632)."
+    },
+    {
+      "id": "G2_COMPLETE_SAMPLE_AUDIT",
+      "origin": "GSE174083 v1->v2",
+      "rule": "Assert 100% sample alignment via !Sample_description; regex on title prefix silently dropped 95/388 well-ID samples in v1."
+    },
+    {
+      "id": "G3_NEGATIVE_CONTROL_DRIFT",
+      "origin": "GSE174083 T2 vs T1",
+      "rule": "Require pre-intervention negative control check; caught rna_splicing_nmd_translation passing decoys at T2-vs-T1 (before meditation began) as pre-analytical/handling artifact."
+    },
+    {
+      "id": "G4_REGRESSION_TO_MEAN",
+      "origin": "GSE174083 v1->v2",
+      "rule": "Never rely on (T3-T2) alone when comparing against (T2-T1) (shared T2 noise creates r=-0.384 artifact); require concordance across T3-T2, T3-T1, AND T3 vs mean(T1,T2)."
+    },
+    {
+      "id": "G5_STRAND_VERIFICATION",
+      "origin": "GSE252632",
+      "rule": "Verify STAR ReadsPerGene.out.tab strand column empirically from read sums (GSE252632 is 99%+ reverse-stranded col 3)."
+    },
+    {
+      "id": "G6_EXPRESSION_MATCHED_DECOYS",
+      "origin": "prior anti-confound audit framework",
+      "rule": "Every pathway/module claim must beat 1,000 expression-decile-matched decoy gene sets (empirical p < 0.05)."
+    },
+    {
+      "id": "G7_MEAN_EXPR_SKEW",
+      "origin": "GSE348248",
+      "rule": "Audit r(mean_expr, t) & directional skew; >90% single-direction skew with high-expression bias indicates RIN/library-prep confound unless replicated longitudinally."
+    },
+    {
+      "id": "G8_DOF_OVERFIT_GUARD",
+      "origin": "GSE252632 Day7-Day0 (n=22, p=19)",
+      "rule": "Never fit high-dimensional covariate sets when residual df < 10; pool all longitudinal timepoints (N=46, df=25) or use PC1-2 of cell composition."
+    },
+    {
+      "id": "G9_INTERGENE_PC1_PERMUTATION_GUARD",
+      "origin": "G348 vs G252 r=+0.3015 kill-test",
+      "rule": "Never trust naive n_genes Pearson p-values across two cohorts (shared whole-blood PC1 gave null SD=0.224 so r=+0.3015 had true within-subject permutation p=0.204!); ALWAYS calibrate cross-cohort concordance via >=500 sample/within-subject label permutations."
+    },
+    {
+      "id": "G10_SENSOR_RAIL_GUARD",
+      "origin": "ds003969 Plet sensor check",
+      "rule": "Validate peripheral sensors for rail/clock harmonics (1Hz/2Hz tiny-std BioSemi Plet); never emit HR/HRV from unplugged channels."
+    },
+    {
+      "id": "G11_MYOGENIC_SPATIAL_GUARD",
+      "origin": "ds003969 EEG",
+      "rule": "Always compare muscle-clean Midline/CPO against Frontal-Temporal EMG (60-90 Hz) and test intercept at delta_EMG = 0."
+    },
+    {
+      "id": "G12_RESP_CENTROID_GUARD",
+      "origin": "ds003969 Resp belt",
+      "rule": "Compute respiratory spectral centroid in 0.08-0.50 Hz (4.8-30 bpm) and test EEG intercept at delta_Resp = 0 to prove neural shifts beyond breathing rate."
+    },
+    {
+      "id": "G13_TRADITION_CONFOUND_GUARD",
+      "origin": "OpenNeuro ds003969 (N=40, 160 blocks, 4 traditions)",
+      "rule": "Never pool heterogeneous contemplative traditions without stratifying by tradition AND controlling for tradition dummies when testing years_of_practice dose-response; verify residual gamma at delta_EMG=0 (raw r(gamma, EMG)=+0.944!)."
+    },
+    {
+      "id": "G14_DEADSPACE_VENTILATION_BOUNDARY",
+      "origin": "WP4 Coupled Biophysical SKY ODE/SDE",
+      "rule": "Anatomical dead space (Vd=0.15L) creates a sharp clinical safety cliff at Vt~0.30L during 0.95Hz fast Kriya: Vt>=0.36L drops PaCO2<24 mmHg (alkalosis/vasospasm), whereas trained shallow fast SKY (Vt=0.255L) remains normocapnic (35.6 mmHg).",
+      "added_utc": "2026-12-07T11:44:33Z"
+    },
+    {
+      "id": "G15_BAROREFLEX_RSA_RESONANCE_GUARD",
+      "origin": "PhysioNet Meditation HRV 1.0.0 (N=58) + WP4 ODE",
+      "rule": "Slow breath-coupled practice (0.05-0.10 Hz) mechanically concentrates 63-77% of HRV power into LF Mayer band (p=1.6e-5, LF/HF +4.5x, RMSSD flat); true tonic vagal adaptation MUST be measured during post-practice spontaneous breathing, never during paced breathing.",
+      "added_utc": "2026-12-07T11:44:33Z"
+    },
+    {
+      "id": "G16_PCURVE_AND_POWER_AUDIT_GUARD",
+      "origin": "WP3 285-Study + 235-PubMed/OpenAlex Meta-Epidemiology",
+      "rule": "Distinguish small-sample underpowering (median SKY RCT N=57, 47.1% power at d=0.50) from p-hacking using Simonsohn continuous P-curve (Z_full=+2.99, p=0.0014) and independent-lab citation/RCT share (83.8% RCTs, 90.4% citations external).",
+      "added_utc": "2026-12-07T11:44:33Z"
+    },
+    {
+      "id": "G17_CROSS_LAB_AGE_AND_MONTAGE_GUARD",
+      "origin": "OpenNeuro ds001787 (N=24 Toulouse) + Zo-1 Eq.11",
+      "rule": "Always verify published EEG electrode pinouts (BioSemi 64-ch A1..B32 -> 10-20 bijection, 50 vs 60 Hz mains) and control age+sex+EMG in cross-sectional EEG (age gap 39.2 vs 48.1y collapsed raw LZC t=-1.89 to -0.23).",
+      "added_utc": "2026-12-07T11:44:34Z"
+    },
+    {
+      "id": "G18_OUT_OF_SAMPLE_AND_SITE_CONFOUND_GUARD",
+      "origin": "OpenNeuro ds003969 N=40->N=58->N=98 (65.3 hrs)",
+      "rule": "Never promote N<=40 EEG subgroup/years-of-practice hits without untouched held-out replication: all 3 N=40 hits (p=0.004-0.035) collapsed on held-out N=58 (p=0.31-0.96), while r(gamma, EMG)=+0.962 replicated across both splits; flag multi-site retreat recording confounds on cross-sectional tradition differences.",
+      "added_utc": "2026-12-07T11:53:15Z"
+    },
+    {
+      "id": "G19_MULTICELL_REPLICATION_GUARD",
+      "origin": "Live RTX 5070 Ti CellGemma (111 inferences, 6 Tahoe cells + 3 K562 cells)",
+      "rule": "Never claim virtual-cell perturbation hits from a single control cell: Echitamine attenuated 3.4x from cell-0 Dual=+1.37 to 6-cell mean=+0.403 (p=0.115 vs D-Glucose), whereas Withaferin A NRF2 (p=0.025), Glycyrrhizic acid NRF2 (p=0.037), Costunolide Dual/NFkB (p=0.029), and Piperine NFkB stress (p=0.003) replicated across 6 distinct single cells.",
+      "added_utc": "2026-12-07T12:08:58Z"
+    },
+    {
+      "id": "G20_LIGAND_EFFICIENCY_AND_DECOY_BOX_GUARD",
+      "origin": "AutoDock Vina 1.2.7 Cartan-DEC Pocket Docking (78 dockings)",
+      "rule": "Never rank docking hits by raw DeltaG alone: always require Ligand Efficiency LE=-dG/N_heavy (caught Glycyrrhizic acid LE=0.099-0.134 MW bias), positive/negative inhibitor controls (CU-CPT22/OUL35 vs D-Glucose), and Cartan-low surface decoy-box selectivity ddG < -1.0 kcal/mol.",
+      "added_utc": "2026-12-07T20:52:06Z"
+    },
+    {
+      "id": "G21_TOPOLOGICAL_WAVE_AND_SITE_DOSE_GUARD",
+      "origin": "Cartan-DEC Dual-Lab EEG (N=122, 416 recs) & DosePFN Monotone Audit",
+      "rule": "Validate topological EEG wave observables against spatial-shuffle surrogates (alpha vortex suppression 0.124-0.131x, p<1e-31) AND require cross-lab replication + within-site permutation for continuous dose-response (cross-site tenure htr 24y vs sny 7.5y turned pooled monotone p=0.0020 into within-site null p=0.345).",
+      "added_utc": "2026-12-07T20:52:06Z"
+    }
+  ],
+  "verified_claims": [
+    {
+      "domain": "human_blood_6cohort_meta_N709",
+      "target": "ctra_type1_ifn",
+      "direction": "UP_LONGITUDINAL_5OF5",
+      "Z": 3.885,
+      "p": 0.0001024,
+      "signs": "5/5+",
+      "neg_ctrl_T2_T1": {
+        "t": -0.049,
+        "decoy_p": 0.961
+      }
+    },
+    {
+      "domain": "human_blood_6cohort_meta_N709",
+      "target": "ctra_proinflammatory",
+      "direction": "DOWN_SUSTAINED_4OF4",
+      "Z": -3.386,
+      "p": 0.000708,
+      "signs": "0/4+",
+      "neg_ctrl_T2_T1": {
+        "t": 0.832,
+        "decoy_p": 0.4036
+      }
+    },
+    {
+      "domain": "human_blood_genomewide_REML_11045genes",
+      "target": "XAF1_ISG15_IFITM3_genomewide_FDR0066_plus_PARP10_SMYD5_TLR2",
+      "direction": "IFN_UP_AND_NFKB_BRAKES_UP_TLR2_DOWN",
+      "n_shared_genes": 11045,
+      "fdr_lt_05_genes": [
+        {
+          "symbol": "XAF1",
+          "g": 0.3893,
+          "Z": 4.894,
+          "fdr": 0.0066332641904061525,
+          "I2": 0.0,
+          "loco_max_p": 0.029866274710317588
+        },
+        {
+          "symbol": "ISG15",
+          "g": 0.3791,
+          "Z": 4.777,
+          "fdr": 0.0066332641904061525,
+          "I2": 0.0,
+          "loco_max_p": 0.020868920841468606
+        },
+        {
+          "symbol": "IFITM3",
+          "g": 0.3784,
+          "Z": 4.774,
+          "fdr": 0.0066332641904061525,
+          "I2": 0.0,
+          "loco_max_p": 0.015431787504351634
+        }
+      ],
+      "reactome_interferon_ab_fdr": 1.155e-14,
+      "leukocyte_lineage_confound": "NONE (all 6 lineages p > 0.08 in GSE10041 & GSE66824)"
+    },
+    {
+      "domain": "zo1_eq11_transport_and_string_v12_expdb",
+      "target": "GSE174083_retreat_to_GSE66824_IBS_immune_manifold",
+      "direction": "CROSS_PLATFORM_CROSS_DISEASE_TRANSPORT",
+      "zo1_gamma1_r": 0.7277,
+      "zo1_G9_perm_p": 0.0399,
+      "string_expdb_moran_I": 0.4449,
+      "string_expdb_perm_p": 0.002
+    },
+    {
+      "domain": "physionet_meditation_hrv_N58",
+      "target": "baroreflex_mayer_resonance_and_LF_HF_mechanical_trap",
+      "direction": "MAYER_UP_3.26x_LFHF_UP_4.49x_RMSSD_FLAT",
+      "mayer_t": 6.964,
+      "mayer_p": 2.379935410712151e-05,
+      "lf_hf_ratio_jump": "2.175 -> 12.948 (p=0.000253)",
+      "rmssd_paired_p": 0.31919463377303015,
+      "peak_concentration_jump": "0.342 -> 0.677 (p=5.42e-05)"
+    },
+    {
+      "domain": "meta_epidemiology_285_corpus_and_235_pubmed",
+      "target": "simonsohn_pcurve_and_external_independence",
+      "direction": "STRONG_EVIDENTIAL_VALUE_UNDERPOWERED_N",
+      "clean_pubmed_papers": 104,
+      "clean_rcts": 37,
+      "independent_rct_pct": 83.8,
+      "independent_citation_pct": 90.4,
+      "pcurve_primary_rct": {
+        "n_exact_p_under_05": 9,
+        "n_under_025": 7,
+        "frac_under_025": 0.7778,
+        "bins_0.00_to_0.05_by_0.01": [
+          5,
+          1,
+          3,
+          0,
+          0
+        ],
+        "binom_right_skew_p": 0.08984,
+        "stouffer_full_Z": 2.994,
+        "stouffer_full_p": 0.001375,
+        "stouffer_half_Z": 1.939,
+        "stouffer_half_p": 0.02625,
+        "verdict": "STRONG_EVIDENTIAL_VALUE"
+      },
+      "median_rct_N": 57.0,
+      "median_power_d050_pct": 47.1
+    }
+  ],
+  "falsified_traps": [
+    {
+      "domain": "human_blood_transcriptomics",
+      "module": "rna_splicing_nmd_translation",
+      "reason": "Failed T2-vs-T1 pre-meditation negative control (t=2.194, decoy_p=0.01099)",
+      "G348_chronic_t": -2.555,
+      "G174_T3avg_t": 1.087,
+      "G252_Day7_t": -2.344
+    },
+    {
+      "domain": "human_blood_transcriptomics",
+      "claim": "Cross-cohort genome-wide concordance G348_m2b vs G252_day_M2b (r=+0.3015, naive p=0)",
+      "reason": "Failed 500 within-subject day-label permutation test (null mean=+0.0057, null SD=0.2236, q95=+0.3384, true two-sided perm_p=0.2036). Driven by shared blood co-expression PC1."
+    },
+    {
+      "domain": "second_lab_eeg_ds001787_N24",
+      "target": "age_confounded_cross_sectional_expert_vs_novice_EEG",
+      "reason": "Experts were 8.9y younger than novices (39.17 vs 48.09y); adjusting age+sex+EMG collapsed raw LZC t=-1.89 to -0.23 (all 13 features p>0.46 at N=12v12)."
+    }
+  ],
+  "clinical_safety_flags": [
+    {
+      "formulation": "NAOQ19",
+      "compound": "Glycyrrhizic acid",
+      "herb": "Yashtimadhu (Glycyrrhiza glabra)",
+      "chembl_id": "CHEMBL441687",
+      "experimental_human_liabilities": {
+        "11-beta-hydroxysteroid dehydrogenase type 2": "pChEMBL=9.4",
+        "11-beta-hydroxysteroid dehydrogenase 1": "pChEMBL=8.22"
+      }
+    },
+    {
+      "formulation": "NAOQ19",
+      "compound": "Quercetin",
+      "herb": "Rasna (Pluchea lanceolata)",
+      "chembl_id": "CHEMBL50",
+      "experimental_human_liabilities": {
+        "CYP1A2": "1.55 uM (MODERATE_<=10uM)",
+        "CYP3A4": "2.11 uM (MODERATE_<=10uM)"
+      }
+    },
+    {
+      "formulation": "NAOQ19",
+      "compound": "Piperine",
+      "herb": "Pippali (Piper longum)",
+      "chembl_id": "CHEMBL43185",
+      "experimental_human_liabilities": {
+        "MAOA": "0.483 uM (POTENT_<=1uM)",
+        "Amine oxidase [flavin-containing] B": "pChEMBL=6.32"
+      }
+    },
+    {
+      "formulation": "NAOQ19",
+      "compound": "Piperlongumine",
+      "herb": "Pippali (Piper longum)",
+      "chembl_id": "CHEMBL465843",
+      "experimental_human_liabilities": {
+        "Cytochrome P450 3A4": "pChEMBL=7.3"
+      }
+    },
+    {
+      "formulation": "NAOQ19",
+      "compound": "Curcumin",
+      "herb": "Haridra (Curcuma longa)",
+      "chembl_id": "CHEMBL140",
+      "experimental_human_liabilities": {
+        "CYP2C9": "4.3 uM (MODERATE_<=10uM)",
+        "P-gp (ABCB1)": "1.0 uM (POTENT_<=1uM)",
+        "MAOA": "2.56 uM (MODERATE_<=10uM)"
+      }
+    },
+    {
+      "formulation": "NAOQ19",
+      "compound": "Ursolic acid",
+      "herb": "Tulsi (Ocimum sanctum)",
+      "chembl_id": "CHEMBL169",
+      "experimental_human_liabilities": {
+        "11-beta-hydroxysteroid dehydrogenase 1": "pChEMBL=5.72"
+      }
+    }
+  ],
+  "pending_observations": [],
+  "biophysical_and_meta_findings": {
+    "eeg_ds003969_N98_replication": {
+      "n_subjects": 98,
+      "n_recordings": 392,
+      "splits": {
+        "discovery_N40": {
+          "n_subjects": 40,
+          "group_counts": {
+            "htr": 10,
+            "ctr": 10,
+            "vip": 10,
+            "sny": 10
+          },
+          "H1_interhemi_coh_theta_years_lin": {
+            "n_full_cov": 27,
+            "beta_yrs": -0.005579,
+            "t_yrs": -2.117,
+            "p_yrs_two_sided": 0.04769,
+            "p_yrs_one_sided_prereg": 0.02385,
+            "loso_max_p": 0.1953,
+            "n_no_resp_drop": 30,
+            "t_yrs_no_resp_drop": -2.937,
+            "p_yrs_no_resp_drop": 0.007413
+          },
+          "H1_interhemi_coh_theta_years_log": {
+            "n_full_cov": 27,
+            "beta_yrs": -0.090906,
+            "t_yrs": -2.238,
+            "p_yrs_two_sided": 0.03737,
+            "p_yrs_one_sided_prereg": 0.01869,
+            "loso_max_p": 0.2532,
+            "n_no_resp_drop": 30,
+            "t_yrs_no_resp_drop": -2.944,
+            "p_yrs_no_resp_drop": 0.007283
+          },
+          "H2_dfa_theta_cpo_years_lin": {
+            "n_full_cov": 27,
+            "beta_yrs": -0.003341,
+            "t_yrs": -2.427,
+            "p_yrs_two_sided": 0.02536,
+            "p_yrs_one_sided_prereg": 0.01268,
+            "loso_max_p": 0.07714,
+            "n_no_resp_drop": 30,
+            "t_yrs_no_resp_drop": -3.175,
+            "p_yrs_no_resp_drop": 0.004224
+          },
+          "H2_dfa_theta_cpo_years_log": {
+            "n_full_cov": 27,
+            "beta_yrs": -0.051055,
+            "t_yrs": -2.365,
+            "p_yrs_two_sided": 0.0288,
+            "p_yrs_one_sided_prereg": 0.0144,
+            "loso_max_p": 0.08277,
+            "n_no_resp_drop": 30,
+            "t_yrs_no_resp_drop": -2.92,
+            "p_yrs_no_resp_drop": 0.007711
+          },
+          "H3_shoonya_midline_gamma": {
+            "n": 10,
+            "raw_mean": 0.16015,
+            "raw_t": 3.459,
+            "raw_p": 0.007169,
+            "r_with_emg_60_90": 0.9444,
+            "intercept_at_dEMG0": 0.05281,
+            "t_at_dEMG0": 2.533,
+            "p_at_dEMG0": 0.03511,
+            "t_at_dEMG0_dResp0": 2.208,
+            "p_at_dEMG0_dResp0": 0.063,
+            "b1_breath_t": 2.22,
+            "b1_p": 0.05361,
+            "b2_shoonya_t": 2.779,
+            "b2_p": 0.02142
+          }
+        },
+        "held_out_N58": {
+          "n_subjects": 58,
+          "group_counts": {
+            "ctr": 21,
+            "htr": 14,
+            "sny": 10,
+            "vip": 9,
+            "tm": 4
+          },
+          "H1_interhemi_coh_theta_years_lin": {
+            "n_full_cov": 23,
+            "beta_yrs": 0.004861,
+            "t_yrs": 1.608,
+            "p_yrs_two_sided": 0.1287,
+            "p_yrs_one_sided_prereg": 0.9356,
+            "loso_max_p": 0.5837,
+            "n_no_resp_drop": 34,
+            "t_yrs_no_resp_drop": 1.025,
+            "p_yrs_no_resp_drop": 0.3149
+          },
+          "H1_interhemi_coh_theta_years_log": {
+            "n_full_cov": 23,
+            "beta_yrs": 0.092193,
+            "t_yrs": 1.496,
+            "p_yrs_two_sided": 0.1555,
+            "p_yrs_one_sided_prereg": 0.9222,
+            "loso_max_p": 0.3859,
+            "n_no_resp_drop": 34,
+            "t_yrs_no_resp_drop": 0.853,
+            "p_yrs_no_resp_drop": 0.4015
+          },
+          "H2_dfa_theta_cpo_years_lin": {
+            "n_full_cov": 23,
+            "beta_yrs": 0.000387,
+            "t_yrs": 0.257,
+            "p_yrs_two_sided": 0.8005,
+            "p_yrs_one_sided_prereg": 0.5997,
+            "loso_max_p": 0.9468,
+            "n_no_resp_drop": 34,
+            "t_yrs_no_resp_drop": -0.048,
+            "p_yrs_no_resp_drop": 0.9618
+          },
+          "H2_dfa_theta_cpo_years_log": {
+            "n_full_cov": 23,
+            "beta_yrs": 0.036392,
+            "t_yrs": 1.256,
+            "p_yrs_two_sided": 0.2284,
+            "p_yrs_one_sided_prereg": 0.8858,
+            "loso_max_p": 0.9367,
+            "n_no_resp_drop": 34,
+            "t_yrs_no_resp_drop": 0.752,
+            "p_yrs_no_resp_drop": 0.4591
+          },
+          "H3_shoonya_midline_gamma": {
+            "n": 10,
+            "raw_mean": -0.06746,
+            "raw_t": -1.77,
+            "raw_p": 0.1104,
+            "r_with_emg_60_90": 0.9586,
+            "intercept_at_dEMG0": -0.00463,
+            "t_at_dEMG0": -0.349,
+            "p_at_dEMG0": 0.7357,
+            "t_at_dEMG0_dResp0": -0.409,
+            "p_at_dEMG0_dResp0": 0.6965,
+            "b1_breath_t": -1.178,
+            "b1_p": 0.2692,
+            "b2_shoonya_t": -1.865,
+            "b2_p": 0.09502
+          }
+        },
+        "full_ALL98": {
+          "n_subjects": 98,
+          "group_counts": {
+            "ctr": 31,
+            "htr": 24,
+            "sny": 20,
+            "vip": 19,
+            "tm": 4
+          },
+          "H1_interhemi_coh_theta_years_lin": {
+            "n_full_cov": 50,
+            "beta_yrs": -0.000859,
+            "t_yrs": -0.506,
+            "p_yrs_two_sided": 0.6158,
+            "p_yrs_one_sided_prereg": 0.3079,
+            "loso_max_p": 0.8951,
+            "n_no_resp_drop": 64,
+            "t_yrs_no_resp_drop": -1.431,
+            "p_yrs_no_resp_drop": 0.1581
+          },
+          "H1_interhemi_coh_theta_years_log": {
+            "n_full_cov": 50,
+            "beta_yrs": -0.029383,
+            "t_yrs": -0.98,
+            "p_yrs_two_sided": 0.3327,
+            "p_yrs_one_sided_prereg": 0.1664,
+            "loso_max_p": 0.9725,
+            "n_no_resp_drop": 64,
+            "t_yrs_no_resp_drop": -1.89,
+            "p_yrs_no_resp_drop": 0.06395
+          },
+          "H2_dfa_theta_cpo_years_lin": {
+            "n_full_cov": 50,
+            "beta_yrs": -0.001415,
+            "t_yrs": -1.574,
+            "p_yrs_two_sided": 0.123,
+            "p_yrs_one_sided_prereg": 0.06148,
+            "loso_max_p": 0.2099,
+            "n_no_resp_drop": 64,
+            "t_yrs_no_resp_drop": -1.489,
+            "p_yrs_no_resp_drop": 0.142
+          },
+          "H2_dfa_theta_cpo_years_log": {
+            "n_full_cov": 50,
+            "beta_yrs": -0.022281,
+            "t_yrs": -1.385,
+            "p_yrs_two_sided": 0.1734,
+            "p_yrs_one_sided_prereg": 0.08672,
+            "loso_max_p": 0.3243,
+            "n_no_resp_drop": 64,
+            "t_yrs_no_resp_drop": -1.41,
+            "p_yrs_no_resp_drop": 0.1641
+          },
+          "H3_shoonya_midline_gamma": {
+            "n": 20,
+            "raw_mean": 0.04634,
+            "raw_t": 1.184,
+            "raw_p": 0.2512,
+            "r_with_emg_60_90": 0.9624,
+            "intercept_at_dEMG0": 0.01716,
+            "t_at_dEMG0": 1.546,
+            "p_at_dEMG0": 0.1396,
+            "t_at_dEMG0_dResp0": 1.618,
+            "p_at_dEMG0_dResp0": 0.1253,
+            "b1_breath_t": 1.176,
+            "b1_p": 0.254,
+            "b2_shoonya_t": 0.81,
+            "b2_p": 0.4277
+          }
+        }
+      },
+      "full98_passed_all_4_gates_ALL": [],
+      "full98_passed_all_4_gates_by_tradition": {
+        "htr": [],
+        "sny": [],
+        "vip": [],
+        "ctr": []
+      }
+    },
+    "biophysical_sky_ode_sde": {
+      "physics_invariants_passed": true,
+      "deadspace_cliff": "Vt=0.255L normocapnic (35.6 mmHg, safe) vs Vt>=0.36L severe alkalosis (<=21.1 mmHg)",
+      "barrier_depth_regime_crossover": {
+        "0.65": {
+          "normal_rest": 9.7,
+          "slow_01hz": 95.0,
+          "sky_full": 54.3,
+          "sky_no_multirate": 94.0,
+          "hypervent_hold": 4.0
+        },
+        "0.85": {
+          "normal_rest": 5.3,
+          "slow_01hz": 93.3,
+          "sky_full": 69.7,
+          "sky_no_multirate": 96.7,
+          "hypervent_hold": 1.0
+        },
+        "1.05": {
+          "normal_rest": 0.3,
+          "slow_01hz": 18.7,
+          "sky_full": 72.0,
+          "sky_no_multirate": 75.3,
+          "hypervent_hold": 0.7
+        },
+        "1.25": {
+          "normal_rest": 0.0,
+          "slow_01hz": 1.0,
+          "sky_full": 65.3,
+          "sky_no_multirate": 50.0,
+          "hypervent_hold": 0.3
+        },
+        "1.45": {
+          "normal_rest": 0.0,
+          "slow_01hz": 0.0,
+          "sky_full": 35.7,
+          "sky_no_multirate": 28.3,
+          "hypervent_hold": 0.0
+        }
+      }
+    },
+    "definitive_trial_power": {
+      "trial1_stratified_sky_vs_01hz_crossover": {
+        "hypothesis": "WP4 Stochastic-Resonance Annealing Crossover: SKY matches 0.1Hz in mild stress (50% vs 55%) but breaks locked rumination/TRD/PTSD (50% vs 20%).",
+        "power_curve": [
+          {
+            "n_completers_per_cell": 25,
+            "total_N_enrolled_4cells_15pct_drop": 118,
+            "interaction_power_2000mc": 0.451,
+            "severe_stratum_superiority_power": 0.625
+          },
+          {
+            "n_completers_per_cell": 35,
+            "total_N_enrolled_4cells_15pct_drop": 165,
+            "interaction_power_2000mc": 0.586,
+            "severe_stratum_superiority_power": 0.772
+          },
+          {
+            "n_completers_per_cell": 45,
+            "total_N_enrolled_4cells_15pct_drop": 212,
+            "interaction_power_2000mc": 0.691,
+            "severe_stratum_superiority_power": 0.862
+          },
+          {
+            "n_completers_per_cell": 60,
+            "total_N_enrolled_4cells_15pct_drop": 283,
+            "interaction_power_2000mc": 0.794,
+            "severe_stratum_superiority_power": 0.941
+          },
+          {
+            "n_completers_per_cell": 75,
+            "total_N_enrolled_4cells_15pct_drop": 353,
+            "interaction_power_2000mc": 0.887,
+            "severe_stratum_superiority_power": 0.975
+          },
+          {
+            "n_completers_per_cell": 90,
+            "total_N_enrolled_4cells_15pct_drop": 424,
+            "interaction_power_2000mc": 0.931,
+            "severe_stratum_superiority_power": 0.991
+          }
+        ]
+      },
+      "trial2_longitudinal_blood_rnaseq_endpoints": {
+        "ctra_type1_ifn_composite_d050_80pct": {
+          "raw_effect_d": 0.5,
+          "r_pre_post": 0.55,
+          "alpha": 0.05,
+          "target_power": 0.8,
+          "n_completers_per_arm": 44,
+          "n_enroll_per_arm_15pct_dropout": 52,
+          "total_N_enrolled_2arms": 104,
+          "mc_verified_power_2000": 0.792
+        },
+        "single_gene_ISG15_XAF1_IFITM3_g038_80pct_bonf3": {
+          "raw_effect_d": 0.38,
+          "r_pre_post": 0.55,
+          "alpha": 0.016666666666666666,
+          "target_power": 0.8,
+          "n_completers_per_arm": 102,
+          "n_enroll_per_arm_15pct_dropout": 120,
+          "total_N_enrolled_2arms": 240,
+          "mc_verified_power_2000": 0.795
+        },
+        "single_gene_ISG15_XAF1_IFITM3_g038_90pct_bonf3": {
+          "raw_effect_d": 0.38,
+          "r_pre_post": 0.55,
+          "alpha": 0.016666666666666666,
+          "target_power": 0.9,
+          "n_completers_per_arm": 131,
+          "n_enroll_per_arm_15pct_dropout": 155,
+          "total_N_enrolled_2arms": 310,
+          "mc_verified_power_2000": 0.886
+        },
+        "single_gene_PARP10_SMYD5_TLR2_g028_80pct_bonf3": {
+          "raw_effect_d": 0.28,
+          "r_pre_post": 0.55,
+          "alpha": 0.016666666666666666,
+          "target_power": 0.8,
+          "n_completers_per_arm": 187,
+          "n_enroll_per_arm_15pct_dropout": 220,
+          "total_N_enrolled_2arms": 440,
+          "mc_verified_power_2000": 0.808
+        },
+        "ctra_nfkb_sustained_8wk_d045_80pct": {
+          "raw_effect_d": 0.45,
+          "r_pre_post": 0.6,
+          "alpha": 0.05,
+          "target_power": 0.8,
+          "n_completers_per_arm": 50,
+          "n_enroll_per_arm_15pct_dropout": 59,
+          "total_N_enrolled_2arms": 118,
+          "mc_verified_power_2000": 0.781
+        }
+      },
+      "trial3_capnography_eeg_hrv_crossover": {
+        "capnography_shallow_vs_deep_fast_EtCO2_drop_d120": {
+          "within_subject_d": 1.2,
+          "alpha": 0.05,
+          "power": 0.9,
+          "n_completers_crossover": 10,
+          "n_enroll_15pct_drop": 12
+        },
+        "post20m_spontaneous_RMSSD_gain_SKY_vs_rest_d050": {
+          "within_subject_d": 0.5,
+          "alpha": 0.05,
+          "power": 0.9,
+          "n_completers_crossover": 45,
+          "n_enroll_15pct_drop": 53
+        },
+        "post20m_EEG_criticality_shift_vs_active_01hz_d040": {
+          "within_subject_d": 0.4,
+          "alpha": 0.01,
+          "power": 0.9,
+          "n_completers_crossover": 95,
+          "n_enroll_15pct_drop": 112
+        }
+      },
+      "trial4_wetlab_pbmc_echitamine_naoq19": {
+        "design": "Primary human donor PBMCs (n=6 healthy donors x 3 technical reps) across 5 doses (0.05, 0.25, 1.0, 5.0, 20 uM) + DMSO vehicle + IFN-beta (100 U/mL pos ctrl) + LPS (10 ng/mL NF-kB challenge).",
+        "primary_readouts": [
+          "RT-qPCR / bulk RNA-seq 6-gene verified blood panel (XAF1, ISG15, IFITM3, PARP10, SMYD5, TLR2) + TNF/IL1B/IL6 ELISA",
+          "Cell viability (CellTiter-Glo EC50/CC50 selectivity index) + Hemolysis assay",
+          "Recombinant human CYP3A4, CYP1A2, CYP2C9, MAOA, 11b-HSD2 IC50 panel (validating ChEMBL clinical flags for whole NAOQ19 extract vs isolated Echitamine!)"
+        ],
+        "power_6_donors_paired_d150_90pct": {
+          "n_human_donors": 6,
+          "minimum_detectable_paired_d_at_80pct": 1.43,
+          "recommended_donors_for_d100_90pct": 12
+        }
+      }
+    },
+    "cellgemma_single_shot_naoq19": {
+      "model": "google/cellgemma-e4b (Q6_K GGUF via llama-server on ROG RTX 5070 Ti)",
+      "n_molecules": 20,
+      "pbmc_ifnb1_overlap_p": 3.44e-19
+    },
+    "cellgemma_multicell_replication_and_crispr": {
+      "model": "google/cellgemma-e4b (Q6_K GGUF, CUDA 13 RTX 5070 Ti, DeepMind-exact prompt templates)",
+      "elapsed_s": 702.2,
+      "arm_a_multicell_6cell_replication_tahoe": {
+        "D-Glucose": {
+          "name": "D-Glucose",
+          "group": "Control",
+          "conc": "0.5 uM",
+          "smiles": "C(C1C(C(C(C(O1)O)O)O)O)O",
+          "n_cells": 6,
+          "mean_ifn_z": -0.0208,
+          "sem_ifn_z": 0.0053,
+          "mean_nfkb_z": -0.1997,
+          "sem_nfkb_z": 0.0967,
+          "mean_nrf2_z": 0.1918,
+          "sem_nrf2_z": 0.0564,
+          "mean_dual_score": 0.1789,
+          "sem_dual_score": 0.0988,
+          "mean_reml13_z": 0.0298,
+          "mean_n_up": 251.8,
+          "consistent_top_up": [
+            [
+              "RPL23",
+              5
+            ],
+            [
+              "RPS17",
+              5
+            ],
+            [
+              "RPS27A",
+              5
+            ],
+            [
+              "RPS19",
+              5
+            ],
+            [
+              "EEF2",
+              5
+            ],
+            [
+              "RPL7A",
+              5
+            ],
+            [
+              "RPL18",
+              4
+            ],
+            [
+              "PPP1R15A",
+              4
+            ],
+            [
+              "RPL31",
+              4
+            ],
+            [
+              "NPM1",
+              4
+            ]
+          ],
+          "consistent_top_down": [
+            [
+              "MT-CO3",
+              6
+            ],
+            [
+              "MT-CO1",
+              6
+            ],
+            [
+              "TAPBP",
+              6
+            ],
+            [
+              "CRK",
+              6
+            ],
+            [
+              "MT-ND1",
+              5
+            ],
+            [
+              "CDKL5",
+              5
+            ],
+            [
+              "MT-CYB",
+              5
+            ],
+            [
+              "TMEM165",
+              4
+            ],
+            [
+              "ZNF254",
+              4
+            ],
+            [
+              "NABP1",
+              4
+            ]
+          ],
+          "per_cell_scores": [
+            {
+              "ctra_type1_ifn": -0.022538673132658005,
+              "ctra_proinflammatory": -0.10709410160779953,
+              "antioxidant_nrf2": 0.38736385107040405,
+              "reml_gold13_blood": -0.007253060583025217,
+              "dual_ifn_minus_nfkb": 0.08455542847514153,
+              "cell": "A549_cell_0",
+              "n_up": 265,
+              "n_down": 115
+            },
+            {
+              "ctra_type1_ifn": 0.0031225834973156452,
+              "ctra_proinflammatory": -0.4301874339580536,
+              "antioxidant_nrf2": 0.0978066623210907,
+              "reml_gold13_blood": -0.001720039057545364,
+              "dual_ifn_minus_nfkb": 0.43331001745536923,
+              "cell": "A549_cell_16",
+              "n_up": 191,
+              "n_down": 189
+            },
+            {
+              "ctra_type1_ifn": -0.026186829432845116,
+              "ctra_proinflammatory": -0.026186829432845116,
+              "antioxidant_nrf2": 0.27726078033447266,
+              "reml_gold13_blood": 0.07627804577350616,
+              "dual_ifn_minus_nfkb": 0.0,
+              "cell": "A549_cell_32",
+              "n_up": 268,
+              "n_down": 115
+            },
+            {
+              "ctra_type1_ifn": -0.027031490579247475,
+              "ctra_proinflammatory": -0.5652815699577332,
+              "antioxidant_nrf2": 0.22434844076633453,
+              "reml_gold13_blood": -0.0015221204375848174,
+              "dual_ifn_minus_nfkb": 0.5382500793784857,
+              "cell": "A549_cell_48",
+              "n_up": 244,
+              "n_down": 63
+            },
+            {
+              "ctra_type1_ifn": -0.034978412091732025,
+              "ctra_proinflammatory": -0.0524294450879097,
+              "antioxidant_nrf2": 0.17095178365707397,
+              "reml_gold13_blood": -0.010506893508136272,
+              "dual_ifn_minus_nfkb": 0.017451032996177673,
+              "cell": "A549_cell_64",
+              "n_up": 284,
+              "n_down": 69
+            },
+            {
+              "ctra_type1_ifn": -0.01715964265167713,
+              "ctra_proinflammatory": -0.01715964265167713,
+              "antioxidant_nrf2": -0.006726081017404795,
+              "reml_gold13_blood": 0.12366311997175217,
+              "dual_ifn_minus_nfkb": 0.0,
+              "cell": "A549_cell_80",
+              "n_up": 259,
+              "n_down": 120
+            }
+          ]
+        },
+        "Panobinostat": {
+          "name": "Panobinostat",
+          "group": "Control",
+          "conc": "0.5 uM",
+          "smiles": "CC1=C(C2=CC=CC=C2N1)CCNCC3=CC=C(C=C3)C=CC(=O)NO",
+          "n_cells": 6,
+          "mean_ifn_z": -0.3902,
+          "sem_ifn_z": 0.1286,
+          "mean_nfkb_z": -0.6327,
+          "sem_nfkb_z": 0.3064,
+          "mean_nrf2_z": -0.1632,
+          "sem_nrf2_z": 0.3593,
+          "mean_dual_score": 0.2425,
+          "sem_dual_score": 0.3827,
+          "mean_reml13_z": -0.2603,
+          "mean_n_up": 190.0,
+          "consistent_top_up": [
+            [
+              "TRIO",
+              4
+            ],
+            [
+              "PLEC",
+              4
+            ],
+            [
+              "CAVIN1",
+              4
+            ],
+            [
+              "ABTB3",
+              4
+            ],
+            [
+              "RPL18",
+              4
+            ],
+            [
+              "RPL23",
+              4
+            ],
+            [
+              "MYH9",
+              3
+            ],
+            [
+              "PFKFB3",
+              3
+            ],
+            [
+              "ASPH",
+              3
+            ],
+            [
+              "TPM3",
+              3
+            ]
+          ],
+          "consistent_top_down": [
+            [
+              "FTH1",
+              4
+            ],
+            [
+              "ARIH1",
+              4
+            ],
+            [
+              "MDM2",
+              3
+            ],
+            [
+              "ETNK1",
+              3
+            ],
+            [
+              "RAB1A",
+              3
+            ],
+            [
+              "STRN3",
+              3
+            ],
+            [
+              "MT-ATP6",
+              3
+            ],
+            [
+              "FBXL2",
+              3
+            ],
+            [
+              "ELOVL7",
+              3
+            ],
+            [
+              "PTPN12",
+              3
+            ]
+          ],
+          "per_cell_scores": [
+            {
+              "ctra_type1_ifn": -0.13855919241905212,
+              "ctra_proinflammatory": -0.33749011158943176,
+              "antioxidant_nrf2": -1.3762331008911133,
+              "reml_gold13_blood": -0.3137551248073578,
+              "dual_ifn_minus_nfkb": 0.19893091917037964,
+              "cell": "A549_cell_0",
+              "n_up": 189,
+              "n_down": 192
+            },
+            {
+              "ctra_type1_ifn": -0.925672709941864,
+              "ctra_proinflammatory": -0.2691803276538849,
+              "antioxidant_nrf2": 1.028159737586975,
+              "reml_gold13_blood": -0.24402199685573578,
+              "dual_ifn_minus_nfkb": -0.6564923822879791,
+              "cell": "A549_cell_16",
+              "n_up": 190,
+              "n_down": 192
+            },
+            {
+              "ctra_type1_ifn": -0.3286576271057129,
+              "ctra_proinflammatory": -0.01966603472828865,
+              "antioxidant_nrf2": 0.13353773951530457,
+              "reml_gold13_blood": -0.1381627321243286,
+              "dual_ifn_minus_nfkb": -0.30899159237742424,
+              "cell": "A549_cell_32",
+              "n_up": 192,
+              "n_down": 192
+            },
+            {
+              "ctra_type1_ifn": -0.19088886678218842,
+              "ctra_proinflammatory": -2.0020248889923096,
+              "antioxidant_nrf2": 0.20020878314971924,
+              "reml_gold13_blood": -0.5303937792778015,
+              "dual_ifn_minus_nfkb": 1.8111360222101212,
+              "cell": "A549_cell_48",
+              "n_up": 190,
+              "n_down": 191
+            },
+            {
+              "ctra_type1_ifn": -0.6047526001930237,
+              "ctra_proinflammatory": -0.17081600427627563,
+              "antioxidant_nrf2": 0.04596379026770592,
+              "reml_gold13_blood": -0.2834470570087433,
+              "dual_ifn_minus_nfkb": -0.43393659591674805,
+              "cell": "A549_cell_64",
+              "n_up": 190,
+              "n_down": 192
+            },
+            {
+              "ctra_type1_ifn": -0.15279735624790192,
+              "ctra_proinflammatory": -0.9971016049385071,
+              "antioxidant_nrf2": -1.0110361576080322,
+              "reml_gold13_blood": -0.052097588777542114,
+              "dual_ifn_minus_nfkb": 0.8443042486906052,
+              "cell": "A549_cell_80",
+              "n_up": 189,
+              "n_down": 190
+            }
+          ],
+          "vs_glucose_ifn_t": -2.81,
+          "vs_glucose_ifn_p": 0.03756,
+          "vs_glucose_nfkb_t": -1.68,
+          "vs_glucose_nfkb_p": 0.1538,
+          "vs_glucose_nrf2_t": -0.942,
+          "vs_glucose_nrf2_p": 0.3896,
+          "vs_glucose_dual_t": 0.178,
+          "vs_glucose_dual_p": 0.8654,
+          "vs_glucose_reml13_t": -5.666,
+          "vs_glucose_reml13_p": 0.002381
+        },
+        "Withaferin A": {
+          "name": "Withaferin A",
+          "group": "NAOQ19",
+          "conc": "5.0 uM",
+          "smiles": "CC1=C(C(=O)OC(C1)C(C)C2CCC3C2(CCC4C3CC5C6(C4(C(=O)C=CC6O)C)O5)C)CO",
+          "n_cells": 6,
+          "mean_ifn_z": -0.1412,
+          "sem_ifn_z": 0.1026,
+          "mean_nfkb_z": -0.0854,
+          "sem_nfkb_z": 0.128,
+          "mean_nrf2_z": 1.0196,
+          "sem_nrf2_z": 0.256,
+          "mean_dual_score": -0.0559,
+          "sem_dual_score": 0.1825,
+          "mean_reml13_z": -1.2032,
+          "mean_n_up": 184.5,
+          "consistent_top_up": [
+            [
+              "DCBLD2",
+              6
+            ],
+            [
+              "SRGAP1",
+              6
+            ],
+            [
+              "TM4SF1",
+              6
+            ],
+            [
+              "ASPH",
+              6
+            ],
+            [
+              "CXCL5",
+              6
+            ],
+            [
+              "KYNU",
+              6
+            ],
+            [
+              "TXNRD1",
+              6
+            ],
+            [
+              "SEMA3C",
+              6
+            ],
+            [
+              "MARCHF4",
+              6
+            ],
+            [
+              "WWC1",
+              5
+            ]
+          ],
+          "consistent_top_down": [
+            [
+              "NDRG1",
+              6
+            ],
+            [
+              "NAV2",
+              5
+            ],
+            [
+              "GRB10",
+              5
+            ],
+            [
+              "P4HB",
+              4
+            ],
+            [
+              "LRP1",
+              4
+            ],
+            [
+              "TMSB10",
+              4
+            ],
+            [
+              "KDM7A",
+              4
+            ],
+            [
+              "RASA2",
+              4
+            ],
+            [
+              "VIM",
+              4
+            ],
+            [
+              "SERPINE1",
+              3
+            ]
+          ],
+          "per_cell_scores": [
+            {
+              "ctra_type1_ifn": -0.20791125297546387,
+              "ctra_proinflammatory": 0.011846556328237057,
+              "antioxidant_nrf2": 0.28495264053344727,
+              "reml_gold13_blood": -1.5111459493637085,
+              "dual_ifn_minus_nfkb": -0.21975780930370092,
+              "cell": "A549_cell_0",
+              "n_up": 185,
+              "n_down": 188
+            },
+            {
+              "ctra_type1_ifn": -0.5789940357208252,
+              "ctra_proinflammatory": 0.0124406972900033,
+              "antioxidant_nrf2": 1.638779878616333,
+              "reml_gold13_blood": -0.2827237844467163,
+              "dual_ifn_minus_nfkb": -0.5914347330108285,
+              "cell": "A549_cell_16",
+              "n_up": 186,
+              "n_down": 187
+            },
+            {
+              "ctra_type1_ifn": -0.047551535069942474,
+              "ctra_proinflammatory": -0.006067641545087099,
+              "antioxidant_nrf2": 1.4659558534622192,
+              "reml_gold13_blood": 0.10114198923110962,
+              "dual_ifn_minus_nfkb": -0.041483893524855375,
+              "cell": "A549_cell_32",
+              "n_up": 181,
+              "n_down": 191
+            },
+            {
+              "ctra_type1_ifn": 0.026993345469236374,
+              "ctra_proinflammatory": -0.7181631922721863,
+              "antioxidant_nrf2": 1.3416856527328491,
+              "reml_gold13_blood": -1.8221784830093384,
+              "dual_ifn_minus_nfkb": 0.7451565377414227,
+              "cell": "A549_cell_48",
+              "n_up": 188,
+              "n_down": 187
+            },
+            {
+              "ctra_type1_ifn": 0.14309173822402954,
+              "ctra_proinflammatory": 0.12087486684322357,
+              "antioxidant_nrf2": 1.2065191268920898,
+              "reml_gold13_blood": -1.8438125848770142,
+              "dual_ifn_minus_nfkb": 0.02221687138080597,
+              "cell": "A549_cell_64",
+              "n_up": 184,
+              "n_down": 188
+            },
+            {
+              "ctra_type1_ifn": -0.1830054521560669,
+              "ctra_proinflammatory": 0.06685348600149155,
+              "antioxidant_nrf2": 0.1799430400133133,
+              "reml_gold13_blood": -1.8605852127075195,
+              "dual_ifn_minus_nfkb": -0.24985893815755844,
+              "cell": "A549_cell_80",
+              "n_up": 183,
+              "n_down": 190
+            }
+          ],
+          "vs_glucose_ifn_t": -1.117,
+          "vs_glucose_ifn_p": 0.3148,
+          "vs_glucose_nfkb_t": 1.428,
+          "vs_glucose_nfkb_p": 0.2127,
+          "vs_glucose_nrf2_t": 3.173,
+          "vs_glucose_nrf2_p": 0.02474,
+          "vs_glucose_dual_t": -1.342,
+          "vs_glucose_dual_p": 0.2375,
+          "vs_glucose_reml13_t": -3.45,
+          "vs_glucose_reml13_p": 0.01824
+        },
+        "Glycyrrhizic acid": {
+          "name": "Glycyrrhizic acid",
+          "group": "NAOQ19",
+          "conc": "5.0 uM",
+          "smiles": "CC1(C2CCC3(C(C2(CCC1OC4C(C(C(C(O4)C(=O)O)O)O)OC5C(C(C(C(O5)C(=O)O)O)O)O)C)C(=O)C=C6C3(CCC7(C6CC(CC7)(C)C(=O)O)C)C)C)C",
+          "n_cells": 6,
+          "mean_ifn_z": -0.2758,
+          "sem_ifn_z": 0.2158,
+          "mean_nfkb_z": -0.1536,
+          "sem_nfkb_z": 0.1067,
+          "mean_nrf2_z": 0.8295,
+          "sem_nrf2_z": 0.2218,
+          "mean_dual_score": -0.1222,
+          "sem_dual_score": 0.2601,
+          "mean_reml13_z": 0.0599,
+          "mean_n_up": 191.2,
+          "consistent_top_up": [
+            [
+              "RPS27A",
+              6
+            ],
+            [
+              "RPLP2",
+              6
+            ],
+            [
+              "RPL23",
+              5
+            ],
+            [
+              "RPS13",
+              5
+            ],
+            [
+              "RPS16",
+              4
+            ],
+            [
+              "RPS17",
+              4
+            ],
+            [
+              "RPL26",
+              4
+            ],
+            [
+              "RPS8",
+              4
+            ],
+            [
+              "NPM1",
+              3
+            ],
+            [
+              "RPL18",
+              3
+            ]
+          ],
+          "consistent_top_down": [
+            [
+              "ANXA2",
+              6
+            ],
+            [
+              "GRB10",
+              5
+            ],
+            [
+              "ELL2",
+              5
+            ],
+            [
+              "RASA2",
+              5
+            ],
+            [
+              "ETNK1",
+              4
+            ],
+            [
+              "NAV2",
+              4
+            ],
+            [
+              "MYO1E",
+              4
+            ],
+            [
+              "TDRD7",
+              3
+            ],
+            [
+              "SP100",
+              3
+            ],
+            [
+              "VCL",
+              3
+            ]
+          ],
+          "per_cell_scores": [
+            {
+              "ctra_type1_ifn": -0.48183149099349976,
+              "ctra_proinflammatory": -0.10344543308019638,
+              "antioxidant_nrf2": 0.8288843631744385,
+              "reml_gold13_blood": -0.08965466171503067,
+              "dual_ifn_minus_nfkb": -0.3783860579133034,
+              "cell": "A549_cell_0",
+              "n_up": 192,
+              "n_down": 192
+            },
+            {
+              "ctra_type1_ifn": -1.2714877128601074,
+              "ctra_proinflammatory": -0.07304205000400543,
+              "antioxidant_nrf2": 1.6306756734848022,
+              "reml_gold13_blood": 0.012497738003730774,
+              "dual_ifn_minus_nfkb": -1.198445662856102,
+              "cell": "A549_cell_16",
+              "n_up": 192,
+              "n_down": 184
+            },
+            {
+              "ctra_type1_ifn": 0.004748352337628603,
+              "ctra_proinflammatory": -0.013304917141795158,
+              "antioxidant_nrf2": 0.7077568173408508,
+              "reml_gold13_blood": 0.24288292229175568,
+              "dual_ifn_minus_nfkb": 0.01805326947942376,
+              "cell": "A549_cell_32",
+              "n_up": 190,
+              "n_down": 190
+            },
+            {
+              "ctra_type1_ifn": 0.04669390991330147,
+              "ctra_proinflammatory": -0.6816818714141846,
+              "antioxidant_nrf2": 1.2474737167358398,
+              "reml_gold13_blood": 0.014448790811002254,
+              "dual_ifn_minus_nfkb": 0.728375781327486,
+              "cell": "A549_cell_48",
+              "n_up": 191,
+              "n_down": 191
+            },
+            {
+              "ctra_type1_ifn": 0.04772253707051277,
+              "ctra_proinflammatory": -0.04933137446641922,
+              "antioxidant_nrf2": 0.13358379900455475,
+              "reml_gold13_blood": 0.07467865943908691,
+              "dual_ifn_minus_nfkb": 0.09705391153693199,
+              "cell": "A549_cell_64",
+              "n_up": 191,
+              "n_down": 189
+            },
+            {
+              "ctra_type1_ifn": -0.0007514763856306672,
+              "ctra_proinflammatory": -0.0007514763856306672,
+              "antioxidant_nrf2": 0.42873021960258484,
+              "reml_gold13_blood": 0.10451848059892654,
+              "dual_ifn_minus_nfkb": 0.0,
+              "cell": "A549_cell_80",
+              "n_up": 191,
+              "n_down": 186
+            }
+          ],
+          "vs_glucose_ifn_t": -1.156,
+          "vs_glucose_ifn_p": 0.2997,
+          "vs_glucose_nfkb_t": 0.704,
+          "vs_glucose_nfkb_p": 0.5128,
+          "vs_glucose_nrf2_t": 2.826,
+          "vs_glucose_nrf2_p": 0.03686,
+          "vs_glucose_dual_t": -1.07,
+          "vs_glucose_dual_p": 0.3335,
+          "vs_glucose_reml13_t": 0.854,
+          "vs_glucose_reml13_p": 0.4321
+        },
+        "Piperine": {
+          "name": "Piperine",
+          "group": "NAOQ19",
+          "conc": "5.0 uM",
+          "smiles": "C1CCN(CC1)C(=O)C=CC=CC2=CC3=C(C=C2)OCO3",
+          "n_cells": 6,
+          "mean_ifn_z": -0.1502,
+          "sem_ifn_z": 0.1329,
+          "mean_nfkb_z": 2.2109,
+          "sem_nfkb_z": 0.6024,
+          "mean_nrf2_z": 0.0355,
+          "sem_nrf2_z": 0.0205,
+          "mean_dual_score": -2.3611,
+          "sem_dual_score": 0.5589,
+          "mean_reml13_z": -0.9322,
+          "mean_n_up": 191.0,
+          "consistent_top_up": [
+            [
+              "PPP1R15A",
+              6
+            ],
+            [
+              "FAT1",
+              5
+            ],
+            [
+              "EGR1",
+              5
+            ],
+            [
+              "NFKBIA",
+              4
+            ],
+            [
+              "ZFP36",
+              4
+            ],
+            [
+              "ANKRD33B",
+              4
+            ],
+            [
+              "FOSL1",
+              4
+            ],
+            [
+              "PER1",
+              4
+            ],
+            [
+              "KLF10",
+              4
+            ],
+            [
+              "ZBTB10",
+              4
+            ]
+          ],
+          "consistent_top_down": [
+            [
+              "NDRG1",
+              5
+            ],
+            [
+              "CA12",
+              5
+            ],
+            [
+              "MYO1E",
+              5
+            ],
+            [
+              "FTH1",
+              4
+            ],
+            [
+              "FLNB",
+              4
+            ],
+            [
+              "EFNA5",
+              4
+            ],
+            [
+              "ITGA2",
+              4
+            ],
+            [
+              "THSD4",
+              4
+            ],
+            [
+              "IGFBP3",
+              3
+            ],
+            [
+              "CBLB",
+              2
+            ]
+          ],
+          "per_cell_scores": [
+            {
+              "ctra_type1_ifn": 0.08151038736104965,
+              "ctra_proinflammatory": 4.013684272766113,
+              "antioxidant_nrf2": 0.014742556028068066,
+              "reml_gold13_blood": -1.3573230504989624,
+              "dual_ifn_minus_nfkb": -3.9321738854050636,
+              "cell": "A549_cell_0",
+              "n_up": 192,
+              "n_down": 192
+            },
+            {
+              "ctra_type1_ifn": -0.45724862813949585,
+              "ctra_proinflammatory": 0.014987257309257984,
+              "antioxidant_nrf2": 0.014987257309257984,
+              "reml_gold13_blood": 0.014987257309257984,
+              "dual_ifn_minus_nfkb": -0.47223588544875383,
+              "cell": "A549_cell_16",
+              "n_up": 191,
+              "n_down": 190
+            },
+            {
+              "ctra_type1_ifn": 0.01401508878916502,
+              "ctra_proinflammatory": 2.832714080810547,
+              "antioxidant_nrf2": 0.014015089720487595,
+              "reml_gold13_blood": 0.01401509065181017,
+              "dual_ifn_minus_nfkb": -2.818698992021382,
+              "cell": "A549_cell_32",
+              "n_up": 191,
+              "n_down": 188
+            },
+            {
+              "ctra_type1_ifn": 0.10740822553634644,
+              "ctra_proinflammatory": 0.9874767661094666,
+              "antioxidant_nrf2": 0.018516723066568375,
+              "reml_gold13_blood": -0.8411604762077332,
+              "dual_ifn_minus_nfkb": -0.8800685405731201,
+              "cell": "A549_cell_48",
+              "n_up": 191,
+              "n_down": 189
+            },
+            {
+              "ctra_type1_ifn": -0.6613916158676147,
+              "ctra_proinflammatory": 2.240572929382324,
+              "antioxidant_nrf2": 0.013008509762585163,
+              "reml_gold13_blood": -1.7490748167037964,
+              "dual_ifn_minus_nfkb": -2.901964545249939,
+              "cell": "A549_cell_64",
+              "n_up": 192,
+              "n_down": 189
+            },
+            {
+              "ctra_type1_ifn": 0.014784043654799461,
+              "ctra_proinflammatory": 3.176098585128784,
+              "antioxidant_nrf2": 0.13795211911201477,
+              "reml_gold13_blood": -1.6747759580612183,
+              "dual_ifn_minus_nfkb": -3.1613145414739847,
+              "cell": "A549_cell_80",
+              "n_up": 189,
+              "n_down": 192
+            }
+          ],
+          "vs_glucose_ifn_t": -0.968,
+          "vs_glucose_ifn_p": 0.3774,
+          "vs_glucose_nfkb_t": 4.569,
+          "vs_glucose_nfkb_p": 0.006007,
+          "vs_glucose_nrf2_t": -2.163,
+          "vs_glucose_nrf2_p": 0.0829,
+          "vs_glucose_dual_t": -5.368,
+          "vs_glucose_dual_p": 0.003021,
+          "vs_glucose_reml13_t": -2.929,
+          "vs_glucose_reml13_p": 0.03266
+        },
+        "Andrographolide": {
+          "name": "Andrographolide",
+          "group": "NAOQ19",
+          "conc": "5.0 uM",
+          "smiles": "CC12CCC(C(C1CCC(=C)C2CC=C3C(COC3=O)O)(C)CO)O",
+          "n_cells": 6,
+          "mean_ifn_z": -0.0793,
+          "sem_ifn_z": 0.0535,
+          "mean_nfkb_z": -0.1953,
+          "sem_nfkb_z": 0.0964,
+          "mean_nrf2_z": 0.6209,
+          "sem_nrf2_z": 0.2329,
+          "mean_dual_score": 0.116,
+          "sem_dual_score": 0.1226,
+          "mean_reml13_z": -0.4822,
+          "mean_n_up": 216.8,
+          "consistent_top_up": [
+            [
+              "KRT7",
+              5
+            ],
+            [
+              "KRT18",
+              5
+            ],
+            [
+              "NCL",
+              5
+            ],
+            [
+              "SET",
+              4
+            ],
+            [
+              "KRT8",
+              4
+            ],
+            [
+              "EIF4G2",
+              4
+            ],
+            [
+              "TNFAIP2",
+              3
+            ],
+            [
+              "HNRNPA2B1",
+              3
+            ],
+            [
+              "AKR1C2",
+              3
+            ],
+            [
+              "TMSB4X",
+              3
+            ]
+          ],
+          "consistent_top_down": [
+            [
+              "MT-ND1",
+              5
+            ],
+            [
+              "GOLGB1",
+              5
+            ],
+            [
+              "MT-CO3",
+              4
+            ],
+            [
+              "MT-ATP6",
+              4
+            ],
+            [
+              "SLCO1B3-SLCO1B7",
+              4
+            ],
+            [
+              "RRBP1",
+              4
+            ],
+            [
+              "CAST",
+              4
+            ],
+            [
+              "FBXL2",
+              4
+            ],
+            [
+              "ATG7",
+              4
+            ],
+            [
+              "P4HB",
+              3
+            ]
+          ],
+          "per_cell_scores": [
+            {
+              "ctra_type1_ifn": -0.013665741309523582,
+              "ctra_proinflammatory": -0.523954451084137,
+              "antioxidant_nrf2": -0.013665743172168732,
+              "reml_gold13_blood": -1.3736244440078735,
+              "dual_ifn_minus_nfkb": 0.5102887097746134,
+              "cell": "A549_cell_0",
+              "n_up": 265,
+              "n_down": 116
+            },
+            {
+              "ctra_type1_ifn": -0.016061551868915558,
+              "ctra_proinflammatory": -0.055049821734428406,
+              "antioxidant_nrf2": 1.0347886085510254,
+              "reml_gold13_blood": 1.800267219543457,
+              "dual_ifn_minus_nfkb": 0.03898826986551285,
+              "cell": "A549_cell_16",
+              "n_up": 263,
+              "n_down": 117
+            },
+            {
+              "ctra_type1_ifn": -0.0002996424736920744,
+              "ctra_proinflammatory": -0.012942519970238209,
+              "antioxidant_nrf2": 0.4174915552139282,
+              "reml_gold13_blood": 0.45188841223716736,
+              "dual_ifn_minus_nfkb": 0.012642877496546134,
+              "cell": "A549_cell_32",
+              "n_up": 192,
+              "n_down": 191
+            },
+            {
+              "ctra_type1_ifn": -0.3411596715450287,
+              "ctra_proinflammatory": -0.07662063091993332,
+              "antioxidant_nrf2": 0.9764561057090759,
+              "reml_gold13_blood": -1.6135683059692383,
+              "dual_ifn_minus_nfkb": -0.26453904062509537,
+              "cell": "A549_cell_48",
+              "n_up": 191,
+              "n_down": 188
+            },
+            {
+              "ctra_type1_ifn": -0.07747945189476013,
+              "ctra_proinflammatory": -0.0311970766633749,
+              "antioxidant_nrf2": 1.3193178176879883,
+              "reml_gold13_blood": -0.1287592500448227,
+              "dual_ifn_minus_nfkb": -0.04628237523138523,
+              "cell": "A549_cell_64",
+              "n_up": 196,
+              "n_down": 184
+            },
+            {
+              "ctra_type1_ifn": -0.02743346616625786,
+              "ctra_proinflammatory": -0.47205784916877747,
+              "antioxidant_nrf2": -0.009272187016904354,
+              "reml_gold13_blood": -2.029188394546509,
+              "dual_ifn_minus_nfkb": 0.4446243830025196,
+              "cell": "A549_cell_80",
+              "n_up": 194,
+              "n_down": 113
+            }
+          ],
+          "vs_glucose_ifn_t": -1.126,
+          "vs_glucose_ifn_p": 0.3113,
+          "vs_glucose_nfkb_t": 0.028,
+          "vs_glucose_nfkb_p": 0.9789,
+          "vs_glucose_nrf2_t": 1.733,
+          "vs_glucose_nrf2_p": 0.1436,
+          "vs_glucose_dual_t": -0.32,
+          "vs_glucose_dual_p": 0.7617,
+          "vs_glucose_reml13_t": -0.848,
+          "vs_glucose_reml13_p": 0.435
+        },
+        "Echitamine": {
+          "name": "Echitamine",
+          "group": "NAOQ19",
+          "conc": "5.0 uM",
+          "smiles": "CC=C1C[N+]2(CCC34C2(C(CC1C3(CO)C(=O)OC)O)NC5=CC=CC=C45)C",
+          "n_cells": 6,
+          "mean_ifn_z": 0.0773,
+          "sem_ifn_z": 0.0874,
+          "mean_nfkb_z": -0.3262,
+          "sem_nfkb_z": 0.1079,
+          "mean_nrf2_z": -0.0153,
+          "sem_nrf2_z": 0.0203,
+          "mean_dual_score": 0.4034,
+          "sem_dual_score": 0.0934,
+          "mean_reml13_z": -0.1224,
+          "mean_n_up": 191.5,
+          "consistent_top_up": [
+            [
+              "MTUS1",
+              6
+            ],
+            [
+              "CP",
+              5
+            ],
+            [
+              "TGFBI",
+              5
+            ],
+            [
+              "TNS3",
+              5
+            ],
+            [
+              "PLPP3",
+              5
+            ],
+            [
+              "AKR1C2",
+              5
+            ],
+            [
+              "COL7A1",
+              5
+            ],
+            [
+              "MYO1B",
+              5
+            ],
+            [
+              "CYP24A1",
+              4
+            ],
+            [
+              "GPI",
+              4
+            ]
+          ],
+          "consistent_top_down": [
+            [
+              "COPA",
+              5
+            ],
+            [
+              "AKAP12",
+              5
+            ],
+            [
+              "ENTPD7",
+              4
+            ],
+            [
+              "CIB1",
+              4
+            ],
+            [
+              "CAPRIN2",
+              4
+            ],
+            [
+              "ACBD3",
+              3
+            ],
+            [
+              "GRB10",
+              3
+            ],
+            [
+              "IRAK2",
+              3
+            ],
+            [
+              "P4HB",
+              3
+            ],
+            [
+              "ANKRD11",
+              3
+            ]
+          ],
+          "per_cell_scores": [
+            {
+              "ctra_type1_ifn": -0.0521787591278553,
+              "ctra_proinflammatory": -0.3412947654724121,
+              "antioxidant_nrf2": 0.004994088318198919,
+              "reml_gold13_blood": 0.004994087852537632,
+              "dual_ifn_minus_nfkb": 0.2891160063445568,
+              "cell": "A549_cell_0",
+              "n_up": 189,
+              "n_down": 190
+            },
+            {
+              "ctra_type1_ifn": 0.01615070551633835,
+              "ctra_proinflammatory": -0.19361774623394012,
+              "antioxidant_nrf2": 0.0161507036536932,
+              "reml_gold13_blood": 0.01615070179104805,
+              "dual_ifn_minus_nfkb": 0.20976845175027847,
+              "cell": "A549_cell_16",
+              "n_up": 154,
+              "n_down": 225
+            },
+            {
+              "ctra_type1_ifn": -0.0019809529185295105,
+              "ctra_proinflammatory": -0.17148910462856293,
+              "antioxidant_nrf2": -0.11542901396751404,
+              "reml_gold13_blood": -0.22936539351940155,
+              "dual_ifn_minus_nfkb": 0.16950815171003342,
+              "cell": "A549_cell_32",
+              "n_up": 188,
+              "n_down": 189
+            },
+            {
+              "ctra_type1_ifn": -0.14358092844486237,
+              "ctra_proinflammatory": -0.8512344360351562,
+              "antioxidant_nrf2": 0.006508315913379192,
+              "reml_gold13_blood": -0.30340710282325745,
+              "dual_ifn_minus_nfkb": 0.7076535075902939,
+              "cell": "A549_cell_48",
+              "n_up": 188,
+              "n_down": 186
+            },
+            {
+              "ctra_type1_ifn": 0.19377876818180084,
+              "ctra_proinflammatory": -0.19465459883213043,
+              "antioxidant_nrf2": 0.005184382200241089,
+              "reml_gold13_blood": 0.005184382200241089,
+              "dual_ifn_minus_nfkb": 0.3884333670139313,
+              "cell": "A549_cell_64",
+              "n_up": 191,
+              "n_down": 191
+            },
+            {
+              "ctra_type1_ifn": 0.45150288939476013,
+              "ctra_proinflammatory": -0.20466011762619019,
+              "antioxidant_nrf2": -0.008972753770649433,
+              "reml_gold13_blood": -0.2277488112449646,
+              "dual_ifn_minus_nfkb": 0.6561630070209503,
+              "cell": "A549_cell_80",
+              "n_up": 239,
+              "n_down": 137
+            }
+          ],
+          "vs_glucose_ifn_t": 1.121,
+          "vs_glucose_ifn_p": 0.3131,
+          "vs_glucose_nfkb_t": -1.664,
+          "vs_glucose_nfkb_p": 0.157,
+          "vs_glucose_nrf2_t": -3.212,
+          "vs_glucose_nrf2_p": 0.02367,
+          "vs_glucose_dual_t": 1.909,
+          "vs_glucose_dual_p": 0.1145,
+          "vs_glucose_reml13_t": -2.023,
+          "vs_glucose_reml13_p": 0.099
+        },
+        "Curcumin": {
+          "name": "Curcumin",
+          "group": "NAOQ19",
+          "conc": "5.0 uM",
+          "smiles": "COC1=C(C=CC(=C1)C=CC(=O)CC(=O)C=CC2=CC(=C(C=C2)O)OC)O",
+          "n_cells": 6,
+          "mean_ifn_z": -0.2604,
+          "sem_ifn_z": 0.1749,
+          "mean_nfkb_z": -0.6082,
+          "sem_nfkb_z": 0.3359,
+          "mean_nrf2_z": 0.0678,
+          "sem_nrf2_z": 0.132,
+          "mean_dual_score": 0.3477,
+          "sem_dual_score": 0.4011,
+          "mean_reml13_z": -0.7551,
+          "mean_n_up": 195.5,
+          "consistent_top_up": [
+            [
+              "PLEC",
+              5
+            ],
+            [
+              "AHNAK",
+              4
+            ],
+            [
+              "FGFR1",
+              4
+            ],
+            [
+              "ADAM9",
+              4
+            ],
+            [
+              "KRT8",
+              4
+            ],
+            [
+              "PPP1R15A",
+              3
+            ],
+            [
+              "COL7A1",
+              3
+            ],
+            [
+              "MSN",
+              3
+            ],
+            [
+              "MYH9",
+              3
+            ],
+            [
+              "ENO1",
+              3
+            ]
+          ],
+          "consistent_top_down": [
+            [
+              "MYO1E",
+              5
+            ],
+            [
+              "MT-ND4",
+              5
+            ],
+            [
+              "MT-CO1",
+              5
+            ],
+            [
+              "MT-CO3",
+              4
+            ],
+            [
+              "NBEAL1",
+              4
+            ],
+            [
+              "MT-ATP6",
+              4
+            ],
+            [
+              "MT-ND2",
+              4
+            ],
+            [
+              "RRBP1",
+              3
+            ],
+            [
+              "TDRD7",
+              3
+            ],
+            [
+              "MT-ND1",
+              3
+            ]
+          ],
+          "per_cell_scores": [
+            {
+              "ctra_type1_ifn": -0.2650707960128784,
+              "ctra_proinflammatory": -0.2606160640716553,
+              "antioxidant_nrf2": 0.010108398273587227,
+              "reml_gold13_blood": -1.887541651725769,
+              "dual_ifn_minus_nfkb": -0.0044547319412231445,
+              "cell": "A549_cell_0",
+              "n_up": 221,
+              "n_down": 157
+            },
+            {
+              "ctra_type1_ifn": -1.091095209121704,
+              "ctra_proinflammatory": -0.3295210003852844,
+              "antioxidant_nrf2": 0.010934465564787388,
+              "reml_gold13_blood": -0.049465373158454895,
+              "dual_ifn_minus_nfkb": -0.7615742087364197,
+              "cell": "A549_cell_16",
+              "n_up": 191,
+              "n_down": 190
+            },
+            {
+              "ctra_type1_ifn": 0.00942778866738081,
+              "ctra_proinflammatory": -0.19459737837314606,
+              "antioxidant_nrf2": 0.23739369213581085,
+              "reml_gold13_blood": 0.005387019366025925,
+              "dual_ifn_minus_nfkb": 0.20402516704052687,
+              "cell": "A549_cell_32",
+              "n_up": 191,
+              "n_down": 188
+            },
+            {
+              "ctra_type1_ifn": -0.05774073675274849,
+              "ctra_proinflammatory": -2.248762845993042,
+              "antioxidant_nrf2": -0.18637870252132416,
+              "reml_gold13_blood": -1.392614483833313,
+              "dual_ifn_minus_nfkb": 2.1910221092402935,
+              "cell": "A549_cell_48",
+              "n_up": 193,
+              "n_down": 112
+            },
+            {
+              "ctra_type1_ifn": 0.07625735551118851,
+              "ctra_proinflammatory": -0.040876589715480804,
+              "antioxidant_nrf2": 0.6162346601486206,
+              "reml_gold13_blood": 0.06954892724752426,
+              "dual_ifn_minus_nfkb": 0.11713394522666931,
+              "cell": "A549_cell_64",
+              "n_up": 192,
+              "n_down": 190
+            },
+            {
+              "ctra_type1_ifn": -0.234274223446846,
+              "ctra_proinflammatory": -0.5745816230773926,
+              "antioxidant_nrf2": -0.2816427946090698,
+              "reml_gold13_blood": -1.2761799097061157,
+              "dual_ifn_minus_nfkb": 0.34030739963054657,
+              "cell": "A549_cell_80",
+              "n_up": 185,
+              "n_down": 190
+            }
+          ],
+          "vs_glucose_ifn_t": -1.33,
+          "vs_glucose_ifn_p": 0.2409,
+          "vs_glucose_nfkb_t": -1.506,
+          "vs_glucose_nfkb_p": 0.1924,
+          "vs_glucose_nrf2_t": -0.959,
+          "vs_glucose_nrf2_p": 0.3814,
+          "vs_glucose_dual_t": 0.453,
+          "vs_glucose_dual_p": 0.6694,
+          "vs_glucose_reml13_t": -2.221,
+          "vs_glucose_reml13_p": 0.07702
+        },
+        "Ursolic acid": {
+          "name": "Ursolic acid",
+          "group": "NAOQ19",
+          "conc": "5.0 uM",
+          "smiles": "CC1CCC2(CCC3(C(=CCC4C3(CCC5C4(CCC(C5(C)C)O)C)C)C2C1C)C)C(=O)O",
+          "n_cells": 6,
+          "mean_ifn_z": -0.7373,
+          "sem_ifn_z": 0.2968,
+          "mean_nfkb_z": -0.7972,
+          "sem_nfkb_z": 0.3116,
+          "mean_nrf2_z": -0.1989,
+          "sem_nrf2_z": 0.1362,
+          "mean_dual_score": 0.0599,
+          "sem_dual_score": 0.5023,
+          "mean_reml13_z": -0.0111,
+          "mean_n_up": 177.7,
+          "consistent_top_up": [
+            [
+              "EEF1A1",
+              6
+            ],
+            [
+              "PABPC1",
+              5
+            ],
+            [
+              "NCL",
+              5
+            ],
+            [
+              "NAP1L1",
+              5
+            ],
+            [
+              "HSPD1",
+              4
+            ],
+            [
+              "SET",
+              4
+            ],
+            [
+              "RPL26",
+              4
+            ],
+            [
+              "RPL4",
+              4
+            ],
+            [
+              "ZNF292",
+              4
+            ],
+            [
+              "RPS17",
+              3
+            ]
+          ],
+          "consistent_top_down": [
+            [
+              "TM4SF1",
+              6
+            ],
+            [
+              "VCL",
+              5
+            ],
+            [
+              "ARIH1",
+              4
+            ],
+            [
+              "ZSWIM6",
+              4
+            ],
+            [
+              "PNPT1",
+              4
+            ],
+            [
+              "MT-CO3",
+              4
+            ],
+            [
+              "OSMR",
+              4
+            ],
+            [
+              "PITPNC1",
+              4
+            ],
+            [
+              "ETNK1",
+              3
+            ],
+            [
+              "TDRD7",
+              3
+            ]
+          ],
+          "per_cell_scores": [
+            {
+              "ctra_type1_ifn": -0.8502882122993469,
+              "ctra_proinflammatory": -0.8634551167488098,
+              "antioxidant_nrf2": 0.0880521684885025,
+              "reml_gold13_blood": -0.007153002545237541,
+              "dual_ifn_minus_nfkb": 0.01316690444946289,
+              "cell": "A549_cell_0",
+              "n_up": 165,
+              "n_down": 124
+            },
+            {
+              "ctra_type1_ifn": -1.806506872177124,
+              "ctra_proinflammatory": -0.7699617743492126,
+              "antioxidant_nrf2": -0.05430584028363228,
+              "reml_gold13_blood": -0.06938488036394119,
+              "dual_ifn_minus_nfkb": -1.0365450978279114,
+              "cell": "A549_cell_16",
+              "n_up": 191,
+              "n_down": 191
+            },
+            {
+              "ctra_type1_ifn": -1.0965821743011475,
+              "ctra_proinflammatory": -0.43426990509033203,
+              "antioxidant_nrf2": -0.09385696053504944,
+              "reml_gold13_blood": -0.002746287500485778,
+              "dual_ifn_minus_nfkb": -0.6623122692108154,
+              "cell": "A549_cell_32",
+              "n_up": 191,
+              "n_down": 188
+            },
+            {
+              "ctra_type1_ifn": 0.01853787899017334,
+              "ctra_proinflammatory": -2.2347359657287598,
+              "antioxidant_nrf2": -0.04929453134536743,
+              "reml_gold13_blood": 0.01853787899017334,
+              "dual_ifn_minus_nfkb": 2.253273844718933,
+              "cell": "A549_cell_48",
+              "n_up": 137,
+              "n_down": 202
+            },
+            {
+              "ctra_type1_ifn": -0.8332571983337402,
+              "ctra_proinflammatory": -0.029703058302402496,
+              "antioxidant_nrf2": -0.8454822301864624,
+              "reml_gold13_blood": -0.002202860312536359,
+              "dual_ifn_minus_nfkb": -0.8035541400313377,
+              "cell": "A549_cell_64",
+              "n_up": 190,
+              "n_down": 189
+            },
+            {
+              "ctra_type1_ifn": 0.14424796402454376,
+              "ctra_proinflammatory": -0.4511274993419647,
+              "antioxidant_nrf2": -0.2382442057132721,
+              "reml_gold13_blood": -0.0035953109618276358,
+              "dual_ifn_minus_nfkb": 0.5953754633665085,
+              "cell": "A549_cell_80",
+              "n_up": 192,
+              "n_down": 191
+            }
+          ],
+          "vs_glucose_ifn_t": -2.392,
+          "vs_glucose_ifn_p": 0.0622,
+          "vs_glucose_nfkb_t": -2.519,
+          "vs_glucose_nfkb_p": 0.05325,
+          "vs_glucose_nrf2_t": -3.038,
+          "vs_glucose_nrf2_p": 0.02883,
+          "vs_glucose_dual_t": -0.256,
+          "vs_glucose_dual_p": 0.8082,
+          "vs_glucose_reml13_t": -1.697,
+          "vs_glucose_reml13_p": 0.1505
+        },
+        "Vasicine": {
+          "name": "Vasicine",
+          "group": "Kabasura_Kudineer",
+          "conc": "5.0 uM",
+          "smiles": "C1CN2CC3=CC=CC=C3N=C2C1O",
+          "n_cells": 6,
+          "mean_ifn_z": -0.019,
+          "sem_ifn_z": 0.0129,
+          "mean_nfkb_z": -0.2159,
+          "sem_nfkb_z": 0.1829,
+          "mean_nrf2_z": -0.2752,
+          "sem_nrf2_z": 0.1962,
+          "mean_dual_score": 0.1969,
+          "sem_dual_score": 0.1877,
+          "mean_reml13_z": 0.6878,
+          "mean_n_up": 208.2,
+          "consistent_top_up": [
+            [
+              "RPS6",
+              5
+            ],
+            [
+              "FTL",
+              5
+            ],
+            [
+              "RPL23",
+              5
+            ],
+            [
+              "RPLP1",
+              5
+            ],
+            [
+              "KRT81",
+              5
+            ],
+            [
+              "RPS19",
+              5
+            ],
+            [
+              "KRT18",
+              5
+            ],
+            [
+              "FBL",
+              4
+            ],
+            [
+              "RPS27A",
+              4
+            ],
+            [
+              "PTMA",
+              4
+            ]
+          ],
+          "consistent_top_down": [
+            [
+              "OSMR",
+              5
+            ],
+            [
+              "NF1",
+              5
+            ],
+            [
+              "ZBTB20",
+              4
+            ],
+            [
+              "VCL",
+              4
+            ],
+            [
+              "TRIP12",
+              4
+            ],
+            [
+              "DAPK1",
+              4
+            ],
+            [
+              "TAS2R14",
+              4
+            ],
+            [
+              "USP34",
+              4
+            ],
+            [
+              "AUTS2",
+              4
+            ],
+            [
+              "EFNA5",
+              4
+            ]
+          ],
+          "per_cell_scores": [
+            {
+              "ctra_type1_ifn": -0.026415880769491196,
+              "ctra_proinflammatory": 0.006155045237392187,
+              "antioxidant_nrf2": -0.11775453388690948,
+              "reml_gold13_blood": 0.3947109282016754,
+              "dual_ifn_minus_nfkb": -0.03257092600688338,
+              "cell": "A549_cell_0",
+              "n_up": 192,
+              "n_down": 191
+            },
+            {
+              "ctra_type1_ifn": -0.017063643783330917,
+              "ctra_proinflammatory": -0.1711922436952591,
+              "antioxidant_nrf2": 0.12320608645677567,
+              "reml_gold13_blood": 1.743958830833435,
+              "dual_ifn_minus_nfkb": 0.15412859991192818,
+              "cell": "A549_cell_16",
+              "n_up": 269,
+              "n_down": 114
+            },
+            {
+              "ctra_type1_ifn": 0.00908040814101696,
+              "ctra_proinflammatory": 0.0036392114125192165,
+              "antioxidant_nrf2": 0.11346738785505295,
+              "reml_gold13_blood": 1.6559497117996216,
+              "dual_ifn_minus_nfkb": 0.005441196728497744,
+              "cell": "A549_cell_32",
+              "n_up": 192,
+              "n_down": 191
+            },
+            {
+              "ctra_type1_ifn": 0.002253193873912096,
+              "ctra_proinflammatory": -1.1196094751358032,
+              "antioxidant_nrf2": -1.1707828044891357,
+              "reml_gold13_blood": -0.01919868029654026,
+              "dual_ifn_minus_nfkb": 1.1218626690097153,
+              "cell": "A549_cell_48",
+              "n_up": 214,
+              "n_down": 168
+            },
+            {
+              "ctra_type1_ifn": -0.07811161130666733,
+              "ctra_proinflammatory": 0.0010532444575801492,
+              "antioxidant_nrf2": -0.20738142728805542,
+              "reml_gold13_blood": -0.5461983680725098,
+              "dual_ifn_minus_nfkb": -0.07916485576424748,
+              "cell": "A549_cell_64",
+              "n_up": 191,
+              "n_down": 191
+            },
+            {
+              "ctra_type1_ifn": -0.0037082727067172527,
+              "ctra_proinflammatory": -0.015416642650961876,
+              "antioxidant_nrf2": -0.39211785793304443,
+              "reml_gold13_blood": 0.8974291682243347,
+              "dual_ifn_minus_nfkb": 0.011708369944244623,
+              "cell": "A549_cell_80",
+              "n_up": 191,
+              "n_down": 192
+            }
+          ],
+          "vs_glucose_ifn_t": 0.146,
+          "vs_glucose_ifn_p": 0.8894,
+          "vs_glucose_nfkb_t": -0.142,
+          "vs_glucose_nfkb_p": 0.8927,
+          "vs_glucose_nrf2_t": -2.324,
+          "vs_glucose_nrf2_p": 0.06772,
+          "vs_glucose_dual_t": 0.148,
+          "vs_glucose_dual_p": 0.8878,
+          "vs_glucose_reml13_t": 1.803,
+          "vs_glucose_reml13_p": 0.1312
+        },
+        "Costunolide": {
+          "name": "Costunolide",
+          "group": "Kabasura_Kudineer",
+          "conc": "5.0 uM",
+          "smiles": "CC1=CCCC(=CC2C(CC1)C(=C)C(=O)O2)C",
+          "n_cells": 6,
+          "mean_ifn_z": 0.0119,
+          "sem_ifn_z": 0.0304,
+          "mean_nfkb_z": -0.7451,
+          "sem_nfkb_z": 0.2743,
+          "mean_nrf2_z": -0.193,
+          "sem_nrf2_z": 0.1054,
+          "mean_dual_score": 0.757,
+          "sem_dual_score": 0.2698,
+          "mean_reml13_z": -1.3868,
+          "mean_n_up": 216.2,
+          "consistent_top_up": [
+            [
+              "PLEC",
+              6
+            ],
+            [
+              "EHBP1L1",
+              5
+            ],
+            [
+              "ACSL3",
+              5
+            ],
+            [
+              "FUBP1",
+              5
+            ],
+            [
+              "SMYD3",
+              4
+            ],
+            [
+              "KLF7",
+              4
+            ],
+            [
+              "EEF2",
+              4
+            ],
+            [
+              "MSN",
+              4
+            ],
+            [
+              "BCL2L1",
+              4
+            ],
+            [
+              "RPL3",
+              4
+            ]
+          ],
+          "consistent_top_down": [
+            [
+              "FTH1",
+              6
+            ],
+            [
+              "MT-CO3",
+              6
+            ],
+            [
+              "MT-ATP6",
+              6
+            ],
+            [
+              "MT-ND1",
+              5
+            ],
+            [
+              "IGFBP4",
+              4
+            ],
+            [
+              "PNRC1",
+              4
+            ],
+            [
+              "SAT1",
+              4
+            ],
+            [
+              "S100A6",
+              4
+            ],
+            [
+              "AKR1C2",
+              3
+            ],
+            [
+              "P4HB",
+              3
+            ]
+          ],
+          "per_cell_scores": [
+            {
+              "ctra_type1_ifn": -0.0003738905070349574,
+              "ctra_proinflammatory": -1.1450120210647583,
+              "antioxidant_nrf2": -0.041098423302173615,
+              "reml_gold13_blood": -1.3721383810043335,
+              "dual_ifn_minus_nfkb": 1.1446381305577233,
+              "cell": "A549_cell_0",
+              "n_up": 184,
+              "n_down": 184
+            },
+            {
+              "ctra_type1_ifn": 0.00598803348839283,
+              "ctra_proinflammatory": -1.374232292175293,
+              "antioxidant_nrf2": -0.057715147733688354,
+              "reml_gold13_blood": -0.9203312993049622,
+              "dual_ifn_minus_nfkb": 1.3802203256636858,
+              "cell": "A549_cell_16",
+              "n_up": 224,
+              "n_down": 148
+            },
+            {
+              "ctra_type1_ifn": 0.14419332146644592,
+              "ctra_proinflammatory": -0.09148941934108734,
+              "antioxidant_nrf2": -0.3583686947822571,
+              "reml_gold13_blood": -1.2651129961013794,
+              "dual_ifn_minus_nfkb": 0.23568274080753326,
+              "cell": "A549_cell_32",
+              "n_up": 188,
+              "n_down": 192
+            },
+            {
+              "ctra_type1_ifn": 0.007790382020175457,
+              "ctra_proinflammatory": -1.5044745206832886,
+              "antioxidant_nrf2": -0.037567541003227234,
+              "reml_gold13_blood": -1.2572821378707886,
+              "dual_ifn_minus_nfkb": 1.512264902703464,
+              "cell": "A549_cell_48",
+              "n_up": 268,
+              "n_down": 100
+            },
+            {
+              "ctra_type1_ifn": 0.0016655449289828539,
+              "ctra_proinflammatory": -0.013893580995500088,
+              "antioxidant_nrf2": -0.013893580995500088,
+              "reml_gold13_blood": -2.017679214477539,
+              "dual_ifn_minus_nfkb": 0.015559125924482942,
+              "cell": "A549_cell_64",
+              "n_up": 249,
+              "n_down": 124
+            },
+            {
+              "ctra_type1_ifn": -0.08759288489818573,
+              "ctra_proinflammatory": -0.34126272797584534,
+              "antioxidant_nrf2": -0.6491302251815796,
+              "reml_gold13_blood": -1.4883884191513062,
+              "dual_ifn_minus_nfkb": 0.2536698430776596,
+              "cell": "A549_cell_80",
+              "n_up": 184,
+              "n_down": 190
+            }
+          ],
+          "vs_glucose_ifn_t": 1.025,
+          "vs_glucose_ifn_p": 0.3524,
+          "vs_glucose_nfkb_t": -2.753,
+          "vs_glucose_nfkb_p": 0.04016,
+          "vs_glucose_nrf2_t": -4.313,
+          "vs_glucose_nrf2_p": 0.007623,
+          "vs_glucose_dual_t": 3.041,
+          "vs_glucose_dual_p": 0.02871,
+          "vs_glucose_reml13_t": -9.485,
+          "vs_glucose_reml13_p": 0.0002201
+        },
+        "Eugenol": {
+          "name": "Eugenol",
+          "group": "Kabasura_Kudineer",
+          "conc": "5.0 uM",
+          "smiles": "COC1=C(C=CC(=C1)CC=C)O",
+          "n_cells": 6,
+          "mean_ifn_z": 0.0195,
+          "sem_ifn_z": 0.0091,
+          "mean_nfkb_z": -0.0348,
+          "sem_nfkb_z": 0.0593,
+          "mean_nrf2_z": -0.4224,
+          "sem_nrf2_z": 0.0988,
+          "mean_dual_score": 0.0543,
+          "sem_dual_score": 0.0531,
+          "mean_reml13_z": -1.0437,
+          "mean_n_up": 194.5,
+          "consistent_top_up": [
+            [
+              "MCL1",
+              6
+            ],
+            [
+              "PLEC",
+              6
+            ],
+            [
+              "COL7A1",
+              6
+            ],
+            [
+              "MAFK",
+              6
+            ],
+            [
+              "MSN",
+              5
+            ],
+            [
+              "CDH4",
+              5
+            ],
+            [
+              "ENGASE",
+              5
+            ],
+            [
+              "MYH9",
+              4
+            ],
+            [
+              "SHB",
+              4
+            ],
+            [
+              "UBR4",
+              4
+            ]
+          ],
+          "consistent_top_down": [
+            [
+              "RPS19",
+              5
+            ],
+            [
+              "FTL",
+              4
+            ],
+            [
+              "RPLP2",
+              4
+            ],
+            [
+              "RPS27L",
+              4
+            ],
+            [
+              "RPLP1",
+              4
+            ],
+            [
+              "RPS12",
+              4
+            ],
+            [
+              "MT-ND4",
+              4
+            ],
+            [
+              "RPL9",
+              3
+            ],
+            [
+              "RPS8",
+              3
+            ],
+            [
+              "TMSB10",
+              3
+            ]
+          ],
+          "per_cell_scores": [
+            {
+              "ctra_type1_ifn": 0.04717002809047699,
+              "ctra_proinflammatory": 0.1396600753068924,
+              "antioxidant_nrf2": -0.22885648906230927,
+              "reml_gold13_blood": -1.5032404661178589,
+              "dual_ifn_minus_nfkb": -0.0924900472164154,
+              "cell": "A549_cell_0",
+              "n_up": 185,
+              "n_down": 189
+            },
+            {
+              "ctra_type1_ifn": 0.0015283979009836912,
+              "ctra_proinflammatory": -0.28006377816200256,
+              "antioxidant_nrf2": -0.19489137828350067,
+              "reml_gold13_blood": 0.0036619834136217833,
+              "dual_ifn_minus_nfkb": 0.28159217606298625,
+              "cell": "A549_cell_16",
+              "n_up": 205,
+              "n_down": 171
+            },
+            {
+              "ctra_type1_ifn": 0.01363961398601532,
+              "ctra_proinflammatory": 0.017367126420140266,
+              "antioxidant_nrf2": -0.36177879571914673,
+              "reml_gold13_blood": -0.26787233352661133,
+              "dual_ifn_minus_nfkb": -0.0037275124341249466,
+              "cell": "A549_cell_32",
+              "n_up": 186,
+              "n_down": 190
+            },
+            {
+              "ctra_type1_ifn": 0.005718143656849861,
+              "ctra_proinflammatory": -0.11299751698970795,
+              "antioxidant_nrf2": -0.302825391292572,
+              "reml_gold13_blood": -1.8506312370300293,
+              "dual_ifn_minus_nfkb": 0.11871566064655781,
+              "cell": "A549_cell_48",
+              "n_up": 197,
+              "n_down": 178
+            },
+            {
+              "ctra_type1_ifn": 0.000975665170699358,
+              "ctra_proinflammatory": -0.012084065936505795,
+              "antioxidant_nrf2": -0.7739918828010559,
+              "reml_gold13_blood": -1.9412535429000854,
+              "dual_ifn_minus_nfkb": 0.013059731107205153,
+              "cell": "A549_cell_64",
+              "n_up": 211,
+              "n_down": 162
+            },
+            {
+              "ctra_type1_ifn": 0.04819008335471153,
+              "ctra_proinflammatory": 0.039314866065979004,
+              "antioxidant_nrf2": -0.6719239354133606,
+              "reml_gold13_blood": -0.7027212977409363,
+              "dual_ifn_minus_nfkb": 0.008875217288732529,
+              "cell": "A549_cell_80",
+              "n_up": 183,
+              "n_down": 189
+            }
+          ],
+          "vs_glucose_ifn_t": 3.832,
+          "vs_glucose_ifn_p": 0.01222,
+          "vs_glucose_nfkb_t": 2.491,
+          "vs_glucose_nfkb_p": 0.05509,
+          "vs_glucose_nrf2_t": -7.115,
+          "vs_glucose_nrf2_p": 0.0008503,
+          "vs_glucose_dual_t": -1.841,
+          "vs_glucose_dual_p": 0.1249,
+          "vs_glucose_reml13_t": -3.251,
+          "vs_glucose_reml13_p": 0.02268
+        },
+        "6-Gingerol": {
+          "name": "6-Gingerol",
+          "group": "Kabasura_Kudineer",
+          "conc": "5.0 uM",
+          "smiles": "CCCCCC(CC(=O)CCC1=CC(=C(C=C1)O)OC)O",
+          "n_cells": 6,
+          "mean_ifn_z": -0.0419,
+          "sem_ifn_z": 0.0424,
+          "mean_nfkb_z": -0.6541,
+          "sem_nfkb_z": 0.2877,
+          "mean_nrf2_z": -0.1463,
+          "sem_nrf2_z": 0.0362,
+          "mean_dual_score": 0.6122,
+          "sem_dual_score": 0.3011,
+          "mean_reml13_z": -0.7824,
+          "mean_n_up": 191.5,
+          "consistent_top_up": [
+            [
+              "MINK1",
+              6
+            ],
+            [
+              "PLEC",
+              5
+            ],
+            [
+              "MYH9",
+              5
+            ],
+            [
+              "MSN",
+              4
+            ],
+            [
+              "PPP2R2C",
+              4
+            ],
+            [
+              "ACSL3",
+              4
+            ],
+            [
+              "SRSF1",
+              4
+            ],
+            [
+              "EEF1A1",
+              4
+            ],
+            [
+              "TNIP1",
+              4
+            ],
+            [
+              "AHNAK",
+              3
+            ]
+          ],
+          "consistent_top_down": [
+            [
+              "MT-CO3",
+              6
+            ],
+            [
+              "MT-CO1",
+              6
+            ],
+            [
+              "MT-ATP6",
+              6
+            ],
+            [
+              "MT-ND4",
+              6
+            ],
+            [
+              "MT-ND1",
+              5
+            ],
+            [
+              "MT-ND2",
+              5
+            ],
+            [
+              "IGFBP4",
+              4
+            ],
+            [
+              "FTH1",
+              4
+            ],
+            [
+              "BTG1",
+              3
+            ],
+            [
+              "GAPDH",
+              3
+            ]
+          ],
+          "per_cell_scores": [
+            {
+              "ctra_type1_ifn": 0.006414779461920261,
+              "ctra_proinflammatory": -0.6867842674255371,
+              "antioxidant_nrf2": -0.22327472269535065,
+              "reml_gold13_blood": -0.425537109375,
+              "dual_ifn_minus_nfkb": 0.6931990468874574,
+              "cell": "A549_cell_0",
+              "n_up": 190,
+              "n_down": 192
+            },
+            {
+              "ctra_type1_ifn": -0.19810627400875092,
+              "ctra_proinflammatory": -1.0321193933486938,
+              "antioxidant_nrf2": -0.12640517950057983,
+              "reml_gold13_blood": -0.45122775435447693,
+              "dual_ifn_minus_nfkb": 0.8340131193399429,
+              "cell": "A549_cell_16",
+              "n_up": 205,
+              "n_down": 178
+            },
+            {
+              "ctra_type1_ifn": 0.0010958805214613676,
+              "ctra_proinflammatory": -0.20198488235473633,
+              "antioxidant_nrf2": -0.13230447471141815,
+              "reml_gold13_blood": 0.45378586649894714,
+              "dual_ifn_minus_nfkb": 0.2030807628761977,
+              "cell": "A549_cell_32",
+              "n_up": 189,
+              "n_down": 191
+            },
+            {
+              "ctra_type1_ifn": 0.0734177827835083,
+              "ctra_proinflammatory": -1.8605214357376099,
+              "antioxidant_nrf2": -0.2625470757484436,
+              "reml_gold13_blood": -1.4057241678237915,
+              "dual_ifn_minus_nfkb": 1.9339392185211182,
+              "cell": "A549_cell_48",
+              "n_up": 188,
+              "n_down": 162
+            },
+            {
+              "ctra_type1_ifn": 0.006050430703908205,
+              "ctra_proinflammatory": -0.07181461900472641,
+              "antioxidant_nrf2": -0.009002002887427807,
+              "reml_gold13_blood": -1.3553972244262695,
+              "dual_ifn_minus_nfkb": 0.07786504970863461,
+              "cell": "A549_cell_64",
+              "n_up": 189,
+              "n_down": 192
+            },
+            {
+              "ctra_type1_ifn": -0.1400993913412094,
+              "ctra_proinflammatory": -0.07129765301942825,
+              "antioxidant_nrf2": -0.12433712929487228,
+              "reml_gold13_blood": -1.510358214378357,
+              "dual_ifn_minus_nfkb": -0.06880173832178116,
+              "cell": "A549_cell_80",
+              "n_up": 188,
+              "n_down": 192
+            }
+          ],
+          "vs_glucose_ifn_t": -0.448,
+          "vs_glucose_ifn_p": 0.6727,
+          "vs_glucose_nfkb_t": -2.299,
+          "vs_glucose_nfkb_p": 0.06984,
+          "vs_glucose_nrf2_t": -4.27,
+          "vs_glucose_nrf2_p": 0.007937,
+          "vs_glucose_dual_t": 2.004,
+          "vs_glucose_dual_p": 0.1014,
+          "vs_glucose_reml13_t": -2.563,
+          "vs_glucose_reml13_p": 0.05043
+        },
+        "Apigenin": {
+          "name": "Apigenin",
+          "group": "Kabasura_Kudineer",
+          "conc": "5.0 uM",
+          "smiles": "C1=CC(=CC=C1C2=CC(=O)C3=C(C=C(C=C3O2)O)O)O",
+          "n_cells": 6,
+          "mean_ifn_z": -0.0037,
+          "sem_ifn_z": 0.003,
+          "mean_nfkb_z": -0.0891,
+          "sem_nfkb_z": 0.1047,
+          "mean_nrf2_z": 0.1182,
+          "sem_nrf2_z": 0.2006,
+          "mean_dual_score": 0.0854,
+          "sem_dual_score": 0.1057,
+          "mean_reml13_z": -1.3818,
+          "mean_n_up": 203.3,
+          "consistent_top_up": [
+            [
+              "ASAP1",
+              6
+            ],
+            [
+              "COL7A1",
+              6
+            ],
+            [
+              "PLEC",
+              5
+            ],
+            [
+              "MPRIP",
+              5
+            ],
+            [
+              "PLD5",
+              5
+            ],
+            [
+              "CYFIP1",
+              4
+            ],
+            [
+              "LENG8",
+              4
+            ],
+            [
+              "FAT1",
+              4
+            ],
+            [
+              "AHNAK",
+              3
+            ],
+            [
+              "SAMD4A",
+              3
+            ]
+          ],
+          "consistent_top_down": [
+            [
+              "RPS12",
+              5
+            ],
+            [
+              "TMSB10",
+              4
+            ],
+            [
+              "FTL",
+              4
+            ],
+            [
+              "TPT1",
+              4
+            ],
+            [
+              "BTG1",
+              4
+            ],
+            [
+              "GAPDH",
+              3
+            ],
+            [
+              "EIF1",
+              3
+            ],
+            [
+              "S100A6",
+              3
+            ],
+            [
+              "RPS8",
+              3
+            ],
+            [
+              "RPLP1",
+              3
+            ]
+          ],
+          "per_cell_scores": [
+            {
+              "ctra_type1_ifn": -0.006509103812277317,
+              "ctra_proinflammatory": -0.04374054819345474,
+              "antioxidant_nrf2": 0.04641372337937355,
+              "reml_gold13_blood": -1.9252036809921265,
+              "dual_ifn_minus_nfkb": 0.037231444381177425,
+              "cell": "A549_cell_0",
+              "n_up": 197,
+              "n_down": 113
+            },
+            {
+              "ctra_type1_ifn": -0.0015525337075814605,
+              "ctra_proinflammatory": -0.584000825881958,
+              "antioxidant_nrf2": -0.03659849986433983,
+              "reml_gold13_blood": -0.20274262130260468,
+              "dual_ifn_minus_nfkb": 0.5824482921743765,
+              "cell": "A549_cell_16",
+              "n_up": 204,
+              "n_down": 167
+            },
+            {
+              "ctra_type1_ifn": -0.013838449493050575,
+              "ctra_proinflammatory": 0.17592769861221313,
+              "antioxidant_nrf2": 0.01596635766327381,
+              "reml_gold13_blood": -0.6806396842002869,
+              "dual_ifn_minus_nfkb": -0.1897661481052637,
+              "cell": "A549_cell_32",
+              "n_up": 230,
+              "n_down": 135
+            },
+            {
+              "ctra_type1_ifn": -0.007867989130318165,
+              "ctra_proinflammatory": -0.03972707688808441,
+              "antioxidant_nrf2": 1.062209963798523,
+              "reml_gold13_blood": -1.8747175931930542,
+              "dual_ifn_minus_nfkb": 0.03185908775776625,
+              "cell": "A549_cell_48",
+              "n_up": 220,
+              "n_down": 119
+            },
+            {
+              "ctra_type1_ifn": 0.007966841571033001,
+              "ctra_proinflammatory": -0.028682956472039223,
+              "antioxidant_nrf2": -0.3975565433502197,
+              "reml_gold13_blood": -1.9938784837722778,
+              "dual_ifn_minus_nfkb": 0.036649798043072224,
+              "cell": "A549_cell_64",
+              "n_up": 183,
+              "n_down": 182
+            },
+            {
+              "ctra_type1_ifn": -0.0005347721162252128,
+              "ctra_proinflammatory": -0.014227382838726044,
+              "antioxidant_nrf2": 0.018481852486729622,
+              "reml_gold13_blood": -1.6134721040725708,
+              "dual_ifn_minus_nfkb": 0.013692610722500831,
+              "cell": "A549_cell_80",
+              "n_up": 186,
+              "n_down": 113
+            }
+          ],
+          "vs_glucose_ifn_t": 2.733,
+          "vs_glucose_ifn_p": 0.04111,
+          "vs_glucose_nfkb_t": 1.162,
+          "vs_glucose_nfkb_p": 0.2975,
+          "vs_glucose_nrf2_t": -0.369,
+          "vs_glucose_nrf2_p": 0.7272,
+          "vs_glucose_dual_t": -0.996,
+          "vs_glucose_dual_p": 0.3651,
+          "vs_glucose_reml13_t": -4.623,
+          "vs_glucose_reml13_p": 0.005717
+        }
+      },
+      "arm_b_k562_crispr_verified_blood_hubs": {
+        "MYC": {
+          "target": "MYC",
+          "dataset": "k562",
+          "n_cells": 3,
+          "mean_ifn_z": -0.043,
+          "mean_nfkb_z": 0.0033,
+          "mean_nrf2_z": 0.0803,
+          "mean_reml13_z": 0.0654,
+          "self_target_down_ranks": [
+            126,
+            183,
+            null
+          ],
+          "consistent_top_up": [
+            [
+              "GYPB",
+              3
+            ],
+            [
+              "BLVRB",
+              2
+            ],
+            [
+              "TRAPPC6A",
+              2
+            ],
+            [
+              "HBZ",
+              2
+            ],
+            [
+              "ALAS2",
+              2
+            ],
+            [
+              "SLC25A37",
+              2
+            ],
+            [
+              "H1-2",
+              2
+            ],
+            [
+              "HBD",
+              1
+            ]
+          ],
+          "consistent_top_down": [
+            [
+              "MGST1",
+              3
+            ],
+            [
+              "VIM",
+              2
+            ],
+            [
+              "WDR43",
+              2
+            ],
+            [
+              "PSMG1",
+              2
+            ],
+            [
+              "TCP1",
+              2
+            ],
+            [
+              "PPA1",
+              2
+            ],
+            [
+              "DNAJC2",
+              2
+            ],
+            [
+              "RRP9",
+              2
+            ]
+          ]
+        },
+        "STAT1": {
+          "target": "STAT1",
+          "dataset": "k562",
+          "n_cells": 3,
+          "mean_ifn_z": -0.3886,
+          "mean_nfkb_z": 0.2644,
+          "mean_nrf2_z": -0.5523,
+          "mean_reml13_z": 0.0047,
+          "self_target_down_ranks": [
+            null,
+            1,
+            null
+          ],
+          "consistent_top_up": [
+            [
+              "SLC3A2",
+              3
+            ],
+            [
+              "BTG1",
+              2
+            ],
+            [
+              "CHD2",
+              2
+            ],
+            [
+              "TMBIM6",
+              2
+            ],
+            [
+              "DDIT3",
+              2
+            ],
+            [
+              "SOCS2",
+              2
+            ],
+            [
+              "SAT1",
+              2
+            ],
+            [
+              "RSRC2",
+              2
+            ]
+          ],
+          "consistent_top_down": [
+            [
+              "HBZ",
+              2
+            ],
+            [
+              "MARCKSL1",
+              2
+            ],
+            [
+              "SRM",
+              2
+            ],
+            [
+              "CKB",
+              2
+            ],
+            [
+              "GP1BB",
+              2
+            ],
+            [
+              "HSPE1",
+              2
+            ],
+            [
+              "PRKDC",
+              2
+            ],
+            [
+              "MRPL12",
+              2
+            ]
+          ]
+        },
+        "RELA": {
+          "target": "RELA",
+          "dataset": "k562",
+          "n_cells": 3,
+          "mean_ifn_z": -0.0282,
+          "mean_nfkb_z": 0.0957,
+          "mean_nrf2_z": -0.1525,
+          "mean_reml13_z": 0.4888,
+          "self_target_down_ranks": [
+            null,
+            null,
+            null
+          ],
+          "consistent_top_up": [
+            [
+              "BTG1",
+              3
+            ],
+            [
+              "SAT1",
+              3
+            ],
+            [
+              "BTG2",
+              3
+            ],
+            [
+              "GYPB",
+              2
+            ],
+            [
+              "TSC22D1",
+              2
+            ],
+            [
+              "MYLIP",
+              2
+            ],
+            [
+              "LGALS1",
+              2
+            ],
+            [
+              "MDK",
+              2
+            ]
+          ],
+          "consistent_top_down": [
+            [
+              "PTMA",
+              3
+            ],
+            [
+              "HSPD1",
+              3
+            ],
+            [
+              "TCP1",
+              2
+            ],
+            [
+              "SDF2L1",
+              1
+            ],
+            [
+              "MARCKSL1",
+              1
+            ],
+            [
+              "FTL",
+              1
+            ],
+            [
+              "CALR",
+              1
+            ],
+            [
+              "RPL4",
+              1
+            ]
+          ]
+        },
+        "PARP10": {
+          "target": "PARP10",
+          "dataset": "k562",
+          "n_cells": 3,
+          "mean_ifn_z": 0.0002,
+          "mean_nfkb_z": 0.3096,
+          "mean_nrf2_z": 0.1009,
+          "mean_reml13_z": 0.5246,
+          "self_target_down_ranks": [
+            null,
+            null,
+            null
+          ],
+          "consistent_top_up": [
+            [
+              "CHI3L2",
+              3
+            ],
+            [
+              "PRSS57",
+              2
+            ],
+            [
+              "BTG1",
+              2
+            ],
+            [
+              "ANXA1",
+              2
+            ],
+            [
+              "BTG2",
+              2
+            ],
+            [
+              "CLCA1",
+              2
+            ],
+            [
+              "SH3BGRL3",
+              2
+            ],
+            [
+              "TMEM158",
+              2
+            ]
+          ],
+          "consistent_top_down": [
+            [
+              "HSPE1",
+              3
+            ],
+            [
+              "PTMA",
+              3
+            ],
+            [
+              "SRM",
+              3
+            ],
+            [
+              "HBZ",
+              2
+            ],
+            [
+              "MARCKSL1",
+              2
+            ],
+            [
+              "GAL",
+              2
+            ],
+            [
+              "CKB",
+              2
+            ],
+            [
+              "NME1",
+              2
+            ]
+          ]
+        },
+        "SMYD5": {
+          "target": "SMYD5",
+          "dataset": "k562",
+          "n_cells": 3,
+          "mean_ifn_z": 0.0006,
+          "mean_nfkb_z": -0.1004,
+          "mean_nrf2_z": -0.657,
+          "mean_reml13_z": -0.4452,
+          "self_target_down_ranks": [
+            null,
+            null,
+            null
+          ],
+          "consistent_top_up": [
+            [
+              "GYPB",
+              3
+            ],
+            [
+              "GYPC",
+              3
+            ],
+            [
+              "FAM83A",
+              3
+            ],
+            [
+              "BLVRB",
+              2
+            ],
+            [
+              "HBZ",
+              2
+            ],
+            [
+              "TESC",
+              2
+            ],
+            [
+              "ALAS2",
+              2
+            ],
+            [
+              "SLC25A37",
+              2
+            ]
+          ],
+          "consistent_top_down": [
+            [
+              "MARCKSL1",
+              3
+            ],
+            [
+              "VIM",
+              2
+            ],
+            [
+              "MT-ND4L",
+              2
+            ],
+            [
+              "NEFH",
+              2
+            ],
+            [
+              "PEBP1",
+              2
+            ],
+            [
+              "HMGA1",
+              2
+            ],
+            [
+              "MT-ND2",
+              2
+            ],
+            [
+              "MT-ATP6",
+              2
+            ]
+          ]
+        },
+        "TLR2": {
+          "target": "TLR2",
+          "dataset": "k562",
+          "n_cells": 3,
+          "mean_ifn_z": -0.0393,
+          "mean_nfkb_z": 0.4619,
+          "mean_nrf2_z": -0.0488,
+          "mean_reml13_z": 0.2859,
+          "self_target_down_ranks": [
+            null,
+            null,
+            null
+          ],
+          "consistent_top_up": [
+            [
+              "KRT18",
+              2
+            ],
+            [
+              "TUBA1A",
+              2
+            ],
+            [
+              "ANXA2",
+              2
+            ],
+            [
+              "KRT8",
+              2
+            ],
+            [
+              "VIM",
+              2
+            ],
+            [
+              "LGALS1",
+              2
+            ],
+            [
+              "SAT1",
+              2
+            ],
+            [
+              "LTB",
+              1
+            ]
+          ],
+          "consistent_top_down": [
+            [
+              "GP1BB",
+              3
+            ],
+            [
+              "PTMA",
+              3
+            ],
+            [
+              "SRM",
+              3
+            ],
+            [
+              "RANBP1",
+              3
+            ],
+            [
+              "NCL",
+              2
+            ],
+            [
+              "ODC1",
+              2
+            ],
+            [
+              "HBZ",
+              1
+            ],
+            [
+              "MARCKSL1",
+              1
+            ]
+          ]
+        },
+        "XAF1": {
+          "target": "XAF1",
+          "dataset": "k562",
+          "n_cells": 3,
+          "mean_ifn_z": -0.0969,
+          "mean_nfkb_z": 0.3776,
+          "mean_nrf2_z": -0.205,
+          "mean_reml13_z": 0.3334,
+          "self_target_down_ranks": [
+            null,
+            null,
+            null
+          ],
+          "consistent_top_up": [
+            [
+              "BTG1",
+              2
+            ],
+            [
+              "BLVRB",
+              2
+            ],
+            [
+              "TUBA1A",
+              2
+            ],
+            [
+              "IGFBP2",
+              1
+            ],
+            [
+              "FAM178B",
+              1
+            ],
+            [
+              "MDK",
+              1
+            ],
+            [
+              "TRAPPC6A",
+              1
+            ],
+            [
+              "MAP1A",
+              1
+            ]
+          ],
+          "consistent_top_down": [
+            [
+              "NCL",
+              2
+            ],
+            [
+              "PTMA",
+              2
+            ],
+            [
+              "ODC1",
+              2
+            ],
+            [
+              "HSPA8",
+              2
+            ],
+            [
+              "H1-2",
+              1
+            ],
+            [
+              "TDG",
+              1
+            ],
+            [
+              "RRP1B",
+              1
+            ],
+            [
+              "TSR1",
+              1
+            ]
+          ]
+        },
+        "ISG15": {
+          "target": "ISG15",
+          "dataset": "k562",
+          "n_cells": 3,
+          "mean_ifn_z": 0.004,
+          "mean_nfkb_z": 0.004,
+          "mean_nrf2_z": -1.131,
+          "mean_reml13_z": 0.1975,
+          "self_target_down_ranks": [
+            null,
+            null,
+            null
+          ],
+          "consistent_top_up": [
+            [
+              "IGFBP2",
+              2
+            ],
+            [
+              "PHGDH",
+              2
+            ],
+            [
+              "CCPG1",
+              2
+            ],
+            [
+              "ATF5",
+              2
+            ],
+            [
+              "TRIB3",
+              2
+            ],
+            [
+              "RGS16",
+              2
+            ],
+            [
+              "COLGALT2",
+              2
+            ],
+            [
+              "DDIT4",
+              2
+            ]
+          ],
+          "consistent_top_down": [
+            [
+              "H1-2",
+              2
+            ],
+            [
+              "APOE",
+              2
+            ],
+            [
+              "H2BC11",
+              2
+            ],
+            [
+              "HBZ",
+              2
+            ],
+            [
+              "PHB1",
+              2
+            ],
+            [
+              "CYCS",
+              2
+            ],
+            [
+              "CKB",
+              2
+            ],
+            [
+              "HSPE1",
+              2
+            ]
+          ]
+        },
+        "IFITM3": {
+          "target": "IFITM3",
+          "dataset": "k562",
+          "n_cells": 3,
+          "mean_ifn_z": -0.0098,
+          "mean_nfkb_z": 1.2254,
+          "mean_nrf2_z": -0.3175,
+          "mean_reml13_z": 0.301,
+          "self_target_down_ranks": [
+            null,
+            null,
+            null
+          ],
+          "consistent_top_up": [
+            [
+              "DDIT3",
+              3
+            ],
+            [
+              "SLC3A2",
+              3
+            ],
+            [
+              "JUN",
+              3
+            ],
+            [
+              "TXNIP",
+              2
+            ],
+            [
+              "BTG1",
+              2
+            ],
+            [
+              "RAB11FIP1",
+              2
+            ],
+            [
+              "ACSM3",
+              2
+            ],
+            [
+              "ALAS2",
+              2
+            ]
+          ],
+          "consistent_top_down": [
+            [
+              "MARCKSL1",
+              3
+            ],
+            [
+              "PTMA",
+              3
+            ],
+            [
+              "CALR",
+              2
+            ],
+            [
+              "HSPE1",
+              2
+            ],
+            [
+              "TOMM5",
+              2
+            ],
+            [
+              "NCL",
+              2
+            ],
+            [
+              "HSPA8",
+              2
+            ],
+            [
+              "CKB",
+              2
+            ]
+          ]
+        }
+      }
+    }
+  }
+}

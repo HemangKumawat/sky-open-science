@@ -1,0 +1,58 @@
+[
+  {
+    "name": "Vasicine",
+    "source": "Adhatoda vasica (Kabasura Kudineer)",
+    "cid": 667496,
+    "mw": "188.23",
+    "smiles": "C1CN2CC3=CC=CC=C3N=C2C1O"
+  },
+  {
+    "name": "Costunolide",
+    "source": "Saussurea lappa (Kabasura Kudineer)",
+    "cid": 5281437,
+    "mw": "232.32",
+    "smiles": "CC1=CCCC(=CC2C(CC1)C(=C)C(=O)O2)C"
+  },
+  {
+    "name": "Eugenol",
+    "source": "Syzygium aromaticum (Kabasura Kudineer)",
+    "cid": 3314,
+    "mw": "164.20",
+    "smiles": "COC1=C(C=CC(=C1)CC=C)O"
+  },
+  {
+    "name": "6-Gingerol",
+    "source": "Zingiber officinale (Kabasura Kudineer)",
+    "cid": 442793,
+    "mw": "294.4",
+    "smiles": "CCCCCC(CC(=O)CCC1=CC(=C(C=C1)O)OC)O"
+  },
+  {
+    "name": "Apigenin",
+    "source": "Clerodendrum serratum (Kabasura Kudineer)",
+    "cid": 5280443,
+    "mw": "270.24",
+    "smiles": "C1=CC(=CC=C1C2=CC(=O)C3=C(C=C(C=C3O2)O)O)O"
+  },
+  {
+    "name": "Luteolin",
+    "source": "Kabasura Kudineer / Tulsi",
+    "cid": 5280445,
+    "mw": "286.24",
+    "smiles": "C1=CC(=C(C=C1C2=CC(=O)C3=C(C=C(C=C3O2)O)O)O)O"
+  },
+  {
+    "name": "D-Glucose",
+    "source": "Negative control",
+    "cid": 5793,
+    "mw": "180.16",
+    "smiles": "C(C1C(C(C(C(O1)O)O)O)O)O"
+  },
+  {
+    "name": "Panobinostat",
+    "source": "Positive control",
+    "cid": 6918837,
+    "mw": "349.4",
+    "smiles": "CC1=C(C2=CC=CC=C2N1)CCNCC3=CC=C(C=C3)C=CC(=O)NO"
+  }
+]

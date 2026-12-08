@@ -1,0 +1,195 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "cr": "http://mlcommons.org/croissant/",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "dct": "http://purl.org/dc/terms/",
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileObject": "cr:fileObject",
+    "fileProperty": "cr:fileProperty",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "sc": "https://schema.org/",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform"
+  },
+  "@type": "sc:Dataset",
+  "conformsTo": "http://mlcommons.org/croissant/1.0",
+  "name": "sky-open-science-v1",
+  "headline": "Confound-Audited Multi-Omics, Biophysics, Dual-Lab EEG/HRV & Structural Pharmacology of Sudarshan Kriya Yoga and Ayurvedic Formulations",
+  "description": "Machine-readable, confound-audited scientific benchmark and living publication bundle spanning six-cohort blood transcriptomics (N=709, 11,045-gene REML), Cartan-DEC protein curvature and dual-lab EEG traveling-wave topology (N=122, 416 blocks), coupled cardiopulmonary-autonomic SKY ODE/SDE simulation, PhysioNet ECG HRV validation (N=58), 285-study SKY meta-epidemiology, ChEMBL human pharmacovigilance, CellGemma-e4b 6-cell replication and K562 CRISPRi validation, AutoDock Vina decoy-box-controlled docking, and 21 empirically learned anti-confound guards (G1-G21).",
+  "url": "https://hemangkumawat.github.io/sky-open-science/",
+  "sameAs": "https://github.com/HemangKumawat/sky-open-science",
+  "version": "1.0.0",
+  "datePublished": "2026-12-08",
+  "dateModified": "2026-12-08",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "isLiveDataset": true,
+  "creator": [
+    {
+      "@type": "sc:Person",
+      "name": "Hemang Kumawat",
+      "affiliation": {
+        "@type": "sc:Organization",
+        "name": "University of Münster"
+      },
+      "url": "https://github.com/HemangKumawat"
+    }
+  ],
+  "keywords": [
+    "Sudarshan Kriya Yoga",
+    "breathwork biophysics",
+    "blood transcriptomics",
+    "Type-I interferon",
+    "Cartan-DEC",
+    "EEG confound audit",
+    "heart rate variability",
+    "Ayurveda pharmacology",
+    "AutoDock Vina",
+    "meta-epidemiology",
+    "open science"
+  ],
+  "citeAs": "Kumawat, H. (2026). SKY Open Science: Confound-Audited Multi-Omics, Biophysics, Dual-Lab EEG/HRV & Structural Pharmacology of Sudarshan Kriya Yoga and Ayurvedic Formulations (v1.0.0). https://github.com/HemangKumawat/sky-open-science",
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "repo-root",
+      "name": "sky-open-science-repository",
+      "description": "GitHub repository hosting all curated datasets, analysis code, verification guards, and LaTeX/PDF preprints.",
+      "contentUrl": "https://github.com/HemangKumawat/sky-open-science",
+      "encodingFormat": "git+https"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "blood-reml-csv",
+      "name": "gene_level_5cohort_REML_meta.csv.gz",
+      "description": "Blind 11,045-gene DerSimonian-Laird random-effects (REML) blood transcriptomic meta-analysis across 5 longitudinal mind-body cohorts.",
+      "contentUrl": "https://raw.githubusercontent.com/HemangKumawat/sky-open-science/main/data/blood_genomics/gene_level_5cohort_REML_meta.csv.gz",
+      "encodingFormat": "application/gzip"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "claims-ledger-json",
+      "name": "claims.json",
+      "description": "Structured scientific claims, falsified traps, safety flags, and 21 anti-confound guards (G1-G21).",
+      "contentUrl": "https://raw.githubusercontent.com/HemangKumawat/sky-open-science/main/engine/claims.json",
+      "encodingFormat": "application/json"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "biophysics-sim-json",
+      "name": "sky_biophysical_simulation.json",
+      "description": "Coupled 4-subsystem SKY cardiopulmonary-autonomic ODE/SDE phase diagrams and Monte Carlo protocol comparisons.",
+      "contentUrl": "https://raw.githubusercontent.com/HemangKumawat/sky-open-science/main/data/biophysics/sky_biophysical_simulation.json",
+      "encodingFormat": "application/json"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "eeg-duallab-json",
+      "name": "cartan_dec_eeg_dual_lab_N122.json",
+      "description": "Dual-lab (ds003969 India N=98 + ds001787 Toulouse N=24) Cartan-DEC topological EEG wave and vortex audit.",
+      "contentUrl": "https://raw.githubusercontent.com/HemangKumawat/sky-open-science/main/data/eeg_topology/cartan_dec_eeg_dual_lab_N122.json",
+      "encodingFormat": "application/json"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "vina-docking-json",
+      "name": "cartan_pocket_vina_docking.json",
+      "description": "AutoDock Vina 1.2.7 decoy-box-controlled structural docking (78 runs across 13 ligands and 6 TLR2/PARP10/SMYD5/ISG15 pockets).",
+      "contentUrl": "https://raw.githubusercontent.com/HemangKumawat/sky-open-science/main/data/phytochem_docking/cartan_pocket_vina_docking.json",
+      "encodingFormat": "application/json"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "meta-epi-json",
+      "name": "meta_epidemiology_audit_285.json",
+      "description": "285-study SKY meta-epidemiology audit, independence metrics, statistical power distribution, and Simonsohn P-curve.",
+      "contentUrl": "https://raw.githubusercontent.com/HemangKumawat/sky-open-science/main/data/meta_epidemiology/meta_epidemiology_audit_285.json",
+      "encodingFormat": "application/json"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "integrity-audit-json",
+      "name": "integrity_audit_report.json",
+      "description": "Automated 4/4 scientific integrity audit output (score verification, guard suite, citation verification, link and privacy parity).",
+      "contentUrl": "https://raw.githubusercontent.com/HemangKumawat/sky-open-science/main/engine/integrity_audit_report.json",
+      "encodingFormat": "application/json"
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "@id": "blood_reml_genes",
+      "name": "blood_reml_genes",
+      "description": "Per-gene random-effects blood transcriptomic meta-analysis across 11,045 shared human genes.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "blood_reml_genes/symbol",
+          "name": "symbol",
+          "description": "HGNC gene symbol",
+          "dataType": "sc:Text",
+          "source": { "fileObject": { "@id": "blood-reml-csv" }, "extract": { "column": "symbol" } }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "blood_reml_genes/hedges_g_RE",
+          "name": "hedges_g_RE",
+          "description": "DerSimonian-Laird random-effects Hedges' g effect size",
+          "dataType": "sc:Float",
+          "source": { "fileObject": { "@id": "blood-reml-csv" }, "extract": { "column": "hedges_g_RE" } }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "blood_reml_genes/Z_RE",
+          "name": "Z_RE",
+          "description": "Random-effects Z-statistic",
+          "dataType": "sc:Float",
+          "source": { "fileObject": { "@id": "blood-reml-csv" }, "extract": { "column": "Z_RE" } }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "blood_reml_genes/fdr_RE",
+          "name": "fdr_RE",
+          "description": "Benjamini-Hochberg false discovery rate",
+          "dataType": "sc:Float",
+          "source": { "fileObject": { "@id": "blood-reml-csv" }, "extract": { "column": "fdr_RE" } }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "blood_reml_genes/I2_pct",
+          "name": "I2_pct",
+          "description": "Cross-cohort heterogeneity I-squared percentage",
+          "dataType": "sc:Float",
+          "source": { "fileObject": { "@id": "blood-reml-csv" }, "extract": { "column": "I2_pct" } }
+        }
+      ]
+    }
+  ]
+}

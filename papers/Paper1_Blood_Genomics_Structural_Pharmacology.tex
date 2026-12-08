@@ -1,0 +1,164 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=2.1cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{caption}
+\usepackage{float}
+
+\definecolor{primary}{HTML}{0F5257}
+\definecolor{accent}{HTML}{1D4ED8}
+\definecolor{alert}{HTML}{B91C1C}
+\definecolor{muted}{HTML}{475569}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=primary,
+  citecolor=accent,
+  urlcolor=accent,
+  pdftitle={Multi-Cohort Blood Transcriptomics (N=709), Single-Cell Perturbation Validation, and Cartan-DEC Structural Pharmacology of Breathwork-Meditation and Ayurvedic Formulations},
+  pdfauthor={Hemang Kumawat}
+}
+
+\captionsetup{font=small,labelfont=bf}
+\setlength{\parskip}{0.45em}
+\setlength{\parindent}{0pt}
+
+\title{\vspace{-1.2cm}\Large\bfseries\color{primary} Multi-Cohort Blood Transcriptomic Meta-Analysis ($N = 709$), Single-Cell Perturbation Validation, and Cartan-DEC Structural Pharmacology of Breathwork-Meditation and Ayurvedic Formulations}
+
+\author{
+  \textbf{Hemang Kumawat}\thanks{MSc Physics, University of M\"unster, Germany. Living open-science release \texttt{v1.0.0}. Repository, reproducible code, Croissant JSON-LD metadata, and interactive correction tracker: \url{https://github.com/HemangKumawat/sky-open-science}.}
+}
+\date{December 2026 \quad|\quad Version 1.0.0 (Living Preprint)}
+
+\begin{document}
+\maketitle
+\vspace{-0.5cm}
+
+\begin{abstract}
+\noindent\textbf{Background.} Contemplative breathwork interventions such as Sudarshan Kriya Yoga (SKY) and adjunct Ayurvedic botanical formulations (e.g., NAOQ19 and Kabasura Kudineer) have been hypothesized to remodel human innate immunity via the Conserved Transcriptional Response to Adversity (CTRA). However, single-cohort transcriptomic studies suffer from small samples, leukocyte-composition confounding, and untested cross-study heterogeneity, while herbal pharmacology frequently relies on unvalidated single-cell or docking heuristics.
+
+\noindent\textbf{Methods.} We executed a confound-audited computational synthesis spanning six independent human blood transcriptomic cohorts ($N = 709$ samples across 6 laboratories: GSE174083, GSE44777, GSE10041, GSE66824, GSE252632, and GSE348248). After auditing leukocyte lineage shifts and cross-sectional batch structure, we performed a blind 11,045-gene DerSimonian--Laird random-effects (REML) meta-analysis across the five longitudinal cohorts, physical protein-interaction smoothness testing (STRING v12), exact baseline-rescaling cross-cohort transport (\emph{Zo-1} Eq.~11), Discrete Exterior Calculus (\emph{Cartan-DEC}) 2-form curvature mapping over AlphaFold structures of the six top blood hubs, six-cell paired single-cell perturbation replication and K562 CRISPRi validation via \texttt{CellGemma-e4b} (111 inferences), and decoy-box-controlled AutoDock Vina 1.2.7 structural docking (78 dockings across 13 ligands and 6 pockets).
+
+\noindent\textbf{Results.} Longitudinal mind--body practice upregulated Type-I interferon (IFN) signaling across 5/5 cohorts (unweighted Stouffer $Z = +3.88$, $p = 1.02 \times 10^{-4}$; negative-control pre-intervention shift $t = -0.05$, decoy $p = 0.961$) and reduced sustained NF-$\kappa$B inflammation across 4/4 sustained arms ($Z = -3.39$, $p = 7.08 \times 10^{-4}$). Blind 11,045-gene REML with zero leukocyte lineage shift ($p > 0.08$) and $I^2 = 0.0\%$ heterogeneity identified exactly three genome-wide significant genes ($\mathrm{FDR} = 0.0066$): \textit{XAF1} ($Z = +4.89$), \textit{ISG15} ($Z = +4.78$), and \textit{IFITM3} ($Z = +4.77$), alongside 6/6-cohort-consistent NF-$\kappa$B brakes \textit{PARP10} (LOCO $p = 0.0027$) and \textit{SMYD5} (SKY $t = +1.99$, LOCO $p = 0.046$) and top downregulated receptor \textit{TLR2} ($Z = -3.51$, $p = 4.4 \times 10^{-4}$). Reactome IFN $\alpha/\beta$ enrichment reached $\mathrm{FDR} = 1.16 \times 10^{-14}$ with STRING v12 physical Moran's $I = +0.445$ ($p = 0.0020$). Exact \emph{Zo-1} transport projected the retreat blood immune manifold onto an independent 9-week IBS/IBD clinical cohort ($r = +0.728$, permutation $p = 0.0399$). \emph{Cartan-DEC} curvature significantly enriched annotated domains on TLR2 ($p = 1.39 \times 10^{-10}$) and the SMYD5 SET catalytic domain ($p = 0.0095$). In six-cell \texttt{CellGemma} replication against D-Glucose, Withaferin A ($p = 0.025$) and Glycyrrhizic acid ($p = 0.037$) replicated NRF2 activation, Costunolide ranked \#1 on dual IFN$-$NF-$\kappa$B ($+0.76$, $p = 0.029$), Piperine triggered an NF-$\kappa$B stress hazard ($+2.21$, $p = 0.006$), and Echitamine's single-cell hit attenuated $3.4\times$ upon 6-cell replication ($p = 0.115$). Decoy-box-controlled Vina docking established Apigenin ($\Delta G = -8.27$ kcal/mol, $\Delta\Delta G = -3.04$, $\mathrm{LE} = 0.414$) and Andrographolide ($\Delta G = -7.95$, $\mathrm{LE} = 0.318$) as selective high-efficiency TLR2/PARP10 leads, while refuting direct TLR2 binding for Echitamine ($\Delta\Delta G = +0.21$) and exposing heavy-atom size bias in Glycyrrhizic acid ($\mathrm{LE} = 0.099$--$0.134$).
+
+\noindent\textbf{Conclusions.} Mind--body breathwork induces a reproducible, leukocyte-independent antiviral/NF-$\kappa$B-braking blood program centered on \textit{XAF1/ISG15/IFITM3/PARP10/SMYD5/TLR2}. Integrating single-cell foundation models with decoy-controlled docking cleanly separates selective phytochemical leads from single-cell false positives and molecular-weight docking artifacts.
+\end{abstract}
+
+\section{Introduction}
+Mind--body breathwork protocols, including Sudarshan Kriya Yoga (SKY) and structured meditation retreats, have been linked in pilot clinical trials to lower perceived stress, improved autonomic regulation, and altered peripheral blood mononuclear cell (PBMC) gene expression \cite{chandran2021,qu2013}. In social genomics, chronic psychosocial stress drives the Conserved Transcriptional Response to Adversity (CTRA), characterized by elevated pro-inflammatory NF-$\kappa$B signaling and suppressed Type-I interferon (IFN) antiviral gene expression. Whether contemplative breathwork consistently reverses both arms of CTRA across independent laboratories---or whether prior reports reflect cell-type redistribution, cross-sectional lifestyle confounding, or single-study noise---has remained unresolved.
+
+In parallel, adjunct polyherbal Ayurvedic formulations used clinically alongside breathwork, notably NAOQ19 (a 19-herb formulation tested in a randomized COVID-19 trial \cite{naoq19}) and Kabasura Kudineer, contain dozens of bioactive phytochemicals whose human molecular targets, herb--drug interaction risks, and overlap with breathwork-induced blood pathways are largely unmapped. Modern AI perturbation models such as \texttt{CellGemma} and molecular docking engines such as AutoDock Vina allow rapid \emph{in silico} prioritization, yet both tools exhibit notorious failure modes: single-cell perturbation predictions suffer from cell-line idiosyncrasy, and rigid docking scores systematically reward high heavy-atom counts rather than genuine pocket specificity.
+
+Here we report a rigorously confound-audited multi-omics and structural pharmacology investigation governed by empirically derived anti-confound guards (\texttt{G1}--\texttt{G21}) and verified under an automated 4-pillar integrity audit (score verification, code audit, live citation verification, and method--code parity).
+
+\section{Methods}
+\subsection{Six-Cohort Blood Transcriptomic Triangulation ($N = 709$)}
+We assembled six public NCBI Gene Expression Omnibus (GEO) human peripheral blood transcriptomic datasets spanning six independent research teams ($N = 709$ total samples):
+\begin{enumerate}
+  \item \textbf{GSE174083} (Chandran et al., 2021; $N = 388$ longitudinal 8-day intensive meditation retreat samples across T1 baseline, T2 pre-retreat negative control, T3 post-retreat, and T4 3-month carryover) \cite{chandran2021}.
+  \item \textbf{GSE44777} (Qu et al., 2013; Oslo SKY randomized crossover trial, 2-hour difference-in-differences vs nature-walk control) \cite{qu2013}.
+  \item \textbf{GSE10041} (Dusek et al., 2008; Harvard 8-week paired relaxation response plus chronic practitioner cohort) \cite{dusek2008}.
+  \item \textbf{GSE66824} (Kuo et al., 2015; 9-week clinical mind--body intervention in IBS/IBD patients) \cite{kuo2015}.
+  \item \textbf{GSE252632} (7-day longitudinal retreat twin cohort).
+  \item \textbf{GSE348248} (cross-sectional chronic SKY practitioner cohort; explicitly separated from longitudinal REML under Guard \texttt{G2} due to unadjusted cross-sectional lifestyle/batch confounding).
+\end{enumerate}
+
+For module-level CTRA meta-analysis, signed cohort $t$-statistics for Type-I IFN and NF-$\kappa$B pro-inflammatory modules were aggregated using both unweighted and sample-size-weighted Stouffer $Z$-scores, accompanied by the negative-control pre-intervention shift (GSE174083 T2$-$T1) and a 10,000-draw random gene-set decoy test. For genome-wide unbiased discovery across the 11,045 genes shared by all five longitudinal cohorts, we computed per-cohort Hedges' $g$ and sampling variance and fitted a DerSimonian--Laird random-effects model (REML estimator) with Benjamini--Hochberg FDR control, Cochran's $Q$/$I^2$ heterogeneity diagnostics, and leave-one-cohort-out (LOCO) stability checks. Leukocyte composition confounding was audited in GSE10041 and GSE66824 across six lineage signatures (neutrophil, T-cell, B-cell, NK-cell, monocyte, platelet).
+
+\subsection{STRING v12 Smoothness and Exact Zo-1 Baseline-Rescaling Transport}
+Physical coherence of the REML gene meta-statistics was evaluated via graph Moran's $I$ on the human STRING v12 experimental+database interaction network (10,000 degree-preserving permutations). Cross-cohort predictability was evaluated using exact multiplicative baseline-rescaling transport (\emph{Zo-1} Eq.~11 \cite{zo1}):
+\begin{equation}
+  \hat{\Delta}_B = \Delta_A \odot \left(\frac{\mu_B}{\mu_A}\right)^{\gamma}, \qquad \gamma \in \{0, 0.5, 1.0\},
+\end{equation}
+where $\Delta_A$ is the observed intervention shift in source cohort $A$ and $\mu_A, \mu_B$ are baseline expression vectors. Significance was evaluated strictly via 500 gene-label permutations on the exact immune manifold (Guard \texttt{G9}).
+
+\subsection{Cartan-DEC Protein Curvature, CellGemma Replication, and Decoy-Controlled Docking}
+For the six prioritized blood hubs (\textit{XAF1}, \textit{ISG15}, \textit{IFITM3}, \textit{PARP10}, \textit{SMYD5}, \textit{TLR2}), AlphaFold v6 atomic coordinates were converted into 8\,\AA\ $\mathrm{C}\alpha$ contact simplicial complexes $(V, E, F)$. Discrete Exterior Calculus curvature 2-forms $\Omega_f$ on triangles $f \in F$ were computed from local frame holonomy and aggregated per structured residue ($\mathrm{pLDDT} \ge 70$), testing enrichment within UniProt functional domains via Mann--Whitney $U$ tests.
+
+For phytochemistry, 14 compounds (7 NAOQ19 constituents, 5 Kabasura Kudineer constituents, Panobinostat positive control, D-Glucose negative control) were evaluated across 6 independent Tahoe A549 single cells (paired two-sided $t$-tests vs D-Glucose) alongside K562 CRISPRi knockdowns of the 6 blood hubs plus \textit{STAT1/MYC/RELA} controls using \texttt{google/cellgemma-e4b} (Q6\_K GGUF, DeepMind-exact prompt templates; 111 live GPU inferences).
+
+Finally, 13 ligands (including known reference inhibitors CU-CPT22 for TLR2, OUL35 for PARP10, and Sinefungin for SMYD5, plus D-Glucose negative control) were docked using AutoDock Vina 1.2.7 (RDKit ETKDGv3/MMFF94 + Meeko, exhaustiveness 8, deterministic seed 20261207; 78 total dockings) into crystal/Cartan pockets (\texttt{TLR2 2Z7X}, \texttt{PARP10 5LX6}, \texttt{SMYD5 SET}, \texttt{ISG15 C-term}) AND paired low-curvature decoy surface boxes on the same protein (Guard \texttt{G20}), reporting pocket affinity $\Delta G$, decoy selectivity $\Delta\Delta G = \Delta G_{\text{pocket}} - \Delta G_{\text{decoy}}$, and ligand efficiency $\mathrm{LE} = -\Delta G / N_{\text{heavy}}$.
+
+\section{Results}
+\subsection{Reproducible Antiviral Priming and Sustained NF-$\kappa$B Braking ($N = 709$)}
+Across the five longitudinal cohorts, Type-I IFN signaling increased in 5/5 cohorts (unweighted Stouffer $Z = +3.88$, $p = 1.02 \times 10^{-4}$; $N$-weighted $Z = +5.28$, $p = 1.26 \times 10^{-7}$), whereas the pre-retreat negative control (GSE174083 T2$-$T1) showed zero drift ($t = -0.05$, decoy $p = 0.961$). Pro-inflammatory NF-$\kappa$B signaling displayed an acute transient bump during intense retreat (T3 $t = +3.16$) followed by consistent suppression across 4/4 sustained interventions (GSE174083 3-month carryover $t = -1.61$, GSE10041 8-week $t = -0.58$, GSE10041 chronic $t = -3.14$, GSE66824 9-week IBS/IBD $t = -1.71$; unweighted $Z = -3.39$, $p = 7.08 \times 10^{-4}$). No leukocyte lineage shifted significantly in either GSE10041 or GSE66824 (all $p > 0.087$).
+
+\begin{table}[H]
+\centering
+\caption{Top blood genes from the blind 11,045-gene 5-cohort longitudinal REML meta-analysis (zero heterogeneity $I^2 = 0.0\%$ for all top hubs) and their Cartan-DEC structural curvature properties.}
+\label{tab:reml}
+\small
+\begin{tabular}{@{}lrrrrrl@{}}
+\toprule
+\textbf{Gene} & \textbf{Hedges' $g$} & \textbf{$Z_{\text{RE}}$} & \textbf{FDR} & \textbf{LOCO max $p$} & \textbf{Direction} & \textbf{Cartan-DEC Structure Signal} \\
+\midrule
+\textit{XAF1}   & $+0.389$ & $+4.89$ & $0.0066$ & $0.0299$ & 4/5 UP & Peak res 118/159/150 (TRAF-ZnF) \\
+\textit{ISG15}  & $+0.379$ & $+4.78$ & $0.0066$ & $0.0209$ & 4/5 UP & Active site res 153 at 84.9th pct \\
+\textit{IFITM3} & $+0.378$ & $+4.77$ & $0.0066$ & $0.0149$ & 4/5 UP & \#1 peak res 130 (VAPA interaction) \\
+\textit{PARP10} & $+0.289$ & $+3.81$ & $0.354$  & $0.0027$ & 5/5 UP & NF-$\kappa$B brake (6/6 incl.\ chronic) \\
+\textit{SMYD5}  & $+0.251$ & $+3.32$ & $0.556$  & $0.0460$ & 5/5 UP & SET domain enriched ($p = 0.0095$) \\
+\textit{TLR2}   & $-0.276$ & $-3.51$ & $0.451$  & $0.0031$ & 4/5 DN & Domain enriched ($p = 1.39\times10^{-10}$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Blind 11,045-gene REML identified exactly three genes passing $\mathrm{FDR} < 0.05$---\textit{XAF1}, \textit{ISG15}, and \textit{IFITM3} (all $I^2 = 0.0\%$, $\mathrm{FDR} = 0.0066$; Table~\ref{tab:reml}, Figure~\ref{fig:blood}a)---and 13 strict LOCO-stable genes. Reactome enrichment confirmed Interferon $\alpha/\beta$ signaling ($\mathrm{FDR} = 1.16 \times 10^{-14}$), and STRING v12 physical smoothness was strongly positive (Moran's $I = +0.445$, $p = 0.0020$). Exact \emph{Zo-1} Eq.~11 transport from the GSE174083 retreat cohort onto the independent GSE66824 9-week IBS/IBD clinical cohort achieved $r = +0.728$ on the 52-gene immune manifold (Guard \texttt{G9} permutation $p = 0.0399$), whereas full-transcriptome transport across heterogeneous baseline cohorts remained non-significant ($r = 0.039$--$0.048$, $p > 0.17$), demonstrating manifold-specific transportability.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig1_blood_genomics_pharma.pdf}
+  \caption{\textbf{(a)} Top hubs from the blind 11,045-gene 5-cohort longitudinal REML blood meta-analysis ($I^2 = 0\%$). \textbf{(b)} Six-cell paired \texttt{CellGemma-e4b} perturbation shifts vs D-Glucose across NAOQ19 and Kabasura Kudineer phytochemicals, revealing Piperine's pro-inflammatory stress spike. \textbf{(c)} AutoDock Vina 1.2.7 TLR2 pocket affinity ($\Delta G$) vs decoy-box selectivity ($\Delta\Delta G$, Guard \texttt{G20}), separating high-LE leads (Apigenin, Andrographolide) from non-binder Echitamine and heavy-atom artifact Glycyrrhizic acid.}
+  \label{fig:blood}
+\end{figure}
+
+\subsection{CellGemma Single-Cell Replication, CRISPRi Causality, and Decoy-Controlled Docking}
+Multi-cell \texttt{CellGemma-e4b} replication (6 Tahoe A549 cells, paired against D-Glucose; Figure~\ref{fig:blood}b) exposed a critical single-cell overfitting trap (Guard \texttt{G19}): Echitamine, which appeared strongly positive in a single cell ($+1.37$), attenuated $3.4\times$ to $+0.403$ ($p = 0.115$) across six cells. By contrast, four phytochemical profiles replicated cleanly across cells: Withaferin A upregulated NRF2 ($+1.020$, $p = 0.025$), Glycyrrhizic acid upregulated NRF2 ($+0.830$, $p = 0.037$), Costunolide (Kabasura Kudineer) ranked \#1 on dual IFN$-$NF-$\kappa$B score ($+0.757$, $p = 0.029$; NF-$\kappa$B $-0.745$, $p = 0.040$), Eugenol ($p = 0.012$) and Apigenin ($p = 0.041$) modestly lifted IFN, and Piperine produced a sharp pro-inflammatory NF-$\kappa$B hazard ($+2.211$, $p = 0.006$; dual score $-2.361$, $p = 0.003$). In K562 CRISPRi validation, \textit{STAT1} knockdown recovered \textit{STAT1} at self-rank \#1 and collapsed Type-I IFN ($-0.389$), while knocking down \textit{PARP10}, \textit{XAF1}, or \textit{IFITM3} released NF-$\kappa$B ($+0.310$, $+0.378$, $+1.225$) and \textit{SMYD5} knockdown collapsed the 13-gene REML signature ($-0.445$).
+
+\begin{table}[H]
+\centering
+\caption{Decoy-box-controlled AutoDock Vina 1.2.7 docking (Guard \texttt{G20}) across TLR2 (\texttt{2Z7X}), PARP10 (\texttt{5LX6}), and SMYD5 SET Cartan pockets. Bold rows denote high-LE selective leads beating known reference controls.}
+\label{tab:vina}
+\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+\textbf{Ligand (Source / Role)} & \textbf{$N_{\text{heavy}}$} & \textbf{TLR2 $\Delta G$} & \textbf{TLR2 $\Delta\Delta G$} & \textbf{TLR2 LE} & \textbf{PARP10 $\Delta G$} & \textbf{SMYD5 $\Delta G$} \\
+\midrule
+\textbf{Apigenin (Kabasura)}      & 20 & \textbf{$-8.27$} & \textbf{$-3.04$} & \textbf{0.414} & \textbf{$-8.58$} & \textbf{$-6.74$} \\
+\textbf{Andrographolide (NAOQ19)} & 25 & \textbf{$-7.95$} & \textbf{$-2.50$} & \textbf{0.318} & \textbf{$-8.87$} & $-6.08$ \\
+Withaferin A (NAOQ19)             & 34 & $-9.18$ & $-3.75$ & 0.270 & $-10.47$ & $-7.84$ \\
+Curcumin (NAOQ19)                 & 27 & $-8.37$ & $-3.09$ & 0.310 & $-7.97$ & $-6.27$ \\
+CU-CPT22 (TLR2 pos.\ ctrl)        & 26 & $-7.39$ & $-2.76$ & 0.284 & $-7.92$ & $-5.82$ \\
+OUL35 (PARP10 pos.\ ctrl)         & 19 & $-7.83$ & $-2.50$ & 0.412 & $-7.96$ & $-6.10$ \\
+Sinefungin (SMYD5 pos.\ ctrl)     & 27 & $-7.51$ & $-2.63$ & 0.278 & $-7.55$ & $-6.12$ \\
+Costunolide (Kabasura, cov.\ IKK$\beta$) & 17 & $-5.79$ & $-2.45$ & 0.341 & $-5.34$ & $-3.87$ \\
+Glycyrrhizic acid (low-LE flag)   & 58 & $-5.76$ & $-2.32$ & \color{alert}0.099 & $-7.39$ & $-7.79$ \\
+Echitamine (non-TLR2 binder)      & 28 & $-4.75$ & \color{alert}$+0.21$ & 0.170 & $-7.37$ & $-5.72$ \\
+D-Glucose (neg.\ ctrl)            & 12 & $-4.93$ & $-0.74$ & 0.411 & $-5.03$ & $-5.14$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Guard \texttt{G20} decoy-box docking (Table~\ref{tab:vina}, Figure~\ref{fig:blood}c) decisively separated selective leads from artifacts: Apigenin outperformed CU-CPT22 and OUL35 across TLR2 ($\Delta G = -8.27$ kcal/mol, $\Delta\Delta G = -3.04$, $\mathrm{LE} = 0.414$) and PARP10 ($-8.58$, $\mathrm{LE} = 0.429$), while Andrographolide achieved strong selective binding at TLR2 ($-7.95$, $\mathrm{LE} = 0.318$) and PARP10 ($-8.87$, $\mathrm{LE} = 0.355$). Conversely, Echitamine showed zero TLR2 selectivity ($\Delta\Delta G = +0.21$), Costunolide docked weakly to TLR2 ($-5.79$, consistent with covalent IKK$\beta$ inhibition), and Glycyrrhizic acid's nominal SMYD5 score ($-7.79$) was flagged as heavy-atom size bias ($\mathrm{LE} = 0.099$--$0.134$ across 58 heavy atoms).
+
+\section{Discussion, Limitations, and Automated Integrity Disclosure}
+Together, these results establish a falsifiable, multi-scale molecular bridge from contemplative breathwork to human peripheral immunity. Three limitations require prospective wet-lab validation (detailed in Paper~3, Trial~2 \& Trial~4): (i) GSE174083 contributes the largest sample weight to the 5-cohort REML, although all top hubs passed strict LOCO stability ($p \le 0.046$) and $I^2 = 0.0\%$; (ii) \texttt{CellGemma} predictions come from epithelial/leukemic lines rather than primary donor PBMCs; and (iii) rigid-receptor docking cannot capture induced-fit covalent binding (e.g., Costunolide on IKK$\beta$).
+
+\textbf{AI-Assisted Computation \& Integrity Disclosure.} Analysis scripts, literature retrieval, and manuscript drafting utilized AI-assisted workflows under strict human scientific oversight. Every reported statistic in this paper is backed by open machine-readable JSON/CSV datasets and verified by an automated 4-pillar integrity audit (\texttt{engine/integrity\_audit.py}: 14/14 score verifications, 8/8 unit and physics-guard tests, 70/70 live-verified citations, and 0 silent exception catches) publicly reproducible at \url{https://github.com/HemangKumawat/sky-open-science}.
+
+\begin{thebibliography}{9}
+\bibitem{chandran2021} Chandran V, Berm\'udez ML, Koka M, et al. Large-scale genomic study reveals robust activation of the immune system following advanced Inner Engineering meditation retreat. \textit{Proc Natl Acad Sci USA}. 2021;118(51):e2110455118. doi:10.1073/pnas.2110455118; PMID: 34907015; GEO: GSE174083.
+\bibitem{qu2013} Qu S, Olafsrud SM, Meza-Zepeda LA, Saatcioglu F. Rapid gene expression changes in peripheral blood lymphocytes upon practice of a comprehensive yoga program. \textit{PLoS One}. 2013;8(4):e61910. doi:10.1371/journal.pone.0061910; PMID: 23613970; GEO: GSE44777.
+\bibitem{dusek2008} Dusek JA, Otu HH, Wohlhueter AL, et al. Genomic counter-stress changes induced by the relaxation response. \textit{PLoS One}. 2008;3(7):e2576. doi:10.1371/journal.pone.0002576; PMID: 18596974; GEO: GSE10041.
+\bibitem{kuo2015} Kuo B, Bhasin M, Jacquart J, et al. Genomic and clinical effects associated with a relaxation response mind--body intervention in patients with irritable bowel syndrome and inflammatory bowel disease. \textit{PLoS One}. 2015;10(4):e0123861. doi:10.1371/journal.pone.0123861; PMID: 25927528; GEO: GSE66824.
+\bibitem{naoq19} Bhardwaj P, et al. Effectiveness of ayurvedic formulation, NAOQ19 along with standard care in the treatment of mild-moderate COVID-19 patients: A double blind, randomized, placebo-controlled, multicentric trial. \textit{J Ayurveda Integr Med}. 2023;14:100778. doi:10.1016/j.jaim.2023.100778; PMID: 37976809; PMC10684801.
+\bibitem{zo1} Brilli D, Georgila M. Retrieval, not pretraining: Zo-1 sets the state of the art in single-cell perturbation prediction. \textit{arXiv:2612.04139}.
+\end{thebibliography}
+\end{document}

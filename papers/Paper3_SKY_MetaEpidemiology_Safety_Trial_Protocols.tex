@@ -1,0 +1,150 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=2.1cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{caption}
+\usepackage{float}
+
+\definecolor{primary}{HTML}{0F5257}
+\definecolor{accent}{HTML}{1D4ED8}
+\definecolor{alert}{HTML}{B91C1C}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=primary,
+  citecolor=accent,
+  urlcolor=accent,
+  pdftitle={Confound-Audited Meta-Epidemiology of 285 Sudarshan Kriya Yoga Studies, Pharmacovigilance of Ayurvedic Botanicals, and Four Monte Carlo-Powered Clinical Trial Protocols},
+  pdfauthor={Hemang Kumawat}
+}
+
+\captionsetup{font=small,labelfont=bf}
+\setlength{\parskip}{0.45em}
+\setlength{\parindent}{0pt}
+
+\title{\vspace{-1.2cm}\Large\bfseries\color{primary} Confound-Audited Meta-Epidemiology of 285 Sudarshan Kriya Yoga Studies, Pharmacovigilance of Ayurvedic Botanicals, and Four Monte Carlo-Powered Clinical and Wet-Lab Trial Protocols}
+
+\author{
+  \textbf{Hemang Kumawat}\thanks{MSc Physics, University of M\"unster, Germany. Living open-science release \texttt{v1.0.0}. Registry, audit scripts, and protocol specifications: \url{https://github.com/HemangKumawat/sky-open-science}.}
+}
+\date{December 2026 \quad|\quad Version 1.0.0 (Living Preprint)}
+
+\begin{document}
+\maketitle
+\vspace{-0.5cm}
+
+\begin{abstract}
+\noindent\textbf{Background.} Claims regarding Sudarshan Kriya Yoga (SKY) and adjunct Ayurvedic botanicals are polarized between enthusiastic internal summaries and blanket dismissal as underpowered or biased. Neither stance rests on a systematic quantitative audit of independence, retractions, statistical power, evidential $p$-value skew, and experimental herb--drug interaction liabilities.
+
+\noindent\textbf{Methods.} We audited 285 records spanning the Sri Sri Institute for Advanced Research (SSIAR) database (258 studies; 162 highlights), PubMed/MEDLINE SKY records (109 raw), OpenAlex citation and affiliation graphs (235/235 matched), and ClinicalTrials.gov (24 clean SKY registrations; 1,619 planned participants). We quarantined retracted and name-collision records, quantified author independence, computed median RCT statistical power at $d \in \{0.3, 0.5, 0.8\}$, and ran Simonsohn P-curve evidential-value tests. For adjunct Ayurveda pharmacovigilance, we queried ChEMBL human bioassay records across NAOQ19 botanicals. Finally, we executed 2,000-iteration Monte Carlo power simulations to specify four turnkey clinical and wet-lab validation protocols directly testing the hypotheses derived in Papers~1 and~2.
+
+\noindent\textbf{Results.} Auditing quarantined 5/109 PubMed records (two retracted \textit{Br J Psychiatry} Sahaj Samadhi papers, PMID 30482255 / Retraction 35049463, plus three title/topic collisions) and flagged 12/162 SSIAR highlights in predatory/non-indexed outlets. Among the 104 clean PubMed SKY papers, 37 were clean RCTs (30 active-controlled, 28 independent active-controlled). Remarkably, 83.8\% of clean RCTs (31/37) were conducted by independent external academic teams and 90.4\% of total citations (5,781/6,398) accrued to external teams. Simonsohn P-curve testing confirmed strong right-skewed evidential value (primary 1-per-RCT Stouffer $Z_{\text{full}} = +2.994$, $p = 0.00138$; $p_{\text{half}} = 0.0263$; all-exact sensitivity $Z_{\text{full}} = +4.086$, $p = 2.19 \times 10^{-5}$). However, median RCT sample size was $N = 57$ (IQR 41.8--85.0), yielding only 47.1\% statistical power at $d = 0.50$ (only 11.5\% of RCTs reached $\ge 80\%$ power). ChEMBL pharmacovigilance identified five clinically relevant human enzyme/transporter flags in NAOQ19: Piperlongumine (CYP3A4 $\mathrm{pChEMBL} = 7.3$), Piperine (MAOA $\mathrm{IC}_{50} = 0.483\,\mu$M), Glycyrrhizic acid (11$\beta$-HSD2 $\mathrm{pChEMBL} = 9.4$, pseudoaldosteronism/hypertension risk), Curcumin (P-gp $1.0\,\mu$M; CYP2C9 $4.3\,\mu$M), and Quercetin (CYP1A2 $1.55\,\mu$M; CYP3A4 $2.11\,\mu$M). Four Monte Carlo-powered protocols are specified: Trial~1 (stratified SKY vs 0.1\,Hz crossover, $N = 283$--$353$), Trial~2 (longitudinal blood RNA-seq on \textit{XAF1/ISG15/IFITM3}, $N = 104$--$310$), Trial~3 (capnography + post-20\,m RMSSD/EEG crossover, $N = 12$--$112$), and Trial~4 (primary human PBMC 6-gene + CYP/MAOA/11$\beta$-HSD2 assay, $n = 6$--$12$ donors).
+
+\noindent\textbf{Conclusions.} SKY's clinical evidence base is predominantly independent and exhibits genuine evidential value, yet remains chronically underpowered ($N = 57$). Adopting severity-stratified, adequately powered trials alongside explicit CYP/MAOA/11$\beta$-HSD2 botanical safety screening closes the gap between computational discovery and clinical standard of care.
+\end{abstract}
+
+\section{Introduction}
+Evidence-based translation of contemplative breathwork and traditional botanical formulations requires confronting two opposite errors: uncritical promotion of retracted, non-indexed, or underpowered studies, and reflexive skepticism that ignores independent active-controlled randomized trials. In Paper~1 we established a 6-cohort blood antiviral/NF-$\kappa$B-braking gene program (\textit{XAF1/ISG15/IFITM3/PARP10/SMYD5/TLR2}) and structural phytochemical leads; in Paper~2 we derived the fast-Kriya alveolar dead-space safety cliff ($V_T = 0.310$\,L), the severity-stratified SKY vs 0.1\,Hz phase crossover, and the dual-lab EEG confound profile. Here we quantify the exact state of the published SKY clinical literature, catalog experimental human drug-interaction liabilities for NAOQ19, and provide four turnkey, Monte Carlo-powered experimental protocols ready for hospital IRBs and wet laboratories.
+
+\section{Methods}
+\subsection{285-Study Meta-Epidemiology and Simonsohn P-Curve}
+We merged the SSIAR master registry (258 entries), NCBI PubMed E-utilities queries for Sudarshan Kriya / SKY / Sahaj Samadhi (109 raw records), OpenAlex institutional and citation metadata, and ClinicalTrials.gov v2 API registrations (24 clean SKY trials). Every record was programmatically audited for PubMed retraction tags, non-SKY keyword collisions, institutional independence (external university/VA/hospital teams vs internal/collaborative teams), comparator type (active control vs waitlist/TAU), sample size $N$, and exact reported $p < 0.05$ values. Statistical power was calculated for two-arm comparisons at Cohen's $d \in \{0.30, 0.50, 0.80\}$ ($\alpha = 0.05$). Evidential value was tested using Simonsohn's P-curve ($pp$-values on $p < 0.05$ and half-curve $p < 0.025$) for both one-primary-result-per-RCT and all-exact-RCT-$p$ sensitivity specifications.
+
+\subsection{ChEMBL Human Pharmacovigilance and Monte Carlo Trial Powering}
+NAOQ19 phytoconstituents were mapped to PubChem CIDs and ChEMBL IDs and queried strictly for experimental human single-protein bioactivities ($\mathrm{pChEMBL} \ge 5.0$, $\mathrm{IC}_{50}/\mathrm{K}_i \le 10\,\mu$M) against clinically actionable drug-metabolizing enzymes, transporters, and endocrine targets (CYP3A4, CYP2C9, CYP1A2, P-gp/ABCB1, MAOA, 11$\beta$-HSD2). Each prospective trial protocol (Trials~1--4) was powered using 2,000-iteration Monte Carlo simulations incorporating realistic 15\% clinical attrition, ANCOVA baseline correlation ($r = 0.55$--$0.60$), and Bonferroni multiplicity adjustments where multi-gene endpoints are co-primary.
+
+\section{Results}
+\subsection{Audit of 285 SKY Studies: Independent, Evidential, Yet Underpowered}
+Automated curation quarantined 5/109 PubMed entries (including retracted \textit{Br J Psychiatry} trial PMID 30482255 / Retraction 35049463 and three non-SKY title collisions) and flagged 12/162 SSIAR highlights published in predatory/unindexed journals. Across the remaining 104 clean PubMed SKY papers (Table~\ref{tab:domains}), 37 were clean RCTs (30 active-controlled; 28 independent active-controlled). External independent investigators authored 73/104 clean papers (70.2\%) and 31/37 clean RCTs (83.8\%), capturing 5,781 of 6,398 OpenAlex citations (90.4\%).
+
+\begin{table}[H]
+\centering
+\caption{Clean PubMed SKY evidence matrix ($N = 104$ papers after quarantining 5 records; categories allow multi-domain tagging).}
+\label{tab:domains}
+\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+\textbf{Clinical Domain} & \textbf{Clean Papers} & \textbf{Clean RCTs} & \textbf{Active Ctrl} & \textbf{Indep.\ RCTs} & \textbf{Med.\ RCT $N$} \\
+\midrule
+Anxiety, Stress \& Burnout & 81 & 28 & 23 & 24 & 55.5 \\
+Neuroscience, EEG \& Sleep & 44 & 15 & 14 & 13 & 64.0 \\
+Depression \& Mood         & 37 & 16 & 14 & 15 & 54.0 \\
+Cardiovascular, BP \& HRV  & 33 & 10 & 9  & 8  & 69.0 \\
+Genomics \& Immunity       & 28 & 6  & 5  & 6  & 45.0 \\
+Addiction, Pain \& Chronic & 24 & 10 & 7  & 8  & 106.0 \\
+PTSD \& Trauma             & 22 & 11 & 9  & 11 & 72.0 \\
+Ayurveda \& Botanicals     & 8  & 3  & 1  & 2  & 19.0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Simonsohn P-curve analysis (Figure~\ref{fig:pcurve}c) rejected a flat null and confirmed right-skewed evidential value: primary 1-per-RCT $Z_{\text{full}} = +2.994$ ($p = 0.00138$), half-curve $Z_{\text{half}} = +1.939$ ($p = 0.0263$), with 77.8\% of exact $p$-values below $0.025$; all-exact RCT sensitivity yielded $Z_{\text{full}} = +4.086$ ($p = 2.19 \times 10^{-5}$). Despite true evidential value, median RCT enrollment was $N = 57$ (IQR 41.8--85.0), giving median power of 20.5\% at $d = 0.30$, 47.1\% at $d = 0.50$, and 85.5\% at $d = 0.80$; only 11.5\% of RCTs reached 80\% power for moderate effects.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig3_duallab_eeg_metaepi.pdf}
+  \caption{Cross-pillar synthesis of confound audits (Panels a--b, detailed in Paper~2) and 285-study meta-epidemiology Simonsohn P-curve (Panel~c), showing strong right-skewed evidential value alongside chronic underpowering (median RCT $N = 57$, 47.1\% power at $d = 0.50$).}
+  \label{fig:pcurve}
+\end{figure}
+
+\subsection{Experimental Human Herb--Drug Pharmacovigilance (NAOQ19)}
+Querying ChEMBL experimental human bioassays across NAOQ19 phytoconstituents surfaced five clinically actionable interaction flags (Table~\ref{tab:safety}) that must be explicitly screened before co-prescribing botanical adjuncts alongside psychiatric, antihypertensive, or anticoagulant medications.
+
+\begin{table}[H]
+\centering
+\caption{Clinically actionable ChEMBL experimental human enzyme/transporter flags in NAOQ19 botanicals (plus \texttt{CellGemma} Piperine stress alert from Paper~1).}
+\label{tab:safety}
+\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{Phytochemical} & \textbf{Human Target} & \textbf{Potency} & \textbf{Clinical Contraindication / Screening Action} \\
+\midrule
+Glycyrrhizic acid & 11$\beta$-HSD2 & $\mathrm{pChEMBL} = 9.4$ & Pseudoaldosteronism, hypokalemia, hypertension risk \\
+Piperine          & MAOA (+NF-$\kappa$B) & $\mathrm{IC}_{50} = 0.483\,\mu$M & Serotonergic/SSRI/MAOI interaction + NF-$\kappa$B spike \\
+Piperlongumine    & CYP3A4         & $\mathrm{pChEMBL} = 7.3$ & Narrow-therapeutic-index CYP3A4 substrate elevation \\
+Curcumin          & P-gp / CYP2C9  & $1.0\,\mu$M / $4.3\,\mu$M & Warfarin, DOAC, and digoxin pharmacokinetic shifts \\
+Quercetin         & CYP1A2 / 3A4   & $1.55\,\mu$M / $2.11\,\mu$M & Caffeine, duloxetine, clozapine, and statin metabolism \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Four Monte Carlo-Powered Clinical and Wet-Lab Validation Protocols}
+Every hypothesis generated in Papers~1 and~2 is translated into a turnkey experimental protocol powered via 2,000-iteration Monte Carlo simulation (Table~\ref{tab:trials}).
+
+\begin{table}[H]
+\centering
+\caption{Turnkey Monte Carlo-powered experimental protocols (2,000 runs/arm, 15\% clinical dropout built in) ready for IRB and wet-lab execution.}
+\label{tab:trials}
+\small
+\begin{tabular}{@{}p{2.3cm}p{4.3cm}p{2.9cm}p{4.1cm}@{}}
+\toprule
+\textbf{Protocol} & \textbf{Primary Hypothesis / Arm Structure} & \textbf{Powered $N$ (Enrolled)} & \textbf{Primary Endpoint \& Guard} \\
+\midrule
+\textbf{Trial 1:} Severity-Stratified RCT & $2\times 2$ factorial: SKY vs 0.1\,Hz $\times$ Mild Stress vs Locked TRD/PTSD & $N = 283$ (79.4\% int.\ / 94.1\% severe) to $N = 353$ (88.7\% int.) & Severity $\times$ Treatment crossover; post-20\,m RMSSD (not active RMSSD) \\
+\textbf{Trial 2:} Blood RNA-seq RCT & Longitudinal SKY vs active control (Baseline, Week~8, 3-month) & $N = 104$ (IFN comp.\ 80\%) to $N = 240$--$310$ (3-gene Bonf.) & Co-primary \textit{XAF1/ISG15/IFITM3} + CBC/CIBERSORT leukocyte covariate \\
+\textbf{Trial 3:} Physiology Crossover & Within-subject Shallow ($0.25$\,L) vs Deep ($0.38$\,L) Fast Kriya + Rest & $N = 12$ ($\mathrm{EtCO}_2$ 90\%); $N = 53$ (RMSSD); $N = 112$ (EEG) & Real-time capnography cliff at $V_T = 0.31$\,L + 60--90\,Hz EMG partialing \\
+\textbf{Trial 4:} PBMC Wet-Lab Assay & Primary human donor PBMCs ($5$ doses): Apigenin, Andrographolide, Costunolide, NAOQ19, Echitamine & $n = 6$--$12$ donors $\times 3$ tech.\ reps & 6-gene qPCR/RNA-seq panel + LPS/IFN-$\beta$ ctrls + recombinant CYP/MAOA/11$\beta$-HSD2 $\mathrm{IC}_{50}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Discussion and Integrity Disclosure}
+Replacing $N = 57$ pilot studies with severity-stratified, leukocyte-controlled, capnography-monitored, and pharmacovigilance-screened protocols represents the highest-leverage path forward for contemplative physiology and integrative pharmacology. Because all computational analyses, registries, and power curves are published openly under versioned automated verification, any clinical group or peer reviewer can file structured corrections or replication data via GitHub Issues to trigger automated re-verification and minor-version releases.
+
+\textbf{AI-Assisted Computation \& Integrity Disclosure.} Corpus curation, OpenAlex/PubMed/ChEMBL queries, Monte Carlo power simulations, and manuscript preparation used AI-assisted software pipelines audited under a 4-pillar automated verification harness (\texttt{engine/integrity\_audit.py}: 14/14 numerical checks, 8/8 unit tests, 70/70 live-verified citations including PMIDs, GEOs, OpenNeuro IDs, and NCT registrations; \url{https://github.com/HemangKumawat/sky-open-science}).
+
+\begin{thebibliography}{9}
+\bibitem{simonsohn2014} Simonsohn U, Nelson LD, Simmons JP. P-curve: a key to the file-drawer. \textit{J Exp Psychol Gen}. 2014;143(2):534--547. doi:10.1037/a0033242; PMID: 23855496.
+\bibitem{sharma2017} Sharma A, Barrett MS, Cucchiara AJ, Gooneratne NS, Thase ME. A breathing-based meditation intervention for patients with major depressive disorder following inadequate response to antidepressants. \textit{J Clin Psychiatry}. 2017;78(1):e59--e63. doi:10.4088/JCP.16m10819; PMID: 27898207.
+\bibitem{seppala2014} Sepp\"al\"a EM, Nitschke JB, Tudorascu DL, et al. Breathing-based meditation decreases posttraumatic stress disorder symptoms in U.S.\ military veterans. \textit{J Trauma Stress}. 2014;27(4):397--405. doi:10.1002/jts.21936; PMID: 25158633.
+\bibitem{retraction2022} Ionson E, et al. Effects of Sahaj Samadhi meditation on heart rate variability and depressive symptoms in patients with late-life depression -- RETRACTION. \textit{Br J Psychiatry}. 2022;220(2):101. doi:10.1192/bjp.2021.64; PMID: 35049463 (Retraction of PMID: 30482255).
+\bibitem{naoq19} Bhardwaj P, et al. Effectiveness of ayurvedic formulation, NAOQ19 along with standard care in the treatment of mild-moderate COVID-19 patients: A double blind, randomized, placebo-controlled, multicentric trial. \textit{J Ayurveda Integr Med}. 2023;14:100778. doi:10.1016/j.jaim.2023.100778; PMID: 37976809; PMC10684801.
+\end{thebibliography}
+\end{document}
