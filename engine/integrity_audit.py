@@ -327,14 +327,18 @@ def pillar4_method_code_and_privacy_parity() -> dict:
             if not target.exists() or (target.is_file() and target.stat().st_size == 0):
                 broken.append({"doc": str(doc.relative_to(ROOT)), "link": link})
 
-    # Validate Croissant JSON-LD & claims.json parse cleanly
+    # Validate all public JSON files strictly against RFC 8259 (reject NaN/Infinity!)
+    def reject_nan(val: str):
+        raise ValueError(f"Non-RFC8259 JSON constant: {val}")
+
     json_errors = []
-    for jf in [ROOT / "croissant.json", ROOT / "engine" / "claims.json", ROOT / "engine" / "trust_ledger.json", ROOT / ".zenodo.json"]:
+    json_targets = [ROOT / "croissant.json", ROOT / ".zenodo.json"] + list((ROOT / "engine").glob("*.json")) + list((ROOT / "data").rglob("*.json")) + list((ROOT / "docs" / "assets").rglob("*.json"))
+    for jf in sorted(set(json_targets)):
         if jf.exists():
             try:
-                json.loads(jf.read_text())
+                json.loads(jf.read_text(), parse_constant=reject_nan)
             except Exception as e:
-                json_errors.append(f"{jf.name}: {e}")
+                json_errors.append(f"{jf.relative_to(ROOT)}: {e}")
 
     # Privacy check: zero absolute user home paths in repo text files
     privacy_hits = []

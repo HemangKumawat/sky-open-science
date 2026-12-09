@@ -1,0 +1,143 @@
+{
+  "dataset": "OpenNeuro ds001787 (Toulouse, France; Brandmeyer & Delorme 2018)",
+  "n_ok": 24,
+  "n_expert": 12,
+  "n_novice": 12,
+  "mean_age_expert": 39.17,
+  "mean_age_novice": 48.09,
+  "resp_valid_frac": 0.958,
+  "plet_valid_frac": 0.0,
+  "gsr_valid_frac": 1.0,
+  "feature_tests_expert_vs_novice": {
+    "interhemi_coh_theta": {
+      "expert_mean": 0.2398,
+      "novice_mean": 0.1913,
+      "raw_welch_t": 0.922,
+      "raw_welch_p": 0.3720778231058849,
+      "adj_beta": 0.0182,
+      "adj_t": 0.223,
+      "adj_p": 0.8262080331178185,
+      "adj_df": 18
+    },
+    "dfa_theta_cpo": {
+      "expert_mean": 0.6938,
+      "novice_mean": 0.7046,
+      "raw_welch_t": -0.446,
+      "raw_welch_p": 0.6603517421680093,
+      "adj_beta": -0.0254,
+      "adj_t": -0.687,
+      "adj_p": 0.5008628911760437,
+      "adj_df": 18
+    },
+    "interhemi_coh_alpha": {
+      "expert_mean": 0.318,
+      "novice_mean": 0.2592,
+      "raw_welch_t": 1.412,
+      "raw_welch_p": 0.1733616497802557,
+      "adj_beta": 0.0154,
+      "adj_t": 0.262,
+      "adj_p": 0.7961480986037143,
+      "adj_df": 18
+    },
+    "dfa_alpha_cpo": {
+      "expert_mean": 0.7848,
+      "novice_mean": 0.7406,
+      "raw_welch_t": 1.355,
+      "raw_welch_p": 0.18975124141543478,
+      "adj_beta": 0.0162,
+      "adj_t": 0.31,
+      "adj_p": 0.7604295023012485,
+      "adj_df": 18
+    },
+    "aperiodic_beta_cpo": {
+      "expert_mean": 2.2649,
+      "novice_mean": 2.6233,
+      "raw_welch_t": -1.109,
+      "raw_welch_p": 0.28146025824018617,
+      "adj_beta": 0.0267,
+      "adj_t": 0.059,
+      "adj_p": 0.9537789785722844,
+      "adj_df": 18
+    },
+    "aperiodic_beta_ei_15_40_cpo": {
+      "expert_mean": 2.8941,
+      "novice_mean": 3.1657,
+      "raw_welch_t": -0.802,
+      "raw_welch_p": 0.4316217090649418,
+      "adj_beta": 0.2545,
+      "adj_t": 0.558,
+      "adj_p": 0.5837727398690189,
+      "adj_df": 18
+    },
+    "lzc_1_30_cpo": {
+      "expert_mean": 0.6335,
+      "novice_mean": 0.668,
+      "raw_welch_t": -1.89,
+      "raw_welch_p": 0.07204899602457102,
+      "adj_beta": -0.0056,
+      "adj_t": -0.226,
+      "adj_p": 0.8238878165157768,
+      "adj_df": 18
+    },
+    "spectral_entropy_cpo": {
+      "expert_mean": 0.7636,
+      "novice_mean": 0.7952,
+      "raw_welch_t": -1.079,
+      "raw_welch_p": 0.29267894242884446,
+      "adj_beta": -0.0035,
+      "adj_t": -0.09,
+      "adj_p": 0.9291537411210443,
+      "adj_df": 18
+    },
+    "iaf_hz_cpo": {
+      "expert_mean": 10.3125,
+      "novice_mean": 11.0208,
+      "raw_welch_t": -1.057,
+      "raw_welch_p": 0.30709869031640746,
+      "adj_beta": -0.5144,
+      "adj_t": -0.559,
+      "adj_p": 0.583294475609369,
+      "adj_df": 18
+    },
+    "log_theta_cpo": {
+      "expert_mean": -0.2701,
+      "novice_mean": -0.1104,
+      "raw_welch_t": -1.203,
+      "raw_welch_p": 0.24671512148013608,
+      "adj_beta": -0.1591,
+      "adj_t": -0.753,
+      "adj_p": 0.4610700977481032,
+      "adj_df": 18
+    },
+    "log_alpha_cpo": {
+      "expert_mean": 0.2081,
+      "novice_mean": 0.1531,
+      "raw_welch_t": 0.278,
+      "raw_welch_p": 0.7839599488593079,
+      "adj_beta": 0.1131,
+      "adj_t": 0.375,
+      "adj_p": 0.7121044942871028,
+      "adj_df": 18
+    },
+    "log_gamma_midline": {
+      "expert_mean": -1.5253,
+      "novice_mean": -1.4604,
+      "raw_welch_t": -0.539,
+      "raw_welch_p": 0.5950362154687641,
+      "adj_beta": -0.0548,
+      "adj_t": -0.618,
+      "adj_p": 0.5440892882561137,
+      "adj_df": 18
+    },
+    "log_emg_60_90_midline": {
+      "expert_mean": -2.3398,
+      "novice_mean": -2.3545,
+      "raw_welch_t": 0.107,
+      "raw_welch_p": 0.916091625951463,
+      "adj_beta": -0.0265,
+      "adj_t": -0.126,
+      "adj_p": 0.9012155790293669,
+      "adj_df": 19
+    }
+  }
+}

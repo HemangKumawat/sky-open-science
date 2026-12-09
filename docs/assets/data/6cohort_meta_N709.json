@@ -1,0 +1,429 @@
+{
+  "total_N_samples": 709,
+  "n_cohorts": 6,
+  "modules": {
+    "ctra_proinflammatory": {
+      "longitudinal_5_cohorts": {
+        "Z_unweighted": 0.749,
+        "p_unweighted": 0.454,
+        "Z_n_weighted": 1.554,
+        "p_n_weighted": 0.1202,
+        "signs": "3/5+",
+        "per_arm_t": {
+          "G174_retreat_8d": 3.16,
+          "G447_SKY_2h_RCT": 0.23,
+          "G10041_8wk_paired": -0.58,
+          "G66824_9wk_IBS_IBD": -1.71,
+          "G252_twins_7d": 0.64
+        }
+      },
+      "sustained_4_arms_excl_348": {
+        "Z_unweighted": -3.386,
+        "p_unweighted": 0.000708,
+        "Z_n_weighted": -3.475,
+        "p_n_weighted": 0.0005109,
+        "signs": "0/4+",
+        "per_arm_t": {
+          "G174_3mo_carryover": -1.61,
+          "G10041_8wk_paired": -0.58,
+          "G10041_chronic_M": -3.14,
+          "G66824_9wk_IBS_IBD": -1.71
+        }
+      },
+      "sustained_5_arms_incl_348": {
+        "Z_unweighted": -2.112,
+        "p_unweighted": 0.03471,
+        "Z_n_weighted": -2.005,
+        "p_n_weighted": 0.04493,
+        "signs": "1/5+",
+        "per_arm_t": {
+          "G174_3mo_carryover": -1.61,
+          "G10041_8wk_paired": -0.58,
+          "G10041_chronic_M": -3.14,
+          "G66824_9wk_IBS_IBD": -1.71,
+          "G348_chronic_SKY": 2.12
+        }
+      },
+      "negative_control_T2_T1": {
+        "t": 0.832,
+        "decoy_p": 0.4036
+      }
+    },
+    "ctra_type1_ifn": {
+      "longitudinal_5_cohorts": {
+        "Z_unweighted": 3.885,
+        "p_unweighted": 0.0001024,
+        "Z_n_weighted": 5.284,
+        "p_n_weighted": 1.261e-07,
+        "signs": "5/5+",
+        "per_arm_t": {
+          "G174_retreat_8d": 6.23,
+          "G447_SKY_2h_RCT": 1.28,
+          "G10041_8wk_paired": 0.16,
+          "G66824_9wk_IBS_IBD": 1.64,
+          "G252_twins_7d": 0.05
+        }
+      },
+      "sustained_4_arms_excl_348": {
+        "Z_unweighted": 1.052,
+        "p_unweighted": 0.2928,
+        "Z_n_weighted": 0.919,
+        "p_n_weighted": 0.3583,
+        "signs": "3/4+",
+        "per_arm_t": {
+          "G174_3mo_carryover": -0.04,
+          "G10041_8wk_paired": 0.16,
+          "G10041_chronic_M": 0.39,
+          "G66824_9wk_IBS_IBD": 1.64
+        }
+      },
+      "sustained_5_arms_incl_348": {
+        "Z_unweighted": 0.46,
+        "p_unweighted": 0.6455,
+        "Z_n_weighted": 0.266,
+        "p_n_weighted": 0.7899,
+        "signs": "3/5+",
+        "per_arm_t": {
+          "G174_3mo_carryover": -0.04,
+          "G10041_8wk_paired": 0.16,
+          "G10041_chronic_M": 0.39,
+          "G66824_9wk_IBS_IBD": 1.64,
+          "G348_chronic_SKY": -1.09
+        }
+      },
+      "negative_control_T2_T1": {
+        "t": -0.049,
+        "decoy_p": 0.961
+      }
+    },
+    "antioxidant_nrf2": {
+      "longitudinal_5_cohorts": {
+        "Z_unweighted": 0.438,
+        "p_unweighted": 0.6614,
+        "Z_n_weighted": 1.36,
+        "p_n_weighted": 0.1737,
+        "signs": "3/5+",
+        "per_arm_t": {
+          "G174_retreat_8d": 1.93,
+          "G447_SKY_2h_RCT": -0.87,
+          "G10041_8wk_paired": 0.99,
+          "G66824_9wk_IBS_IBD": 0.33,
+          "G252_twins_7d": -1.5
+        }
+      },
+      "sustained_4_arms_excl_348": {
+        "Z_unweighted": 1.688,
+        "p_unweighted": 0.09149,
+        "Z_n_weighted": 1.672,
+        "p_n_weighted": 0.09459,
+        "signs": "4/4+",
+        "per_arm_t": {
+          "G174_3mo_carryover": 0.83,
+          "G10041_8wk_paired": 0.99,
+          "G10041_chronic_M": 1.27,
+          "G66824_9wk_IBS_IBD": 0.33
+        }
+      },
+      "sustained_5_arms_incl_348": {
+        "Z_unweighted": 1.481,
+        "p_unweighted": 0.1387,
+        "Z_n_weighted": 1.421,
+        "p_n_weighted": 0.1554,
+        "signs": "4/5+",
+        "per_arm_t": {
+          "G174_3mo_carryover": 0.83,
+          "G10041_8wk_paired": 0.99,
+          "G10041_chronic_M": 1.27,
+          "G66824_9wk_IBS_IBD": 0.33,
+          "G348_chronic_SKY": -0.07
+        }
+      },
+      "negative_control_T2_T1": {
+        "t": 0.228,
+        "decoy_p": 0.8152
+      }
+    },
+    "dna_repair_telomere": {
+      "longitudinal_5_cohorts": {
+        "Z_unweighted": -0.855,
+        "p_unweighted": 0.3925,
+        "Z_n_weighted": 0.264,
+        "p_n_weighted": 0.7914,
+        "signs": "2/5+",
+        "per_arm_t": {
+          "G174_retreat_8d": 1.6,
+          "G447_SKY_2h_RCT": -0.35,
+          "G10041_8wk_paired": -1.72,
+          "G66824_9wk_IBS_IBD": 0.83,
+          "G252_twins_7d": -2.77
+        }
+      },
+      "sustained_4_arms_excl_348": {
+        "Z_unweighted": -0.89,
+        "p_unweighted": 0.3735,
+        "Z_n_weighted": -0.819,
+        "p_n_weighted": 0.4128,
+        "signs": "1/4+",
+        "per_arm_t": {
+          "G174_3mo_carryover": -0.68,
+          "G10041_8wk_paired": -1.72,
+          "G10041_chronic_M": -0.28,
+          "G66824_9wk_IBS_IBD": 0.83
+        }
+      },
+      "sustained_5_arms_incl_348": {
+        "Z_unweighted": -0.882,
+        "p_unweighted": 0.3776,
+        "Z_n_weighted": -0.807,
+        "p_n_weighted": 0.4196,
+        "signs": "1/5+",
+        "per_arm_t": {
+          "G174_3mo_carryover": -0.68,
+          "G10041_8wk_paired": -1.72,
+          "G10041_chronic_M": -0.28,
+          "G66824_9wk_IBS_IBD": 0.83,
+          "G348_chronic_SKY": -0.19
+        }
+      },
+      "negative_control_T2_T1": {
+        "t": -0.657,
+        "decoy_p": 0.4805
+      }
+    },
+    "mitochondrial_cgas_sting": {
+      "longitudinal_5_cohorts": {
+        "Z_unweighted": 0.152,
+        "p_unweighted": 0.879,
+        "Z_n_weighted": 0.571,
+        "p_n_weighted": 0.5677,
+        "signs": "3/5+",
+        "per_arm_t": {
+          "G174_retreat_8d": 0.89,
+          "G447_SKY_2h_RCT": 0.08,
+          "G10041_8wk_paired": 0.97,
+          "G66824_9wk_IBS_IBD": -0.3,
+          "G252_twins_7d": -1.36
+        }
+      },
+      "sustained_4_arms_excl_348": {
+        "Z_unweighted": 0.266,
+        "p_unweighted": 0.7899,
+        "Z_n_weighted": -0.013,
+        "p_n_weighted": 0.9899,
+        "signs": "2/4+",
+        "per_arm_t": {
+          "G174_3mo_carryover": -1.28,
+          "G10041_8wk_paired": 0.97,
+          "G10041_chronic_M": 1.16,
+          "G66824_9wk_IBS_IBD": -0.3
+        }
+      },
+      "sustained_5_arms_incl_348": {
+        "Z_unweighted": -0.774,
+        "p_unweighted": 0.4387,
+        "Z_n_weighted": -1.131,
+        "p_n_weighted": 0.2579,
+        "signs": "2/5+",
+        "per_arm_t": {
+          "G174_3mo_carryover": -1.28,
+          "G10041_8wk_paired": 0.97,
+          "G10041_chronic_M": 1.16,
+          "G66824_9wk_IBS_IBD": -0.3,
+          "G348_chronic_SKY": -2.35
+        }
+      },
+      "negative_control_T2_T1": {
+        "t": -0.205,
+        "decoy_p": 0.8352
+      }
+    },
+    "hpa_glucocorticoid_vagal": {
+      "longitudinal_5_cohorts": {
+        "Z_unweighted": -0.732,
+        "p_unweighted": 0.4642,
+        "Z_n_weighted": -0.588,
+        "p_n_weighted": 0.5568,
+        "signs": "3/5+",
+        "per_arm_t": {
+          "G174_retreat_8d": 0.36,
+          "G447_SKY_2h_RCT": 0.44,
+          "G10041_8wk_paired": 0.06,
+          "G66824_9wk_IBS_IBD": -1.96,
+          "G252_twins_7d": -0.61
+        }
+      },
+      "sustained_4_arms_excl_348": {
+        "Z_unweighted": -1.543,
+        "p_unweighted": 0.1229,
+        "Z_n_weighted": -1.496,
+        "p_n_weighted": 0.1347,
+        "signs": "1/4+",
+        "per_arm_t": {
+          "G174_3mo_carryover": -0.43,
+          "G10041_8wk_paired": 0.06,
+          "G10041_chronic_M": -0.83,
+          "G66824_9wk_IBS_IBD": -1.96
+        }
+      },
+      "sustained_5_arms_incl_348": {
+        "Z_unweighted": -0.69,
+        "p_unweighted": 0.4901,
+        "Z_n_weighted": -0.537,
+        "p_n_weighted": 0.5912,
+        "signs": "2/5+",
+        "per_arm_t": {
+          "G174_3mo_carryover": -0.43,
+          "G10041_8wk_paired": 0.06,
+          "G10041_chronic_M": -0.83,
+          "G66824_9wk_IBS_IBD": -1.96,
+          "G348_chronic_SKY": 1.57
+        }
+      },
+      "negative_control_T2_T1": {
+        "t": -0.586,
+        "decoy_p": 0.5644
+      }
+    },
+    "circadian_epigenetic": {
+      "longitudinal_5_cohorts": {
+        "Z_unweighted": -2.114,
+        "p_unweighted": 0.03451,
+        "Z_n_weighted": -1.332,
+        "p_n_weighted": 0.1827,
+        "signs": "1/5+",
+        "per_arm_t": {
+          "G174_retreat_8d": 0.19,
+          "G447_SKY_2h_RCT": -0.74,
+          "G10041_8wk_paired": -0.8,
+          "G66824_9wk_IBS_IBD": -0.83,
+          "G252_twins_7d": -3.22
+        }
+      },
+      "sustained_4_arms_excl_348": {
+        "Z_unweighted": -1.997,
+        "p_unweighted": 0.04585,
+        "Z_n_weighted": -2.009,
+        "p_n_weighted": 0.04458,
+        "signs": "0/4+",
+        "per_arm_t": {
+          "G174_3mo_carryover": -1.07,
+          "G10041_8wk_paired": -0.8,
+          "G10041_chronic_M": -1.34,
+          "G66824_9wk_IBS_IBD": -0.83
+        }
+      },
+      "sustained_5_arms_incl_348": {
+        "Z_unweighted": -2.074,
+        "p_unweighted": 0.03809,
+        "Z_n_weighted": -2.064,
+        "p_n_weighted": 0.03902,
+        "signs": "0/5+",
+        "per_arm_t": {
+          "G174_3mo_carryover": -1.07,
+          "G10041_8wk_paired": -0.8,
+          "G10041_chronic_M": -1.34,
+          "G66824_9wk_IBS_IBD": -0.83,
+          "G348_chronic_SKY": -0.65
+        }
+      },
+      "negative_control_T2_T1": {
+        "t": 0.282,
+        "decoy_p": 0.7732
+      }
+    },
+    "senescence_sasp": {
+      "longitudinal_5_cohorts": {
+        "Z_unweighted": 0.097,
+        "p_unweighted": 0.9225,
+        "Z_n_weighted": 0.451,
+        "p_n_weighted": 0.6518,
+        "signs": "2/5+",
+        "per_arm_t": {
+          "G174_retreat_8d": 1.08,
+          "G447_SKY_2h_RCT": -0.34,
+          "G10041_8wk_paired": 0.62,
+          "G66824_9wk_IBS_IBD": -1.11,
+          "G252_twins_7d": -0.04
+        }
+      },
+      "sustained_4_arms_excl_348": {
+        "Z_unweighted": -1.141,
+        "p_unweighted": 0.254,
+        "Z_n_weighted": -1.354,
+        "p_n_weighted": 0.1758,
+        "signs": "1/4+",
+        "per_arm_t": {
+          "G174_3mo_carryover": -1.34,
+          "G10041_8wk_paired": 0.62,
+          "G10041_chronic_M": -0.48,
+          "G66824_9wk_IBS_IBD": -1.11
+        }
+      },
+      "sustained_5_arms_incl_348": {
+        "Z_unweighted": -1.387,
+        "p_unweighted": 0.1656,
+        "Z_n_weighted": -1.582,
+        "p_n_weighted": 0.1137,
+        "signs": "1/5+",
+        "per_arm_t": {
+          "G174_3mo_carryover": -1.34,
+          "G10041_8wk_paired": 0.62,
+          "G10041_chronic_M": -0.48,
+          "G66824_9wk_IBS_IBD": -1.11,
+          "G348_chronic_SKY": -0.83
+        }
+      },
+      "negative_control_T2_T1": {
+        "t": 0.364,
+        "decoy_p": 0.7353
+      }
+    },
+    "rna_splicing_nmd_translation": {
+      "longitudinal_5_cohorts": {
+        "Z_unweighted": 0.192,
+        "p_unweighted": 0.8476,
+        "Z_n_weighted": 0.717,
+        "p_n_weighted": 0.4732,
+        "signs": "4/5+",
+        "per_arm_t": {
+          "G174_retreat_8d": 1.09,
+          "G447_SKY_2h_RCT": 0.81,
+          "G10041_8wk_paired": 0.36,
+          "G66824_9wk_IBS_IBD": 0.26,
+          "G252_twins_7d": -2.34
+        }
+      },
+      "sustained_4_arms_excl_348": {
+        "Z_unweighted": -0.816,
+        "p_unweighted": 0.4145,
+        "Z_n_weighted": -1.23,
+        "p_n_weighted": 0.2186,
+        "signs": "3/4+",
+        "per_arm_t": {
+          "G174_3mo_carryover": -2.42,
+          "G10041_8wk_paired": 0.36,
+          "G10041_chronic_M": 0.12,
+          "G66824_9wk_IBS_IBD": 0.26
+        }
+      },
+      "sustained_5_arms_incl_348": {
+        "Z_unweighted": -1.826,
+        "p_unweighted": 0.06785,
+        "Z_n_weighted": -2.282,
+        "p_n_weighted": 0.02251,
+        "signs": "3/5+",
+        "per_arm_t": {
+          "G174_3mo_carryover": -2.42,
+          "G10041_8wk_paired": 0.36,
+          "G10041_chronic_M": 0.12,
+          "G66824_9wk_IBS_IBD": 0.26,
+          "G348_chronic_SKY": -2.56
+        }
+      },
+      "negative_control_T2_T1": {
+        "t": 2.194,
+        "decoy_p": 0.01099
+      }
+    }
+  }
+}

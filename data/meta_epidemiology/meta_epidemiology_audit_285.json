@@ -408,7 +408,7 @@
       "year": 2012,
       "title": "Comprehensive yogic breathing program improves quality of life in patients with diabetes.",
       "journal": "Indian journal of endocrinology and metabolism",
-      "n_est": NaN,
+      "n_est": null,
       "cited_by_count": 92,
       "domains": [
         "Addiction, Pain & Chronic Disease"
@@ -453,7 +453,7 @@
       "year": 2013,
       "title": "Cardiac autonomic function in patients with diabetes improves with practice of comprehensive yogic breathing program.",
       "journal": "Indian journal of endocrinology and metabolism",
-      "n_est": NaN,
+      "n_est": null,
       "cited_by_count": 59,
       "domains": [
         "Cardiovascular, BP & Autonomic HRV",
@@ -467,7 +467,7 @@
       "year": 2012,
       "title": "Role of sudarshan kriya and pranayam on lipid profile and blood cell parameters during exam stress: A randomized controlled trial.",
       "journal": "International journal of yoga",
-      "n_est": NaN,
+      "n_est": null,
       "cited_by_count": 56,
       "domains": [
         "Anxiety, Stress & Burnout",
@@ -482,7 +482,7 @@
       "year": 2014,
       "title": "Effect of Sudarshan Kriya on male prisoners with non psychotic psychiatric disorders: a randomized control trial.",
       "journal": "Asian journal of psychiatry",
-      "n_est": NaN,
+      "n_est": null,
       "cited_by_count": 50,
       "domains": [
         "PTSD & Trauma",
@@ -599,7 +599,7 @@
       "year": 2019,
       "title": "Study protocol for a non-inferiority randomised controlled trial of SKY breathing meditation versus cognitive processing therapy for PTSD among veterans.",
       "journal": "BMJ open",
-      "n_est": NaN,
+      "n_est": null,
       "cited_by_count": 31,
       "domains": [
         "PTSD & Trauma",
@@ -615,7 +615,7 @@
       "year": 2015,
       "title": "Sudarshan Kriya yoga improves quality of life in healthy people living with HIV (PLHIV): results from an open label randomized clinical trial.",
       "journal": "The Indian journal of medical research",
-      "n_est": NaN,
+      "n_est": null,
       "cited_by_count": 30,
       "domains": [
         "Cardiovascular, BP & Autonomic HRV"
@@ -792,7 +792,7 @@
       "year": 2025,
       "title": "The Effect of Yoga and Gastro-Hepatic Pack on Type 2 Diabetes Mellitus: A Four-Arm Randomized Controlled Study.",
       "journal": "Cureus",
-      "n_est": NaN,
+      "n_est": null,
       "cited_by_count": 0,
       "domains": [
         "Anxiety, Stress & Burnout",
@@ -812,7 +812,7 @@
       "independence": "INDEPENDENT_EXTERNAL",
       "is_rct": false,
       "comparator": "NON_RCT",
-      "n_est": NaN
+      "n_est": null
     },
     {
       "pmid": "16131297",
@@ -823,7 +823,7 @@
       "independence": "INDEPENDENT_EXTERNAL",
       "is_rct": false,
       "comparator": "NON_RCT",
-      "n_est": NaN
+      "n_est": null
     },
     {
       "pmid": "10708840",
@@ -856,7 +856,7 @@
       "independence": "INDEPENDENT_EXTERNAL",
       "is_rct": false,
       "comparator": "ACTIVE_CONTROL",
-      "n_est": NaN
+      "n_est": null
     },
     {
       "pmid": "19626355",
@@ -867,7 +867,7 @@
       "independence": "INDEPENDENT_EXTERNAL",
       "is_rct": false,
       "comparator": "ACTIVE_CONTROL",
-      "n_est": NaN
+      "n_est": null
     },
     {
       "pmid": "18093307",
@@ -900,7 +900,7 @@
       "independence": "INDEPENDENT_EXTERNAL",
       "is_rct": true,
       "comparator": "ACTIVE_CONTROL",
-      "n_est": NaN
+      "n_est": null
     },
     {
       "pmid": "23613970",
@@ -911,7 +911,7 @@
       "independence": "INDEPENDENT_EXTERNAL",
       "is_rct": false,
       "comparator": "ACTIVE_CONTROL",
-      "n_est": NaN
+      "n_est": null
     },
     {
       "pmid": "12853172",
@@ -922,7 +922,7 @@
       "independence": "INDEPENDENT_EXTERNAL",
       "is_rct": false,
       "comparator": "ACTIVE_CONTROL",
-      "n_est": NaN
+      "n_est": null
     },
     {
       "pmid": "27898207",
@@ -944,7 +944,7 @@
       "independence": "INDEPENDENT_EXTERNAL",
       "is_rct": false,
       "comparator": "NON_RCT",
-      "n_est": NaN
+      "n_est": null
     },
     {
       "pmid": "18222135",
@@ -955,7 +955,7 @@
       "independence": "INDEPENDENT_EXTERNAL",
       "is_rct": false,
       "comparator": "ACTIVE_CONTROL",
-      "n_est": NaN
+      "n_est": null
     },
     {
       "pmid": "17921873",
@@ -966,7 +966,7 @@
       "independence": "INDEPENDENT_EXTERNAL",
       "is_rct": false,
       "comparator": "ACTIVE_CONTROL",
-      "n_est": NaN
+      "n_est": null
     }
   ]
 }

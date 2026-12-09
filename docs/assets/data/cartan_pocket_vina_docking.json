@@ -1,0 +1,830 @@
+{
+  "engine": "AutoDock Vina 1.2.7 + RDKit ETKDGv3/MMFF94 + Meeko (exhaustiveness=8, seed=20261207)",
+  "elapsed_s": 1208.7,
+  "pockets": {
+    "SMYD5_SET_Cartan": [
+      {
+        "ligand": "Withaferin A",
+        "role": "NAOQ19_NRF2_rep",
+        "n_heavy": 34,
+        "vina_dG_kcal_mol": -7.84,
+        "ligand_efficiency_LE": 0.231
+      },
+      {
+        "ligand": "Glycyrrhizic acid",
+        "role": "NAOQ19_NRF2_rep",
+        "n_heavy": 58,
+        "vina_dG_kcal_mol": -7.79,
+        "ligand_efficiency_LE": 0.134
+      },
+      {
+        "ligand": "Apigenin",
+        "role": "Kabasura_IFN",
+        "n_heavy": 20,
+        "vina_dG_kcal_mol": -6.74,
+        "ligand_efficiency_LE": 0.337
+      },
+      {
+        "ligand": "Curcumin",
+        "role": "NAOQ19_polyphenol",
+        "n_heavy": 27,
+        "vina_dG_kcal_mol": -6.27,
+        "ligand_efficiency_LE": 0.232
+      },
+      {
+        "ligand": "Sinefungin",
+        "role": "POS_CTRL_SMYD5",
+        "n_heavy": 27,
+        "vina_dG_kcal_mol": -6.12,
+        "ligand_efficiency_LE": 0.227
+      },
+      {
+        "ligand": "OUL35",
+        "role": "POS_CTRL_PARP10",
+        "n_heavy": 19,
+        "vina_dG_kcal_mol": -6.1,
+        "ligand_efficiency_LE": 0.321
+      },
+      {
+        "ligand": "Andrographolide",
+        "role": "NAOQ19_NRF2",
+        "n_heavy": 25,
+        "vina_dG_kcal_mol": -6.08,
+        "ligand_efficiency_LE": 0.243
+      },
+      {
+        "ligand": "CU-CPT22",
+        "role": "POS_CTRL_TLR2",
+        "n_heavy": 26,
+        "vina_dG_kcal_mol": -5.82,
+        "ligand_efficiency_LE": 0.224
+      },
+      {
+        "ligand": "Echitamine",
+        "role": "NAOQ19_darkmatter",
+        "n_heavy": 28,
+        "vina_dG_kcal_mol": -5.72,
+        "ligand_efficiency_LE": 0.204
+      },
+      {
+        "ligand": "D-Glucose",
+        "role": "NEG_CONTROL",
+        "n_heavy": 12,
+        "vina_dG_kcal_mol": -5.14,
+        "ligand_efficiency_LE": 0.428
+      },
+      {
+        "ligand": "6-Gingerol",
+        "role": "Kabasura_NFkB",
+        "n_heavy": 21,
+        "vina_dG_kcal_mol": -4.89,
+        "ligand_efficiency_LE": 0.233
+      },
+      {
+        "ligand": "Eugenol",
+        "role": "Kabasura_IFN",
+        "n_heavy": 12,
+        "vina_dG_kcal_mol": -4.66,
+        "ligand_efficiency_LE": 0.388
+      },
+      {
+        "ligand": "Costunolide",
+        "role": "Kabasura_#1_NFkB",
+        "n_heavy": 17,
+        "vina_dG_kcal_mol": -3.87,
+        "ligand_efficiency_LE": 0.228
+      }
+    ],
+    "SMYD5_DECOY_LowCurv": [
+      {
+        "ligand": "Glycyrrhizic acid",
+        "role": "NAOQ19_NRF2_rep",
+        "n_heavy": 58,
+        "vina_dG_kcal_mol": -5.42,
+        "ligand_efficiency_LE": 0.093
+      },
+      {
+        "ligand": "Withaferin A",
+        "role": "NAOQ19_NRF2_rep",
+        "n_heavy": 34,
+        "vina_dG_kcal_mol": -4.8,
+        "ligand_efficiency_LE": 0.141
+      },
+      {
+        "ligand": "Apigenin",
+        "role": "Kabasura_IFN",
+        "n_heavy": 20,
+        "vina_dG_kcal_mol": -4.31,
+        "ligand_efficiency_LE": 0.216
+      },
+      {
+        "ligand": "Andrographolide",
+        "role": "NAOQ19_NRF2",
+        "n_heavy": 25,
+        "vina_dG_kcal_mol": -4.25,
+        "ligand_efficiency_LE": 0.17
+      },
+      {
+        "ligand": "Sinefungin",
+        "role": "POS_CTRL_SMYD5",
+        "n_heavy": 27,
+        "vina_dG_kcal_mol": -4.18,
+        "ligand_efficiency_LE": 0.155
+      },
+      {
+        "ligand": "OUL35",
+        "role": "POS_CTRL_PARP10",
+        "n_heavy": 19,
+        "vina_dG_kcal_mol": -4.12,
+        "ligand_efficiency_LE": 0.217
+      },
+      {
+        "ligand": "Curcumin",
+        "role": "NAOQ19_polyphenol",
+        "n_heavy": 27,
+        "vina_dG_kcal_mol": -3.93,
+        "ligand_efficiency_LE": 0.146
+      },
+      {
+        "ligand": "Echitamine",
+        "role": "NAOQ19_darkmatter",
+        "n_heavy": 28,
+        "vina_dG_kcal_mol": -3.89,
+        "ligand_efficiency_LE": 0.139
+      },
+      {
+        "ligand": "CU-CPT22",
+        "role": "POS_CTRL_TLR2",
+        "n_heavy": 26,
+        "vina_dG_kcal_mol": -3.46,
+        "ligand_efficiency_LE": 0.133
+      },
+      {
+        "ligand": "Eugenol",
+        "role": "Kabasura_IFN",
+        "n_heavy": 12,
+        "vina_dG_kcal_mol": -3.14,
+        "ligand_efficiency_LE": 0.262
+      },
+      {
+        "ligand": "6-Gingerol",
+        "role": "Kabasura_NFkB",
+        "n_heavy": 21,
+        "vina_dG_kcal_mol": -3.13,
+        "ligand_efficiency_LE": 0.149
+      },
+      {
+        "ligand": "D-Glucose",
+        "role": "NEG_CONTROL",
+        "n_heavy": 12,
+        "vina_dG_kcal_mol": -2.79,
+        "ligand_efficiency_LE": 0.232
+      },
+      {
+        "ligand": "Costunolide",
+        "role": "Kabasura_#1_NFkB",
+        "n_heavy": 17,
+        "vina_dG_kcal_mol": -2.58,
+        "ligand_efficiency_LE": 0.152
+      }
+    ],
+    "TLR2_2Z7X_Pocket": [
+      {
+        "ligand": "Withaferin A",
+        "role": "NAOQ19_NRF2_rep",
+        "n_heavy": 34,
+        "vina_dG_kcal_mol": -9.18,
+        "ligand_efficiency_LE": 0.27
+      },
+      {
+        "ligand": "Curcumin",
+        "role": "NAOQ19_polyphenol",
+        "n_heavy": 27,
+        "vina_dG_kcal_mol": -8.37,
+        "ligand_efficiency_LE": 0.31
+      },
+      {
+        "ligand": "Apigenin",
+        "role": "Kabasura_IFN",
+        "n_heavy": 20,
+        "vina_dG_kcal_mol": -8.27,
+        "ligand_efficiency_LE": 0.414
+      },
+      {
+        "ligand": "Andrographolide",
+        "role": "NAOQ19_NRF2",
+        "n_heavy": 25,
+        "vina_dG_kcal_mol": -7.95,
+        "ligand_efficiency_LE": 0.318
+      },
+      {
+        "ligand": "OUL35",
+        "role": "POS_CTRL_PARP10",
+        "n_heavy": 19,
+        "vina_dG_kcal_mol": -7.83,
+        "ligand_efficiency_LE": 0.412
+      },
+      {
+        "ligand": "Sinefungin",
+        "role": "POS_CTRL_SMYD5",
+        "n_heavy": 27,
+        "vina_dG_kcal_mol": -7.51,
+        "ligand_efficiency_LE": 0.278
+      },
+      {
+        "ligand": "CU-CPT22",
+        "role": "POS_CTRL_TLR2",
+        "n_heavy": 26,
+        "vina_dG_kcal_mol": -7.39,
+        "ligand_efficiency_LE": 0.284
+      },
+      {
+        "ligand": "6-Gingerol",
+        "role": "Kabasura_NFkB",
+        "n_heavy": 21,
+        "vina_dG_kcal_mol": -6.71,
+        "ligand_efficiency_LE": 0.32
+      },
+      {
+        "ligand": "Eugenol",
+        "role": "Kabasura_IFN",
+        "n_heavy": 12,
+        "vina_dG_kcal_mol": -6.22,
+        "ligand_efficiency_LE": 0.519
+      },
+      {
+        "ligand": "Costunolide",
+        "role": "Kabasura_#1_NFkB",
+        "n_heavy": 17,
+        "vina_dG_kcal_mol": -5.79,
+        "ligand_efficiency_LE": 0.341
+      },
+      {
+        "ligand": "Glycyrrhizic acid",
+        "role": "NAOQ19_NRF2_rep",
+        "n_heavy": 58,
+        "vina_dG_kcal_mol": -5.76,
+        "ligand_efficiency_LE": 0.099
+      },
+      {
+        "ligand": "D-Glucose",
+        "role": "NEG_CONTROL",
+        "n_heavy": 12,
+        "vina_dG_kcal_mol": -4.92,
+        "ligand_efficiency_LE": 0.41
+      },
+      {
+        "ligand": "Echitamine",
+        "role": "NAOQ19_darkmatter",
+        "n_heavy": 28,
+        "vina_dG_kcal_mol": -4.74,
+        "ligand_efficiency_LE": 0.169
+      }
+    ],
+    "TLR2_DECOY_LowCurv": [
+      {
+        "ligand": "Andrographolide",
+        "role": "NAOQ19_NRF2",
+        "n_heavy": 25,
+        "vina_dG_kcal_mol": -5.45,
+        "ligand_efficiency_LE": 0.218
+      },
+      {
+        "ligand": "Withaferin A",
+        "role": "NAOQ19_NRF2_rep",
+        "n_heavy": 34,
+        "vina_dG_kcal_mol": -5.43,
+        "ligand_efficiency_LE": 0.16
+      },
+      {
+        "ligand": "OUL35",
+        "role": "POS_CTRL_PARP10",
+        "n_heavy": 19,
+        "vina_dG_kcal_mol": -5.33,
+        "ligand_efficiency_LE": 0.281
+      },
+      {
+        "ligand": "Curcumin",
+        "role": "NAOQ19_polyphenol",
+        "n_heavy": 27,
+        "vina_dG_kcal_mol": -5.28,
+        "ligand_efficiency_LE": 0.195
+      },
+      {
+        "ligand": "Apigenin",
+        "role": "Kabasura_IFN",
+        "n_heavy": 20,
+        "vina_dG_kcal_mol": -5.23,
+        "ligand_efficiency_LE": 0.261
+      },
+      {
+        "ligand": "Echitamine",
+        "role": "NAOQ19_darkmatter",
+        "n_heavy": 28,
+        "vina_dG_kcal_mol": -4.95,
+        "ligand_efficiency_LE": 0.177
+      },
+      {
+        "ligand": "Sinefungin",
+        "role": "POS_CTRL_SMYD5",
+        "n_heavy": 27,
+        "vina_dG_kcal_mol": -4.88,
+        "ligand_efficiency_LE": 0.181
+      },
+      {
+        "ligand": "CU-CPT22",
+        "role": "POS_CTRL_TLR2",
+        "n_heavy": 26,
+        "vina_dG_kcal_mol": -4.63,
+        "ligand_efficiency_LE": 0.178
+      },
+      {
+        "ligand": "6-Gingerol",
+        "role": "Kabasura_NFkB",
+        "n_heavy": 21,
+        "vina_dG_kcal_mol": -4.57,
+        "ligand_efficiency_LE": 0.218
+      },
+      {
+        "ligand": "D-Glucose",
+        "role": "NEG_CONTROL",
+        "n_heavy": 12,
+        "vina_dG_kcal_mol": -4.18,
+        "ligand_efficiency_LE": 0.349
+      },
+      {
+        "ligand": "Eugenol",
+        "role": "Kabasura_IFN",
+        "n_heavy": 12,
+        "vina_dG_kcal_mol": -3.96,
+        "ligand_efficiency_LE": 0.33
+      },
+      {
+        "ligand": "Glycyrrhizic acid",
+        "role": "NAOQ19_NRF2_rep",
+        "n_heavy": 58,
+        "vina_dG_kcal_mol": -3.46,
+        "ligand_efficiency_LE": 0.06
+      },
+      {
+        "ligand": "Costunolide",
+        "role": "Kabasura_#1_NFkB",
+        "n_heavy": 17,
+        "vina_dG_kcal_mol": -3.34,
+        "ligand_efficiency_LE": 0.196
+      }
+    ],
+    "PARP10_5LX6_ART": [
+      {
+        "ligand": "Withaferin A",
+        "role": "NAOQ19_NRF2_rep",
+        "n_heavy": 34,
+        "vina_dG_kcal_mol": -10.47,
+        "ligand_efficiency_LE": 0.308
+      },
+      {
+        "ligand": "Andrographolide",
+        "role": "NAOQ19_NRF2",
+        "n_heavy": 25,
+        "vina_dG_kcal_mol": -8.87,
+        "ligand_efficiency_LE": 0.355
+      },
+      {
+        "ligand": "Apigenin",
+        "role": "Kabasura_IFN",
+        "n_heavy": 20,
+        "vina_dG_kcal_mol": -8.58,
+        "ligand_efficiency_LE": 0.429
+      },
+      {
+        "ligand": "Curcumin",
+        "role": "NAOQ19_polyphenol",
+        "n_heavy": 27,
+        "vina_dG_kcal_mol": -7.97,
+        "ligand_efficiency_LE": 0.295
+      },
+      {
+        "ligand": "OUL35",
+        "role": "POS_CTRL_PARP10",
+        "n_heavy": 19,
+        "vina_dG_kcal_mol": -7.96,
+        "ligand_efficiency_LE": 0.419
+      },
+      {
+        "ligand": "CU-CPT22",
+        "role": "POS_CTRL_TLR2",
+        "n_heavy": 26,
+        "vina_dG_kcal_mol": -7.92,
+        "ligand_efficiency_LE": 0.304
+      },
+      {
+        "ligand": "Sinefungin",
+        "role": "POS_CTRL_SMYD5",
+        "n_heavy": 27,
+        "vina_dG_kcal_mol": -7.55,
+        "ligand_efficiency_LE": 0.28
+      },
+      {
+        "ligand": "Glycyrrhizic acid",
+        "role": "NAOQ19_NRF2_rep",
+        "n_heavy": 58,
+        "vina_dG_kcal_mol": -7.39,
+        "ligand_efficiency_LE": 0.127
+      },
+      {
+        "ligand": "Echitamine",
+        "role": "NAOQ19_darkmatter",
+        "n_heavy": 28,
+        "vina_dG_kcal_mol": -7.37,
+        "ligand_efficiency_LE": 0.263
+      },
+      {
+        "ligand": "6-Gingerol",
+        "role": "Kabasura_NFkB",
+        "n_heavy": 21,
+        "vina_dG_kcal_mol": -6.99,
+        "ligand_efficiency_LE": 0.333
+      },
+      {
+        "ligand": "Eugenol",
+        "role": "Kabasura_IFN",
+        "n_heavy": 12,
+        "vina_dG_kcal_mol": -6.51,
+        "ligand_efficiency_LE": 0.543
+      },
+      {
+        "ligand": "Costunolide",
+        "role": "Kabasura_#1_NFkB",
+        "n_heavy": 17,
+        "vina_dG_kcal_mol": -5.34,
+        "ligand_efficiency_LE": 0.314
+      },
+      {
+        "ligand": "D-Glucose",
+        "role": "NEG_CONTROL",
+        "n_heavy": 12,
+        "vina_dG_kcal_mol": -5.03,
+        "ligand_efficiency_LE": 0.419
+      }
+    ],
+    "ISG15_Cartan_Cterm": [
+      {
+        "ligand": "Withaferin A",
+        "role": "NAOQ19_NRF2_rep",
+        "n_heavy": 34,
+        "vina_dG_kcal_mol": -6.84,
+        "ligand_efficiency_LE": 0.201
+      },
+      {
+        "ligand": "Glycyrrhizic acid",
+        "role": "NAOQ19_NRF2_rep",
+        "n_heavy": 58,
+        "vina_dG_kcal_mol": -6.42,
+        "ligand_efficiency_LE": 0.111
+      },
+      {
+        "ligand": "Apigenin",
+        "role": "Kabasura_IFN",
+        "n_heavy": 20,
+        "vina_dG_kcal_mol": -6.22,
+        "ligand_efficiency_LE": 0.311
+      },
+      {
+        "ligand": "OUL35",
+        "role": "POS_CTRL_PARP10",
+        "n_heavy": 19,
+        "vina_dG_kcal_mol": -5.65,
+        "ligand_efficiency_LE": 0.297
+      },
+      {
+        "ligand": "Curcumin",
+        "role": "NAOQ19_polyphenol",
+        "n_heavy": 27,
+        "vina_dG_kcal_mol": -5.54,
+        "ligand_efficiency_LE": 0.205
+      },
+      {
+        "ligand": "Andrographolide",
+        "role": "NAOQ19_NRF2",
+        "n_heavy": 25,
+        "vina_dG_kcal_mol": -5.18,
+        "ligand_efficiency_LE": 0.207
+      },
+      {
+        "ligand": "Echitamine",
+        "role": "NAOQ19_darkmatter",
+        "n_heavy": 28,
+        "vina_dG_kcal_mol": -5.16,
+        "ligand_efficiency_LE": 0.184
+      },
+      {
+        "ligand": "CU-CPT22",
+        "role": "POS_CTRL_TLR2",
+        "n_heavy": 26,
+        "vina_dG_kcal_mol": -4.9,
+        "ligand_efficiency_LE": 0.188
+      },
+      {
+        "ligand": "Sinefungin",
+        "role": "POS_CTRL_SMYD5",
+        "n_heavy": 27,
+        "vina_dG_kcal_mol": -4.9,
+        "ligand_efficiency_LE": 0.182
+      },
+      {
+        "ligand": "6-Gingerol",
+        "role": "Kabasura_NFkB",
+        "n_heavy": 21,
+        "vina_dG_kcal_mol": -4.64,
+        "ligand_efficiency_LE": 0.221
+      },
+      {
+        "ligand": "Eugenol",
+        "role": "Kabasura_IFN",
+        "n_heavy": 12,
+        "vina_dG_kcal_mol": -4.47,
+        "ligand_efficiency_LE": 0.372
+      },
+      {
+        "ligand": "D-Glucose",
+        "role": "NEG_CONTROL",
+        "n_heavy": 12,
+        "vina_dG_kcal_mol": -4.19,
+        "ligand_efficiency_LE": 0.349
+      },
+      {
+        "ligand": "Costunolide",
+        "role": "Kabasura_#1_NFkB",
+        "n_heavy": 17,
+        "vina_dG_kcal_mol": -3.63,
+        "ligand_efficiency_LE": 0.214
+      }
+    ]
+  },
+  "guard_G20_decoy_box_selectivity": {
+    "SMYD5": [
+      {
+        "ligand": "Withaferin A",
+        "role": "NAOQ19_NRF2_rep",
+        "n_heavy": 34,
+        "dG_pocket": -7.84,
+        "dG_decoy": -4.8,
+        "selectivity_ddG": -3.04,
+        "LE_pocket": 0.231,
+        "beats_glucose_LE": false
+      },
+      {
+        "ligand": "Apigenin",
+        "role": "Kabasura_IFN",
+        "n_heavy": 20,
+        "dG_pocket": -6.74,
+        "dG_decoy": -4.31,
+        "selectivity_ddG": -2.43,
+        "LE_pocket": 0.337,
+        "beats_glucose_LE": false
+      },
+      {
+        "ligand": "Glycyrrhizic acid",
+        "role": "NAOQ19_NRF2_rep",
+        "n_heavy": 58,
+        "dG_pocket": -7.79,
+        "dG_decoy": -5.42,
+        "selectivity_ddG": -2.37,
+        "LE_pocket": 0.134,
+        "beats_glucose_LE": false
+      },
+      {
+        "ligand": "CU-CPT22",
+        "role": "POS_CTRL_TLR2",
+        "n_heavy": 26,
+        "dG_pocket": -5.82,
+        "dG_decoy": -3.46,
+        "selectivity_ddG": -2.36,
+        "LE_pocket": 0.224,
+        "beats_glucose_LE": false
+      },
+      {
+        "ligand": "D-Glucose",
+        "role": "NEG_CONTROL",
+        "n_heavy": 12,
+        "dG_pocket": -5.14,
+        "dG_decoy": -2.79,
+        "selectivity_ddG": -2.35,
+        "LE_pocket": 0.428,
+        "beats_glucose_LE": false
+      },
+      {
+        "ligand": "Curcumin",
+        "role": "NAOQ19_polyphenol",
+        "n_heavy": 27,
+        "dG_pocket": -6.27,
+        "dG_decoy": -3.93,
+        "selectivity_ddG": -2.34,
+        "LE_pocket": 0.232,
+        "beats_glucose_LE": false
+      },
+      {
+        "ligand": "OUL35",
+        "role": "POS_CTRL_PARP10",
+        "n_heavy": 19,
+        "dG_pocket": -6.1,
+        "dG_decoy": -4.12,
+        "selectivity_ddG": -1.98,
+        "LE_pocket": 0.321,
+        "beats_glucose_LE": false
+      },
+      {
+        "ligand": "Sinefungin",
+        "role": "POS_CTRL_SMYD5",
+        "n_heavy": 27,
+        "dG_pocket": -6.12,
+        "dG_decoy": -4.18,
+        "selectivity_ddG": -1.94,
+        "LE_pocket": 0.227,
+        "beats_glucose_LE": false
+      },
+      {
+        "ligand": "Andrographolide",
+        "role": "NAOQ19_NRF2",
+        "n_heavy": 25,
+        "dG_pocket": -6.08,
+        "dG_decoy": -4.25,
+        "selectivity_ddG": -1.83,
+        "LE_pocket": 0.243,
+        "beats_glucose_LE": false
+      },
+      {
+        "ligand": "Echitamine",
+        "role": "NAOQ19_darkmatter",
+        "n_heavy": 28,
+        "dG_pocket": -5.72,
+        "dG_decoy": -3.89,
+        "selectivity_ddG": -1.83,
+        "LE_pocket": 0.204,
+        "beats_glucose_LE": false
+      },
+      {
+        "ligand": "6-Gingerol",
+        "role": "Kabasura_NFkB",
+        "n_heavy": 21,
+        "dG_pocket": -4.89,
+        "dG_decoy": -3.13,
+        "selectivity_ddG": -1.76,
+        "LE_pocket": 0.233,
+        "beats_glucose_LE": false
+      },
+      {
+        "ligand": "Eugenol",
+        "role": "Kabasura_IFN",
+        "n_heavy": 12,
+        "dG_pocket": -4.66,
+        "dG_decoy": -3.14,
+        "selectivity_ddG": -1.52,
+        "LE_pocket": 0.388,
+        "beats_glucose_LE": false
+      },
+      {
+        "ligand": "Costunolide",
+        "role": "Kabasura_#1_NFkB",
+        "n_heavy": 17,
+        "dG_pocket": -3.87,
+        "dG_decoy": -2.58,
+        "selectivity_ddG": -1.29,
+        "LE_pocket": 0.228,
+        "beats_glucose_LE": false
+      }
+    ],
+    "TLR2": [
+      {
+        "ligand": "Withaferin A",
+        "role": "NAOQ19_NRF2_rep",
+        "n_heavy": 34,
+        "dG_pocket": -9.18,
+        "dG_decoy": -5.43,
+        "selectivity_ddG": -3.75,
+        "LE_pocket": 0.27,
+        "beats_glucose_LE": false
+      },
+      {
+        "ligand": "Curcumin",
+        "role": "NAOQ19_polyphenol",
+        "n_heavy": 27,
+        "dG_pocket": -8.37,
+        "dG_decoy": -5.28,
+        "selectivity_ddG": -3.09,
+        "LE_pocket": 0.31,
+        "beats_glucose_LE": false
+      },
+      {
+        "ligand": "Apigenin",
+        "role": "Kabasura_IFN",
+        "n_heavy": 20,
+        "dG_pocket": -8.27,
+        "dG_decoy": -5.23,
+        "selectivity_ddG": -3.04,
+        "LE_pocket": 0.414,
+        "beats_glucose_LE": true
+      },
+      {
+        "ligand": "CU-CPT22",
+        "role": "POS_CTRL_TLR2",
+        "n_heavy": 26,
+        "dG_pocket": -7.39,
+        "dG_decoy": -4.63,
+        "selectivity_ddG": -2.76,
+        "LE_pocket": 0.284,
+        "beats_glucose_LE": false
+      },
+      {
+        "ligand": "Sinefungin",
+        "role": "POS_CTRL_SMYD5",
+        "n_heavy": 27,
+        "dG_pocket": -7.51,
+        "dG_decoy": -4.88,
+        "selectivity_ddG": -2.63,
+        "LE_pocket": 0.278,
+        "beats_glucose_LE": false
+      },
+      {
+        "ligand": "Andrographolide",
+        "role": "NAOQ19_NRF2",
+        "n_heavy": 25,
+        "dG_pocket": -7.95,
+        "dG_decoy": -5.45,
+        "selectivity_ddG": -2.5,
+        "LE_pocket": 0.318,
+        "beats_glucose_LE": false
+      },
+      {
+        "ligand": "OUL35",
+        "role": "POS_CTRL_PARP10",
+        "n_heavy": 19,
+        "dG_pocket": -7.83,
+        "dG_decoy": -5.33,
+        "selectivity_ddG": -2.5,
+        "LE_pocket": 0.412,
+        "beats_glucose_LE": true
+      },
+      {
+        "ligand": "Costunolide",
+        "role": "Kabasura_#1_NFkB",
+        "n_heavy": 17,
+        "dG_pocket": -5.79,
+        "dG_decoy": -3.34,
+        "selectivity_ddG": -2.45,
+        "LE_pocket": 0.341,
+        "beats_glucose_LE": false
+      },
+      {
+        "ligand": "Glycyrrhizic acid",
+        "role": "NAOQ19_NRF2_rep",
+        "n_heavy": 58,
+        "dG_pocket": -5.76,
+        "dG_decoy": -3.46,
+        "selectivity_ddG": -2.3,
+        "LE_pocket": 0.099,
+        "beats_glucose_LE": false
+      },
+      {
+        "ligand": "Eugenol",
+        "role": "Kabasura_IFN",
+        "n_heavy": 12,
+        "dG_pocket": -6.22,
+        "dG_decoy": -3.96,
+        "selectivity_ddG": -2.26,
+        "LE_pocket": 0.519,
+        "beats_glucose_LE": true
+      },
+      {
+        "ligand": "6-Gingerol",
+        "role": "Kabasura_NFkB",
+        "n_heavy": 21,
+        "dG_pocket": -6.71,
+        "dG_decoy": -4.57,
+        "selectivity_ddG": -2.14,
+        "LE_pocket": 0.32,
+        "beats_glucose_LE": false
+      },
+      {
+        "ligand": "D-Glucose",
+        "role": "NEG_CONTROL",
+        "n_heavy": 12,
+        "dG_pocket": -4.92,
+        "dG_decoy": -4.18,
+        "selectivity_ddG": -0.74,
+        "LE_pocket": 0.41,
+        "beats_glucose_LE": false
+      },
+      {
+        "ligand": "Echitamine",
+        "role": "NAOQ19_darkmatter",
+        "n_heavy": 28,
+        "dG_pocket": -4.74,
+        "dG_decoy": -4.95,
+        "selectivity_ddG": 0.21,
+        "LE_pocket": 0.169,
+        "beats_glucose_LE": false
+      }
+    ]
+  }
+}

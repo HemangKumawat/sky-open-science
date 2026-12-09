@@ -1,0 +1,972 @@
+{
+  "generated_utc": "2026-12-07T11:25:29Z",
+  "corpus_totals": {
+    "ssiar_studies": 258,
+    "ssiar_highlights": 162,
+    "ssiar_predatory_highlights": 12,
+    "pubmed_sky_raw": 109,
+    "pubmed_sky_clean": 104,
+    "pubmed_sky_quarantined": 5,
+    "pubmed_sky_clean_rcts": 37,
+    "pubmed_sky_active_control_rcts": 30,
+    "pubmed_sky_gold_independent_active_rcts": 28,
+    "clinicaltrials_clean": 24,
+    "clinicaltrials_total_enrollment": 1619
+  },
+  "quarantined_pubmed_records": [
+    {
+      "pmid": "30482255",
+      "doi": "10.1192/bjp.2018.265",
+      "year": 2019,
+      "title": "Effects of Sahaj Samadhi meditation on heart rate variability and depressive symptoms in patients with late-life depression.",
+      "journal": "The British journal of psychiatry : the journal of mental science",
+      "cited_by_count": 29,
+      "is_oa": true,
+      "institutions": [
+        "Jewish General Hospital",
+        "Lady Davis Institute for Medical Research",
+        "Lawson Health Research Institute",
+        "London Health Sciences Centre",
+        "McGill University",
+        "Nova Southeastern University"
+      ],
+      "countries": [
+        "CA",
+        "US"
+      ],
+      "independence": "INDEPENDENT_EXTERNAL",
+      "is_rct": true,
+      "is_review": false,
+      "comparator": "ACTIVE_CONTROL",
+      "n_est": null,
+      "power_d05": null,
+      "exact_pvals_lt05": [
+        0.03
+      ],
+      "reported_d_vals": [],
+      "domains": [
+        "Depression & Mood",
+        "Cardiovascular, BP & Autonomic HRV"
+      ],
+      "quarantine_reason": "RETRACTED publication (refs=[{'type': 'RetractionIn', 'pmid': '35049463', 'source': 'Br J Psychiatry. 2022 Feb;220(2):101. doi: 10.1192/bjp.2021.64.'}])"
+    },
+    {
+      "pmid": "28718052",
+      "doi": "10.1007/s10943-017-0446-5",
+      "year": 2017,
+      "title": "Zen and the Art of Living Mindfully: The Health-Enhancing Potential of Zen Aesthetics.",
+      "journal": "Journal of religion and health",
+      "cited_by_count": 37,
+      "is_oa": false,
+      "institutions": [
+        "Harvard University",
+        "University of Derby",
+        "University of East London"
+      ],
+      "countries": [
+        "GB",
+        "US"
+      ],
+      "independence": "INDEPENDENT_EXTERNAL",
+      "is_rct": false,
+      "is_review": true,
+      "comparator": "ACTIVE_CONTROL",
+      "n_est": null,
+      "power_d05": null,
+      "exact_pvals_lt05": [],
+      "reported_d_vals": [],
+      "domains": [
+        "Anxiety, Stress & Burnout"
+      ],
+      "quarantine_reason": "False positive: Zen and the Art of Living Mindfully (phrase collision)"
+    },
+    {
+      "pmid": "27703774",
+      "doi": "10.1192/bjpo.bp.115.002394",
+      "year": 2016,
+      "title": "A training programme involving automatic self-transcending meditation in late-life depression: preliminary analysis of an ongoing randomised controlled trial.",
+      "journal": "BJPsych open",
+      "cited_by_count": 11,
+      "is_oa": true,
+      "institutions": [
+        "Nova Southeastern University",
+        "Western University"
+      ],
+      "countries": [
+        "CA",
+        "US"
+      ],
+      "independence": "INTERNAL_OR_COLLAB",
+      "is_rct": true,
+      "is_review": false,
+      "comparator": "WAITLIST_OR_TAU",
+      "n_est": null,
+      "power_d05": null,
+      "exact_pvals_lt05": [],
+      "reported_d_vals": [],
+      "domains": [
+        "Depression & Mood",
+        "Anxiety, Stress & Burnout"
+      ],
+      "quarantine_reason": "RETRACTED publication (refs=[{'type': 'RetractionIn', 'pmid': '34030756', 'source': 'BJPsych Open. 2021 May 25;7(3):e105. doi: 10.1192/bjo.2021.922.'}])"
+    },
+    {
+      "pmid": "8088187",
+      "doi": "",
+      "year": 1994,
+      "title": "Psychophysiological reactions associated with qigong therapy.",
+      "journal": "Chinese medical journal",
+      "cited_by_count": 37,
+      "is_oa": false,
+      "institutions": [
+        "Shanghai Mental Health Center"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "independence": "INDEPENDENT_EXTERNAL",
+      "is_rct": false,
+      "is_review": false,
+      "comparator": "ACTIVE_CONTROL",
+      "n_est": null,
+      "power_d05": null,
+      "exact_pvals_lt05": [],
+      "reported_d_vals": [],
+      "domains": [
+        "Neuroscience, EEG & Sleep"
+      ],
+      "quarantine_reason": "False positive: Qigong therapy (not SKY)"
+    },
+    {
+      "pmid": "3848020",
+      "doi": "",
+      "year": 1985,
+      "title": "A guide to prescribing pulmonary rehabilitation.",
+      "journal": "Primary care",
+      "cited_by_count": 5,
+      "is_oa": false,
+      "institutions": [],
+      "countries": [],
+      "independence": "AFFIL_UNREPORTED",
+      "is_rct": false,
+      "is_review": false,
+      "comparator": "NON_RCT",
+      "n_est": null,
+      "power_d05": null,
+      "exact_pvals_lt05": [],
+      "reported_d_vals": [],
+      "domains": [
+        "Addiction, Pain & Chronic Disease"
+      ],
+      "quarantine_reason": "False positive: Pulmonary rehabilitation guide (not SKY)"
+    }
+  ],
+  "independence_and_citations": {
+    "all_clean_pubmed": {
+      "INDEPENDENT_EXTERNAL": 73,
+      "INTERNAL_OR_COLLAB": 26,
+      "AFFIL_UNREPORTED": 5
+    },
+    "clean_rcts_only": {
+      "INDEPENDENT_EXTERNAL": 31,
+      "INTERNAL_OR_COLLAB": 6
+    },
+    "rct_comparators": {
+      "ACTIVE_CONTROL": 30,
+      "UNSPECIFIED_CTRL": 5,
+      "WAITLIST_OR_TAU": 2
+    },
+    "total_openalex_citations": 6398,
+    "independent_external_citations": 5781,
+    "independent_citation_share": 0.9036
+  },
+  "power_audit": {
+    "pubmed_rcts_with_N": 26,
+    "pubmed_rct_median_N": 57.0,
+    "pubmed_rct_iqr_N": [
+      41.75,
+      85.0
+    ],
+    "pubmed_rct_median_power_d03": 0.205,
+    "pubmed_rct_median_power_d05": 0.471,
+    "pubmed_rct_median_power_d08": 0.855,
+    "pubmed_rct_frac_ge80pct_power_d05": 0.115,
+    "ssiar_highlights_with_N": 150,
+    "ssiar_hl_median_N": 59.5,
+    "ssiar_hl_frac_under_50": 0.407,
+    "ssiar_hl_median_power_d05": 0.487
+  },
+  "pcurve_evidential_value": {
+    "primary_one_per_rct_Simonsohn": {
+      "n_exact_p_under_05": 9,
+      "n_under_025": 7,
+      "frac_under_025": 0.7778,
+      "bins_0.00_to_0.05_by_0.01": [
+        5,
+        1,
+        3,
+        0,
+        0
+      ],
+      "binom_right_skew_p": 0.08984,
+      "stouffer_full_Z": 2.994,
+      "stouffer_full_p": 0.001375,
+      "stouffer_half_Z": 1.939,
+      "stouffer_half_p": 0.02625,
+      "verdict": "STRONG_EVIDENTIAL_VALUE"
+    },
+    "all_exact_rct_pvals_sensitivity": {
+      "n_exact_p_under_05": 26,
+      "n_under_025": 19,
+      "frac_under_025": 0.7308,
+      "bins_0.00_to_0.05_by_0.01": [
+        12,
+        4,
+        5,
+        4,
+        1
+      ],
+      "binom_right_skew_p": 0.01448,
+      "stouffer_full_Z": 4.086,
+      "stouffer_full_p": 2.194e-05,
+      "stouffer_half_Z": 3.342,
+      "stouffer_half_p": 0.0004162,
+      "verdict": "STRONG_EVIDENTIAL_VALUE"
+    },
+    "primary_one_per_clean_study": {
+      "n_exact_p_under_05": 19,
+      "n_under_025": 13,
+      "frac_under_025": 0.6842,
+      "bins_0.00_to_0.05_by_0.01": [
+        8,
+        4,
+        3,
+        1,
+        3
+      ],
+      "binom_right_skew_p": 0.08353,
+      "stouffer_full_Z": 2.821,
+      "stouffer_full_p": 0.002397,
+      "stouffer_half_Z": 2.247,
+      "stouffer_half_p": 0.01232,
+      "verdict": "STRONG_EVIDENTIAL_VALUE"
+    }
+  },
+  "domain_evidence_matrix": {
+    "PTSD & Trauma": {
+      "pubmed_clean_total": 22,
+      "pubmed_rcts": 11,
+      "active_control_rcts": 9,
+      "independent_external_rcts": 11,
+      "median_rct_N": 72.0,
+      "total_citations": 2507
+    },
+    "Depression & Mood": {
+      "pubmed_clean_total": 37,
+      "pubmed_rcts": 16,
+      "active_control_rcts": 14,
+      "independent_external_rcts": 15,
+      "median_rct_N": 54.0,
+      "total_citations": 3875
+    },
+    "Anxiety, Stress & Burnout": {
+      "pubmed_clean_total": 81,
+      "pubmed_rcts": 28,
+      "active_control_rcts": 23,
+      "independent_external_rcts": 24,
+      "median_rct_N": 55.5,
+      "total_citations": 4835
+    },
+    "Cardiovascular, BP & Autonomic HRV": {
+      "pubmed_clean_total": 33,
+      "pubmed_rcts": 10,
+      "active_control_rcts": 9,
+      "independent_external_rcts": 8,
+      "median_rct_N": 69.0,
+      "total_citations": 2754
+    },
+    "Neuroscience, EEG & Sleep": {
+      "pubmed_clean_total": 44,
+      "pubmed_rcts": 15,
+      "active_control_rcts": 14,
+      "independent_external_rcts": 13,
+      "median_rct_N": 64.0,
+      "total_citations": 3049
+    },
+    "Genomics, Immunity & Stress Biomarkers": {
+      "pubmed_clean_total": 28,
+      "pubmed_rcts": 6,
+      "active_control_rcts": 5,
+      "independent_external_rcts": 6,
+      "median_rct_N": 45.0,
+      "total_citations": 1778
+    },
+    "Ayurveda, Botanicals & Clinical Formulations": {
+      "pubmed_clean_total": 8,
+      "pubmed_rcts": 3,
+      "active_control_rcts": 1,
+      "independent_external_rcts": 2,
+      "median_rct_N": 19.0,
+      "total_citations": 228
+    },
+    "Addiction, Pain & Chronic Disease": {
+      "pubmed_clean_total": 24,
+      "pubmed_rcts": 10,
+      "active_control_rcts": 7,
+      "independent_external_rcts": 8,
+      "median_rct_N": 106.0,
+      "total_citations": 1991
+    },
+    "General Well-Being / Other": {
+      "pubmed_clean_total": 0,
+      "pubmed_rcts": 0,
+      "active_control_rcts": 0,
+      "independent_external_rcts": 0,
+      "median_rct_N": null,
+      "total_citations": 0
+    }
+  },
+  "ssiar_journal_reputation": {
+    "Acceptable": 130,
+    "Predatory": 12,
+    "Mixed Reputation": 20
+  },
+  "clinicaltrials_status_clean24": {
+    "COMPLETED": 11,
+    "WITHDRAWN": 4,
+    "TERMINATED": 4,
+    "RECRUITING": 2,
+    "NOT_YET_RECRUITING": 1,
+    "ACTIVE_NOT_RECRUITING": 1,
+    "UNKNOWN": 1
+  },
+  "gold_standard_independent_active_rcts": [
+    {
+      "pmid": "10708840",
+      "year": 2000,
+      "title": "Antidepressant efficacy of Sudarshan Kriya Yoga (SKY) in melancholia: a randomized comparison with electroconvulsive therapy (ECT) and imipramine.",
+      "journal": "Journal of affective disorders",
+      "n_est": 45.0,
+      "cited_by_count": 402,
+      "domains": [
+        "Depression & Mood",
+        "Genomics, Immunity & Stress Biomarkers"
+      ],
+      "reported_d_vals": [],
+      "exact_pvals_lt05": []
+    },
+    {
+      "pmid": "18093307",
+      "year": 2007,
+      "title": "Wellness through a comprehensive yogic breathing program - a controlled pilot trial.",
+      "journal": "BMC complementary and alternative medicine",
+      "n_est": 103.0,
+      "cited_by_count": 213,
+      "domains": [
+        "Depression & Mood",
+        "Anxiety, Stress & Burnout",
+        "Addiction, Pain & Chronic Disease"
+      ],
+      "reported_d_vals": [],
+      "exact_pvals_lt05": []
+    },
+    {
+      "pmid": "32760296",
+      "year": 2020,
+      "title": "Promoting Mental Health and Psychological Thriving in University Students: A Randomized Controlled Trial of Three Well-Being Interventions.",
+      "journal": "Frontiers in psychiatry",
+      "n_est": 47.0,
+      "cited_by_count": 196,
+      "domains": [
+        "Depression & Mood",
+        "Anxiety, Stress & Burnout"
+      ],
+      "reported_d_vals": [],
+      "exact_pvals_lt05": []
+    },
+    {
+      "pmid": "27898207",
+      "year": 2017,
+      "title": "A Breathing-Based Meditation Intervention for Patients With Major Depressive Disorder Following Inadequate Response to Antidepressants: A Randomized Pilot Study.",
+      "journal": "The Journal of clinical psychiatry",
+      "n_est": 25.0,
+      "cited_by_count": 121,
+      "domains": [
+        "Depression & Mood",
+        "Anxiety, Stress & Burnout"
+      ],
+      "reported_d_vals": [],
+      "exact_pvals_lt05": [
+        0.0032,
+        0.0101,
+        0.0097,
+        0.0005
+      ]
+    },
+    {
+      "pmid": "22629512",
+      "year": 2012,
+      "title": "Comprehensive yogic breathing program improves quality of life in patients with diabetes.",
+      "journal": "Indian journal of endocrinology and metabolism",
+      "n_est": null,
+      "cited_by_count": 92,
+      "domains": [
+        "Addiction, Pain & Chronic Disease"
+      ],
+      "reported_d_vals": [],
+      "exact_pvals_lt05": []
+    },
+    {
+      "pmid": "32665041",
+      "year": 2020,
+      "title": "Breath Regulation and yogic Exercise An online Therapy for calm and Happiness (BREATH) for frontline hospital and long-term care home staff managing the COVID-19 pandemic: A structured summary of a study protocol for a feasibility study for a randomised controlled trial.",
+      "journal": "Trials",
+      "n_est": 19.0,
+      "cited_by_count": 64,
+      "domains": [
+        "Depression & Mood",
+        "Anxiety, Stress & Burnout",
+        "Neuroscience, EEG & Sleep",
+        "Ayurveda, Botanicals & Clinical Formulations"
+      ],
+      "reported_d_vals": [],
+      "exact_pvals_lt05": []
+    },
+    {
+      "pmid": "24347909",
+      "year": 2013,
+      "title": "Randomized Controlled Trial in Advance Stage Breast Cancer Patients for the Effectiveness on Stress Marker and Pain through Sudarshan Kriya and Pranayam.",
+      "journal": "Indian journal of palliative care",
+      "n_est": 147.0,
+      "cited_by_count": 61,
+      "domains": [
+        "Anxiety, Stress & Burnout",
+        "Neuroscience, EEG & Sleep",
+        "Genomics, Immunity & Stress Biomarkers",
+        "Addiction, Pain & Chronic Disease"
+      ],
+      "reported_d_vals": [],
+      "exact_pvals_lt05": []
+    },
+    {
+      "pmid": "23869306",
+      "year": 2013,
+      "title": "Cardiac autonomic function in patients with diabetes improves with practice of comprehensive yogic breathing program.",
+      "journal": "Indian journal of endocrinology and metabolism",
+      "n_est": null,
+      "cited_by_count": 59,
+      "domains": [
+        "Cardiovascular, BP & Autonomic HRV",
+        "Addiction, Pain & Chronic Disease"
+      ],
+      "reported_d_vals": [],
+      "exact_pvals_lt05": []
+    },
+    {
+      "pmid": "22346062",
+      "year": 2012,
+      "title": "Role of sudarshan kriya and pranayam on lipid profile and blood cell parameters during exam stress: A randomized controlled trial.",
+      "journal": "International journal of yoga",
+      "n_est": null,
+      "cited_by_count": 56,
+      "domains": [
+        "Anxiety, Stress & Burnout",
+        "Cardiovascular, BP & Autonomic HRV",
+        "Genomics, Immunity & Stress Biomarkers"
+      ],
+      "reported_d_vals": [],
+      "exact_pvals_lt05": []
+    },
+    {
+      "pmid": "25440560",
+      "year": 2014,
+      "title": "Effect of Sudarshan Kriya on male prisoners with non psychotic psychiatric disorders: a randomized control trial.",
+      "journal": "Asian journal of psychiatry",
+      "n_est": null,
+      "cited_by_count": 50,
+      "domains": [
+        "PTSD & Trauma",
+        "Depression & Mood",
+        "Anxiety, Stress & Burnout",
+        "Neuroscience, EEG & Sleep"
+      ],
+      "reported_d_vals": [],
+      "exact_pvals_lt05": []
+    },
+    {
+      "pmid": "32667254",
+      "year": 2022,
+      "title": "Improvements in well-being and cardiac metrics of stress following a yogic breathing workshop: Randomized controlled trial with active comparison.",
+      "journal": "Journal of American college health : J of ACH",
+      "n_est": 69.0,
+      "cited_by_count": 47,
+      "domains": [
+        "Depression & Mood",
+        "Anxiety, Stress & Burnout",
+        "Cardiovascular, BP & Autonomic HRV",
+        "Neuroscience, EEG & Sleep"
+      ],
+      "reported_d_vals": [],
+      "exact_pvals_lt05": []
+    },
+    {
+      "pmid": "38294813",
+      "year": 2024,
+      "title": "Sudarshan Kriya Yoga Breathing and a Meditation Program for Burnout Among Physicians: A Randomized Clinical Trial.",
+      "journal": "JAMA network open",
+      "n_est": 129.0,
+      "cited_by_count": 44,
+      "domains": [
+        "Depression & Mood",
+        "Anxiety, Stress & Burnout",
+        "Neuroscience, EEG & Sleep"
+      ],
+      "reported_d_vals": [],
+      "exact_pvals_lt05": [
+        0.006,
+        0.03,
+        0.01
+      ]
+    },
+    {
+      "pmid": "34254406",
+      "year": 2021,
+      "title": "Impact of yoga intervention on menopausal symptoms-specific quality of life and changes in hormonal level among menopausal women.",
+      "journal": "The journal of obstetrics and gynaecology research",
+      "n_est": 80.0,
+      "cited_by_count": 43,
+      "domains": [
+        "Genomics, Immunity & Stress Biomarkers"
+      ],
+      "reported_d_vals": [],
+      "exact_pvals_lt05": []
+    },
+    {
+      "pmid": "36008059",
+      "year": 2022,
+      "title": "Randomised clinical non-inferiority trial of breathing-based meditation and cognitive processing therapy for symptoms of post-traumatic stress disorder in military veterans.",
+      "journal": "BMJ open",
+      "n_est": 41.0,
+      "cited_by_count": 38,
+      "domains": [
+        "PTSD & Trauma",
+        "Depression & Mood",
+        "Anxiety, Stress & Burnout",
+        "Neuroscience, EEG & Sleep"
+      ],
+      "reported_d_vals": [
+        0.41,
+        0.58
+      ],
+      "exact_pvals_lt05": []
+    },
+    {
+      "pmid": "35428258",
+      "year": 2022,
+      "title": "Emotion dysregulation and heart rate variability improve in US veterans undergoing treatment for posttraumatic stress disorder: Secondary exploratory analyses from a randomised controlled trial.",
+      "journal": "BMC psychiatry",
+      "n_est": 85.0,
+      "cited_by_count": 37,
+      "domains": [
+        "PTSD & Trauma",
+        "Depression & Mood",
+        "Anxiety, Stress & Burnout",
+        "Cardiovascular, BP & Autonomic HRV",
+        "Neuroscience, EEG & Sleep"
+      ],
+      "reported_d_vals": [
+        0.24,
+        0.42
+      ],
+      "exact_pvals_lt05": []
+    },
+    {
+      "pmid": "25143922",
+      "year": 2014,
+      "title": "Completion report: Effect of Comprehensive Yogic Breathing program on type 2 diabetes: A randomized control trial.",
+      "journal": "Indian journal of endocrinology and metabolism",
+      "n_est": 120.0,
+      "cited_by_count": 35,
+      "domains": [
+        "Cardiovascular, BP & Autonomic HRV",
+        "Addiction, Pain & Chronic Disease"
+      ],
+      "reported_d_vals": [],
+      "exact_pvals_lt05": []
+    },
+    {
+      "pmid": "30948610",
+      "year": 2019,
+      "title": "Study protocol for a non-inferiority randomised controlled trial of SKY breathing meditation versus cognitive processing therapy for PTSD among veterans.",
+      "journal": "BMJ open",
+      "n_est": null,
+      "cited_by_count": 31,
+      "domains": [
+        "PTSD & Trauma",
+        "Depression & Mood",
+        "Anxiety, Stress & Burnout",
+        "Neuroscience, EEG & Sleep"
+      ],
+      "reported_d_vals": [],
+      "exact_pvals_lt05": []
+    },
+    {
+      "pmid": "25857500",
+      "year": 2015,
+      "title": "Sudarshan Kriya yoga improves quality of life in healthy people living with HIV (PLHIV): results from an open label randomized clinical trial.",
+      "journal": "The Indian journal of medical research",
+      "n_est": null,
+      "cited_by_count": 30,
+      "domains": [
+        "Cardiovascular, BP & Autonomic HRV"
+      ],
+      "reported_d_vals": [],
+      "exact_pvals_lt05": [
+        0.016,
+        0.004,
+        0.023,
+        0.001
+      ]
+    },
+    {
+      "pmid": "38389985",
+      "year": 2024,
+      "title": "Emotion regulation and heart rate variability may identify the optimal posttraumatic stress disorder treatment: analyses from a randomized controlled trial.",
+      "journal": "Frontiers in psychiatry",
+      "n_est": 44.0,
+      "cited_by_count": 15,
+      "domains": [
+        "PTSD & Trauma",
+        "Anxiety, Stress & Burnout",
+        "Cardiovascular, BP & Autonomic HRV",
+        "Neuroscience, EEG & Sleep"
+      ],
+      "reported_d_vals": [],
+      "exact_pvals_lt05": []
+    },
+    {
+      "pmid": "35770246",
+      "year": 2022,
+      "title": "Valued living among veterans in breath-based meditation treatment or cognitive processing therapy for posttraumatic stress disorder: Exploratory outcome of a randomized controlled trial.",
+      "journal": "Global advances in health and medicine",
+      "n_est": 59.0,
+      "cited_by_count": 12,
+      "domains": [
+        "PTSD & Trauma",
+        "Depression & Mood",
+        "Anxiety, Stress & Burnout",
+        "Neuroscience, EEG & Sleep"
+      ],
+      "reported_d_vals": [
+        0.55,
+        -0.51,
+        0.08
+      ],
+      "exact_pvals_lt05": [
+        0.02,
+        0.03
+      ]
+    },
+    {
+      "pmid": "40224604",
+      "year": 2023,
+      "title": "US Veterans Show Improvements in Subjective but Not Objective Sleep following Treatment for Posttraumatic Stress Disorder: Secondary Analyses from a Randomised Controlled Trial.",
+      "journal": "Depression and anxiety",
+      "n_est": 85.0,
+      "cited_by_count": 8,
+      "domains": [
+        "PTSD & Trauma",
+        "Anxiety, Stress & Burnout",
+        "Neuroscience, EEG & Sleep"
+      ],
+      "reported_d_vals": [
+        0.24,
+        0.34,
+        0.44
+      ],
+      "exact_pvals_lt05": []
+    },
+    {
+      "pmid": "35017822",
+      "year": 2021,
+      "title": "Impact of breathing and relaxation training (Sudarshan Kriya) on cases of alcohol dependence syndrome.",
+      "journal": "Industrial psychiatry journal",
+      "n_est": 40.0,
+      "cited_by_count": 5,
+      "domains": [
+        "Anxiety, Stress & Burnout",
+        "Addiction, Pain & Chronic Disease"
+      ],
+      "reported_d_vals": [],
+      "exact_pvals_lt05": [
+        0.004
+      ]
+    },
+    {
+      "pmid": "35444365",
+      "year": 2022,
+      "title": "Effective Stress Management through Meditation: An Electroencephalograph-Based Study.",
+      "journal": "International journal of yoga",
+      "n_est": 18.0,
+      "cited_by_count": 4,
+      "domains": [
+        "Anxiety, Stress & Burnout",
+        "Neuroscience, EEG & Sleep"
+      ],
+      "reported_d_vals": [],
+      "exact_pvals_lt05": []
+    },
+    {
+      "pmid": "38321567",
+      "year": 2024,
+      "title": "A feasibility (pilot) mixed methods study of an innovative non-pharmacological breath-based yoga and social-emotional intervention program in an at-risk youth sample in London, Canada.",
+      "journal": "Pilot and feasibility studies",
+      "n_est": 49.0,
+      "cited_by_count": 3,
+      "domains": [
+        "Depression & Mood",
+        "Anxiety, Stress & Burnout"
+      ],
+      "reported_d_vals": [],
+      "exact_pvals_lt05": []
+    },
+    {
+      "pmid": "41439447",
+      "year": 2026,
+      "title": "Cognition improvement in U.S. veterans undergoing treatment for posttraumatic stress disorder: Secondary analyses from a randomized controlled trial.",
+      "journal": "Journal of traumatic stress",
+      "n_est": 85.0,
+      "cited_by_count": 2,
+      "domains": [
+        "PTSD & Trauma",
+        "Anxiety, Stress & Burnout",
+        "Neuroscience, EEG & Sleep"
+      ],
+      "reported_d_vals": [
+        0.51,
+        0.57,
+        0.37
+      ],
+      "exact_pvals_lt05": [
+        0.005
+      ]
+    },
+    {
+      "pmid": "42534037",
+      "year": 2026,
+      "title": "Complementary and integrative health interventions for PTSD in Veterans and family members: A rapid systematic review and meta-analysis.",
+      "journal": "Journal of military, veteran and family health",
+      "n_est": 321.0,
+      "cited_by_count": 1,
+      "domains": [
+        "PTSD & Trauma",
+        "Depression & Mood",
+        "Anxiety, Stress & Burnout"
+      ],
+      "reported_d_vals": [],
+      "exact_pvals_lt05": []
+    },
+    {
+      "pmid": "42874820",
+      "year": 2026,
+      "title": "Effects of a 12-week yogic breathing intervention on metabolic syndrome severity and cardiovascular risk factors: A randomized controlled trial.",
+      "journal": "Complementary therapies in medicine",
+      "n_est": 34.0,
+      "cited_by_count": 0,
+      "domains": [
+        "Cardiovascular, BP & Autonomic HRV",
+        "Genomics, Immunity & Stress Biomarkers"
+      ],
+      "reported_d_vals": [],
+      "exact_pvals_lt05": [
+        0.025,
+        0.02,
+        0.035,
+        0.0498,
+        0.039,
+        0.001
+      ]
+    },
+    {
+      "pmid": "41625815",
+      "year": 2025,
+      "title": "The Effect of Yoga and Gastro-Hepatic Pack on Type 2 Diabetes Mellitus: A Four-Arm Randomized Controlled Study.",
+      "journal": "Cureus",
+      "n_est": null,
+      "cited_by_count": 0,
+      "domains": [
+        "Anxiety, Stress & Burnout",
+        "Addiction, Pain & Chronic Disease"
+      ],
+      "reported_d_vals": [],
+      "exact_pvals_lt05": []
+    }
+  ],
+  "top_15_most_cited_clean_sky": [
+    {
+      "pmid": "15750381",
+      "year": 2005,
+      "title": "Sudarshan Kriya yogic breathing in the treatment of stress, anxiety, and depression: part I-neurophysiologic model.",
+      "journal": "Journal of alternative and complementary medicine (New York, N.Y.)",
+      "cited_by_count": 895,
+      "independence": "INDEPENDENT_EXTERNAL",
+      "is_rct": false,
+      "comparator": "NON_RCT",
+      "n_est": null
+    },
+    {
+      "pmid": "16131297",
+      "year": 2005,
+      "title": "Sudarshan Kriya Yogic breathing in the treatment of stress, anxiety, and depression. Part II--clinical applications and guidelines.",
+      "journal": "Journal of alternative and complementary medicine (New York, N.Y.)",
+      "cited_by_count": 757,
+      "independence": "INDEPENDENT_EXTERNAL",
+      "is_rct": false,
+      "comparator": "NON_RCT",
+      "n_est": null
+    },
+    {
+      "pmid": "10708840",
+      "year": 2000,
+      "title": "Antidepressant efficacy of Sudarshan Kriya Yoga (SKY) in melancholia: a randomized comparison with electroconvulsive therapy (ECT) and imipramine.",
+      "journal": "Journal of affective disorders",
+      "cited_by_count": 402,
+      "independence": "INDEPENDENT_EXTERNAL",
+      "is_rct": true,
+      "comparator": "ACTIVE_CONTROL",
+      "n_est": 45.0
+    },
+    {
+      "pmid": "25158633",
+      "year": 2014,
+      "title": "Breathing-based meditation decreases posttraumatic stress disorder symptoms in U.S. military veterans: a randomized controlled longitudinal study.",
+      "journal": "Journal of traumatic stress",
+      "cited_by_count": 248,
+      "independence": "INDEPENDENT_EXTERNAL",
+      "is_rct": true,
+      "comparator": "WAITLIST_OR_TAU",
+      "n_est": 11.0
+    },
+    {
+      "pmid": "23440614",
+      "year": 2013,
+      "title": "Sudarshan kriya yoga: Breathing for health.",
+      "journal": "International journal of yoga",
+      "cited_by_count": 239,
+      "independence": "INDEPENDENT_EXTERNAL",
+      "is_rct": false,
+      "comparator": "ACTIVE_CONTROL",
+      "n_est": null
+    },
+    {
+      "pmid": "19626355",
+      "year": 2010,
+      "title": "Theta activity and meditative states: spectral changes during concentrative meditation.",
+      "journal": "Cognitive processing",
+      "cited_by_count": 230,
+      "independence": "INDEPENDENT_EXTERNAL",
+      "is_rct": false,
+      "comparator": "ACTIVE_CONTROL",
+      "n_est": null
+    },
+    {
+      "pmid": "18093307",
+      "year": 2007,
+      "title": "Wellness through a comprehensive yogic breathing program - a controlled pilot trial.",
+      "journal": "BMC complementary and alternative medicine",
+      "cited_by_count": 213,
+      "independence": "INDEPENDENT_EXTERNAL",
+      "is_rct": true,
+      "comparator": "ACTIVE_CONTROL",
+      "n_est": 103.0
+    },
+    {
+      "pmid": "32760296",
+      "year": 2020,
+      "title": "Promoting Mental Health and Psychological Thriving in University Students: A Randomized Controlled Trial of Three Well-Being Interventions.",
+      "journal": "Frontiers in psychiatry",
+      "cited_by_count": 196,
+      "independence": "INDEPENDENT_EXTERNAL",
+      "is_rct": true,
+      "comparator": "ACTIVE_CONTROL",
+      "n_est": 47.0
+    },
+    {
+      "pmid": "16387692",
+      "year": 2005,
+      "title": "Effect of rhythmic breathing (Sudarshan Kriya and Pranayam) on immune functions and tobacco addiction.",
+      "journal": "Annals of the New York Academy of Sciences",
+      "cited_by_count": 142,
+      "independence": "INDEPENDENT_EXTERNAL",
+      "is_rct": true,
+      "comparator": "ACTIVE_CONTROL",
+      "n_est": null
+    },
+    {
+      "pmid": "23613970",
+      "year": 2013,
+      "title": "Rapid gene expression changes in peripheral blood lymphocytes upon practice of a comprehensive yoga program.",
+      "journal": "PloS one",
+      "cited_by_count": 138,
+      "independence": "INDEPENDENT_EXTERNAL",
+      "is_rct": false,
+      "comparator": "ACTIVE_CONTROL",
+      "n_est": null
+    },
+    {
+      "pmid": "12853172",
+      "year": 2003,
+      "title": "Sudarshan Kriya practitioners exhibit better antioxidant status and lower blood lactate levels.",
+      "journal": "Biological psychology",
+      "cited_by_count": 125,
+      "independence": "INDEPENDENT_EXTERNAL",
+      "is_rct": false,
+      "comparator": "ACTIVE_CONTROL",
+      "n_est": null
+    },
+    {
+      "pmid": "27898207",
+      "year": 2017,
+      "title": "A Breathing-Based Meditation Intervention for Patients With Major Depressive Disorder Following Inadequate Response to Antidepressants: A Randomized Pilot Study.",
+      "journal": "The Journal of clinical psychiatry",
+      "cited_by_count": 121,
+      "independence": "INDEPENDENT_EXTERNAL",
+      "is_rct": true,
+      "comparator": "ACTIVE_CONTROL",
+      "n_est": 25.0
+    },
+    {
+      "pmid": "22346068",
+      "year": 2012,
+      "title": "A multicomponent yoga-based, breath intervention program as an adjunctive treatment in patients suffering from generalized anxiety disorder with or without comorbidities.",
+      "journal": "International journal of yoga",
+      "cited_by_count": 113,
+      "independence": "INDEPENDENT_EXTERNAL",
+      "is_rct": false,
+      "comparator": "NON_RCT",
+      "n_est": null
+    },
+    {
+      "pmid": "18222135",
+      "year": 2008,
+      "title": "Gene expression profiling in practitioners of Sudarshan Kriya.",
+      "journal": "Journal of psychosomatic research",
+      "cited_by_count": 112,
+      "independence": "INDEPENDENT_EXTERNAL",
+      "is_rct": false,
+      "comparator": "ACTIVE_CONTROL",
+      "n_est": null
+    },
+    {
+      "pmid": "17921873",
+      "year": 2007,
+      "title": "Concentrative meditation enhances preattentive processing: a mismatch negativity study.",
+      "journal": "Neuroreport",
+      "cited_by_count": 112,
+      "independence": "INDEPENDENT_EXTERNAL",
+      "is_rct": false,
+      "comparator": "ACTIVE_CONTROL",
+      "n_est": null
+    }
+  ]
+}

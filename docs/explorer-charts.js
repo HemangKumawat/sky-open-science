@@ -1,0 +1,803 @@
+/* SKY Open Science v1.1.0 — Five Data-Driven Interactive OWID-Style Explorers (MIT) */
+(() => {
+  'use strict';
+  const SKY = window.SKY;
+  const esc = SKY.esc;
+
+  const COL = {
+    navy: '#002147',
+    navyMid: '#1d3d63',
+    steel: '#426591',
+    teal: '#186a65',
+    tealLt: '#2a9d8f',
+    cobalt: '#1d4ed8',
+    amber: '#b45309',
+    crimson: '#ce261e',
+    purple: '#6d28d9',
+    grid: '#e2eaf3',
+    muted: '#4a627a',
+  };
+
+  async function loadJSON(path) {
+    const r = await fetch(path);
+    if (!r.ok) throw new Error(`HTTP ${r.status} for ${path}`);
+    return r.json();
+  }
+
+  /* =========================================================================
+     EXPLORER 1: 11,045-GENE HUMAN BLOOD TRANSCRIPTOMICS (LIVE GZIP STREAM!)
+     ========================================================================= */
+  async function initBloodExplorer() {
+    const badge = document.getElementById('blood-load-badge');
+    const svg = document.getElementById('svg-blood');
+    const searchInput = document.getElementById('gene-search-input');
+    const datalist = document.getElementById('gene-datalist');
+    let allGenes = [];
+    const bySym = new Map();
+
+    // Load summary immediately, then stream full 11,045-gene gzip CSV
+    const summary = await loadJSON('assets/data/gene_level_5cohort_REML_summary.json');
+    const hubSyms = ['XAF1', 'ISG15', 'IFITM3', 'IFI44L', 'OAS2', 'PARP10', 'SMYD5', 'TLR2', 'STS', 'GLDC'];
+    let curView = 'hubs';
+    let selectedSym = 'XAF1';
+
+    function indexRows(rows) {
+      allGenes = rows;
+      bySym.clear();
+      rows.forEach(r => bySym.set(r.symbol.toUpperCase(), r));
+    }
+
+    // Seed immediately from summary so first paint is instant
+    indexRows(summary.top25_strict_gold_genes.concat(summary.top20_overall_reml || []));
+
+    function currentList() {
+      if (curView === 'strict') return summary.top25_strict_gold_genes.slice(0, 13);
+      if (curView === 'down') {
+        return allGenes.filter(r => r.hedges_g_RE < 0).sort((a, b) => a.Z_RE - b.Z_RE).slice(0, 10);
+      }
+      const list = hubSyms.map(s => bySym.get(s)).filter(Boolean);
+      return list.length ? list : summary.top25_strict_gold_genes.slice(0, 10);
+    }
+
+    function renderBloodChart() {
+      const list = currentList();
+      const W = 980, H = Math.max(300, 62 + list.length * 29);
+      svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+      const padL = 105, padR = 95, padT = 22, padB = 34;
+      const gMin = -0.52, gMax = 0.62;
+      const sx = v => padL + ((v - gMin) / (gMax - gMin)) * (W - padL - padR);
+      const rowH = (H - padT - padB) / Math.max(1, list.length);
+
+      let out = '';
+      [-0.4, -0.2, 0, 0.2, 0.4, 0.6].forEach(t => {
+        const x = sx(t).toFixed(1);
+        out += `<line x1="${x}" y1="${padT}" x2="${x}" y2="${H - padB}" stroke="${t === 0 ? COL.navy : COL.grid}" stroke-width="${t === 0 ? 1.3 : 1}" ${t === 0 ? 'stroke-dasharray="4,3"' : ''}/>`;
+        out += `<text x="${x}" y="${H - padB + 16}" text-anchor="middle" font-size="11" fill="${COL.muted}" font-family="JetBrains Mono,monospace">${t > 0 ? '+' : ''}${t.toFixed(1)}</text>`;
+      });
+
+      list.forEach((r, i) => {
+        const yMid = padT + (i + 0.5) * rowH;
+        const barH = Math.min(18, rowH * 0.62);
+        const x0 = sx(0), x1 = sx(r.hedges_g_RE);
+        const ciLo = sx(r.hedges_g_RE - 1.96 * r.se_RE);
+        const ciHi = sx(r.hedges_g_RE + 1.96 * r.se_RE);
+        const col = r.fdr_RE < 0.05 ? COL.cobalt : (r.hedges_g_RE > 0 ? COL.teal : COL.crimson);
+        const isSel = r.symbol.toUpperCase() === selectedSym;
+        const tip = `Hedges' g = ${r.hedges_g_RE > 0 ? '+' : ''}${Number(r.hedges_g_RE).toFixed(3)} (±${(1.96 * r.se_RE).toFixed(3)})\nZ_RE = ${Number(r.Z_RE).toFixed(2)}, FDR = ${Number(r.fdr_RE).toExponential(2)}\nI² = ${Number(r.I2_pct).toFixed(1)}%, LOCO max p = ${Number(r.loco_max_p).toFixed(4)}\nClick bar to inspect all 6 labs`;
+
+        if (isSel) {
+          out += `<rect x="4" y="${(yMid - rowH / 2 + 1).toFixed(1)}" width="${W - 8}" height="${(rowH - 2).toFixed(1)}" fill="#eaf1ff" rx="3"/>`;
+        }
+        out += `<g class="blood-row" data-sym="${esc(r.symbol)}" data-tip-title="${esc(r.symbol)}" data-tip="${esc(tip)}">`;
+        out += `<text x="${padL - 10}" y="${(yMid + 4).toFixed(1)}" text-anchor="end" font-size="12" font-weight="700" font-family="JetBrains Mono,monospace" fill="${isSel ? COL.navy : COL.navyMid}">${esc(r.symbol)}${r.fdr_RE < 0.05 ? ' **' : ''}</text>`;
+        out += `<rect x="${Math.min(x0, x1).toFixed(1)}" y="${(yMid - barH / 2).toFixed(1)}" width="${Math.max(2, Math.abs(x1 - x0)).toFixed(1)}" height="${barH.toFixed(1)}" fill="${col}" rx="2" opacity="0.92"/>`;
+        out += `<line x1="${ciLo.toFixed(1)}" y1="${yMid.toFixed(1)}" x2="${ciHi.toFixed(1)}" y2="${yMid.toFixed(1)}" stroke="${COL.navy}" stroke-width="1.3"/>`;
+        out += `<line x1="${ciLo.toFixed(1)}" y1="${(yMid - 4).toFixed(1)}" x2="${ciLo.toFixed(1)}" y2="${(yMid + 4).toFixed(1)}" stroke="${COL.navy}" stroke-width="1.3"/>`;
+        out += `<line x1="${ciHi.toFixed(1)}" y1="${(yMid - 4).toFixed(1)}" x2="${ciHi.toFixed(1)}" y2="${(yMid + 4).toFixed(1)}" stroke="${COL.navy}" stroke-width="1.3"/>`;
+        out += `<text x="${W - padR + 8}" y="${(yMid + 4).toFixed(1)}" font-size="11" font-family="JetBrains Mono,monospace" fill="${COL.muted}">Z=${r.Z_RE > 0 ? '+' : ''}${Number(r.Z_RE).toFixed(2)}</text>`;
+        out += `</g>`;
+      });
+
+      out += `<text x="${(padL + W - padR) / 2}" y="${H - 4}" text-anchor="middle" font-size="11" fill="${COL.navyMid}">Random-Effects Hedges' g (± 95% CI; ** = genome-wide FDR &lt; 0.05)</text>`;
+      svg.innerHTML = out;
+      SKY.bindTooltips(svg);
+
+      svg.querySelectorAll('.blood-row').forEach(g => {
+        g.addEventListener('click', () => selectGene(g.dataset.sym));
+      });
+
+      const headers = ['Gene', "Hedges' g", 'SE', 'Z_RE', 'FDR', 'I² (%)', 'LOCO max p', 'SKY 2h t', 'Retreat t'];
+      const rows = list.map(r => [
+        r.symbol, Number(r.hedges_g_RE).toFixed(3), Number(r.se_RE).toFixed(3),
+        Number(r.Z_RE).toFixed(2), Number(r.fdr_RE).toExponential(2),
+        Number(r.I2_pct).toFixed(1), Number(r.loco_max_p).toFixed(4),
+        Number(r.t_G447_SKY).toFixed(2), Number(r.t_G174).toFixed(2)
+      ]);
+      SKY.setTable('tbl-blood', headers, rows);
+      SKY.csvBuilders.blood = () => ({ filename: `sky-blood-reml-${curView}.csv`, headers, rows });
+    }
+
+    function selectGene(sym) {
+      const row = bySym.get(String(sym).toUpperCase());
+      if (!row) return;
+      selectedSym = row.symbol.toUpperCase();
+      document.getElementById('gi-title').textContent = `${row.symbol} — 6-Laboratory Per-Cohort Trajectory`;
+      document.getElementById('gi-stats').textContent =
+        `g = ${row.hedges_g_RE > 0 ? '+' : ''}${Number(row.hedges_g_RE).toFixed(3)} · Z = ${Number(row.Z_RE).toFixed(2)} · FDR = ${Number(row.fdr_RE).toExponential(2)} · I² = ${Number(row.I2_pct).toFixed(1)}% · Same-sign = ${row.cohorts_same_sign_of_5}/5`;
+
+      document.querySelectorAll('.gene-chip').forEach(c => c.classList.toggle('active', c.dataset.gene.toUpperCase() === selectedSym));
+
+      const cohorts = [
+        { k: 't_G174', lbl: 'GSE174083\nRetreat 8d', longi: true },
+        { k: 't_G447_SKY', lbl: 'GSE44777\nSKY 2h RCT', longi: true },
+        { k: 't_G10041', lbl: 'GSE10041\nHarvard 8wk', longi: true },
+        { k: 't_G66824', lbl: 'GSE66824\nIBS/IBD 9wk', longi: true },
+        { k: 't_G252_twins', lbl: 'GSE252632\nTwins 7d', longi: true },
+        { k: 't_G348_chronic', lbl: 'GSE348248\nChronic (G2)', longi: false },
+      ];
+      const vals = cohorts.map(c => Number(row[c.k] || 0));
+      const maxAbs = Math.max(2.5, ...vals.map(Math.abs)) * 1.18;
+      const gSvg = document.getElementById('svg-gene-cohorts');
+      const W = 940, H = 135, padL = 44, padR = 16, padT = 16, padB = 34;
+      const sy = v => padT + ((maxAbs - v) / (2 * maxAbs)) * (H - padT - padB);
+      const y0 = sy(0);
+      const slot = (W - padL - padR) / cohorts.length;
+
+      let s = `<line x1="${padL}" y1="${y0.toFixed(1)}" x2="${W - padR}" y2="${y0.toFixed(1)}" stroke="${COL.navy}" stroke-width="1.2"/>`;
+      [-maxAbs * 0.7, maxAbs * 0.7].forEach(tv => {
+        const y = sy(tv);
+        s += `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" stroke="${COL.grid}" stroke-width="1"/>`;
+        s += `<text x="${padL - 6}" y="${(y + 3).toFixed(1)}" text-anchor="end" font-size="10" fill="${COL.muted}" font-family="JetBrains Mono,monospace">${tv > 0 ? '+' : ''}${tv.toFixed(1)}</text>`;
+      });
+      cohorts.forEach((c, idx) => {
+        const v = vals[idx];
+        const cx = padL + (idx + 0.5) * slot;
+        const bw = Math.min(72, slot * 0.54);
+        const yv = sy(v);
+        const col = !c.longi ? COL.steel : (v >= 0 ? COL.teal : COL.crimson);
+        const tip = `${c.lbl.replace('\n', ' ')}: t = ${v > 0 ? '+' : ''}${v.toFixed(2)}${c.longi ? ' (included in 5-cohort REML)' : ' (cross-sectional — separated by Guard G2)'}`;
+        s += `<g data-tip-title="${esc(row.symbol)} · ${esc(c.lbl.split('\n')[0])}" data-tip="${esc(tip)}">`;
+        s += `<rect x="${(cx - bw / 2).toFixed(1)}" y="${Math.min(y0, yv).toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(2, Math.abs(yv - y0)).toFixed(1)}" fill="${col}" ${!c.longi ? 'fill-opacity="0.45" stroke="' + COL.steel + '" stroke-dasharray="3,2"' : 'fill-opacity="0.9"'} rx="2"/>`;
+        s += `<text x="${cx.toFixed(1)}" y="${(v >= 0 ? Math.min(y0, yv) - 4 : Math.max(y0, yv) + 11).toFixed(1)}" text-anchor="middle" font-size="10.5" font-weight="700" font-family="JetBrains Mono,monospace" fill="${col}">${v > 0 ? '+' : ''}${v.toFixed(2)}</text>`;
+        const lines = c.lbl.split('\n');
+        s += `<text x="${cx.toFixed(1)}" y="${H - 18}" text-anchor="middle" font-size="10" font-weight="700" fill="${COL.navyMid}">${esc(lines[0])}</text>`;
+        s += `<text x="${cx.toFixed(1)}" y="${H - 5}" text-anchor="middle" font-size="9.5" fill="${COL.muted}">${esc(lines[1])}</text>`;
+        s += `</g>`;
+      });
+      gSvg.innerHTML = s;
+      SKY.bindTooltips(gSvg);
+      renderBloodChart();
+    }
+
+    document.querySelectorAll('[data-blood-view]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        curView = btn.dataset.bloodView;
+        document.querySelectorAll('[data-blood-view]').forEach(b => b.classList.toggle('active', b === btn));
+        renderBloodChart();
+      });
+    });
+    document.querySelectorAll('.gene-chip').forEach(ch => ch.addEventListener('click', () => selectGene(ch.dataset.gene)));
+    searchInput.addEventListener('change', () => {
+      const q = searchInput.value.trim().toUpperCase();
+      if (bySym.has(q)) {
+        selectGene(q);
+        SKY.toast(`Loaded ${q} across all 6 cohorts`);
+      } else if (q) {
+        const hit = allGenes.find(r => r.symbol.toUpperCase().startsWith(q));
+        if (hit) { selectGene(hit.symbol); searchInput.value = hit.symbol; }
+        else SKY.toast(`Gene "${q}" not among 11,045 shared blood genes`);
+      }
+    });
+
+    selectGene('XAF1');
+
+    // Stream full 11,045-gene gzip CSV in browser using native DecompressionStream
+    try {
+      const resp = await fetch('assets/data/gene_level_5cohort_REML_meta.csv.gz');
+      if (resp.ok && 'DecompressionStream' in window) {
+        const text = await new Response(resp.body.pipeThrough(new DecompressionStream('gzip'))).text();
+        const lines = text.trim().split('\n');
+        const cols = lines[0].split(',');
+        const parsed = [];
+        for (let i = 1; i < lines.length; i++) {
+          const parts = lines[i].split(',');
+          if (parts.length < cols.length) continue;
+          const obj = {};
+          for (let j = 0; j < cols.length; j++) {
+            obj[cols[j]] = j === 0 || j === 9 ? parts[j] : Number(parts[j]);
+          }
+          parsed.push(obj);
+        }
+        indexRows(parsed);
+        badge.textContent = `${parsed.length.toLocaleString()} Genes Indexed Live`;
+        const topOpts = parsed.slice(0, 250).map(r => `<option value="${esc(r.symbol)}"></option>`).join('');
+        datalist.innerHTML = topOpts;
+        selectGene(selectedSym);
+      } else {
+        badge.textContent = 'Top Hubs Loaded';
+      }
+    } catch {
+      badge.textContent = 'Summary Mode (Offline)';
+    }
+  }
+
+  /* =========================================================================
+     EXPLORER 2: SKY BIOPHYSICS + PHYSIONET N=58 ECG VALIDATION
+     ========================================================================= */
+  async function initBiophysicsExplorer() {
+    const [splitData, hrvData] = await Promise.all([
+      loadJSON('assets/data/barrier_depth_regime_split.json'),
+      loadJSON('assets/data/physionet_meditation_hrv_validation.json'),
+    ]);
+    const BX = Object.keys(splitData).map(Number).sort((a, b) => a - b);
+    const seriesKeys = ['slow_01hz', 'sky_full', 'sky_no_multirate', 'hypervent_hold', 'normal_rest'];
+    const BD = {};
+    seriesKeys.forEach(k => { BD[k] = BX.map(x => splitData[x.toFixed(2)][k]); });
+
+    const interp = (xs, ys, x) => {
+      if (x <= xs[0]) return ys[0];
+      if (x >= xs[xs.length - 1]) return ys[ys.length - 1];
+      for (let i = 0; i < xs.length - 1; i++) {
+        if (x >= xs[i] && x <= xs[i + 1]) return ys[i] + ((x - xs[i]) / (xs[i + 1] - xs[i])) * (ys[i + 1] - ys[i]);
+      }
+      return ys[ys.length - 1];
+    };
+
+    const phys = (vt, vd, fBpm) => {
+      const va = Math.max(0, fBpm * (vt - vd));
+      const paco2Min = va <= 6.0 ? 35.65 : Math.max(12.5, Math.min(35.65, 11.8 + 141.0 / (va - 0.15)));
+      const cbfPct = Math.max(52.0, Math.min(105.0, 100.0 * (0.55 + 0.45 / (1 + Math.exp(-(paco2Min - 28.0) / 7.2)))));
+      return { va, paco2Min, cbfPct };
+    };
+
+    const slVt = document.getElementById('sl-vt');
+    const slVd = document.getElementById('sl-vd');
+    const slF = document.getElementById('sl-f');
+    const slA = document.getElementById('sl-a');
+
+    function updateSim() {
+      const vt = +slVt.value, vd = +slVd.value, f = +slF.value, a = +slA.value;
+      document.getElementById('out-vt').textContent = `${vt.toFixed(3)} L`;
+      document.getElementById('out-vd').textContent = `${vd.toFixed(3)} L`;
+      document.getElementById('out-f').textContent = `${f.toFixed(0)} bpm (${(f / 60).toFixed(2)} Hz)`;
+      document.getElementById('out-a').textContent = a.toFixed(2);
+
+      const { va, paco2Min, cbfPct } = phys(vt, vd, f);
+      const skyEsc = interp(BX, BD.sky_full, a);
+      const hzEsc = interp(BX, BD.slow_01hz, a);
+
+      document.getElementById('val-paco2').textContent = `${paco2Min.toFixed(1)} mmHg` + (paco2Min < 24 ? ' (HAZARD)' : (paco2Min < 30 ? ' (CLIFF)' : ' (Safe)'));
+      document.getElementById('val-cbf').textContent = `${cbfPct.toFixed(1)}%`;
+      document.getElementById('val-va').textContent = `${va.toFixed(2)} L/min`;
+      document.getElementById('box-paco2').className = 'kpi-box ' + (paco2Min < 24 ? 'danger' : (paco2Min < 30 ? 'warn' : 'safe'));
+      document.getElementById('box-cbf').className = 'kpi-box ' + (cbfPct < 65 ? 'danger' : (cbfPct < 78 ? 'warn' : 'safe'));
+      document.getElementById('val-rec').textContent = skyEsc >= hzEsc
+        ? `SKY Full (${skyEsc.toFixed(1)}% vs ${hzEsc.toFixed(1)}%)`
+        : `0.1 Hz Slow (${hzEsc.toFixed(1)}% vs ${skyEsc.toFixed(1)}%)`;
+
+      // Deadspace SVG
+      const dSvg = document.getElementById('svg-deadspace');
+      const W = 470, H = 250, pL = 46, pR = 14, pT = 16, pB = 36;
+      const sx = x => pL + ((x - 0.18) / 0.28) * (W - pL - pR);
+      const sy = y => pT + ((42 - y) / 30) * (H - pT - pB);
+      const pts = [];
+      for (let x = 0.18; x <= 0.461; x += 0.005) pts.push(`${sx(x).toFixed(1)},${sy(phys(x, vd, f).paco2Min).toFixed(1)}`);
+      const y24 = sy(24), cx = sx(vt), cy = sy(paco2Min);
+      const dotC = paco2Min < 24 ? COL.crimson : (paco2Min < 30 ? COL.amber : COL.teal);
+
+      dSvg.innerHTML = `
+        <rect x="${pL}" y="${y24.toFixed(1)}" width="${W - pL - pR}" height="${(sy(12) - y24).toFixed(1)}" fill="#fdf0ef"/>
+        ${[15, 20, 25, 30, 35, 40].map(y => `<line x1="${pL}" y1="${sy(y).toFixed(1)}" x2="${W - pR}" y2="${sy(y).toFixed(1)}" stroke="${COL.grid}"/><text x="${pL - 6}" y="${(sy(y) + 3).toFixed(1)}" text-anchor="end" font-size="10" fill="${COL.muted}" font-family="JetBrains Mono,monospace">${y}</text>`).join('')}
+        ${[0.20, 0.25, 0.30, 0.35, 0.40, 0.45].map(x => `<line x1="${sx(x).toFixed(1)}" y1="${pT}" x2="${sx(x).toFixed(1)}" y2="${H - pB}" stroke="${COL.grid}"/><text x="${sx(x).toFixed(1)}" y="${H - pB + 14}" text-anchor="middle" font-size="10" fill="${COL.muted}" font-family="JetBrains Mono,monospace">${x.toFixed(2)}</text>`).join('')}
+        <line x1="${pL}" y1="${y24.toFixed(1)}" x2="${W - pR}" y2="${y24.toFixed(1)}" stroke="${COL.crimson}" stroke-width="1.3" stroke-dasharray="5,4"/>
+        <text x="${pL + 6}" y="${(y24 + 13).toFixed(1)}" font-size="10" font-weight="700" fill="${COL.crimson}">24 mmHg alkalosis / tetany hazard floor</text>
+        <polyline fill="none" stroke="${COL.navy}" stroke-width="2.5" points="${pts.join(' ')}"/>
+        <circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="6" fill="${dotC}" stroke="#fff" stroke-width="2" data-tip-title="Current Setting" data-tip="V_T = ${vt.toFixed(3)} L, V_A = ${va.toFixed(2)} L/min\nMin PaCO2 = ${paco2Min.toFixed(1)} mmHg, CBF = ${cbfPct.toFixed(1)}%"/>
+        <text x="${Math.min(W - 92, Math.max(pL + 6, cx + 10)).toFixed(1)}" y="${Math.max(pT + 12, cy - 9).toFixed(1)}" font-size="10.5" font-weight="700" fill="${dotC}" font-family="JetBrains Mono,monospace">${paco2Min.toFixed(1)} mmHg</text>
+        <text x="${(pL + W - pR) / 2}" y="${H - 5}" text-anchor="middle" font-size="10.5" fill="${COL.navyMid}">Fast-Kriya Tidal Volume V_T (L)</text>`;
+      SKY.bindTooltips(dSvg);
+
+      // Crossover SVG
+      const cSvg = document.getElementById('svg-crossover');
+      const sx2 = x => pL + ((x - 0.65) / 0.80) * (W - pL - pR);
+      const sy2 = y => pT + ((100 - y) / 100) * (H - pT - pB);
+      const curves = [
+        ['slow_01hz', COL.cobalt, ''],
+        ['sky_full', COL.navy, ''],
+        ['sky_no_multirate', COL.tealLt, '5,3'],
+        ['hypervent_hold', COL.crimson, '2,3'],
+      ];
+      cSvg.innerHTML = `
+        <rect x="${sx2(1.15).toFixed(1)}" y="${pT}" width="${(sx2(1.45) - sx2(1.15)).toFixed(1)}" height="${H - pT - pB}" fill="#e6f4f2" opacity="0.65"/>
+        ${[0, 25, 50, 75, 100].map(y => `<line x1="${pL}" y1="${sy2(y).toFixed(1)}" x2="${W - pR}" y2="${sy2(y).toFixed(1)}" stroke="${COL.grid}"/><text x="${pL - 6}" y="${(sy2(y) + 3).toFixed(1)}" text-anchor="end" font-size="10" fill="${COL.muted}" font-family="JetBrains Mono,monospace">${y}%</text>`).join('')}
+        ${BX.map(x => `<line x1="${sx2(x).toFixed(1)}" y1="${pT}" x2="${sx2(x).toFixed(1)}" y2="${H - pB}" stroke="${COL.grid}"/><text x="${sx2(x).toFixed(1)}" y="${H - pB + 14}" text-anchor="middle" font-size="10" fill="${COL.muted}" font-family="JetBrains Mono,monospace">${x.toFixed(2)}</text>`).join('')}
+        ${curves.map(([k, col, dash]) => `<polyline fill="none" stroke="${col}" stroke-width="${dash ? 1.7 : 2.5}" stroke-dasharray="${dash}" points="${BX.map((x, i) => `${sx2(x).toFixed(1)},${sy2(BD[k][i]).toFixed(1)}`).join(' ')}"/>`).join('')}
+        <line x1="${sx2(a).toFixed(1)}" y1="${pT}" x2="${sx2(a).toFixed(1)}" y2="${H - pB}" stroke="${COL.navy}" stroke-width="1.2" stroke-dasharray="3,3"/>
+        <circle cx="${sx2(a).toFixed(1)}" cy="${sy2(skyEsc).toFixed(1)}" r="5.5" fill="${COL.navy}" stroke="#fff" stroke-width="2" data-tip-title="SKY Full" data-tip="a_base = ${a.toFixed(2)}\nEscape = ${skyEsc.toFixed(1)}%"/>
+        <circle cx="${sx2(a).toFixed(1)}" cy="${sy2(hzEsc).toFixed(1)}" r="5.5" fill="${COL.cobalt}" stroke="#fff" stroke-width="2" data-tip-title="0.1 Hz Slow" data-tip="a_base = ${a.toFixed(2)}\nEscape = ${hzEsc.toFixed(1)}%"/>
+        <rect x="${pL + 6}" y="${pT + 4}" width="184" height="19" rx="3" fill="#fff" stroke="${COL.grid}"/>
+        <text x="${pL + 12}" y="${pT + 17}" font-size="9.8" font-weight="700" fill="${COL.navy}">SKY: ${skyEsc.toFixed(1)}%</text>
+        <text x="${pL + 95}" y="${pT + 17}" font-size="9.8" font-weight="700" fill="${COL.cobalt}">0.1 Hz: ${hzEsc.toFixed(1)}%</text>
+        <text x="${sx2(1.30).toFixed(1)}" y="${pT + 16}" text-anchor="middle" font-size="9.5" font-weight="700" fill="${COL.teal}">Locked TRD/PTSD</text>
+        <text x="${(pL + W - pR) / 2}" y="${H - 5}" text-anchor="middle" font-size="10.5" fill="${COL.navyMid}">Baseline Barrier Depth (a_base)</text>`;
+      SKY.bindTooltips(cSvg);
+    }
+
+    // PhysioNet ECG SVG
+    function renderHRV() {
+      const svg = document.getElementById('svg-hrv');
+      const gs = hrvData.group_summary;
+      const order = [
+        ['chi_pre', 'Chi Pre', COL.steel], ['chi_med', 'Chi Med', COL.teal],
+        ['yoga_pre', 'Yoga Pre', COL.steel], ['yoga_med', 'Yoga Med', COL.navy],
+        ['metron_025hz', 'Metron 0.25 Hz', COL.amber], ['normal_rest', 'Normal Rest', '#8ea3ba'],
+      ];
+      const W = 960, H = 320, pL = 68, pR = 24, pT = 28, pB = 50;
+      const maxM = 5500;
+      const sy = v => pT + ((maxM - v) / maxM) * (H - pT - pB);
+      const slot = (W - pL - pR) / order.length;
+
+      let s = '';
+      [0, 1000, 2000, 3000, 4000, 5000].forEach(v => {
+        s += `<line x1="${pL}" y1="${sy(v).toFixed(1)}" x2="${W - pR}" y2="${sy(v).toFixed(1)}" stroke="${COL.grid}"/>`;
+        s += `<text x="${pL - 8}" y="${(sy(v) + 4).toFixed(1)}" text-anchor="end" font-size="11" fill="${COL.muted}" font-family="JetBrains Mono,monospace">${v}</text>`;
+      });
+      order.forEach(([k, lbl, col], idx) => {
+        const g = gs[k];
+        const cx = pL + (idx + 0.5) * slot;
+        const bw = Math.min(82, slot * 0.56);
+        const yv = sy(g.mayer_004_012_median);
+        const tip = `n = ${g.n} ECG recordings\nMayer 0.04-0.12 Hz: ${g.mayer_004_012_median.toFixed(0)} ms²\nLF/HF ratio: ${g.lf_hf_median.toFixed(2)}\nRMSSD: ${g.rmssd_ms.toFixed(1)} ms · Peak conc: ${(g.peak_conc_mean * 100).toFixed(1)}%`;
+        s += `<g data-tip-title="${esc(lbl)}" data-tip="${esc(tip)}">`;
+        s += `<rect x="${(cx - bw / 2).toFixed(1)}" y="${yv.toFixed(1)}" width="${bw.toFixed(1)}" height="${(sy(0) - yv).toFixed(1)}" fill="${col}" rx="3"/>`;
+        s += `<text x="${cx.toFixed(1)}" y="${(yv - 6).toFixed(1)}" text-anchor="middle" font-size="11.5" font-weight="700" font-family="JetBrains Mono,monospace" fill="${COL.navy}">${g.mayer_004_012_median.toFixed(0)}</text>`;
+        s += `<text x="${cx.toFixed(1)}" y="${H - 22}" text-anchor="middle" font-size="11.5" font-weight="700" fill="${COL.navyMid}">${esc(lbl)}</text>`;
+        s += `<text x="${cx.toFixed(1)}" y="${H - 7}" text-anchor="middle" font-size="10" fill="${COL.muted}" font-family="JetBrains Mono,monospace">RMSSD ${g.rmssd_ms.toFixed(0)} ms</text>`;
+        s += `</g>`;
+      });
+      s += `<rect x="${pL + 12}" y="${pT + 6}" width="318" height="62" rx="4" fill="#f0f4fa" stroke="${COL.grid}"/>`;
+      s += `<text x="${pL + 22}" y="${pT + 24}" font-size="11" font-weight="700" fill="${COL.navy}">Paired Meditation vs Pre (N = 12 ECGs):</text>`;
+      s += `<text x="${pL + 22}" y="${pT + 42}" font-size="10.5" fill="${COL.teal}" font-family="JetBrains Mono,monospace">Mayer 0.04–0.12 Hz: 3.26× (p = 2.38e-5) · LF/HF: 4.49×</text>`;
+      s += `<text x="${pL + 22}" y="${pT + 58}" font-size="10.5" fill="${COL.crimson}" font-family="JetBrains Mono,monospace">Active RMSSD: flat (p = 0.32) — measure post-practice!</text>`;
+      svg.innerHTML = s;
+      SKY.bindTooltips(svg);
+    }
+
+    const PRESETS = {
+      'sky-safe': { vt: 0.255, vd: 0.15, f: 57, a: 1.25 },
+      'mild-stress': { vt: 0.255, vd: 0.15, f: 57, a: 0.70 },
+      'naive-deep': { vt: 0.39, vd: 0.15, f: 57, a: 1.15 },
+      'severe-ptsd': { vt: 0.255, vd: 0.15, f: 57, a: 1.40 },
+    };
+    [slVt, slVd, slF, slA].forEach(el => el.addEventListener('input', () => {
+      document.querySelectorAll('[data-bio-preset]').forEach(b => b.classList.remove('active'));
+      updateSim();
+    }));
+    document.querySelectorAll('[data-bio-preset]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const p = PRESETS[btn.dataset.bioPreset];
+        slVt.value = p.vt; slVd.value = p.vd; slF.value = p.f; slA.value = p.a;
+        document.querySelectorAll('[data-bio-preset]').forEach(b => b.classList.toggle('active', b === btn));
+        updateSim();
+      });
+    });
+    document.querySelectorAll('[data-bio-mode]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const m = btn.dataset.bioMode;
+        document.querySelectorAll('[data-bio-mode]').forEach(b => b.classList.toggle('active', b === btn));
+        document.getElementById('bio-sim-wrap').hidden = m !== 'sim';
+        document.getElementById('bio-hrv-wrap').hidden = m !== 'hrv';
+      });
+    });
+
+    const headers = ['Barrier a_base', '0.1 Hz Slow (%)', 'SKY Full (%)', 'SKY Ablation (%)', 'Wim Hof (%)', 'Normal Rest (%)'];
+    const rows = BX.map((x, i) => [x.toFixed(2), BD.slow_01hz[i], BD.sky_full[i], BD.sky_no_multirate[i], BD.hypervent_hold[i], BD.normal_rest[i]]);
+    SKY.setTable('tbl-biophysics', headers, rows);
+    SKY.csvBuilders.biophysics = () => ({ filename: 'sky-biophysics-barrier-crossover.csv', headers, rows });
+
+    updateSim();
+    renderHRV();
+  }
+
+  /* =========================================================================
+     EXPLORER 3: DUAL-LAB EEG REPLICATION & CARTAN-DEC TRAVELING WAVES
+     ========================================================================= */
+  async function initEEGExplorer() {
+    const [eeg98, dec] = await Promise.all([
+      loadJSON('assets/data/ds003969_REPLICATION_held58_and_full98.json'),
+      loadJSON('assets/data/cartan_dec_eeg_dual_lab_N122.json'),
+    ]);
+    const svg = document.getElementById('svg-eeg');
+    let view = 'replication';
+
+    function render() {
+      const W = 960, H = 320, pL = 62, pR = 26, pT = 30, pB = 54;
+      if (view === 'replication') {
+        const d = eeg98.splits.discovery_N40, h = eeg98.splits.held_out_N58;
+        const items = [
+          ['H1: θ Coherence vs Years', d.H1_interhemi_coh_theta_years_lin.t_yrs_no_resp_drop, h.H1_interhemi_coh_theta_years_lin.t_yrs_no_resp_drop, h.H1_interhemi_coh_theta_years_lin.p_yrs_no_resp_drop],
+          ['H2: θ DFA (CPO) vs Years', d.H2_dfa_theta_cpo_years_lin.t_yrs_no_resp_drop, h.H2_dfa_theta_cpo_years_lin.t_yrs_no_resp_drop, h.H2_dfa_theta_cpo_years_lin.p_yrs_no_resp_drop],
+          ['H3: Shoonya γ (Raw, r_EMG=0.96)', d.H3_shoonya_midline_gamma.raw_t, h.H3_shoonya_midline_gamma.raw_t, h.H3_shoonya_midline_gamma.raw_p],
+          ['H3: Shoonya γ (EMG-Partialed)', d.H3_shoonya_midline_gamma.t_at_dEMG0, h.H3_shoonya_midline_gamma.t_at_dEMG0, h.H3_shoonya_midline_gamma.p_at_dEMG0],
+        ];
+        const sy = v => pT + ((4.2 - v) / 8.4) * (H - pT - pB);
+        const y0 = sy(0);
+        const slot = (W - pL - pR) / items.length;
+        let s = '';
+        [-4, -2, 0, 2, 4].forEach(v => {
+          s += `<line x1="${pL}" y1="${sy(v).toFixed(1)}" x2="${W - pR}" y2="${sy(v).toFixed(1)}" stroke="${v === 0 ? COL.navy : COL.grid}" stroke-width="${v === 0 ? 1.3 : 1}"/>`;
+          s += `<text x="${pL - 8}" y="${(sy(v) + 4).toFixed(1)}" text-anchor="end" font-size="11" fill="${COL.muted}" font-family="JetBrains Mono,monospace">${v > 0 ? '+' : ''}${v}</text>`;
+        });
+        [1.96, -1.96].forEach(v => { s += `<line x1="${pL}" y1="${sy(v).toFixed(1)}" x2="${W - pR}" y2="${sy(v).toFixed(1)}" stroke="${COL.steel}" stroke-dasharray="5,4"/>`; });
+        items.forEach(([lbl, td, th, ph], i) => {
+          const cx = pL + (i + 0.5) * slot, bw = 44;
+          const yd = sy(td), yh = sy(th);
+          s += `<g data-tip-title="${esc(lbl)}" data-tip="Discovery (N=40): t = ${td.toFixed(2)}\nHeld-Out (N=58): t = ${th.toFixed(2)} (p = ${ph.toFixed(3)})\nVerdict: FAILED OUT-OF-SAMPLE REPLICATION">`;
+          s += `<rect x="${(cx - bw - 4).toFixed(1)}" y="${Math.min(y0, yd).toFixed(1)}" width="${bw}" height="${Math.max(2, Math.abs(yd - y0)).toFixed(1)}" fill="${COL.amber}" rx="2"/>`;
+          s += `<rect x="${(cx + 4).toFixed(1)}" y="${Math.min(y0, yh).toFixed(1)}" width="${bw}" height="${Math.max(2, Math.abs(yh - y0)).toFixed(1)}" fill="${COL.crimson}" rx="2"/>`;
+          s += `<text x="${cx.toFixed(1)}" y="${H - 22}" text-anchor="middle" font-size="11" font-weight="700" fill="${COL.navyMid}">${esc(lbl)}</text>`;
+          s += `<text x="${cx.toFixed(1)}" y="${H - 7}" text-anchor="middle" font-size="10" fill="${COL.crimson}" font-family="JetBrains Mono,monospace">Held p = ${ph.toFixed(3)}</text>`;
+          s += `</g>`;
+        });
+        s += `<rect x="${W - 290}" y="${pT + 2}" width="260" height="24" rx="4" fill="#f0f4fa" stroke="${COL.grid}"/>`;
+        s += `<rect x="${W - 280}" y="${pT + 9}" width="10" height="10" fill="${COL.amber}"/><text x="${W - 265}" y="${pT + 18}" font-size="10.5" fill="${COL.navy}">Discovery N=40</text>`;
+        s += `<rect x="${W - 165}" y="${pT + 9}" width="10" height="10" fill="${COL.crimson}"/><text x="${W - 150}" y="${pT + 18}" font-size="10.5" fill="${COL.navy}">Held-Out N=58</text>`;
+        svg.innerHTML = s;
+
+        const headers = ['EEG Metric', 'Discovery N=40 (t)', 'Held-Out N=58 (t)', 'Held-Out p', 'Verdict'];
+        const rows = items.map(([lbl, td, th, ph]) => [lbl, td.toFixed(2), th.toFixed(2), ph.toFixed(4), 'FAILED REPLICATION']);
+        SKY.setTable('tbl-eeg', headers, rows);
+        SKY.csvBuilders.eeg = () => ({ filename: 'sky-eeg-replication-audit.csv', headers, rows });
+      } else {
+        const l2 = dec.lab2_ds001787_Toulouse_N24.surrogate_topology_proof;
+        const l1 = dec.lab1_ds003969_India_N98.surrogate_topology_proof;
+        const bands = [['theta', 'Theta (4–8 Hz)'], ['alpha', 'Alpha (8–13 Hz)'], ['beta', 'Beta (13–30 Hz)']];
+        const sy = v => pT + ((1.12 - v) / 1.12) * (H - pT - pB);
+        const slot = (W - pL - pR) / bands.length;
+        let s = '';
+        [0, 0.2, 0.4, 0.6, 0.8, 1.0].forEach(v => {
+          s += `<line x1="${pL}" y1="${sy(v).toFixed(1)}" x2="${W - pR}" y2="${sy(v).toFixed(1)}" stroke="${v === 1 ? COL.crimson : COL.grid}" ${v === 1 ? 'stroke-dasharray="6,4" stroke-width="1.3"' : ''}/>`;
+          s += `<text x="${pL - 8}" y="${(sy(v) + 4).toFixed(1)}" text-anchor="end" font-size="11" fill="${COL.muted}" font-family="JetBrains Mono,monospace">${v.toFixed(1)}×</text>`;
+        });
+        s += `<text x="${pL + 8}" y="${(sy(1.0) - 6).toFixed(1)}" font-size="10.5" font-weight="700" fill="${COL.crimson}">Channel-Shuffled Spatial Null (1.0×)</text>`;
+        bands.forEach(([b, lbl], i) => {
+          const cx = pL + (i + 0.5) * slot, bw = 58;
+          const vt = l2[b].vortex_suppression_mean, vi = l1[b].vortex_suppression_mean;
+          const pt = l2[b].pgd_excess_mean, pi = l1[b].pgd_excess_over_shuf ?? l1[b].pgd_excess_mean;
+          s += `<g data-tip-title="Cartan-DEC ${esc(lbl)}" data-tip="Toulouse (N=24): ${vt.toFixed(3)}× (PGD excess +${pt.toFixed(3)})\nIndia (N=98): ${vi.toFixed(3)}× (PGD excess +${pi.toFixed(3)})\np < 1e-31 on both continents">`;
+          s += `<rect x="${(cx - bw - 5).toFixed(1)}" y="${sy(vt).toFixed(1)}" width="${bw}" height="${(sy(0) - sy(vt)).toFixed(1)}" fill="${COL.teal}" rx="3"/>`;
+          s += `<rect x="${(cx + 5).toFixed(1)}" y="${sy(vi).toFixed(1)}" width="${bw}" height="${(sy(0) - sy(vi)).toFixed(1)}" fill="${COL.navy}" rx="3"/>`;
+          s += `<text x="${(cx - bw / 2 - 5).toFixed(1)}" y="${(sy(vt) - 6).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="700" font-family="JetBrains Mono,monospace" fill="${COL.teal}">${vt.toFixed(3)}×</text>`;
+          s += `<text x="${(cx + bw / 2 + 5).toFixed(1)}" y="${(sy(vi) - 6).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="700" font-family="JetBrains Mono,monospace" fill="${COL.navy}">${vi.toFixed(3)}×</text>`;
+          s += `<text x="${cx.toFixed(1)}" y="${H - 18}" text-anchor="middle" font-size="12" font-weight="700" fill="${COL.navyMid}">${esc(lbl)}</text>`;
+          s += `</g>`;
+        });
+        s += `<rect x="${W - 350}" y="${pT + 22}" width="320" height="24" rx="4" fill="#f0f4fa" stroke="${COL.grid}"/>`;
+        s += `<rect x="${W - 340}" y="${pT + 29}" width="10" height="10" fill="${COL.teal}"/><text x="${W - 325}" y="${pT + 38}" font-size="10.5" fill="${COL.navy}">Toulouse ds001787 (N=24)</text>`;
+        s += `<rect x="${W - 175}" y="${pT + 29}" width="10" height="10" fill="${COL.navy}"/><text x="${W - 160}" y="${pT + 38}" font-size="10.5" fill="${COL.navy}">India ds003969 (N=98)</text>`;
+        svg.innerHTML = s;
+
+        const headers = ['Band', 'Toulouse Vortex Ratio', 'India Vortex Ratio', 'Toulouse PGD Excess', 'India PGD Excess'];
+        const rows = bands.map(([b, lbl]) => [lbl, l2[b].vortex_suppression_mean.toFixed(4), l1[b].vortex_suppression_mean.toFixed(4), l2[b].pgd_excess_mean.toFixed(4), (l1[b].pgd_excess_over_shuf ?? l1[b].pgd_excess_mean).toFixed(4)]);
+        SKY.setTable('tbl-eeg', headers, rows);
+        SKY.csvBuilders.eeg = () => ({ filename: 'sky-eeg-cartan-dec-vortex.csv', headers, rows });
+      }
+      SKY.bindTooltips(svg);
+    }
+
+    document.querySelectorAll('[data-eeg-view]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        view = btn.dataset.eegView;
+        document.querySelectorAll('[data-eeg-view]').forEach(b => b.classList.toggle('active', b === btn));
+        render();
+      });
+    });
+    render();
+  }
+
+  /* =========================================================================
+     EXPLORER 4: STRUCTURAL PHARMACOLOGY (VINA POCKETS + CELLGEMMA 6-CELL)
+     ========================================================================= */
+  async function initPharmaExplorer() {
+    const [vina, cg] = await Promise.all([
+      loadJSON('assets/data/cartan_pocket_vina_docking.json'),
+      loadJSON('assets/data/cellgemma_replicated_and_crispr.json'),
+    ]);
+    const svg = document.getElementById('svg-pharma');
+    const svgWrap = document.getElementById('pharma-svg-wrap');
+    const safeWrap = document.getElementById('pharma-safety-wrap');
+    let view = 'TLR2';
+
+    function render() {
+      svgWrap.hidden = view === 'safety';
+      safeWrap.hidden = view !== 'safety';
+      if (view === 'safety') return;
+
+      const W = 960, H = 350, pL = 74, pR = 30, pT = 28, pB = 46;
+
+      if (view === 'TLR2' || view === 'SMYD5') {
+        const list = vina.guard_G20_decoy_box_selectivity[view];
+        const xMin = view === 'TLR2' ? -9.6 : -8.4, xMax = -3.4;
+        const yMin = -4.2, yMax = 0.6;
+        const sx = v => pL + ((v - xMin) / (xMax - xMin)) * (W - pL - pR);
+        const sy = v => pT + ((yMax - v) / (yMax - yMin)) * (H - pT - pB);
+
+        let s = '';
+        [-4, -3, -2, -1, 0].forEach(y => {
+          s += `<line x1="${pL}" y1="${sy(y).toFixed(1)}" x2="${W - pR}" y2="${sy(y).toFixed(1)}" stroke="${y === -2 ? COL.steel : COL.grid}" ${y === -2 ? 'stroke-dasharray="4,3"' : ''}/>`;
+          s += `<text x="${pL - 8}" y="${(sy(y) + 4).toFixed(1)}" text-anchor="end" font-size="11" fill="${COL.muted}" font-family="JetBrains Mono,monospace">${y.toFixed(1)}</text>`;
+        });
+        for (let x = Math.ceil(xMin); x <= -4; x++) {
+          s += `<line x1="${sx(x).toFixed(1)}" y1="${pT}" x2="${sx(x).toFixed(1)}" y2="${H - pB}" stroke="${COL.grid}"/>`;
+          s += `<text x="${sx(x).toFixed(1)}" y="${H - pB + 16}" text-anchor="middle" font-size="11" fill="${COL.muted}" font-family="JetBrains Mono,monospace">${x}</text>`;
+        }
+        const labelOff = {
+          'Curcumin': [-68, -12],
+          'Apigenin': [10, 14],
+          'Andrographolide': [-96, -10],
+          'OUL35': [12, -10],
+          'Sinefungin': [10, -8],
+          'CU-CPT22': [10, 14],
+          'Glycyrrhizic acid': [10, -10],
+          'Costunolide': [10, 14],
+          'Eugenol': [-56, 16],
+          '6-Gingerol': [10, -8],
+        };
+        list.forEach(item => {
+          const cx = sx(item.dG_pocket), cy = sy(item.selectivity_ddG);
+          const rad = Math.max(6, item.LE_pocket * 24);
+          const col = item.role.startsWith('POS_CTRL') ? COL.purple
+            : (item.role === 'NEG_CONTROL' ? COL.steel
+              : (item.selectivity_ddG > -0.5 || item.LE_pocket < 0.16 ? COL.crimson
+                : (item.LE_pocket >= 0.30 && item.selectivity_ddG <= -2.4 ? COL.cobalt : COL.teal)));
+          const tip = `Role: ${item.role}\nPocket ΔG: ${item.dG_pocket.toFixed(2)} kcal/mol\nDecoy ΔG: ${item.dG_decoy.toFixed(2)} kcal/mol\nSelectivity ΔΔG: ${item.selectivity_ddG.toFixed(2)} kcal/mol\nLigand Efficiency (LE): ${item.LE_pocket.toFixed(3)} (N_heavy = ${item.n_heavy})`;
+          const [ox, oy] = labelOff[item.ligand] || [rad + 5, 4];
+          s += `<g data-tip-title="${esc(item.ligand)} (${view})" data-tip="${esc(tip)}">`;
+          s += `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${rad.toFixed(1)}" fill="${col}" fill-opacity="0.88" stroke="${COL.navy}" stroke-width="1.2"/>`;
+          s += `<text x="${(cx + ox).toFixed(1)}" y="${(cy + oy).toFixed(1)}" font-size="10.6" font-weight="700" fill="${COL.navy}">${esc(item.ligand)}</text>`;
+          s += `</g>`;
+        });
+        s += `<text x="${(pL + W - pR) / 2}" y="${H - 8}" text-anchor="middle" font-size="11.5" fill="${COL.navyMid}">${view} Pocket Binding Affinity ΔG (kcal/mol; further left = tighter)</text>`;
+        s += `<text x="16" y="${(pT + H - pB) / 2}" text-anchor="middle" font-size="11.5" fill="${COL.navyMid}" transform="rotate(-90 16 ${(pT + H - pB) / 2})">Decoy Selectivity ΔΔG (kcal/mol)</text>`;
+        svg.innerHTML = s;
+
+        const headers = ['Ligand', 'Role', 'N_heavy', 'Pocket ΔG', 'Decoy ΔG', 'Selectivity ΔΔG', 'LE'];
+        const rows = list.map(x => [x.ligand, x.role, x.n_heavy, x.dG_pocket, x.dG_decoy, x.selectivity_ddG, x.LE_pocket]);
+        SKY.setTable('tbl-pharma', headers, rows);
+        SKY.csvBuilders.pharma = () => ({ filename: `sky-vina-${view.toLowerCase()}.csv`, headers, rows });
+      } else if (view === 'PARP10') {
+        const list = vina.pockets.PARP10_5LX6_ART;
+        const pL2 = 155, pR2 = 110;
+        const sx = v => pL2 + ((0 - v) / 11.2) * (W - pL2 - pR2);
+        const rowH = (H - pT - pB) / list.length;
+        let s = '';
+        [0, -2, -4, -6, -8, -10].forEach(v => {
+          s += `<line x1="${sx(v).toFixed(1)}" y1="${pT}" x2="${sx(v).toFixed(1)}" y2="${H - pB}" stroke="${COL.grid}"/>`;
+          s += `<text x="${sx(v).toFixed(1)}" y="${H - pB + 16}" text-anchor="middle" font-size="11" fill="${COL.muted}" font-family="JetBrains Mono,monospace">${v}</text>`;
+        });
+        list.forEach((item, i) => {
+          const ym = pT + (i + 0.5) * rowH;
+          const bh = Math.min(16, rowH * 0.65);
+          const col = item.role.startsWith('POS_CTRL') ? COL.purple : (item.ligand_efficiency_LE < 0.16 ? COL.crimson : (item.vina_dG_kcal_mol <= -8.5 ? COL.cobalt : COL.teal));
+          const tip = `PARP10 (5LX6) ΔG = ${item.vina_dG_kcal_mol.toFixed(2)} kcal/mol\nLigand Efficiency LE = ${item.ligand_efficiency_LE.toFixed(3)} (N_heavy = ${item.n_heavy})\nRole: ${item.role}`;
+          s += `<g data-tip-title="${esc(item.ligand)}" data-tip="${esc(tip)}">`;
+          s += `<text x="${pL2 - 10}" y="${(ym + 4).toFixed(1)}" text-anchor="end" font-size="11.5" font-weight="700" fill="${COL.navyMid}">${esc(item.ligand)}</text>`;
+          s += `<rect x="${pL2}" y="${(ym - bh / 2).toFixed(1)}" width="${(sx(item.vina_dG_kcal_mol) - pL2).toFixed(1)}" height="${bh.toFixed(1)}" fill="${col}" rx="2"/>`;
+          s += `<text x="${(sx(item.vina_dG_kcal_mol) + 6).toFixed(1)}" y="${(ym + 4).toFixed(1)}" font-size="10.5" font-family="JetBrains Mono,monospace" fill="${COL.navy}">${item.vina_dG_kcal_mol.toFixed(2)} (LE=${item.ligand_efficiency_LE.toFixed(2)})</text>`;
+          s += `</g>`;
+        });
+        s += `<text x="${(pL2 + W - pR2) / 2}" y="${H - 8}" text-anchor="middle" font-size="11.5" fill="${COL.navyMid}">PARP10 Catalytic Pocket Affinity ΔG (kcal/mol)</text>`;
+        svg.innerHTML = s;
+
+        const headers = ['Ligand', 'Role', 'N_heavy', 'PARP10 ΔG (kcal/mol)', 'Ligand Efficiency (LE)'];
+        const rows = list.map(x => [x.ligand, x.role, x.n_heavy, x.vina_dG_kcal_mol, x.ligand_efficiency_LE]);
+        SKY.setTable('tbl-pharma', headers, rows);
+        SKY.csvBuilders.pharma = () => ({ filename: 'sky-vina-parp10.csv', headers, rows });
+      } else {
+        const arm = cg.arm_a_multicell_6cell_replication_tahoe;
+        const base = arm['D-Glucose'];
+        const order = ['Withaferin A', 'Glycyrrhizic acid', 'Andrographolide', 'Costunolide', '6-Gingerol', 'Echitamine', 'Apigenin', 'Eugenol', 'Piperine'];
+        const pL2 = 155, pR2 = 34;
+        const sx = v => pL2 + ((v - (-1.0)) / 3.7) * (W - pL2 - pR2);
+        const x0 = sx(0);
+        const rowH = (H - pT - pB) / order.length;
+        let s = '';
+        [-0.5, 0, 0.5, 1.0, 1.5, 2.0, 2.5].forEach(v => {
+          s += `<line x1="${sx(v).toFixed(1)}" y1="${pT}" x2="${sx(v).toFixed(1)}" y2="${H - pB}" stroke="${v === 0 ? COL.navy : COL.grid}" stroke-width="${v === 0 ? 1.3 : 1}"/>`;
+          s += `<text x="${sx(v).toFixed(1)}" y="${H - pB + 16}" text-anchor="middle" font-size="11" fill="${COL.muted}" font-family="JetBrains Mono,monospace">${v > 0 ? '+' : ''}${v.toFixed(1)}</text>`;
+        });
+        order.forEach((k, i) => {
+          const item = arm[k];
+          const ym = pT + (i + 0.5) * rowH, h = 7;
+          const dn = item.mean_nrf2_z - base.mean_nrf2_z;
+          const dk = item.mean_nfkb_z - base.mean_nfkb_z;
+          const di = item.mean_ifn_z - base.mean_ifn_z;
+          const tip = `6 Tahoe A549 cells vs D-Glucose:\nΔ NRF2 = ${dn > 0 ? '+' : ''}${dn.toFixed(2)} (p=${Number(item.vs_glucose_nrf2_p).toFixed(3)})\nΔ NF-κB = ${dk > 0 ? '+' : ''}${dk.toFixed(2)} (p=${Number(item.vs_glucose_nfkb_p).toFixed(3)})\nΔ IFN = ${di > 0 ? '+' : ''}${di.toFixed(2)} (p=${Number(item.vs_glucose_ifn_p).toFixed(3)})\nDual p = ${Number(item.vs_glucose_dual_p).toFixed(3)}`;
+          s += `<g data-tip-title="${esc(k)} (${esc(item.group)})" data-tip="${esc(tip)}">`;
+          s += `<text x="${pL2 - 10}" y="${(ym + 4).toFixed(1)}" text-anchor="end" font-size="11.5" font-weight="700" fill="${COL.navyMid}">${esc(k)}</text>`;
+          [[dn, -h, COL.teal], [dk, 0, COL.crimson], [di, h, COL.cobalt]].forEach(([v, dy, col]) => {
+            s += `<rect x="${Math.min(x0, sx(v)).toFixed(1)}" y="${(ym + dy - h / 2).toFixed(1)}" width="${Math.max(2, Math.abs(sx(v) - x0)).toFixed(1)}" height="${h}" fill="${col}" rx="1.5"/>`;
+          });
+          s += `</g>`;
+        });
+        s += `<rect x="${W - 310}" y="${pT + 2}" width="272" height="24" rx="4" fill="#f0f4fa" stroke="${COL.grid}"/>`;
+        s += `<rect x="${W - 300}" y="${pT + 9}" width="10" height="10" fill="${COL.teal}"/><text x="${W - 285}" y="${pT + 18}" font-size="10.5" fill="${COL.navy}">Δ NRF2</text>`;
+        s += `<rect x="${W - 225}" y="${pT + 9}" width="10" height="10" fill="${COL.crimson}"/><text x="${W - 210}" y="${pT + 18}" font-size="10.5" fill="${COL.navy}">Δ NF-κB</text>`;
+        s += `<rect x="${W - 140}" y="${pT + 9}" width="10" height="10" fill="${COL.cobalt}"/><text x="${W - 125}" y="${pT + 18}" font-size="10.5" fill="${COL.navy}">Δ Type-I IFN</text>`;
+        s += `<text x="${(pL2 + W - pR2) / 2}" y="${H - 8}" text-anchor="middle" font-size="11.5" fill="${COL.navyMid}">Mean CellGemma-e4b Z-Shift vs D-Glucose (6 Tahoe Single Cells)</text>`;
+        svg.innerHTML = s;
+
+        const headers = ['Compound', 'Group', 'Mean NRF2 z', 'Mean NF-κB z', 'Mean IFN z', 'Dual Score', 'Dual p vs Glucose'];
+        const rows = order.map(k => { const x = arm[k]; return [k, x.group, x.mean_nrf2_z.toFixed(3), x.mean_nfkb_z.toFixed(3), x.mean_ifn_z.toFixed(3), x.mean_dual_score.toFixed(3), Number(x.vs_glucose_dual_p).toFixed(4)]; });
+        SKY.setTable('tbl-pharma', headers, rows);
+        SKY.csvBuilders.pharma = () => ({ filename: 'sky-cellgemma-6cell-replication.csv', headers, rows });
+      }
+      SKY.bindTooltips(svg);
+    }
+
+    document.querySelectorAll('[data-pharma-view]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        view = btn.dataset.pharmaView;
+        document.querySelectorAll('[data-pharma-view]').forEach(b => b.classList.toggle('active', b === btn));
+        render();
+      });
+    });
+    render();
+  }
+
+  /* =========================================================================
+     EXPLORER 5: 285-STUDY META-EPIDEMIOLOGY & TRIAL POWER CALCULATOR
+     ========================================================================= */
+  async function initMetaExplorer() {
+    const meta = await loadJSON('assets/data/meta_epidemiology_audit_285.json');
+    const svg = document.getElementById('svg-meta');
+    const pwrCtrl = document.getElementById('meta-power-controls');
+    const slN = document.getElementById('sl-n');
+    const slD = document.getElementById('sl-d');
+    const slDrop = document.getElementById('sl-drop');
+    let view = 'pcurve';
+
+    // Accurate normal CDF for two-arm power calculation (alpha=0.05 two-sided)
+    const erf = x => {
+      const sgn = x < 0 ? -1 : 1;
+      const ax = Math.abs(x);
+      const t = 1 / (1 + 0.3275911 * ax);
+      const y = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-ax * ax);
+      return sgn * y;
+    };
+    const normCdf = z => 0.5 * (1 + erf(z / Math.SQRT2));
+    const calcPower = (totalN, d, dropPct) => {
+      const nArm = Math.max(4, (totalN * (1 - dropPct / 100)) / 2);
+      const ncp = d * Math.sqrt(nArm / 2);
+      return 100 * (1 - normCdf(1.96 - ncp) + normCdf(-1.96 - ncp));
+    };
+
+    function render() {
+      pwrCtrl.hidden = view !== 'power';
+      const W = 960, H = 320, pL = 62, pR = 26, pT = 26, pB = 46;
+
+      if (view === 'pcurve') {
+        const pc = meta.pcurve_evidential_value.primary_one_per_rct_Simonsohn;
+        const pa = meta.pcurve_evidential_value.all_exact_rct_pvals_sensitivity;
+        const labels = ['< 0.01', '0.01–0.02', '0.02–0.03', '0.03–0.04', '0.04–0.05'];
+        const p1 = pc['bins_0.00_to_0.05_by_0.01'].map(c => (100 * c) / pc.n_exact_p_under_05);
+        const p2 = pa['bins_0.00_to_0.05_by_0.01'].map(c => (100 * c) / pa.n_exact_p_under_05);
+        const sx = i => pL + ((i + 0.3) / 4.6) * (W - pL - pR);
+        const sy = v => pT + ((75 - v) / 75) * (H - pT - pB);
+
+        let s = '';
+        [0, 20, 40, 60].forEach(v => {
+          s += `<line x1="${pL}" y1="${sy(v).toFixed(1)}" x2="${W - pR}" y2="${sy(v).toFixed(1)}" stroke="${v === 20 ? COL.crimson : COL.grid}" ${v === 20 ? 'stroke-dasharray="5,4"' : ''}/>`;
+          s += `<text x="${pL - 8}" y="${(sy(v) + 4).toFixed(1)}" text-anchor="end" font-size="11" fill="${COL.muted}" font-family="JetBrains Mono,monospace">${v}%</text>`;
+        });
+        s += `<text x="${W - pR - 4}" y="${(sy(20) - 6).toFixed(1)}" text-anchor="end" font-size="10.5" fill="${COL.crimson}">Flat Null (20% per bin)</text>`;
+        s += `<polyline fill="none" stroke="${COL.tealLt}" stroke-width="2" stroke-dasharray="6,4" points="${p2.map((v, i) => `${sx(i).toFixed(1)},${sy(v).toFixed(1)}`).join(' ')}"/>`;
+        s += `<polyline fill="none" stroke="${COL.navy}" stroke-width="3" points="${p1.map((v, i) => `${sx(i).toFixed(1)},${sy(v).toFixed(1)}`).join(' ')}"/>`;
+        labels.forEach((lbl, i) => {
+          s += `<circle cx="${sx(i).toFixed(1)}" cy="${sy(p1[i]).toFixed(1)}" r="6" fill="${COL.navy}" stroke="#fff" stroke-width="2" data-tip-title="Bin ${lbl}" data-tip="Primary 1/RCT: ${p1[i].toFixed(1)}% (${pc['bins_0.00_to_0.05_by_0.01'][i]}/${pc.n_exact_p_under_05})\nAll exact RCT p: ${p2[i].toFixed(1)}% (${pa['bins_0.00_to_0.05_by_0.01'][i]}/${pa.n_exact_p_under_05})"/>`;
+          s += `<text x="${sx(i).toFixed(1)}" y="${(sy(p1[i]) - 11).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="700" font-family="JetBrains Mono,monospace" fill="${COL.navy}">${p1[i].toFixed(0)}%</text>`;
+          s += `<text x="${sx(i).toFixed(1)}" y="${H - 22}" text-anchor="middle" font-size="11.5" font-weight="700" fill="${COL.navyMid}">${lbl}</text>`;
+        });
+        s += `<rect x="${W - 365}" y="${pT + 6}" width="335" height="62" rx="4" fill="#f0f4fa" stroke="${COL.grid}"/>`;
+        s += `<text x="${W - 353}" y="${pT + 24}" font-size="11" font-weight="700" fill="${COL.navy}">Verdict: STRONG EVIDENTIAL VALUE</text>`;
+        s += `<text x="${W - 353}" y="${pT + 42}" font-size="10.5" fill="${COL.navyMid}" font-family="JetBrains Mono,monospace">Primary 1/RCT: Z = +2.994 (p = 0.00138)</text>`;
+        s += `<text x="${W - 353}" y="${pT + 58}" font-size="10.5" fill="${COL.teal}" font-family="JetBrains Mono,monospace">All Exact RCT p: Z = +4.086 (p = 2.19e-5)</text>`;
+        svg.innerHTML = s;
+
+        const headers = ['p-Value Bin', 'Primary 1/RCT Count', 'Primary (%)', 'All Exact RCT Count', 'All Exact (%)'];
+        const rows = labels.map((l, i) => [l, pc['bins_0.00_to_0.05_by_0.01'][i], p1[i].toFixed(1), pa['bins_0.00_to_0.05_by_0.01'][i], p2[i].toFixed(1)]);
+        SKY.setTable('tbl-meta', headers, rows);
+        SKY.csvBuilders.meta = () => ({ filename: 'sky-simonsohn-pcurve.csv', headers, rows });
+      } else if (view === 'domains') {
+        const doms = Object.entries(meta.domain_evidence_matrix).filter(([, v]) => v.pubmed_clean_total > 0).sort((a, b) => b[1].pubmed_clean_total - a[1].pubmed_clean_total);
+        const pL2 = 250, pR2 = 80;
+        const sx = v => pL2 + (v / 88) * (W - pL2 - pR2);
+        const rowH = (H - pT - pB) / doms.length;
+        let s = '';
+        [0, 20, 40, 60, 80].forEach(v => {
+          s += `<line x1="${sx(v).toFixed(1)}" y1="${pT}" x2="${sx(v).toFixed(1)}" y2="${H - pB}" stroke="${COL.grid}"/>`;
+          s += `<text x="${sx(v).toFixed(1)}" y="${H - pB + 16}" text-anchor="middle" font-size="11" fill="${COL.muted}" font-family="JetBrains Mono,monospace">${v}</text>`;
+        });
+        doms.forEach(([name, v], i) => {
+          const ym = pT + (i + 0.5) * rowH, bh = Math.min(18, rowH * 0.65);
+          const tip = `${name}\nClean PubMed papers: ${v.pubmed_clean_total}\nClean RCTs: ${v.pubmed_rcts} (Active-ctrl: ${v.active_control_rcts}, Independent: ${v.independent_external_rcts})\nMedian RCT N = ${v.median_rct_N} · Citations = ${v.total_citations.toLocaleString()}`;
+          s += `<g data-tip-title="${esc(name)}" data-tip="${esc(tip)}">`;
+          s += `<text x="${pL2 - 10}" y="${(ym + 4).toFixed(1)}" text-anchor="end" font-size="11.5" font-weight="700" fill="${COL.navyMid}">${esc(name)}</text>`;
+          s += `<rect x="${pL2}" y="${(ym - bh / 2).toFixed(1)}" width="${(sx(v.pubmed_clean_total) - pL2).toFixed(1)}" height="${bh}" fill="#c3d7ee" rx="2"/>`;
+          s += `<rect x="${pL2}" y="${(ym - bh / 2).toFixed(1)}" width="${(sx(v.pubmed_rcts) - pL2).toFixed(1)}" height="${bh}" fill="${COL.navy}" rx="2"/>`;
+          s += `<text x="${(sx(v.pubmed_clean_total) + 6).toFixed(1)}" y="${(ym + 4).toFixed(1)}" font-size="10.5" font-family="JetBrains Mono,monospace" fill="${COL.navy}">${v.pubmed_clean_total} (${v.pubmed_rcts} RCT)</text>`;
+          s += `</g>`;
+        });
+        s += `<text x="${(pL2 + W - pR2) / 2}" y="${H - 8}" text-anchor="middle" font-size="11.5" fill="${COL.navyMid}">Clean PubMed SKY Publications (dark bar = Clean RCTs; light bar = Total Papers)</text>`;
+        svg.innerHTML = s;
+
+        const headers = ['Clinical Domain', 'Clean Papers', 'Clean RCTs', 'Active Ctrl', 'Independent RCTs', 'Median RCT N', 'OpenAlex Citations'];
+        const rows = doms.map(([n, v]) => [n, v.pubmed_clean_total, v.pubmed_rcts, v.active_control_rcts, v.independent_external_rcts, v.median_rct_N, v.total_citations]);
+        SKY.setTable('tbl-meta', headers, rows);
+        SKY.csvBuilders.meta = () => ({ filename: 'sky-clinical-domains.csv', headers, rows });
+      } else {
+        const curN = +slN.value, curD = +slD.value, drop = +slDrop.value;
+        document.getElementById('out-n').textContent = `${curN}${curN === 57 ? ' (Historical Median)' : ''}`;
+        document.getElementById('out-d').textContent = curD.toFixed(2);
+        document.getElementById('out-drop').textContent = `${drop}%`;
+
+        const curP = calcPower(curN, curD, drop);
+        const sx = n => pL + ((n - 20) / 400) * (W - pL - pR);
+        const sy = p => pT + ((100 - p) / 100) * (H - pT - pB);
+        const pts = [];
+        for (let n = 20; n <= 420; n += 6) pts.push(`${sx(n).toFixed(1)},${sy(calcPower(n, curD, drop)).toFixed(1)}`);
+        const p57 = calcPower(57, curD, drop);
+        const p283 = calcPower(283, curD, drop);
+
+        let s = `<rect x="${pL}" y="${pT}" width="${W - pL - pR}" height="${(sy(80) - pT).toFixed(1)}" fill="#e6f4f2" opacity="0.6"/>`;
+        [0, 20, 40, 60, 80, 100].forEach(p => {
+          s += `<line x1="${pL}" y1="${sy(p).toFixed(1)}" x2="${W - pR}" y2="${sy(p).toFixed(1)}" stroke="${p === 80 ? COL.teal : COL.grid}" ${p === 80 ? 'stroke-dasharray="5,4" stroke-width="1.4"' : ''}/>`;
+          s += `<text x="${pL - 8}" y="${(sy(p) + 4).toFixed(1)}" text-anchor="end" font-size="11" fill="${COL.muted}" font-family="JetBrains Mono,monospace">${p}%</text>`;
+        });
+        [50, 100, 150, 200, 250, 300, 350, 400].forEach(n => {
+          s += `<line x1="${sx(n).toFixed(1)}" y1="${pT}" x2="${sx(n).toFixed(1)}" y2="${H - pB}" stroke="${COL.grid}"/>`;
+          s += `<text x="${sx(n).toFixed(1)}" y="${H - pB + 16}" text-anchor="middle" font-size="11" fill="${COL.muted}" font-family="JetBrains Mono,monospace">${n}</text>`;
+        });
+        s += `<text x="${pL + 8}" y="${(sy(80) - 6).toFixed(1)}" font-size="10.5" font-weight="700" fill="${COL.teal}">80% Gold-Standard Clinical Power Floor</text>`;
+        s += `<polyline fill="none" stroke="${COL.navy}" stroke-width="2.8" points="${pts.join(' ')}"/>`;
+        s += `<circle cx="${sx(57).toFixed(1)}" cy="${sy(p57).toFixed(1)}" r="5.5" fill="${COL.crimson}" stroke="#fff" stroke-width="2" data-tip-title="Historical SKY Median RCT (N=57)" data-tip="Power at d=${curD.toFixed(2)} (${drop}% drop): ${p57.toFixed(1)}%"/>`;
+        s += `<circle cx="${sx(283).toFixed(1)}" cy="${sy(p283).toFixed(1)}" r="5.5" fill="${COL.teal}" stroke="#fff" stroke-width="2" data-tip-title="Powered Trial 1 Benchmark (N=283)" data-tip="Power at d=${curD.toFixed(2)} (${drop}% drop): ${p283.toFixed(1)}%"/>`;
+        s += `<circle cx="${sx(curN).toFixed(1)}" cy="${sy(curP).toFixed(1)}" r="7" fill="${curP >= 80 ? COL.cobalt : COL.amber}" stroke="#fff" stroke-width="2.2" data-tip-title="Selected Trial N=${curN}" data-tip="Two-arm power at d=${curD.toFixed(2)}, ${drop}% attrition: ${curP.toFixed(1)}%"/>`;
+        s += `<text x="${Math.min(W - 150, sx(curN) + 12).toFixed(1)}" y="${Math.max(pT + 14, sy(curP) - 10).toFixed(1)}" font-size="11.5" font-weight="700" font-family="JetBrains Mono,monospace" fill="${curP >= 80 ? COL.cobalt : COL.crimson}">N=${curN} → ${curP.toFixed(1)}% power</text>`;
+        s += `<text x="${(pL + W - pR) / 2}" y="${H - 8}" text-anchor="middle" font-size="11.5" fill="${COL.navyMid}">Total Enrolled Sample Size N (2-Arm Parallel RCT, α = 0.05)</text>`;
+        svg.innerHTML = s;
+
+        const gridN = [40, 57, 104, 150, 240, 283, 353];
+        const headers = ['Total Enrolled N', 'Completers/Arm', `Power at d=${curD.toFixed(2)} (%)`, 'Benchmark'];
+        const rows = gridN.map(n => [n, ((n * (1 - drop / 100)) / 2).toFixed(1), calcPower(n, curD, drop).toFixed(1), n === 57 ? 'Historical SKY Median' : (n === 104 ? 'Trial 2 IFN Composite' : (n === 283 ? 'Trial 1 Stratified' : ''))]);
+        SKY.setTable('tbl-meta', headers, rows);
+        SKY.csvBuilders.meta = () => ({ filename: 'sky-trial-power-curve.csv', headers, rows });
+      }
+      SKY.bindTooltips(svg);
+    }
+
+    document.querySelectorAll('[data-meta-view]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        view = btn.dataset.metaView;
+        document.querySelectorAll('[data-meta-view]').forEach(b => b.classList.toggle('active', b === btn));
+        render();
+      });
+    });
+    [slN, slD, slDrop].forEach(el => el.addEventListener('input', render));
+    render();
+  }
+
+  Promise.allSettled([
+    initBloodExplorer(),
+    initBiophysicsExplorer(),
+    initEEGExplorer(),
+    initPharmaExplorer(),
+    initMetaExplorer(),
+  ]).then(results => {
+    results.forEach((res, i) => {
+      if (res.status === 'rejected') {
+        console.error(`SKY Explorer #${i + 1} failed to hydrate:`, res.reason);
+      }
+    });
+  });
+})();

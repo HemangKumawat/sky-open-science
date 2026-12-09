@@ -1,4 +1,4 @@
-# SKY Open Science (`v1.0.0`)
+# SKY Open Science (`v1.1.0`)
 
 **Confound-Audited Multi-Omics, Cardiopulmonary Biophysics, Dual-Lab EEG/HRV Topology & Structural Pharmacology of Sudarshan Kriya Yoga and Ayurvedic Formulations**
 
@@ -10,7 +10,7 @@
 
 ![Coupled SKY biophysics dead-space cliff, barrier-depth crossover, and PhysioNet HRV validation](papers/figures/fig2_biophysics_hrv.png)
 
-- **Living Interactive Portal & Physics Simulator:** https://hemang.science/sky-open-science/
+- **Living Interactive Data Explorer & 11,045-Gene Search (OWID-Style):** https://hemang.science/sky-open-science/ (embeddable via `?embed=blood|biophysics|eeg|pharma|meta`, with per-chart CSV/SVG download)
 - **AI Agent Manifests:** [`docs/llms.txt`](docs/llms.txt) · [`docs/llms-full.txt`](docs/llms-full.txt) · [`croissant.json`](croissant.json) · [`engine/claims.json`](engine/claims.json)
 - **Challenge a Claim / Propose an Edit:** [Open a Correction or Peer-Review Issue](https://github.com/HemangKumawat/sky-open-science/issues/new?template=correction-or-review.yml)
 

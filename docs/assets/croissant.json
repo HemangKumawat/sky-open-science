@@ -46,9 +46,9 @@
   "description": "Machine-readable, confound-audited scientific benchmark and living publication bundle spanning six-cohort blood transcriptomics (N=709, 11,045-gene REML), Cartan-DEC protein curvature and dual-lab EEG traveling-wave topology (N=122, 416 blocks), coupled cardiopulmonary-autonomic SKY ODE/SDE simulation, PhysioNet ECG HRV validation (N=58), 285-study SKY meta-epidemiology, ChEMBL human pharmacovigilance, CellGemma-e4b 6-cell replication and K562 CRISPRi validation, AutoDock Vina decoy-box-controlled docking, and 21 empirically learned anti-confound guards (G1-G21).",
   "url": "https://hemang.science/sky-open-science/",
   "sameAs": "https://github.com/HemangKumawat/sky-open-science",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "datePublished": "2026-12-08",
-  "dateModified": "2026-12-08",
+  "dateModified": "2026-12-09",
   "license": "https://creativecommons.org/licenses/by/4.0/",
   "isLiveDataset": true,
   "creator": [
