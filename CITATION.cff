@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use these preprints, curated datasets, biophysical models, or anti-confound verification guards, please cite this living release."
 type: dataset
 title: "SKY Open Science: Confound-Audited Multi-Omics, Biophysics, Dual-Lab EEG/HRV & Structural Pharmacology of Sudarshan Kriya Yoga and Ayurvedic Formulations"
-version: 1.1.0
+version: 1.2.0
 date-released: 2026-12-09
 url: "https://hemang.science/sky-open-science/"
 repository-code: "https://github.com/HemangKumawat/sky-open-science"

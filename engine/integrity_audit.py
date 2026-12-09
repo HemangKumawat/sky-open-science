@@ -5,9 +5,11 @@
 Implements a 4-pillar automated verification harness over the public repository:
   Pillar 1 (Score Verification): Independently verifies all 14 headline scientific claims
       against the underlying computed JSON artifacts in ./data/.
-  Pillar 2 (Spec & Confound Guard Code Audit): Runs engine/test_discovery_guards.py (all 8
-      adversarial confound & physics-conservation tests) and AST-scans all code/**/*.py and
-      engine/*.py for dark silent catches (`except: pass`).
+  Pillar 2 (Spec, Guard Code & Lean 4 Proof Audit): Runs engine/test_discovery_guards.py (all 8
+      adversarial confound & physics-conservation tests), AST-scans all code/**/*.py and
+      engine/*.py for dark silent catches (`except: pass`), and kernel-verifies every
+      `proof/*.lean` module with Lean 4 (asserting 0 errors, 0 warnings, 0 `sorry`/`sorryAx`,
+      and standard axioms only via `#print axioms`).
   Pillar 3 (Zero-Hallucination Citation Audit): Extracts every PMID, PMCID, GSE, NCT,
       arXiv ID, and OpenNeuro ds-ID across README.md, papers/*.tex, and engine/DISCOVERY-REPORT.md
       and verifies live existence via NCBI E-utilities, arXiv, ClinicalTrials.gov, and OpenNeuro
@@ -23,6 +25,7 @@ import ast
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 import time
@@ -162,7 +165,122 @@ def pillar1_score_verification() -> dict:
     }
 
 
-def pillar2_spec_and_code_audit() -> dict:
+def _strip_lean_comments(src: str) -> str:
+    """Remove Lean 4 nested block comments (`/- ... -/`) and line comments (`-- ...`)."""
+    out = []
+    i = 0
+    n = len(src)
+    depth = 0
+    while i < n:
+        if depth == 0 and src[i : i + 2] == "--":
+            while i < n and src[i] != "\n":
+                i += 1
+            continue
+        if src[i : i + 2] == "/-":
+            depth += 1
+            i += 2
+            continue
+        if depth > 0 and src[i : i + 2] == "-/":
+            depth -= 1
+            i += 2
+            continue
+        if depth == 0:
+            out.append(src[i])
+        elif src[i] == "\n":
+            out.append("\n")
+        i += 1
+    return "".join(out)
+
+
+def verify_lean_proofs(require_lean: bool = False) -> dict:
+    proof_dir = ROOT / "proof"
+    lean_files = sorted(proof_dir.glob("*.lean")) if proof_dir.exists() else []
+    lean_bin = shutil.which("lean") or (
+        str(Path.home() / ".elan" / "bin" / "lean")
+        if (Path.home() / ".elan" / "bin" / "lean").exists()
+        else None
+    )
+    allowed_axioms = {"propext", "Quot.sound", "Classical.choice"}
+    textual_violations = []
+    for lf in lean_files:
+        stripped = _strip_lean_comments(lf.read_text())
+        for lineno, code in enumerate(stripped.splitlines(), 1):
+            if re.search(r"\bsorry\b", code) or re.match(r"^\s*axiom\b", code):
+                textual_violations.append(f"{lf.relative_to(ROOT)}:{lineno}: {code.strip()}")
+
+    if not lean_files:
+        return {
+            "passed": not require_lean,
+            "status": "no-proof-files",
+            "lean_version": None,
+            "n_files": 0,
+            "n_theorems": 0,
+            "files": [],
+            "errors": ["No proof/*.lean files found"] if require_lean else [],
+        }
+
+    if not lean_bin:
+        return {
+            "passed": (not require_lean) and len(textual_violations) == 0,
+            "status": "lean-not-installed-syntax-only",
+            "lean_version": None,
+            "n_files": len(lean_files),
+            "n_theorems": sum(len(re.findall(r"^theorem\s+[A-Za-z0-9_']+", f.read_text(), re.M)) for f in lean_files),
+            "files": [f.name for f in lean_files],
+            "textual_violations": textual_violations,
+            "errors": ["lean binary not found (install via elan or drop --require-lean)"] if require_lean else [],
+        }
+
+    ver_res = subprocess.run([lean_bin, "--version"], capture_output=True, text=True, timeout=30)
+    lean_version = ver_res.stdout.strip().splitlines()[0] if ver_res.stdout.strip() else "unknown"
+    errors = list(textual_violations)
+    file_summaries = []
+    total_theorems = 0
+    for lf in lean_files:
+        src = lf.read_text()
+        r = subprocess.run([lean_bin, str(lf)], capture_output=True, text=True, timeout=120)
+        if r.returncode != 0:
+            errors.append(f"{lf.name}: compile failed: {(r.stdout + r.stderr).strip()[:300]}")
+            continue
+        if r.stdout.strip() or r.stderr.strip():
+            errors.append(f"{lf.name}: compiler warning/output: {(r.stdout + r.stderr).strip()[:300]}")
+        ns_m = re.search(r"^namespace\s+(\w+)", src, re.M)
+        ns = ns_m.group(1) if ns_m else ""
+        thms = re.findall(r"^theorem\s+([A-Za-z0-9_']+)", src, re.M)
+        audit_src = src + "\n" + "\n".join(
+            f"#print axioms {ns}.{t}" if ns else f"#print axioms {t}" for t in thms
+        ) + "\n"
+        r2 = subprocess.run([lean_bin, "--stdin"], input=audit_src, capture_output=True, text=True, timeout=120)
+        if r2.returncode != 0:
+            errors.append(f"{lf.name}: axiom audit failed: {(r2.stdout + r2.stderr).strip()[:300]}")
+            continue
+        bad_axioms = []
+        for ln in r2.stdout.splitlines():
+            if "sorryAx" in ln or "ofReduceBool" in ln:
+                bad_axioms.append(ln.strip())
+            m = re.search(r"depends on axioms: \[(.*)\]", ln)
+            if m:
+                used = {x.strip() for x in m.group(1).split(",") if x.strip()}
+                extra = sorted(used - allowed_axioms)
+                if extra:
+                    bad_axioms.append(f"{ln.strip()} (disallowed: {extra})")
+        if bad_axioms:
+            errors.extend(f"{lf.name}: {b}" for b in bad_axioms)
+        total_theorems += len(thms)
+        file_summaries.append({"file": lf.name, "n_theorems": len(thms), "theorems": thms})
+
+    return {
+        "passed": len(errors) == 0 and total_theorems > 0,
+        "status": "kernel-verified",
+        "lean_version": lean_version,
+        "n_files": len(lean_files),
+        "n_theorems": total_theorems,
+        "files": file_summaries,
+        "errors": errors,
+    }
+
+
+def pillar2_spec_and_code_audit(require_lean: bool = False) -> dict:
     res = subprocess.run(
         [sys.executable, str(ROOT / "engine" / "test_discovery_guards.py")],
         capture_output=True,
@@ -184,12 +302,15 @@ def pillar2_spec_and_code_audit() -> dict:
                         dark_catches.append(
                             {"file": str(pf.relative_to(ROOT)), "line": node.lineno, "exception": exc_name}
                         )
+
+    lean_report = verify_lean_proofs(require_lean=require_lean)
     return {
-        "passed": bool(tests_ok and len(dark_catches) == 0),
+        "passed": bool(tests_ok and len(dark_catches) == 0 and lean_report["passed"]),
         "adversarial_guard_suite_passed": tests_ok,
         "adversarial_output_tail": res.stdout.strip().splitlines()[-3:] if res.stdout else res.stderr.strip().splitlines()[-3:],
         "n_python_files_scanned": len(py_files),
         "dark_silent_catches": dark_catches,
+        "lean4_formal_proofs": lean_report,
     }
 
 
@@ -312,7 +433,7 @@ def pillar3_citation_verification(offline: bool = False) -> dict:
 
 
 def pillar4_method_code_and_privacy_parity() -> dict:
-    docs = [ROOT / "README.md", ROOT / "CONTRIBUTING.md", ROOT / "DATASET_CARD.md"]
+    docs = [ROOT / "README.md", ROOT / "CONTRIBUTING.md", ROOT / "DATASET_CARD.md", ROOT / "proof" / "README.md"]
     broken = []
     checked = 0
     for doc in docs:
@@ -368,13 +489,15 @@ def pillar4_method_code_and_privacy_parity() -> dict:
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--offline-citations", action="store_true", help="Skip external API calls for offline CI")
+    ap.add_argument("--require-lean", action="store_true", help="Fail Pillar 2 if Lean 4 binary is unavailable")
     args = ap.parse_args()
 
     print("================ 4/4 AUTOMATED SCIENTIFIC INTEGRITY AUDIT ================", flush=True)
     p1 = pillar1_score_verification()
     print(f"[Pillar 1: Score Verification]         {'PASS' if p1['passed'] else 'FAIL'} ({p1['n_passed']}/{p1['n_total']})", flush=True)
-    p2 = pillar2_spec_and_code_audit()
-    print(f"[Pillar 2: Spec & Guard Code Audit]    {'PASS' if p2['passed'] else 'FAIL'} (tests={p2['adversarial_guard_suite_passed']}, dark_catches={len(p2['dark_silent_catches'])}, files={p2['n_python_files_scanned']})", flush=True)
+    p2 = pillar2_spec_and_code_audit(require_lean=args.require_lean)
+    lp = p2["lean4_formal_proofs"]
+    print(f"[Pillar 2: Spec, Guard & Lean 4 Audit] {'PASS' if p2['passed'] else 'FAIL'} (tests={p2['adversarial_guard_suite_passed']}, dark_catches={len(p2['dark_silent_catches'])}, files={p2['n_python_files_scanned']}, lean4={lp['status']}:{lp['n_theorems']}thms/{lp['n_files']}files)", flush=True)
     p3 = pillar3_citation_verification(offline=args.offline_citations)
     print(f"[Pillar 3: Citation Verification]      {'PASS' if p3['passed'] else 'FAIL'} ({p3['total_identifiers_verified'] - p3['n_hallucinated_or_missing']}/{p3['total_identifiers_verified']}, mode={p3['mode']}) -> {p3['breakdown']}", flush=True)
     p4 = pillar4_method_code_and_privacy_parity()

@@ -15,11 +15,11 @@
     "@graph": [
       {
         "@type": "Dataset",
-        "name": "SKY Open Science: Confound-Audited Multi-Omics, Biophysics, Dual-Lab EEG/HRV & Structural Pharmacology (v1.1.0)",
-        "description": "Living interactive open-science data explorer and preprint archive spanning six-cohort blood transcriptomics (N=709, 11,045 genes), coupled SKY cardiopulmonary ODE/SDE simulation, PhysioNet ECG HRV (N=58), dual-lab Cartan-DEC EEG topology (N=122), 285-study SKY meta-epidemiology, ChEMBL human pharmacovigilance, CellGemma 6-cell replication, and AutoDock Vina decoy-box-controlled docking.",
+        "name": "SKY Open Science: Confound-Audited Multi-Omics, Biophysics, Dual-Lab EEG/HRV, Structural Pharmacology & Lean 4 Proofs (v1.2.0)",
+        "description": "Living interactive open-science data explorer and preprint archive spanning six-cohort blood transcriptomics (N=709, 11,045 genes), coupled SKY cardiopulmonary ODE/SDE simulation, PhysioNet ECG HRV (N=58), dual-lab Cartan-DEC EEG topology (N=122), 285-study SKY meta-epidemiology, ChEMBL human pharmacovigilance, CellGemma 6-cell replication, AutoDock Vina decoy-box-controlled docking, and 25 kernel-checked Lean 4 formal proofs (0 sorryAx).",
         "url": "https://hemang.science/sky-open-science/",
         "sameAs": "https://github.com/HemangKumawat/sky-open-science",
-        "version": "1.1.0",
+        "version": "1.2.0",
         "datePublished": "2026-12-08",
         "license": "https://creativecommons.org/licenses/by/4.0/",
         "creator": {
@@ -61,7 +61,7 @@
 
 <header class="masthead">
   <div class="container head-inner">
-    <a class="brand" href="#top">SKY Open Science <span class="brand-ver">v1.1.0</span></a>
+    <a class="brand" href="#top">SKY Open Science <span class="brand-ver">v1.2.0</span></a>
     <nav class="primary-nav" aria-label="Primary sections">
       <a href="#chart-blood">Blood (11,045 Genes)</a>
       <a href="#chart-biophysics">Biophysics &amp; HRV</a>
@@ -98,8 +98,8 @@
           <div class="audit-lbl">Automated integrity audit (<span class="num">14/14</span> JSON checks)</div>
         </div>
         <div class="audit-cell">
-          <div class="audit-val">8 / 8 PASS</div>
-          <div class="audit-lbl">Planted-confound &amp; physics CI unit tests</div>
+          <div class="audit-val">25 Lean 4</div>
+          <div class="audit-lbl">Kernel-checked theorems (<span class="num">0</span> sorryAx) &middot; <span class="num">8/8</span> CI tests</div>
         </div>
         <div class="audit-cell">
           <div class="audit-val teal">23 + 12 OK</div>
@@ -637,6 +637,7 @@
           <tbody>
             <tr><td><code>llms.txt</code> &amp; <code>llms-full.txt</code></td><td>Concise index and full verified scientific digest for AI research agents</td><td><a href="llms.txt">llms.txt</a> &middot; <a href="llms-full.txt">llms-full.txt</a></td></tr>
             <tr><td><code>croissant.json</code></td><td>MLCommons Croissant 1.0 JSON-LD (Google Dataset Search / Hugging Face)</td><td><a href="assets/croissant.json">assets/croissant.json</a></td></tr>
+            <tr><td><code>proof/*.lean</code> (Lean 4.36)</td><td>25 kernel-checked formal theorems (Cartan-DEC topology &amp; charge quantization, dead-space safety cliff, G1/G16/G20 &amp; Zo-1 guards; 0 sorryAx, pure Init, explicit empirical Non-Goals)</td><td><a href="https://github.com/HemangKumawat/sky-open-science/blob/main/proof/README.md">proof/README.md</a> &middot; <a href="https://github.com/HemangKumawat/sky-open-science/blob/main/proof/CartanDecTopology.lean">CartanDec</a> &middot; <a href="https://github.com/HemangKumawat/sky-open-science/blob/main/proof/BiophysicsDeadspace.lean">Biophysics</a> &middot; <a href="https://github.com/HemangKumawat/sky-open-science/blob/main/proof/MetaAndConfoundGuards.lean">Guards</a></td></tr>
             <tr><td><code>claims.json</code> &amp; <code>integrity_audit_report.json</code></td><td>Structured claims ledger, 21 guards &amp; live 4/4 CI audit proof</td><td><a href="assets/claims.json">claims.json</a> &middot; <a href="assets/integrity_audit_report.json">integrity_audit_report.json</a></td></tr>
             <tr><td>Living Peer Review</td><td>Open a structured correction or replication issue to trigger automated CI re-verification</td><td><a href="https://github.com/HemangKumawat/sky-open-science/issues/new?template=correction-or-review.yml">Submit Correction / Review</a></td></tr>
           </tbody>
@@ -649,7 +650,7 @@
 <footer>
   <div class="container footer-grid">
     <div>
-      <strong>SKY Open Science (v1.1.0)</strong> &mdash; Hemang Kumawat, University of M&uuml;nster.<br>
+      <strong>SKY Open Science (v1.2.0)</strong> &mdash; Hemang Kumawat, University of M&uuml;nster.<br>
       Clean-room MIT interactive explorer &middot; Curated data, charts &amp; preprints licensed CC BY 4.0.
     </div>
     <div class="footer-links">

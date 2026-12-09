@@ -1,8 +1,9 @@
-# SKY Open Science (`v1.1.0`)
+# SKY Open Science (`v1.2.0`)
 
-**Confound-Audited Multi-Omics, Cardiopulmonary Biophysics, Dual-Lab EEG/HRV Topology & Structural Pharmacology of Sudarshan Kriya Yoga and Ayurvedic Formulations**
+**Confound-Audited Multi-Omics, Cardiopulmonary Biophysics, Dual-Lab EEG/HRV Topology, Structural Pharmacology & Lean 4 Formal Proofs for Sudarshan Kriya Yoga and Ayurvedic Formulations**
 
 [![Integrity Audit](https://img.shields.io/badge/Integrity%20Audit-4%2F4%20PASS-0F5257)](engine/integrity_audit_report.json)
+[![Lean 4 Proofs](https://img.shields.io/badge/Lean%204-25%20Theorems%20%C2%B7%200%20sorryAx-0F5257)](proof/README.md)
 [![Adversarial Guards](https://img.shields.io/badge/Guards%20G1--G21-8%2F8%20Tests%20PASS-1D4ED8)](engine/test_discovery_guards.py)
 [![Citations](https://img.shields.io/badge/Citations-12%2F12%20Crossref%2BOpenAlex-0F5257)](papers/references.bib)
 [![Croissant 1.0](https://img.shields.io/badge/MLCommons-Croissant%201.0-1D4ED8)](croissant.json)
@@ -19,6 +20,7 @@
 | Surface / Standard | Status | Artifact |
 |---|---|---|
 | Automated 4-Pillar Integrity Audit | `4/4 PASS` (14/14 numeric, 0 silent catches) | [`engine/integrity_audit.py`](engine/integrity_audit.py) |
+| Lean 4 Kernel-Checked Formal Proofs | `25 Theorems` (`0 sorryAx`, pure `Init`, CI-gated) | [`proof/README.md`](proof/README.md) · [`proof/`](proof/) |
 | Adversarial Guard Unit Tests (`G1`–`G21`) | `8/8 PASS` (planted confounds + physics laws) | [`engine/test_discovery_guards.py`](engine/test_discovery_guards.py) |
 | Crossref + OpenAlex Citation Audit (`claimguard`) | `12/12 OK` (0 mismatches, 0 missing) | [`papers/references.bib`](papers/references.bib) |
 | MLCommons Croissant 1.0 & Schema.org JSON-LD | Validated | [`croissant.json`](croissant.json) |
@@ -60,10 +62,13 @@ pip install -r requirements.txt
 # 1. Run all 8 planted-confound & physics-conservation unit tests
 python engine/test_discovery_guards.py
 
-# 2. Run the full 4/4 automated scientific integrity audit
-python engine/integrity_audit.py
+# 2. Run the full 4/4 automated scientific integrity & Lean 4 axiom audit
+python engine/integrity_audit.py --require-lean
 
-# 3. Regenerate all 3 publication-grade 300-DPI PNG + vector PDF figures from ./data/
+# 3. Kernel-verify all 25 Lean 4 theorems directly (Lean 4.36.0-rc2, zero Mathlib)
+lean proof/CartanDecTopology.lean proof/BiophysicsDeadspace.lean proof/MetaAndConfoundGuards.lean
+
+# 4. Regenerate all 3 publication-grade 300-DPI PNG + vector PDF figures from ./data/
 python code/generate_figures.py
 ```
 
@@ -72,6 +77,7 @@ python code/generate_figures.py
 ```text
 sky-open-science/
 ├── papers/                 # 3 compiled PDFs, LaTeX sources, verified BibTeX, 300-DPI figures
+├── proof/                  # 25 kernel-checked Lean 4 theorems (0 sorryAx, pure Init) + Non-Goals ledger
 ├── data/                   # 1.2 MB curated JSON/CSV results across all 6 study domains
 ├── code/                   # Portable Python analysis, biophysical simulation & figure scripts
 ├── engine/                 # 21 anti-confound guards, claims.json, trust_ledger.json, 4/4 audit
@@ -80,13 +86,13 @@ sky-open-science/
 ├── DATASET_CARD.md         # Hugging Face Datasets card
 ├── CITATION.cff            # Standardized repository citation
 ├── .zenodo.json            # Zenodo DOI minting metadata
-└── .github/                # Continuous integrity CI workflow & structured peer-review issue form
+└── .github/                # Continuous integrity + Lean 4 CI workflow & peer-review issue form
 ```
 
 ## Living Self-Correction Governance
 
-Every scientific claim is versioned and falsifiable. If you identify an error, confound, typo, or new replication dataset, please follow [CONTRIBUTING.md](CONTRIBUTING.md) or open a [Correction / Peer-Review Issue](https://github.com/HemangKumawat/sky-open-science/issues/new?template=correction-or-review.yml). Every revision must pass `.github/workflows/ci-integrity.yml` (`8/8` guard tests + `4/4` integrity audit) and is documented in [CHANGELOG.md](CHANGELOG.md).
+Every scientific claim is versioned and falsifiable. If you identify an error, confound, typo, or new replication dataset, please follow [CONTRIBUTING.md](CONTRIBUTING.md) or open a [Correction / Peer-Review Issue](https://github.com/HemangKumawat/sky-open-science/issues/new?template=correction-or-review.yml). Every revision must pass `.github/workflows/ci-integrity.yml` (`25` Lean 4 theorems + `8/8` guard tests + `4/4` integrity audit) and is documented in [CHANGELOG.md](CHANGELOG.md).
 
 ## Licenses
-- **Code (`code/`, `engine/`, `docs/`):** MIT License ([LICENSE](LICENSE))
+- **Code & Formal Proofs (`code/`, `engine/`, `proof/`, `docs/`):** MIT License ([LICENSE](LICENSE))
 - **Data, Figures & Manuscripts (`data/`, `papers/`):** CC-BY-4.0 ([DATA_LICENSE](DATA_LICENSE))

@@ -24,11 +24,24 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
+      - name: Install Lean 4.36.0-rc2 (elan, zero Mathlib)
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> $GITHUB_PATH
+
+      - name: Kernel-verify Lean 4 formal proofs (25 theorems, 0 sorryAx)
+        run: |
+          lean --version
+          for f in proof/*.lean; do
+            echo "Checking $f ..."
+            lean "$f"
+          done
+
       - name: Run 8/8 adversarial confound & physics guard unit tests
         run: python engine/test_discovery_guards.py
 
-      - name: Run 4/4 scientific integrity & privacy audit
-        run: python engine/integrity_audit.py --offline-citations
+      - name: Run 4/4 scientific integrity, Lean 4 axiom & privacy audit
+        run: python engine/integrity_audit.py --offline-citations --require-lean
 
       - name: Verify figure regeneration from curated ./data/
         run: python code/generate_figures.py

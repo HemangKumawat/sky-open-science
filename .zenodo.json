@@ -1,8 +1,8 @@
 {
-  "title": "SKY Open Science: Confound-Audited Multi-Omics, Biophysics, Dual-Lab EEG/HRV & Structural Pharmacology of Sudarshan Kriya Yoga and Ayurvedic Formulations (v1.1.0)",
+  "title": "SKY Open Science: Confound-Audited Multi-Omics, Biophysics, Dual-Lab EEG/HRV, Structural Pharmacology & Lean 4 Proofs (v1.2.0)",
   "upload_type": "publication",
   "publication_type": "preprint",
-  "description": "Living, machine-readable open-science bundle containing three compiled LaTeX/PDF preprints, 300-DPI vector figures, curated multi-omics (N=709 blood transcriptomics), biophysical ODE/SDE simulation, PhysioNet HRV (N=58), dual-lab EEG topology (N=122), 285-study meta-epidemiology, ChEMBL pharmacovigilance, CellGemma single-cell replication, and AutoDock Vina decoy-controlled docking datasets, verified under a 4/4 automated integrity audit, 8/8 adversarial guard unit tests, and 12/12 Crossref/OpenAlex citation checks.",
+  "description": "Living, machine-readable open-science bundle containing three compiled LaTeX/PDF preprints, 300-DPI vector figures, 25 kernel-checked Lean 4 formal proofs (0 sorryAx, pure Init), curated multi-omics (N=709 blood transcriptomics), biophysical ODE/SDE simulation, PhysioNet HRV (N=58), dual-lab EEG topology (N=122), 285-study meta-epidemiology, ChEMBL pharmacovigilance, CellGemma single-cell replication, and AutoDock Vina decoy-controlled docking datasets, verified under a 4/4 automated integrity audit, 8/8 adversarial guard unit tests, and 12/12 Crossref/OpenAlex citation checks.",
   "creators": [
     {
       "name": "Kumawat, Hemang",
@@ -24,7 +24,7 @@
   ],
   "license": "CC-BY-4.0",
   "access_right": "open",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "language": "eng",
   "related_identifiers": [
     {

@@ -1,9 +1,9 @@
-# SKY Open Science — Complete Verified Scientific Digest (v1.0.0, 2026-12-08)
+# SKY Open Science — Complete Verified Scientific Digest (v1.2.0, 2026-12-09)
 
 Author: Hemang Kumawat (MSc Physics, University of Münster, Germany)
 Portal: https://hemang.science/sky-open-science/
 Repository: https://github.com/HemangKumawat/sky-open-science
-Integrity Status: 4/4 Automated Audit PASS | 8/8 Adversarial Confound Unit Tests PASS | 12/12 Crossref+OpenAlex Citations OK | 21 Empirically Learned Guards (G1-G21)
+Integrity Status: 4/4 Automated Audit PASS | 25 Kernel-Checked Lean 4 Theorems (0 sorryAx, pure Init) | 8/8 Adversarial Confound Unit Tests PASS | 12/12 Crossref+OpenAlex Citations OK | 21 Empirically Learned Guards (G1-G21)
 
 ## 1. Blood Transcriptomics (N = 709, 6 Independent Labs)
 - Cohorts: GSE174083 (N=388 retreat T1/T2/T3/T4), GSE44777 (Oslo SKY 2h RCT), GSE10041 (Harvard 8wk + chronic), GSE66824 (9wk IBS/IBD clinical), GSE252632 (7d twins), GSE348248 (chronic SKY, separated from longitudinal REML under Guard G2).

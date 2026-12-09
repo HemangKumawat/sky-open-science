@@ -1,12 +1,13 @@
-# SKY Open Science (v1.0.0)
+# SKY Open Science (v1.2.0)
 
-> Confound-audited multi-omics (N=709 blood transcriptomics), cardiopulmonary-autonomic biophysics, PhysioNet ECG HRV (N=58), dual-lab topological EEG (N=122, 416 blocks), 285-study meta-epidemiology, and structural Ayurvedic pharmacology for Sudarshan Kriya Yoga (SKY) and botanical formulations (NAOQ19, Kabasura Kudineer). Audited under a 4/4 automated integrity harness, 8/8 adversarial confound unit tests, 21 empirically learned guards (G1-G21), and 12/12 Crossref+OpenAlex verified citations.
+> Confound-audited multi-omics (N=709 blood transcriptomics), cardiopulmonary-autonomic biophysics, PhysioNet ECG HRV (N=58), dual-lab topological EEG (N=122, 416 blocks), 285-study meta-epidemiology, structural Ayurvedic pharmacology, and 25 kernel-checked Lean 4 formal proofs (0 sorryAx, pure Init) for Sudarshan Kriya Yoga (SKY) and botanical formulations (NAOQ19, Kabasura Kudineer). Audited under a 4/4 automated integrity harness, 8/8 adversarial confound unit tests, 21 empirically learned guards (G1-G21), and 12/12 Crossref+OpenAlex verified citations.
 
 ## Machine-Readable Artifacts
 - [Full Verified Digest (llms-full.txt)](https://hemang.science/sky-open-science/llms-full.txt): Complete numeric summary of verified claims, falsified traps, safety flags, and trial designs.
 - [MLCommons Croissant 1.0 Metadata (croissant.json)](https://hemang.science/sky-open-science/assets/croissant.json): Schema.org/Croissant JSON-LD dataset definition.
 - [Structured Claim Ledger (claims.json)](https://hemang.science/sky-open-science/assets/claims.json): Every scientific claim, falsified trap, guard, and provenance pointer.
-- [Automated 4/4 Integrity Audit Report](https://hemang.science/sky-open-science/assets/integrity_audit_report.json): Live verification output across all 4 pillars.
+- [Automated 4/4 Integrity Audit Report](https://hemang.science/sky-open-science/assets/integrity_audit_report.json): Live verification output across all 4 pillars including Lean 4 `#print axioms`.
+- [Lean 4 Formal Verification (25 Theorems, 0 sorryAx)](https://github.com/HemangKumawat/sky-open-science/blob/main/proof/README.md): Kernel-checked proofs of Cartan-DEC topology & vortex charge quantization, dead-space PaCO2 monotonicity & safety threshold, and G1/G16/G20/Zo-1 confound guards.
 
 ## Compiled Preprints (PDF)
 - [Paper 1: Blood Genomics (N=709), CellGemma Replication & Cartan-DEC Vina Docking](https://hemang.science/sky-open-science/assets/Paper1_Blood_Genomics_Structural_Pharmacology.pdf)

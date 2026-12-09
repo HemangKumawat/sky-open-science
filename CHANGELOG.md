@@ -2,6 +2,16 @@
 
 All notable scientific updates, peer-review corrections, replication results, and new anti-confound guards are tracked here under semantic versioning (`vMAJOR.MINOR.PATCH`). Every release must pass the automated `4/4` integrity audit (`engine/integrity_audit.py`) and all `8/8` adversarial guard unit tests (`engine/test_discovery_guards.py`).
 
+## [1.2.0] - 2026-12-09
+
+### Added
+- **Lean 4 Kernel-Verified Formal Proofs (`proof/`, 25 Theorems, `0 sorryAx`, Lean `4.36.0-rc2` core `Init` only):**
+  - `proof/CartanDecTopology.lean` (10 theorems): discrete 1-form antisymmetry, global $U(1)$ reference-gauge invariance, Discrete Stokes' Theorem (`d² = 0`), planar zero-vorticity law, **Lattice $U(1)$ Topological Charge Quantization** (`Ω_f ∈ {-2M, 0, +2M}` / vortex charge `q ∈ {-1, 0, +1}`), and exact **64-to-64 BioSemi ABC → 10-20 bijection** (`A1=Fp1`, `B16=Cz`, `A31=Pz`).
+  - `proof/BiophysicsDeadspace.lean` (7 theorems): anatomical dead-space cutoff, strict monotonicity of alveolar ventilation, exact strict anti-monotonicity of steady-state $PaCO_2$, closed-form `iff` safety threshold `V_crit`, cadence-shrinking safe tidal-volume law, and concrete fast-Kriya safety separation at exact `simulate_sky_dynamics.py` constants (`f = 0.95 Hz`, `V_D = 0.15 L`, `K = 863/4`).
+  - `proof/MetaAndConfoundGuards.lean` (8 theorems): Guard `G1` globin CPM poisoning & depletion restoration, Guard `G20` decoy-box heavy-atom bias cancellation & Ligand Efficiency size invariance, `Zo-1` Eq. 11 identity & transitive groupoid transport (`arXiv:2612.04139`), and Guard `G16` Simonsohn P-curve strict monotonicity & exact half-curve boundary.
+  - `proof/README.md`: explicit **Honest Non-Goals Boundary Ledger** distinguishing kernel-proved mathematics from empirical biology/clinical trials.
+- **Automated Lean 4 Kernel & `#print axioms` CI Gate:** Upgraded Pillar 2 of `engine/integrity_audit.py` (`--require-lean`) and `.github/workflows/ci-integrity.yml` to compile and axiom-audit every `proof/*.lean` module on every push.
+
 ## [1.1.0] - 2026-12-09
 
 ### Added

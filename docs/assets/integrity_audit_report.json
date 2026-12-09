@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-09T00:15:50Z",
+  "generated_utc": "2026-12-09T01:16:09Z",
   "overall_score": "4/4",
   "all_4_passed": true,
   "pillar1_score_verification": {
@@ -88,7 +88,60 @@
       "ALL 8 ADVERSARIAL PLANTED-CONFOUND & PHYSICS INVARIANT TESTS PASSED!"
     ],
     "n_python_files_scanned": 21,
-    "dark_silent_catches": []
+    "dark_silent_catches": [],
+    "lean4_formal_proofs": {
+      "passed": true,
+      "status": "kernel-verified",
+      "lean_version": "Lean (version 4.36.0-rc2, x86_64-unknown-linux-gnu, commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a, Release)",
+      "n_files": 3,
+      "n_theorems": 25,
+      "files": [
+        {
+          "file": "BiophysicsDeadspace.lean",
+          "n_theorems": 7,
+          "theorems": [
+            "alveolarVent_zero_le_deadspace",
+            "alveolarVent_pos_gt_deadspace",
+            "alveolarVent_strict_mono",
+            "eqPaCO2_strict_antimono",
+            "safety_floor_iff_crit_vt",
+            "crit_vt_strict_antimono_in_freq",
+            "shallow_sky_safe_vs_deep_breach"
+          ]
+        },
+        {
+          "file": "CartanDecTopology.lean",
+          "n_theorems": 10,
+          "theorems": [
+            "edgeForm_antisymm",
+            "edgeForm_gauge_invariant",
+            "curv2Form_gauge_invariant",
+            "curv2Form_orientation_flip",
+            "stokes_adjacent_triangles",
+            "wrapInt_small",
+            "small_step_zero_vorticity",
+            "wrapInt_gauge_invariant",
+            "wrapped_holonomy_quantized",
+            "biosemi64_bijection"
+          ]
+        },
+        {
+          "file": "MetaAndConfoundGuards.lean",
+          "n_theorems": 8,
+          "theorems": [
+            "globin_confound_false_drop",
+            "globin_depletion_restores_null",
+            "decoy_selectivity_cancels_mw",
+            "ligand_efficiency_size_invar",
+            "zo1_identity_transport",
+            "zo1_transport_transitive",
+            "simonsohn_pp_strict_mono",
+            "simonsohn_half_curve_iff"
+          ]
+        }
+      ],
+      "errors": []
+    }
   },
   "pillar3_citation_verification": {
     "passed": true,
@@ -107,7 +160,7 @@
   },
   "pillar4_method_code_and_privacy_parity": {
     "passed": true,
-    "n_links_checked": 33,
+    "n_links_checked": 39,
     "n_broken": 0,
     "broken": [],
     "json_errors": [],
