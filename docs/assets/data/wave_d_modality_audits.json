@@ -1,0 +1,164 @@
+{
+  "generated_utc": "2026-12-10T12:17:44Z",
+  "audits": {
+    "1_auditory_p300_erp_track": {
+      "studies": [
+        {
+          "year": 1997,
+          "pmid": "9325569",
+          "journal": "Biological Psychiatry",
+          "design": "Single-arm pre-post in dysthymia (P300 amplitude normalization)"
+        },
+        {
+          "year": 2021,
+          "pmid": "33944527",
+          "journal": "Int. Tinnitus J.",
+          "design": "Cross-sectional N=60 (age 40-65; >36m vs <36m SKY vs controls)"
+        },
+        {
+          "year": 2023,
+          "journal": "Journal of Psychophysiology",
+          "design": "Sustained modulation of event-related potentials during cognitive emotion regulation"
+        }
+      ],
+      "why_scientifically_valuable": "Time-locked oddball P300 ERP (300-450 ms, 1-15 Hz) is mathematically orthogonal to tonic facial/jaw EMG (60-90 Hz) that confounded resting-state gamma (r=+0.962 in ds003969).",
+      "unresolved_confounds": [
+        "Cross-sectional self-selection & education/lifestyle confounding in PMID 33944527 (N=60).",
+        "Regression-to-the-mean & practice habituation in unblinded single-arm pre-post dysthymia (PMID 9325569)."
+      ],
+      "recommended_falsifier": "Add a 6-minute auditory oddball P300 ERP block to Trial 1 (SKY vs 0.1 Hz active breathwork RCT, N=180) with blinded ERP peak scoring."
+    },
+    "2_prajna_yoga_intuition_blinding_audit": {
+      "tier1_studies": [
+        {
+          "year": 2025,
+          "journal": "Brain, Behavior, and Immunity - Integrative",
+          "id": "S2949834125000297",
+          "n": 304,
+          "design": "Quasi-experimental waitlist (178 tx vs 126 waitlist) in congenital sensorineural hearing impairment; PTA/immittance at Days 0, 3, 15, 30"
+        },
+        {
+          "year": 2022,
+          "pmid": "34301513",
+          "journal": "Explore",
+          "design": "Single-arm pre-post cognition in visually impaired adolescents"
+        }
+      ],
+      "tier3_quarantined_guard_G15": [
+        "Annals of Yoga and Physical Therapy 2021 (austinpublishinggroup.com)",
+        "Int. J. Current Advanced Research 2019 (journalijcar.org)"
+      ],
+      "critical_confounds": [
+        "No randomization and no active sham attention control in S2949834125000297 (quasi-experimental waitlist design).",
+        "Behavioral Pure Tone Audiometry (PTA) repeated 4 times in 30 days in children is vulnerable to +-5-10 dB test-retest learning, attention/motivation shifts, and unblinded audiologist cueing.",
+        "Biological plausibility bar: congenital sensorineural hearing loss reflects cochlear hair-cell or auditory-nerve pathology; behavioral PTA shifts cannot distinguish central attentional gain from peripheral cochlear change."
+      ],
+      "mandatory_gold_standard_falsifier": "Triple-blinded objective Auditory Brainstem Response (ABR) + Otoacoustic Emissions (OAE) alongside sham-attention behavioral control \u2014 measures that cannot be biased by child motivation or unblinded assessors."
+    },
+    "3_iks_yagna_homa_aerosol_physics_audit": {
+      "studies": [
+        {
+          "year": 2026,
+          "doi": "10.1007/978-3-032-19974-4_22",
+          "journal": "Springer Studies in Rhythm Engineering (MBCC 2025)",
+          "finding": "71.8% airborne bacterial CFU reduction on passive air plates + GC-MS VOCs + ash antibacterial test"
+        },
+        {
+          "year": 2023,
+          "journal": "AIP Conference Proceedings 2901, 040027",
+          "finding": "SEM/XRD/FTIR showing <100 nm ultrafine nanoparticle ash from Athi Rudra Homa"
+        }
+      ],
+      "environmental_physics_tradeoff": "Biomass/herbal combustion simultaneously generates antimicrobial volatile organic compounds (eugenol/terpenes) AND high concentrations of fine particulate matter (PM2.5) and <100 nm ultrafine particles (directly confirmed by AIP 2023 SEM!).",
+      "who_2021_24h_pm25_guideline_ug_m3": 15.0,
+      "well_mixed_box_model_scenarios": {
+        "closed_room_low_ventilation_ACH0.5_lowE5": {
+          "emission_mg_per_min": 5.0,
+          "room_volume_m3": 50.0,
+          "air_changes_per_hr_ACH": 0.5,
+          "ceremony_duration_min": 45.0,
+          "peak_PM25_ug_m3": 3752.5,
+          "mean_ceremony_PM25_ug_m3": 1993.3,
+          "ratio_to_WHO_24h_guideline_15ug_m3": 132.9
+        },
+        "standard_room_ACH1.0_modE10": {
+          "emission_mg_per_min": 10.0,
+          "room_volume_m3": 50.0,
+          "air_changes_per_hr_ACH": 1.0,
+          "ceremony_duration_min": 45.0,
+          "peak_PM25_ug_m3": 6331.6,
+          "mean_ceremony_PM25_ug_m3": 3557.9,
+          "ratio_to_WHO_24h_guideline_15ug_m3": 237.2
+        },
+        "open_windows_ACH6.0_modE10": {
+          "emission_mg_per_min": 10.0,
+          "room_volume_m3": 50.0,
+          "air_changes_per_hr_ACH": 6.0,
+          "ceremony_duration_min": 45.0,
+          "peak_PM25_ug_m3": 1977.8,
+          "mean_ceremony_PM25_ug_m3": 1560.5,
+          "ratio_to_WHO_24h_guideline_15ug_m3": 104.0
+        },
+        "outdoor_semi_open_pavilion_ACH25_modE10": {
+          "emission_mg_per_min": 10.0,
+          "room_volume_m3": 100.0,
+          "air_changes_per_hr_ACH": 25.0,
+          "ceremony_duration_min": 45.0,
+          "peak_PM25_ug_m3": 240.0,
+          "mean_ceremony_PM25_ug_m3": 227.2,
+          "ratio_to_WHO_24h_guideline_15ug_m3": 15.1
+        }
+      },
+      "methodological_requirements": [
+        "Passive settle-plate CFU counts require matched temperature/convection-plume sham controls (thermal updrafts displace airborne spores without killing them).",
+        "Any claimed indoor antimicrobial benefit MUST co-measure real-time PM2.5, CO, NO2, and polycyclic aromatic hydrocarbons (PAHs) against WHO 2021 limits; outdoor/high-ACH ventilation (>=25 ACH) is essential for respiratory safety."
+      ]
+    },
+    "4_endocrine_and_youth_hair_biomarker_audit": {
+      "studies": [
+        {
+          "year": 2025,
+          "pmid": "40125529",
+          "journal": "Comprehensive Psychoneuroendocrinology",
+          "design": "Feasibility N=21 (18 at T3) 7th-grade SKY Schools hair cortisol (HCC) + hair oxytocin (HOC)"
+        },
+        {
+          "year": 2026,
+          "doi": "10.1111/jora.70228",
+          "journal": "Journal of Research on Adolescence",
+          "design": "RCT in female adolescents with extensive ACEs (SEL + autonomic regulation)"
+        },
+        {
+          "year": 2025,
+          "journal": "Psychoneuroendocrinology",
+          "id": "S0306453025003695",
+          "design": "RCT of yogic management of hypothyroidism in females"
+        }
+      ],
+      "statistical_note": "Hair cortisol (HCC) integrates 3-month HPA output (eliminating diurnal single-draw cortisol noise \u2014 a major methodological upgrade over saliva!), but N=18-21 single-arm feasibility has <30% power for d=0.40 and requires an N>=140 cluster-randomized school trial with active PE control."
+    }
+  },
+  "wave_e_open_science_data_exchange_targets": [
+    {
+      "priority": 1,
+      "study": "Mony et al. 2025 (Brain, Behavior, and Immunity - Integrative, 10.1016/j.bbii.2025.100109)",
+      "institution": "SSIAR, Bengaluru (Vinod Mony, Saumya Subramanian, Divya Kanchibhotla)",
+      "data_requested": "De-identified novice SKY longitudinal RNA-seq count matrix (Day 0, post-SKY, Day 30; 175 + 44 DEGs \u2014 no GEO accession deposited yet)",
+      "blind_test_ready": "Immediate out-of-sample test of our 5-cohort N=709 blood REML signature (XAF1, ISG15, IFITM3, PARP10, SMYD5, TLR2) under Guards G1-G8."
+    },
+    {
+      "priority": 2,
+      "study": "Pillai et al. 2026 (bioRxiv 10.64898/2026.03.09.710276)",
+      "institution": "Dublin Business School (Abhishek Krishna Pillai, Oleksandr Bezrukavyi, Shaija Nalinakshan)",
+      "data_requested": "De-identified acute pre/post single-session SKY vs control EEG recordings",
+      "blind_test_ready": "First direct test of Cartan-DEC traveling-wave topology & Guard G18 EMG-band ablation on true SKY EEG."
+    },
+    {
+      "priority": 3,
+      "study": "Garg et al. 2024 (Scientific Reports, 10.1038/s41598-024-63765-7)",
+      "institution": "IIT Delhi (Rahul Garg)",
+      "data_requested": "De-identified N=61 Yoga Nidra fMRI DMN connectivity matrices + framewise displacement (FD) motion logs",
+      "blind_test_ready": "Head-motion & respiratory-aliasing confound audit paired with our Yoga Nidra tonic-parasympathetic ODE arm."
+    }
+  ]
+}

@@ -15,11 +15,11 @@
     "@graph": [
       {
         "@type": "Dataset",
-        "name": "SKY Open Science: Confound-Audited Multi-Omics, Biophysics, Dual-Lab EEG/HRV, Structural Pharmacology & Lean 4 Proofs (v1.2.0)",
-        "description": "Living interactive open-science data explorer and preprint archive spanning six-cohort blood transcriptomics (N=709, 11,045 genes), coupled SKY cardiopulmonary ODE/SDE simulation, PhysioNet ECG HRV (N=58), dual-lab Cartan-DEC EEG topology (N=122), 285-study SKY meta-epidemiology, ChEMBL human pharmacovigilance, CellGemma 6-cell replication, AutoDock Vina decoy-box-controlled docking, and 25 kernel-checked Lean 4 formal proofs (0 sorryAx).",
+        "name": "SKY Open Science: Confound-Audited Multi-Omics, Biophysics, Dual-Lab EEG/HRV, Structural Pharmacology & Lean 4 Proofs (v1.3.0)",
+        "description": "Living interactive open-science data explorer and preprint archive spanning six-cohort blood transcriptomics (N=709, 11,045 genes + SSIAR telomere/AMP/PPAR-gamma audit), sea-level and high-altitude (3,500 m Leh) SKY cardiopulmonary ODE/SDE simulation (8 protocols), PhysioNet ECG HRV (N=58), dual-lab Cartan-DEC EEG topology & LOSO-CV EMG-ablation benchmark (N=122), Guard-G24 stratified 10-modality SSIAR ecosystem audit, NAOQ19/Kabasura DB-RCT meta-analysis, ChEMBL safety, CellGemma 6-cell replication, AutoDock Vina host + SARS-CoV-2 Mpro/PLpro dual-mechanism docking, and 32 kernel-checked Lean 4 formal proofs (0 sorryAx).",
         "url": "https://hemang.science/sky-open-science/",
         "sameAs": "https://github.com/HemangKumawat/sky-open-science",
-        "version": "1.2.0",
+        "version": "1.3.0",
         "datePublished": "2026-12-08",
         "license": "https://creativecommons.org/licenses/by/4.0/",
         "creator": {
@@ -61,14 +61,14 @@
 
 <header class="masthead">
   <div class="container head-inner">
-    <a class="brand" href="#top">SKY Open Science <span class="brand-ver">v1.2.0</span></a>
+    <a class="brand" href="#top">SKY Open Science <span class="brand-ver">v1.3.0</span></a>
     <nav class="primary-nav" aria-label="Primary sections">
       <a href="#chart-blood">Blood (11,045 Genes)</a>
-      <a href="#chart-biophysics">Biophysics &amp; HRV</a>
+      <a href="#chart-biophysics">Biophysics &amp; Altitude</a>
       <a href="#chart-eeg">EEG Topology</a>
       <a href="#chart-pharma">Docking &amp; Safety</a>
       <a href="#chart-meta">Meta-Epi &amp; Power</a>
-      <a href="#guards">21 Guards</a>
+      <a href="#guards">24 Guards</a>
       <a href="#preprints">Preprints</a>
       <a href="https://github.com/HemangKumawat/sky-open-science">GitHub</a>
     </nav>
@@ -95,19 +95,19 @@
       <div class="audit-strip" aria-label="Verification status">
         <div class="audit-cell">
           <div class="audit-val teal">4 / 4 PASS</div>
-          <div class="audit-lbl">Automated integrity audit (<span class="num">14/14</span> JSON checks)</div>
+          <div class="audit-lbl">Automated integrity audit (<span class="num">20/20</span> JSON checks)</div>
         </div>
         <div class="audit-cell">
-          <div class="audit-val">25 Lean 4</div>
-          <div class="audit-lbl">Kernel-checked theorems (<span class="num">0</span> sorryAx) &middot; <span class="num">8/8</span> CI tests</div>
+          <div class="audit-val">32 Lean 4</div>
+          <div class="audit-lbl">Kernel-checked theorems (<span class="num">0</span> sorryAx) &middot; <span class="num">10/10</span> CI tests</div>
         </div>
         <div class="audit-cell">
           <div class="audit-val teal">23 + 12 OK</div>
           <div class="audit-lbl">Live PubMed, GEO, OpenNeuro &amp; Crossref citations</div>
         </div>
         <div class="audit-cell">
-          <div class="audit-val crimson">21 Guards</div>
-          <div class="audit-lbl">Empirical traps codified (<span class="num">G1&ndash;G21</span>), <span class="num">0</span> silent catches</div>
+          <div class="audit-val crimson">24 Guards</div>
+          <div class="audit-lbl">Empirical traps codified (<span class="num">G1&ndash;G24</span>), <span class="num">0</span> silent catches</div>
         </div>
       </div>
     </div>
@@ -135,6 +135,7 @@
             <button type="button" class="seg-btn active" data-blood-view="hubs">Top Hubs (10)</button>
             <button type="button" class="seg-btn" data-blood-view="strict">Strict LOCO Gold (13)</button>
             <button type="button" class="seg-btn" data-blood-view="down">Top Downregulated (10)</button>
+            <button type="button" class="seg-btn" data-blood-view="ssiar">SSIAR Claims Audit (G22)</button>
           </div>
           <div class="inline-search">
             <input type="search" id="gene-search-input" list="gene-datalist" placeholder="Search any of 11,045 genes (e.g., XAF1, TLR2, STAT1, IL6)..." aria-label="Search human gene symbol">
@@ -227,6 +228,7 @@
           </div>
           <div class="seg-group" role="group" aria-label="Biophysics submode">
             <button type="button" class="seg-btn active" data-bio-mode="sim">ODE/SDE Simulator</button>
+            <button type="button" class="seg-btn" data-bio-mode="altitude">Leh 3,500 m Altitude &amp; 8 Protocols</button>
             <button type="button" class="seg-btn" data-bio-mode="hrv">PhysioNet ECG (N = 58)</button>
           </div>
         </div>
@@ -276,6 +278,9 @@
               </div>
             </div>
 
+            <div id="bio-altitude-wrap" hidden>
+              <svg id="svg-altitude" viewBox="0 0 960 320" role="img" aria-label="High-altitude Leh 3500m alveolar gas-exchange feasible breathing corridor"></svg>
+            </div>
             <div id="bio-hrv-wrap" hidden>
               <svg id="svg-hrv" viewBox="0 0 960 320" role="img" aria-label="PhysioNet N=58 ECG Mayer band power vs active RMSSD"></svg>
             </div>
@@ -337,6 +342,7 @@
           <div class="seg-group" role="group" aria-label="EEG chart mode">
             <button type="button" class="seg-btn active" data-eeg-view="replication">Discovery N=40 vs Held-Out N=58</button>
             <button type="button" class="seg-btn" data-eeg-view="vortex">Cartan-DEC Traveling Waves (N=122)</button>
+            <button type="button" class="seg-btn" data-eeg-view="losocv">Pillai 2026 LOSO-CV EMG Ablation</button>
           </div>
         </div>
 
@@ -402,6 +408,7 @@
             <button type="button" class="seg-btn active" data-pharma-view="TLR2">Vina: TLR2 (2Z7X)</button>
             <button type="button" class="seg-btn" data-pharma-view="SMYD5">Vina: SMYD5 (SET)</button>
             <button type="button" class="seg-btn" data-pharma-view="PARP10">Vina: PARP10 (5LX6)</button>
+            <button type="button" class="seg-btn" data-pharma-view="viral">Viral Mpro/PLpro vs Host</button>
             <button type="button" class="seg-btn" data-pharma-view="cellgemma">CellGemma 6-Cell Matrix</button>
             <button type="button" class="seg-btn" data-pharma-view="safety">ChEMBL Safety Flags (6)</button>
           </div>
@@ -484,7 +491,8 @@
         <div class="grapher-toolbar">
           <div class="seg-group" role="group" aria-label="Meta-epidemiology views">
             <button type="button" class="seg-btn active" data-meta-view="pcurve">Simonsohn P-Curve</button>
-            <button type="button" class="seg-btn" data-meta-view="domains">8 Clinical Domains</button>
+            <button type="button" class="seg-btn" data-meta-view="ecosystem">10-Modality SSIAR Union (G24)</button>
+            <button type="button" class="seg-btn" data-meta-view="domains">8 SKY Clinical Domains</button>
             <button type="button" class="seg-btn" data-meta-view="power">Interactive Trial Power Calculator</button>
           </div>
         </div>
@@ -546,10 +554,10 @@
     </div>
   </section>
 
-  <!-- 21 ANTI-CONFOUND GUARDS -->
+  <!-- 24 ANTI-CONFOUND GUARDS -->
   <section id="guards" class="block alt">
     <div class="container">
-      <h2>21 Empirically Learned Anti-Confound Guards (G1&ndash;G21)</h2>
+      <h2>24 Empirically Learned Anti-Confound Guards (G1&ndash;G24)</h2>
       <p class="section-intro">
         Every methodological trap encountered during this study was codified into a permanent, unit-tested guard in <code>engine/trust_ledger.json</code> and enforced continuously on GitHub Actions CI.
       </p>
@@ -637,7 +645,7 @@
           <tbody>
             <tr><td><code>llms.txt</code> &amp; <code>llms-full.txt</code></td><td>Concise index and full verified scientific digest for AI research agents</td><td><a href="llms.txt">llms.txt</a> &middot; <a href="llms-full.txt">llms-full.txt</a></td></tr>
             <tr><td><code>croissant.json</code></td><td>MLCommons Croissant 1.0 JSON-LD (Google Dataset Search / Hugging Face)</td><td><a href="assets/croissant.json">assets/croissant.json</a></td></tr>
-            <tr><td><code>proof/*.lean</code> (Lean 4.36)</td><td>25 kernel-checked formal theorems (Cartan-DEC topology &amp; charge quantization, dead-space safety cliff, G1/G16/G20 &amp; Zo-1 guards; 0 sorryAx, pure Init, explicit empirical Non-Goals)</td><td><a href="https://github.com/HemangKumawat/sky-open-science/blob/main/proof/README.md">proof/README.md</a> &middot; <a href="https://github.com/HemangKumawat/sky-open-science/blob/main/proof/CartanDecTopology.lean">CartanDec</a> &middot; <a href="https://github.com/HemangKumawat/sky-open-science/blob/main/proof/BiophysicsDeadspace.lean">Biophysics</a> &middot; <a href="https://github.com/HemangKumawat/sky-open-science/blob/main/proof/MetaAndConfoundGuards.lean">Guards</a></td></tr>
+            <tr><td><code>proof/*.lean</code> (Lean 4.36)</td><td>32 kernel-checked formal theorems (Cartan-DEC topology &amp; charge quantization, dead-space safety cliff, Leh 3,500 m high-altitude corridor &amp; collapse ceiling, G1/G16/G20 &amp; Zo-1 guards; 0 sorryAx, pure Init, explicit empirical Non-Goals)</td><td><a href="https://github.com/HemangKumawat/sky-open-science/blob/main/proof/README.md">proof/README.md</a> &middot; <a href="https://github.com/HemangKumawat/sky-open-science/blob/main/proof/CartanDecTopology.lean">CartanDec</a> &middot; <a href="https://github.com/HemangKumawat/sky-open-science/blob/main/proof/BiophysicsDeadspace.lean">Biophysics</a> &middot; <a href="https://github.com/HemangKumawat/sky-open-science/blob/main/proof/HighAltitudeGasExchange.lean">Altitude</a> &middot; <a href="https://github.com/HemangKumawat/sky-open-science/blob/main/proof/MetaAndConfoundGuards.lean">Guards</a></td></tr>
             <tr><td><code>claims.json</code> &amp; <code>integrity_audit_report.json</code></td><td>Structured claims ledger, 21 guards &amp; live 4/4 CI audit proof</td><td><a href="assets/claims.json">claims.json</a> &middot; <a href="assets/integrity_audit_report.json">integrity_audit_report.json</a></td></tr>
             <tr><td>Living Peer Review</td><td>Open a structured correction or replication issue to trigger automated CI re-verification</td><td><a href="https://github.com/HemangKumawat/sky-open-science/issues/new?template=correction-or-review.yml">Submit Correction / Review</a></td></tr>
           </tbody>
@@ -650,7 +658,7 @@
 <footer>
   <div class="container footer-grid">
     <div>
-      <strong>SKY Open Science (v1.2.0)</strong> &mdash; Hemang Kumawat, University of M&uuml;nster.<br>
+      <strong>SKY Open Science (v1.3.0)</strong> &mdash; Hemang Kumawat, University of M&uuml;nster.<br>
       Clean-room MIT interactive explorer &middot; Curated data, charts &amp; preprints licensed CC BY 4.0.
     </div>
     <div class="footer-links">

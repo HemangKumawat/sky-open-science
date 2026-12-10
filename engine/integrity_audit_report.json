@@ -1,11 +1,11 @@
 {
-  "generated_utc": "2026-12-09T01:16:09Z",
+  "generated_utc": "2026-12-10T12:41:32Z",
   "overall_score": "4/4",
   "all_4_passed": true,
   "pillar1_score_verification": {
     "passed": true,
-    "n_passed": 14,
-    "n_total": 14,
+    "n_passed": 20,
+    "n_total": 20,
     "checks": [
       {
         "check": "Blood 6-cohort N=709 & IFN Z=+3.88",
@@ -76,6 +76,36 @@
         "check": "DosePFN 0% monotonicity violation & Vt cliff MTE<-9 mmHg/100mL & site-free check",
         "passed": true,
         "detail": "cliff=-10.13"
+      },
+      {
+        "check": "Wave A1 N=709 SSIAR audit: Telomere NULL, G22 circularity exposed, IFN ctrl p<0.001",
+        "passed": true,
+        "detail": "tel_p=0.70553, g22_oos_p=0.42046"
+      },
+      {
+        "check": "Wave A2 Guard-G24 unified SSIAR ecosystem: 231 Tier-1 clean, 25 quarantined, expanded P-curve STRONG",
+        "passed": true,
+        "detail": "T1=231, Q=25, Z=3.704"
+      },
+      {
+        "check": "Wave B Leh 3,500m corridor narrows (0.255L hypoxic vs 0.285L safe) & Everest collapses + 8 protocols",
+        "passed": true,
+        "detail": "Leh0.255=48.34, Leh0.285=58.36, collapse=4566.2m"
+      },
+      {
+        "check": "Wave D2 modality audits: Yagna indoor PM2.5 >100x WHO & 3 Wave E data-exchange targets",
+        "passed": true,
+        "detail": "Yagna_PM25_ratio=237.2x"
+      },
+      {
+        "check": "Wave D1 Pillai 2026 LOSO-CV EMG ablation: <30Hz drops AUC, Cartan-DEC beats <30Hz on both labs",
+        "passed": true,
+        "detail": "Ind_drop=0.7758->0.6292, DEC=0.7381/0.6181"
+      },
+      {
+        "check": "Wave C NAOQ19 pooled DB-RCT N=274 (MD=-0.67d, I2=0%, p<0.005) & Mpro/PLpro dual-mechanism Vina calibrated",
+        "passed": true,
+        "detail": "MD=-0.669d(p=0.001114), Nirm=-2.428, GRL=-5.03, Apig=DUAL_HOST_AND_VIRAL_SELECTIVE"
       }
     ]
   },
@@ -83,18 +113,18 @@
     "passed": true,
     "adversarial_guard_suite_passed": true,
     "adversarial_output_tail": [
-      "PASS: test_g17_biosemi64_pinout_bijection_and_zo1_identity_invariance",
-      "PASS: test_g21_cartan_dec_eeg_wave_and_vortex_topology",
-      "ALL 8 ADVERSARIAL PLANTED-CONFOUND & PHYSICS INVARIANT TESTS PASSED!"
+      "PASS: test_g22_anti_circular_module_double_dipping_guard",
+      "PASS: test_g23_high_altitude_corridor_narrowing_and_collapse_law",
+      "ALL 10 ADVERSARIAL PLANTED-CONFOUND & PHYSICS INVARIANT TESTS PASSED!"
     ],
-    "n_python_files_scanned": 21,
+    "n_python_files_scanned": 27,
     "dark_silent_catches": [],
     "lean4_formal_proofs": {
       "passed": true,
       "status": "kernel-verified",
       "lean_version": "Lean (version 4.36.0-rc2, x86_64-unknown-linux-gnu, commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a, Release)",
-      "n_files": 3,
-      "n_theorems": 25,
+      "n_files": 4,
+      "n_theorems": 32,
       "files": [
         {
           "file": "BiophysicsDeadspace.lean",
@@ -126,6 +156,19 @@
           ]
         },
         {
+          "file": "HighAltitudeGasExchange.lean",
+          "n_theorems": 7,
+          "theorems": [
+            "pAO2_strict_mono_in_vt",
+            "pAO2_strict_mono_in_pb",
+            "hypoxic_floor_iff_min_vt",
+            "feasible_corridor_iff",
+            "altitude_narrows_corridor",
+            "corridor_collapse_ceiling",
+            "leh_3500m_vs_everest_corridor"
+          ]
+        },
+        {
           "file": "MetaAndConfoundGuards.lean",
           "n_theorems": 8,
           "theorems": [
@@ -145,11 +188,11 @@
   },
   "pillar3_citation_verification": {
     "passed": true,
-    "mode": "offline-syntax-validated",
-    "total_identifiers_verified": 23,
+    "mode": "live-api-verified",
+    "total_identifiers_verified": 24,
     "n_hallucinated_or_missing": 0,
     "breakdown": {
-      "PMIDs": "13/13",
+      "PMIDs": "14/14",
       "PMCIDs": "1/1",
       "GEO_GSEs": "6/6",
       "arXiv_IDs": "1/1",
@@ -160,7 +203,7 @@
   },
   "pillar4_method_code_and_privacy_parity": {
     "passed": true,
-    "n_links_checked": 39,
+    "n_links_checked": 46,
     "n_broken": 0,
     "broken": [],
     "json_errors": [],

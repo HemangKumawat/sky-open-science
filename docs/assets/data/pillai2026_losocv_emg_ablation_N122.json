@@ -1,0 +1,297 @@
+{
+  "generated_utc": "2026-12-10T12:24:37Z",
+  "benchmark_target": "Auditing Pillai et al. 2026 (bioRxiv 10.64898/2026.03.09.710276) LOSO-CV STFT MLP EEG classification under Guard G11/G18 EMG & age ablations",
+  "datasets": {
+    "lab1_ds003969_India": {
+      "n_blocks": 392,
+      "n_subjects": 98,
+      "n_meditators": 67,
+      "n_controls": 31
+    },
+    "lab2_ds001787_Toulouse": {
+      "n_subjects": 24,
+      "n_experts": 12,
+      "n_novices": 12
+    }
+  },
+  "task_A_within_subject_state_LOSO_CV_all98": {
+    "1_full_spectral_incl_gamma_emg": {
+      "logistic_L2": {
+        "balanced_accuracy": 0.5383,
+        "roc_auc": 0.5644
+      },
+      "mlp_pillai_style": {
+        "balanced_accuracy": 0.5255,
+        "roc_auc": 0.5423
+      }
+    },
+    "2_emg_ablated_cortical_sub30hz": {
+      "logistic_L2": {
+        "balanced_accuracy": 0.5102,
+        "roc_auc": 0.5317
+      },
+      "mlp_pillai_style": {
+        "balanced_accuracy": 0.5332,
+        "roc_auc": 0.5487
+      }
+    },
+    "3_highfreq_gamma_emg_only_30_90hz": {
+      "logistic_L2": {
+        "balanced_accuracy": 0.5255,
+        "roc_auc": 0.5402
+      },
+      "mlp_pillai_style": {
+        "balanced_accuracy": 0.5128,
+        "roc_auc": 0.5143
+      }
+    },
+    "4_cartan_dec_topology_only": {
+      "logistic_L2": {
+        "balanced_accuracy": 0.5383,
+        "roc_auc": 0.551
+      },
+      "mlp_pillai_style": {
+        "balanced_accuracy": 0.5434,
+        "roc_auc": 0.5613
+      }
+    },
+    "5_emg_free_cortical_plus_cartan_dec": {
+      "logistic_L2": {
+        "balanced_accuracy": 0.5332,
+        "roc_auc": 0.5541
+      },
+      "mlp_pillai_style": {
+        "balanced_accuracy": 0.523,
+        "roc_auc": 0.5204
+      }
+    }
+  },
+  "task_A_within_subject_state_LOSO_CV_meditators_only": {
+    "1_full_spectral_incl_gamma_emg": {
+      "logistic_L2": {
+        "balanced_accuracy": 0.5224,
+        "roc_auc": 0.5608
+      },
+      "mlp_pillai_style": {
+        "balanced_accuracy": 0.5224,
+        "roc_auc": 0.5793
+      }
+    },
+    "2_emg_ablated_cortical_sub30hz": {
+      "logistic_L2": {
+        "balanced_accuracy": 0.5149,
+        "roc_auc": 0.5139
+      },
+      "mlp_pillai_style": {
+        "balanced_accuracy": 0.4813,
+        "roc_auc": 0.4954
+      }
+    },
+    "3_highfreq_gamma_emg_only_30_90hz": {
+      "logistic_L2": {
+        "balanced_accuracy": 0.541,
+        "roc_auc": 0.5361
+      },
+      "mlp_pillai_style": {
+        "balanced_accuracy": 0.5112,
+        "roc_auc": 0.5053
+      }
+    },
+    "4_cartan_dec_topology_only": {
+      "logistic_L2": {
+        "balanced_accuracy": 0.5336,
+        "roc_auc": 0.5294
+      },
+      "mlp_pillai_style": {
+        "balanced_accuracy": 0.5037,
+        "roc_auc": 0.5165
+      }
+    },
+    "5_emg_free_cortical_plus_cartan_dec": {
+      "logistic_L2": {
+        "balanced_accuracy": 0.5448,
+        "roc_auc": 0.5329
+      },
+      "mlp_pillai_style": {
+        "balanced_accuracy": 0.5187,
+        "roc_auc": 0.5022
+      }
+    }
+  },
+  "task_A_within_subject_state_LOSO_CV_controls_only": {
+    "1_full_spectral_incl_gamma_emg": {
+      "logistic_L2": {
+        "balanced_accuracy": 0.4919,
+        "roc_auc": 0.5029
+      },
+      "mlp_pillai_style": {
+        "balanced_accuracy": 0.5323,
+        "roc_auc": 0.5341
+      }
+    },
+    "2_emg_ablated_cortical_sub30hz": {
+      "logistic_L2": {
+        "balanced_accuracy": 0.5161,
+        "roc_auc": 0.5346
+      },
+      "mlp_pillai_style": {
+        "balanced_accuracy": 0.5645,
+        "roc_auc": 0.5767
+      }
+    },
+    "3_highfreq_gamma_emg_only_30_90hz": {
+      "logistic_L2": {
+        "balanced_accuracy": 0.4839,
+        "roc_auc": 0.5003
+      },
+      "mlp_pillai_style": {
+        "balanced_accuracy": 0.5323,
+        "roc_auc": 0.4607
+      }
+    },
+    "4_cartan_dec_topology_only": {
+      "logistic_L2": {
+        "balanced_accuracy": 0.5565,
+        "roc_auc": 0.6033
+      },
+      "mlp_pillai_style": {
+        "balanced_accuracy": 0.5242,
+        "roc_auc": 0.5721
+      }
+    },
+    "5_emg_free_cortical_plus_cartan_dec": {
+      "logistic_L2": {
+        "balanced_accuracy": 0.5484,
+        "roc_auc": 0.5692
+      },
+      "mlp_pillai_style": {
+        "balanced_accuracy": 0.5484,
+        "roc_auc": 0.5968
+      }
+    }
+  },
+  "task_B_between_subject_ds003969_India_N98": {
+    "1_full_spectral_incl_gamma_emg": {
+      "logistic_L2": {
+        "balanced_accuracy": 0.5676,
+        "roc_auc": 0.6054
+      },
+      "mlp_pillai_style": {
+        "balanced_accuracy": 0.7145,
+        "roc_auc": 0.7758
+      }
+    },
+    "2_emg_ablated_cortical_sub30hz": {
+      "logistic_L2": {
+        "balanced_accuracy": 0.5932,
+        "roc_auc": 0.5968
+      },
+      "mlp_pillai_style": {
+        "balanced_accuracy": 0.6034,
+        "roc_auc": 0.6292
+      }
+    },
+    "3_highfreq_gamma_emg_only_30_90hz": {
+      "logistic_L2": {
+        "balanced_accuracy": 0.6272,
+        "roc_auc": 0.6181
+      },
+      "mlp_pillai_style": {
+        "balanced_accuracy": 0.6276,
+        "roc_auc": 0.6639
+      }
+    },
+    "4_cartan_dec_topology_only": {
+      "logistic_L2": {
+        "balanced_accuracy": 0.5745,
+        "roc_auc": 0.6117
+      },
+      "mlp_pillai_style": {
+        "balanced_accuracy": 0.6443,
+        "roc_auc": 0.7381
+      }
+    },
+    "5_emg_free_cortical_plus_cartan_dec": {
+      "logistic_L2": {
+        "balanced_accuracy": 0.5267,
+        "roc_auc": 0.5654
+      },
+      "mlp_pillai_style": {
+        "balanced_accuracy": 0.6369,
+        "roc_auc": 0.6792
+      }
+    },
+    "0_age_only_confound_baseline": {
+      "logistic_L2": {
+        "balanced_accuracy": 0.5093,
+        "roc_auc": 0.6165
+      },
+      "mlp_pillai_style": {
+        "balanced_accuracy": 0.5111,
+        "roc_auc": 0.6858
+      }
+    }
+  },
+  "task_B_between_subject_ds001787_Toulouse_N24": {
+    "1_full_spectral_incl_gamma_emg": {
+      "logistic_L2": {
+        "balanced_accuracy": 0.625,
+        "roc_auc": 0.5486
+      },
+      "mlp_pillai_style": {
+        "balanced_accuracy": 0.5,
+        "roc_auc": 0.4931
+      }
+    },
+    "2_emg_ablated_cortical_sub30hz": {
+      "logistic_L2": {
+        "balanced_accuracy": 0.5833,
+        "roc_auc": 0.4931
+      },
+      "mlp_pillai_style": {
+        "balanced_accuracy": 0.4583,
+        "roc_auc": 0.4306
+      }
+    },
+    "3_highfreq_gamma_emg_only_30_90hz": {
+      "logistic_L2": {
+        "balanced_accuracy": 0.5,
+        "roc_auc": 0.4792
+      },
+      "mlp_pillai_style": {
+        "balanced_accuracy": 0.375,
+        "roc_auc": 0.4306
+      }
+    },
+    "4_cartan_dec_topology_only": {
+      "logistic_L2": {
+        "balanced_accuracy": 0.5833,
+        "roc_auc": 0.4931
+      },
+      "mlp_pillai_style": {
+        "balanced_accuracy": 0.625,
+        "roc_auc": 0.6181
+      }
+    },
+    "5_emg_free_cortical_plus_cartan_dec": {
+      "logistic_L2": {
+        "balanced_accuracy": 0.5417,
+        "roc_auc": 0.5347
+      },
+      "mlp_pillai_style": {
+        "balanced_accuracy": 0.5,
+        "roc_auc": 0.5694
+      }
+    },
+    "0_age_only_confound_baseline": {
+      "logistic_L2": {
+        "balanced_accuracy": 0.625,
+        "roc_auc": 0.6806
+      },
+      "mlp_pillai_style": {
+        "balanced_accuracy": 0.7083,
+        "roc_auc": 0.625
+      }
+    }
+  }
+}

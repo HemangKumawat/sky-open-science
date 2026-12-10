@@ -1,4 +1,4 @@
-/* SKY Open Science v1.1.0 — Five Data-Driven Interactive OWID-Style Explorers (MIT) */
+/* SKY Open Science v1.3.0 — Five Data-Driven Interactive OWID-Style Explorers (MIT) */
 (() => {
   'use strict';
   const SKY = window.SKY;
@@ -35,8 +35,11 @@
     let allGenes = [];
     const bySym = new Map();
 
-    // Load summary immediately, then stream full 11,045-gene gzip CSV
-    const summary = await loadJSON('assets/data/gene_level_5cohort_REML_summary.json');
+    // Load summary + Wave A1 SSIAR molecular claims audit immediately, then stream full 11,045-gene gzip CSV
+    const [summary, ssiarMod] = await Promise.all([
+      loadJSON('assets/data/gene_level_5cohort_REML_summary.json'),
+      loadJSON('assets/data/ssiar_molecular_modules_audit_N709.json'),
+    ]);
     const hubSyms = ['XAF1', 'ISG15', 'IFITM3', 'IFI44L', 'OAS2', 'PARP10', 'SMYD5', 'TLR2', 'STS', 'GLDC'];
     let curView = 'hubs';
     let selectedSym = 'XAF1';
@@ -60,6 +63,54 @@
     }
 
     function renderBloodChart() {
+      if (curView === 'ssiar') {
+        const mods = [
+          ['positive_control_type1_ifn', 'Type-I IFN (Positive Ctrl)'],
+          ['pparg_nfkb_brakes_incl_PARP10_SMYD5', 'NF-κB Brakes (+PARP10/SMYD5, G22!)'],
+          ['pparg_nfkb_brakes_strict_out_of_sample', 'NF-κB Brakes (Strict Out-of-Sample)'],
+          ['gut_brain_mucosal_VAM2021_FD2025', 'Gut-Brain Mucosal (VAM/FD)'],
+          ['proinflammatory_nfkb_tlr_Bhaskar2023_Ramamoorthy2020', 'Pro-Inflam NF-κB/TLR (Bhaskar 23)'],
+          ['telomere_shelterin_Mony2024', 'Telomere / Shelterin (Mony 24)'],
+          ['cytoskeletal_reorg_Mony2025_Day30', 'Cytoskeletal Day-30 (Mony 25)'],
+          ['antioxidant_sod_nrf2_Bhaskar2023_Sharma2008', 'Antioxidant/SOD/NRF2 (Bhaskar 23)'],
+        ];
+        const W = 980, H = 340, padL = 260, padR = 175, padT = 24, padB = 38;
+        const zMin = -1.2, zMax = 3.0;
+        const sx = v => padL + ((v - zMin) / (zMax - zMin)) * (W - padL - padR);
+        const rowH = (H - padT - padB) / mods.length;
+        let out = '';
+        [-1, 0, 1, 2, 3].forEach(t => {
+          const x = sx(t).toFixed(1);
+          out += `<line x1="${x}" y1="${padT}" x2="${x}" y2="${H - padB}" stroke="${t === 0 ? COL.navy : COL.grid}" stroke-width="${t === 0 ? 1.3 : 1}"/>`;
+          out += `<text x="${x}" y="${H - padB + 16}" text-anchor="middle" font-size="11" fill="${COL.muted}" font-family="JetBrains Mono,monospace">${t > 0 ? '+' : ''}${t.toFixed(1)}</text>`;
+        });
+        mods.forEach(([mk, lbl], i) => {
+          const m = ssiarMod.modules[mk];
+          const ym = padT + (i + 0.5) * rowH, bh = Math.min(18, rowH * 0.62);
+          const x0 = sx(0), x1 = sx(m.mean_REML_Z);
+          const col = mk === 'positive_control_type1_ifn' ? COL.cobalt : (mk.includes('incl_PARP10') ? COL.amber : (m.perm_p_two_sided_10k < 0.05 ? COL.teal : COL.steel));
+          const tip = `${m.source_claim}\nk = ${m.n_genes_measured_in_11045} genes in 11,045 universe\n5-cohort mean Z = ${m.mean_REML_Z > 0 ? '+' : ''}${m.mean_REML_Z.toFixed(3)} (10k perm p = ${m.perm_p_two_sided_10k.toFixed(4)})\nGSE66824 IBS/IBD mean t = ${m.cohort_GSE66824_IBS_mean_t > 0 ? '+' : ''}${m.cohort_GSE66824_IBS_mean_t.toFixed(2)} (p = ${m.cohort_GSE66824_IBS_perm_p.toFixed(4)})\nGSE348248 chronic SKY mean t = ${m.cohort_GSE348248_chronic_SKY_mean_t} (p = ${m.cohort_GSE348248_chronic_SKY_perm_p})`;
+          out += `<g data-tip-title="${esc(lbl)}" data-tip="${esc(tip)}">`;
+          out += `<text x="${padL - 10}" y="${(ym + 4).toFixed(1)}" text-anchor="end" font-size="11" font-weight="700" fill="${COL.navyMid}">${esc(lbl)}</text>`;
+          out += `<rect x="${Math.min(x0, x1).toFixed(1)}" y="${(ym - bh / 2).toFixed(1)}" width="${Math.max(3, Math.abs(x1 - x0)).toFixed(1)}" height="${bh.toFixed(1)}" fill="${col}" rx="2"/>`;
+          const tag = mk.includes('incl_PARP10') ? 'G22 circularity trap!' : (m.cohort_GSE66824_IBS_perm_p < 0.03 ? `IBS p=${m.cohort_GSE66824_IBS_perm_p.toFixed(4)}` : (m.cohort_GSE348248_chronic_SKY_perm_p < 0.05 ? `Chr p=${m.cohort_GSE348248_chronic_SKY_perm_p.toFixed(3)}` : `p=${m.perm_p_two_sided_10k.toFixed(3)} (${m.verdict === 'NULL_IN_N709_BLOOD' ? 'NULL' : 'UP'})`));
+          out += `<text x="${W - padR + 8}" y="${(ym + 4).toFixed(1)}" font-size="10" font-family="JetBrains Mono,monospace" fill="${mk.includes('incl_PARP10') ? COL.crimson : COL.muted}">${esc(tag)}</text>`;
+          out += `</g>`;
+        });
+        out += `<text x="${(padL + W - padR) / 2}" y="${H - 6}" text-anchor="middle" font-size="11" fill="${COL.navyMid}">Mean 5-Cohort REML Z across 11,045 Blood Genes (10,000-Draw Matched-Size Permutation, Guard G22)</text>`;
+        svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+        svg.innerHTML = out;
+        SKY.bindTooltips(svg);
+        const headers = ['SSIAR Claim Module', 'Genes (k)', 'Mean REML Z', '10k Perm p', 'GSE66824 IBS t (p)', 'GSE348248 Chronic t (p)', 'Verdict'];
+        const rows = mods.map(([mk, lbl]) => {
+          const m = ssiarMod.modules[mk];
+          return [lbl, m.n_genes_measured_in_11045, m.mean_REML_Z.toFixed(3), m.perm_p_two_sided_10k.toFixed(4), `${m.cohort_GSE66824_IBS_mean_t.toFixed(2)} (${m.cohort_GSE66824_IBS_perm_p.toFixed(4)})`, `${m.cohort_GSE348248_chronic_SKY_mean_t} (${m.cohort_GSE348248_chronic_SKY_perm_p})`, m.verdict];
+        });
+        SKY.setTable('tbl-blood', headers, rows);
+        SKY.csvBuilders.blood = () => ({ filename: 'sky-ssiar-molecular-audit-N709.csv', headers, rows });
+        return;
+      }
+
       const list = currentList();
       const W = 980, H = Math.max(300, 62 + list.length * 29);
       svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
@@ -225,9 +276,10 @@
      EXPLORER 2: SKY BIOPHYSICS + PHYSIONET N=58 ECG VALIDATION
      ========================================================================= */
   async function initBiophysicsExplorer() {
-    const [splitData, hrvData] = await Promise.all([
+    const [splitData, hrvData, altData] = await Promise.all([
       loadJSON('assets/data/barrier_depth_regime_split.json'),
       loadJSON('assets/data/physionet_meditation_hrv_validation.json'),
+      loadJSON('assets/data/high_altitude_and_8protocol_biophysics.json'),
     ]);
     const BX = Object.keys(splitData).map(Number).sort((a, b) => a - b);
     const seriesKeys = ['slow_01hz', 'sky_full', 'sky_no_multirate', 'hypervent_hold', 'normal_rest'];
@@ -381,12 +433,57 @@
         updateSim();
       });
     });
+    function renderAltitude() {
+      const svg = document.getElementById('svg-altitude');
+      const grid = altData.corridor_vs_altitude_grid;
+      const W = 960, H = 320, pL = 68, pR = 30, pT = 28, pB = 48;
+      const sx = z => pL + (z / 5500) * (W - pL - pR);
+      const sy = v => pT + ((0.38 - v) / 0.22) * (H - pT - pB);
+      let s = '';
+      [0.18, 0.22, 0.26, 0.30, 0.34].forEach(v => {
+        s += `<line x1="${pL}" y1="${sy(v).toFixed(1)}" x2="${W - pR}" y2="${sy(v).toFixed(1)}" stroke="${COL.grid}"/>`;
+        s += `<text x="${pL - 8}" y="${(sy(v) + 4).toFixed(1)}" text-anchor="end" font-size="11" fill="${COL.muted}" font-family="JetBrains Mono,monospace">${v.toFixed(2)} L</text>`;
+      });
+      [0, 1000, 2000, 3000, 3500, 4566, 5364].forEach(z => {
+        s += `<line x1="${sx(z).toFixed(1)}" y1="${pT}" x2="${sx(z).toFixed(1)}" y2="${H - pB}" stroke="${z === 3500 ? COL.cobalt : (z === 4566 ? COL.crimson : COL.grid)}" ${z === 3500 || z === 4566 ? 'stroke-dasharray="5,3" stroke-width="1.4"' : ''}/>`;
+        s += `<text x="${sx(z).toFixed(1)}" y="${H - pB + 16}" text-anchor="middle" font-size="10.5" fill="${z === 4566 ? COL.crimson : COL.muted}" font-family="JetBrains Mono,monospace">${z === 3500 ? 'Leh 3.5k' : (z === 4566 ? '4.57k ∅' : (z === 5364 ? 'EBC' : z + 'm'))}</text>`;
+      });
+      const valid = grid.filter(r => !r.fast_kriya_095hz.corridor_collapsed);
+      const poly = valid.map(r => `${sx(r.altitude_m).toFixed(1)},${sy(r.fast_kriya_095hz.vt_max_alkalosis_ceiling_L).toFixed(1)}`)
+        .concat([`${sx(4566).toFixed(1)},${sy(0.3077).toFixed(1)}`])
+        .concat(valid.slice().reverse().map(r => `${sx(r.altitude_m).toFixed(1)},${sy(r.fast_kriya_095hz.vt_min_hypoxia_floor_L).toFixed(1)}`));
+      s += `<polygon points="${poly.join(' ')}" fill="#d8f0ec" opacity="0.72"/>`;
+      s += `<line x1="${pL}" y1="${sy(0.3077).toFixed(1)}" x2="${W - pR}" y2="${sy(0.3077).toFixed(1)}" stroke="${COL.crimson}" stroke-width="2.2"/>`;
+      const minPts = grid.filter(r => r.fast_kriya_095hz.vt_min_hypoxia_floor_L && r.fast_kriya_095hz.vt_min_hypoxia_floor_L <= 0.38)
+        .map(r => `${sx(r.altitude_m).toFixed(1)},${sy(r.fast_kriya_095hz.vt_min_hypoxia_floor_L).toFixed(1)}`);
+      s += `<polyline fill="none" stroke="${COL.cobalt}" stroke-width="2.4" points="${minPts.join(' ')}"/>`;
+      s += `<circle cx="${sx(3500).toFixed(1)}" cy="${sy(0.255).toFixed(1)}" r="5.5" fill="${COL.crimson}" stroke="#fff" stroke-width="2" data-tip-title="Leh 3,500 m · Sea-Level Shallow SKY (0.255 L)" data-tip="PAO2 = 48.34 mmHg (< 50 mmHg hypoxia floor!)\nPaCO2 = 36.05 mmHg · Proved in Lean 4 (HighAltitudeGasExchange.lean)"/>`;
+      s += `<circle cx="${sx(3500).toFixed(1)}" cy="${sy(0.285).toFixed(1)}" r="6" fill="${COL.teal}" stroke="#fff" stroke-width="2" data-tip-title="Leh 3,500 m · +30 mL Adapted SKY (0.285 L)" data-tip="PAO2 = 58.36 mmHg (>= 50) & PaCO2 = 28.04 mmHg (>= 24)\nStrictly inside BOTH safety bounds (Lean 4 proved!)"/>`;
+      s += `<text x="${pL + 10}" y="${sy(0.314).toFixed(1)}" font-size="10.5" font-weight="700" fill="${COL.crimson}">Alkalosis Ceiling V_max = 0.308 L (PaCO₂ = 24 mmHg)</text>`;
+      s += `<text x="${sx(1400).toFixed(1)}" y="${sy(0.26).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="700" fill="${COL.teal}">Lean-4 Proved Safe Corridor</text>`;
+      s += `<text x="${sx(4620).toFixed(1)}" y="${pT + 22}" font-size="10.5" font-weight="700" fill="${COL.crimson}">Corridor Collapse (&gt;4,566 m)</text>`;
+      s += `<text x="${(pL + W - pR) / 2}" y="${H - 6}" text-anchor="middle" font-size="11.5" fill="${COL.navyMid}">Elevation (m) — Fast-Kriya (0.95 Hz) Safe Corridor [V_min(P_B), V_max] (Guard G23 &amp; Lean 4)</text>`;
+      svg.innerHTML = s;
+      SKY.bindTooltips(svg);
+    }
+
     document.querySelectorAll('[data-bio-mode]').forEach(btn => {
       btn.addEventListener('click', () => {
         const m = btn.dataset.bioMode;
         document.querySelectorAll('[data-bio-mode]').forEach(b => b.classList.toggle('active', b === btn));
         document.getElementById('bio-sim-wrap').hidden = m !== 'sim';
+        document.getElementById('bio-altitude-wrap').hidden = m !== 'altitude';
         document.getElementById('bio-hrv-wrap').hidden = m !== 'hrv';
+        if (m === 'altitude') {
+          const u8 = Object.entries(altData.unified_8protocol_ode_benchmark);
+          const h8 = ['Protocol (70-min Coupled ODE/SDE)', 'Min PaCO₂ (mmHg)', 'Min CBF (rel)', 'RSA vs Rest', 'CSF Pump vs Rest', 'Post Vagal Gain', 'Escape (%)', 'Safe ≥24'];
+          const r8 = u8.map(([k, v]) => [k, v.paco2_min_mmHg, v.cbf_min_rel, `${v.rsa_during_ratio_vs_rest}x`, `${v.csf_glymphatic_ratio_vs_rest}x`, v.vagal_tonic_gain_post, v.post20m_attractor_escape_pct, v.safe_above_24mmHg_tetany_floor ? 'SAFE' : 'BREACH']);
+          SKY.setTable('tbl-biophysics', h8, r8);
+          SKY.csvBuilders.biophysics = () => ({ filename: 'sky-8protocol-unified-ode.csv', headers: h8, rows: r8 });
+        } else {
+          SKY.setTable('tbl-biophysics', headers, rows);
+          SKY.csvBuilders.biophysics = () => ({ filename: 'sky-biophysics-barrier-crossover.csv', headers, rows });
+        }
       });
     });
 
@@ -396,6 +493,7 @@
     SKY.csvBuilders.biophysics = () => ({ filename: 'sky-biophysics-barrier-crossover.csv', headers, rows });
 
     updateSim();
+    renderAltitude();
     renderHRV();
   }
 
@@ -403,9 +501,10 @@
      EXPLORER 3: DUAL-LAB EEG REPLICATION & CARTAN-DEC TRAVELING WAVES
      ========================================================================= */
   async function initEEGExplorer() {
-    const [eeg98, dec] = await Promise.all([
+    const [eeg98, dec, loso] = await Promise.all([
       loadJSON('assets/data/ds003969_REPLICATION_held58_and_full98.json'),
       loadJSON('assets/data/cartan_dec_eeg_dual_lab_N122.json'),
+      loadJSON('assets/data/pillai2026_losocv_emg_ablation_N122.json'),
     ]);
     const svg = document.getElementById('svg-eeg');
     let view = 'replication';
@@ -481,6 +580,44 @@
         const rows = bands.map(([b, lbl]) => [lbl, l2[b].vortex_suppression_mean.toFixed(4), l1[b].vortex_suppression_mean.toFixed(4), l2[b].pgd_excess_mean.toFixed(4), (l1[b].pgd_excess_over_shuf ?? l1[b].pgd_excess_mean).toFixed(4)]);
         SKY.setTable('tbl-eeg', headers, rows);
         SKY.csvBuilders.eeg = () => ({ filename: 'sky-eeg-cartan-dec-vortex.csv', headers, rows });
+      } else {
+        const ind = loso.task_B_between_subject_ds003969_India_N98;
+        const tou = loso.task_B_between_subject_ds001787_Toulouse_N24;
+        const st = loso.task_A_within_subject_state_LOSO_CV_all98;
+        const arms = [
+          ['1_full_spectral_incl_gamma_emg', 'Full Spectral (1–90 Hz incl. EMG)'],
+          ['2_emg_ablated_cortical_sub30hz', 'EMG-Ablated Cortical (<30 Hz, G18)'],
+          ['3_highfreq_gamma_emg_only_30_90hz', 'High-Freq Gamma/EMG Only (30–90 Hz)'],
+          ['4_cartan_dec_topology_only', 'Cartan-DEC Topology Only (EMG-free)'],
+          ['0_age_only_confound_baseline', 'Age-Only Baseline (Toulouse 8.9y gap)'],
+        ];
+        const pL2 = 250, pR2 = 75;
+        const sx = v => pL2 + ((v - 0.35) / 0.50) * (W - pL2 - pR2);
+        const rowH = (H - pT - pB) / arms.length;
+        let s = '';
+        [0.40, 0.50, 0.60, 0.70, 0.80].forEach(v => {
+          s += `<line x1="${sx(v).toFixed(1)}" y1="${pT}" x2="${sx(v).toFixed(1)}" y2="${H - pB}" stroke="${v === 0.50 ? COL.crimson : COL.grid}" ${v === 0.50 ? 'stroke-dasharray="5,4" stroke-width="1.3"' : ''}/>`;
+          s += `<text x="${sx(v).toFixed(1)}" y="${H - pB + 16}" text-anchor="middle" font-size="11" fill="${v === 0.50 ? COL.crimson : COL.muted}" font-family="JetBrains Mono,monospace">${(v * 100).toFixed(0)}%</text>`;
+        });
+        arms.forEach(([ak, lbl], i) => {
+          const ym = pT + (i + 0.5) * rowH;
+          const aInd = ind[ak].mlp_pillai_style.roc_auc;
+          const aTou = tou[ak].mlp_pillai_style.roc_auc;
+          const aState = st[ak] ? st[ak].mlp_pillai_style.roc_auc : null;
+          const tip = `${lbl}\nIndia N=98 Med vs Ctrl MLP AUC: ${aInd.toFixed(3)} (bal_acc=${ind[ak].mlp_pillai_style.balanced_accuracy.toFixed(3)})\nToulouse N=24 Exp vs Nov MLP AUC: ${aTou.toFixed(3)} (bal_acc=${tou[ak].mlp_pillai_style.balanced_accuracy.toFixed(3)})` + (aState ? `\nWithin-Subj State LOSO-CV AUC: ${aState.toFixed(3)}` : '');
+          s += `<g data-tip-title="${esc(lbl)}" data-tip="${esc(tip)}">`;
+          s += `<text x="${pL2 - 10}" y="${(ym + 4).toFixed(1)}" text-anchor="end" font-size="11" font-weight="700" fill="${COL.navyMid}">${esc(lbl)}</text>`;
+          s += `<rect x="${pL2}" y="${(ym - 11).toFixed(1)}" width="${Math.max(2, sx(aInd) - pL2).toFixed(1)}" height="9" fill="${ak.includes('cartan') ? COL.teal : (ak.includes('age') ? COL.crimson : COL.navy)}" rx="2"/>`;
+          s += `<rect x="${pL2}" y="${(ym + 1).toFixed(1)}" width="${Math.max(2, sx(aTou) - pL2).toFixed(1)}" height="9" fill="${ak.includes('age') ? COL.amber : COL.steel}" rx="2"/>`;
+          s += `<text x="${(Math.max(sx(aInd), sx(aTou)) + 6).toFixed(1)}" y="${(ym + 4).toFixed(1)}" font-size="10" font-family="JetBrains Mono,monospace" fill="${COL.navy}">${aInd.toFixed(2)} / ${aTou.toFixed(2)}</text>`;
+          s += `</g>`;
+        });
+        s += `<text x="${(pL2 + W - pR2) / 2}" y="${H - 6}" text-anchor="middle" font-size="11" fill="${COL.navyMid}">Pillai-Style MLP ROC-AUC: Top bar = India N=98 · Bottom bar = Toulouse N=24 (50% = Chance)</text>`;
+        svg.innerHTML = s;
+        const headers = ['Feature Set', 'State LOSO-CV AUC (N=98)', 'India N=98 MLP AUC', 'India BalAcc', 'Toulouse N=24 MLP AUC', 'Toulouse BalAcc'];
+        const rows = arms.map(([ak, lbl]) => [lbl, st[ak] ? st[ak].mlp_pillai_style.roc_auc.toFixed(3) : 'N/A', ind[ak].mlp_pillai_style.roc_auc.toFixed(3), ind[ak].mlp_pillai_style.balanced_accuracy.toFixed(3), tou[ak].mlp_pillai_style.roc_auc.toFixed(3), tou[ak].mlp_pillai_style.balanced_accuracy.toFixed(3)]);
+        SKY.setTable('tbl-eeg', headers, rows);
+        SKY.csvBuilders.eeg = () => ({ filename: 'sky-pillai2026-losocv-emg-ablation.csv', headers, rows });
       }
       SKY.bindTooltips(svg);
     }
@@ -499,9 +636,10 @@
      EXPLORER 4: STRUCTURAL PHARMACOLOGY (VINA POCKETS + CELLGEMMA 6-CELL)
      ========================================================================= */
   async function initPharmaExplorer() {
-    const [vina, cg] = await Promise.all([
+    const [vina, cg, viral] = await Promise.all([
       loadJSON('assets/data/cartan_pocket_vina_docking.json'),
       loadJSON('assets/data/cellgemma_replicated_and_crispr.json'),
+      loadJSON('assets/data/ayurveda_viral_vs_host_dual_mechanism.json'),
     ]);
     const svg = document.getElementById('svg-pharma');
     const svgWrap = document.getElementById('pharma-svg-wrap');
@@ -593,6 +731,39 @@
         const rows = list.map(x => [x.ligand, x.role, x.n_heavy, x.vina_dG_kcal_mol, x.ligand_efficiency_LE]);
         SKY.setTable('tbl-pharma', headers, rows);
         SKY.csvBuilders.pharma = () => ({ filename: 'sky-vina-parp10.csv', headers, rows });
+      } else if (view === 'viral') {
+        const dt = viral.viral_vs_host_dual_mechanism_table;
+        const pL2 = 150, pR2 = 185;
+        const xMin = -4.2, xMax = 1.0;
+        const sx = v => pL2 + ((v - xMin) / (xMax - xMin)) * (W - pL2 - pR2);
+        const x0 = sx(0);
+        const rowH = (H - pT - pB) / dt.length;
+        let s = '';
+        [-4, -3, -2, -1, 0, 1].forEach(v => {
+          s += `<line x1="${sx(v).toFixed(1)}" y1="${pT}" x2="${sx(v).toFixed(1)}" y2="${H - pB}" stroke="${v === 0 ? COL.navy : COL.grid}" ${v === -1.5 ? 'stroke-dasharray="4,3"' : ''}/>`;
+          s += `<text x="${sx(v).toFixed(1)}" y="${H - pB + 16}" text-anchor="middle" font-size="11" fill="${COL.muted}" font-family="JetBrains Mono,monospace">${v > 0 ? '+' : ''}${v}</text>`;
+        });
+        s += `<line x1="${sx(-1.5).toFixed(1)}" y1="${pT}" x2="${sx(-1.5).toFixed(1)}" y2="${H - pB}" stroke="${COL.teal}" stroke-dasharray="5,4"/>`;
+        dt.forEach((r, i) => {
+          const ym = pT + (i + 0.5) * rowH;
+          const m = r.Mpro_ddG, p = r.PLpro_ddG, h = r.Host_TLR2_ddG;
+          const pNote = p < -6 ? ' [note: PLpro decoy box steric clash]' : '';
+          const tip = `${r.ligand} (${r.source}, N_heavy=${r.n_heavy})\nMpro (7VH8): ΔG=${r.Mpro_dG}, ΔΔG=${m}, LE=${r.Mpro_LE}\nPLpro (7CMD): ΔG=${r.PLpro_dG}, ΔΔG=${p}${pNote}, LE=${r.PLpro_LE}\nHost TLR2: ΔΔG=${h ?? 'n/a'}\nClass: ${r.mechanism_class}`;
+          s += `<g data-tip-title="${esc(r.ligand)}" data-tip="${esc(tip)}">`;
+          s += `<text x="${pL2 - 10}" y="${(ym + 4).toFixed(1)}" text-anchor="end" font-size="11" font-weight="700" fill="${COL.navyMid}">${esc(r.ligand)}</text>`;
+          [[m, -5, COL.cobalt], [Math.max(xMin, p), 0, COL.purple], ...(h != null ? [[h, 5, COL.teal]] : [])].forEach(([v, dy, col]) => {
+            const vc = Math.max(xMin, Math.min(xMax, v));
+            s += `<rect x="${Math.min(x0, sx(vc)).toFixed(1)}" y="${(ym + dy - 2.2).toFixed(1)}" width="${Math.max(2, Math.abs(sx(vc) - x0)).toFixed(1)}" height="4.4" fill="${col}" rx="1"/>`;
+          });
+          s += `<text x="${W - pR2 + 8}" y="${(ym + 4).toFixed(1)}" font-size="9.5" font-family="JetBrains Mono,monospace" fill="${r.mechanism_class.includes('DUAL') ? COL.teal : (r.mechanism_class.includes('ARTIFACT') ? COL.crimson : COL.muted)}">${esc(r.mechanism_class.replace(/_/g, ' '))}</text>`;
+          s += `</g>`;
+        });
+        s += `<text x="${(pL2 + W - pR2) / 2}" y="${H - 6}" text-anchor="middle" font-size="11" fill="${COL.navyMid}">Guard G20 Decoy Selectivity ΔΔG (kcal/mol): Blue=Mpro · Purple=PLpro · Teal=Host TLR2 (more negative = more selective)</text>`;
+        svg.innerHTML = s;
+        const headers = ['Ligand', 'Source', 'Mpro ΔG (ΔΔG)', 'PLpro ΔG (ΔΔG)', 'Host TLR2 ΔΔG', 'Mechanism Class'];
+        const rows = dt.map(r => [r.ligand, r.source, `${r.Mpro_dG} (${r.Mpro_ddG})`, `${r.PLpro_dG} (${r.PLpro_ddG})`, r.Host_TLR2_ddG ?? '—', r.mechanism_class]);
+        SKY.setTable('tbl-pharma', headers, rows);
+        SKY.csvBuilders.pharma = () => ({ filename: 'sky-viral-vs-host-dual-mechanism.csv', headers, rows });
       } else {
         const arm = cg.arm_a_multicell_6cell_replication_tahoe;
         const base = arm['D-Glucose'];
@@ -649,7 +820,10 @@
      EXPLORER 5: 285-STUDY META-EPIDEMIOLOGY & TRIAL POWER CALCULATOR
      ========================================================================= */
   async function initMetaExplorer() {
-    const meta = await loadJSON('assets/data/meta_epidemiology_audit_285.json');
+    const [meta, eco] = await Promise.all([
+      loadJSON('assets/data/meta_epidemiology_audit_285.json'),
+      loadJSON('assets/data/ssiar_unified_ecosystem_audit.json'),
+    ]);
     const svg = document.getElementById('svg-meta');
     const pwrCtrl = document.getElementById('meta-power-controls');
     const slN = document.getElementById('sl-n');
@@ -708,6 +882,35 @@
         const rows = labels.map((l, i) => [l, pc['bins_0.00_to_0.05_by_0.01'][i], p1[i].toFixed(1), pa['bins_0.00_to_0.05_by_0.01'][i], p2[i].toFixed(1)]);
         SKY.setTable('tbl-meta', headers, rows);
         SKY.csvBuilders.meta = () => ({ filename: 'sky-simonsohn-pcurve.csv', headers, rows });
+      } else if (view === 'ecosystem') {
+        const mods = Object.entries(eco.modality_evidence_matrix);
+        const pL2 = 275, pR2 = 120;
+        const maxTot = Math.max(...mods.map(([, v]) => v.tier1_clean + v.tier2_preprint_proto + v.tier3_quarantined));
+        const sx = v => pL2 + (v / (maxTot * 1.08)) * (W - pL2 - pR2);
+        const rowH = (H - pT - pB) / mods.length;
+        let s = '';
+        [0, 50, 100, 150, 200].forEach(v => {
+          s += `<line x1="${sx(v).toFixed(1)}" y1="${pT}" x2="${sx(v).toFixed(1)}" y2="${H - pB}" stroke="${COL.grid}"/>`;
+          s += `<text x="${sx(v).toFixed(1)}" y="${H - pB + 16}" text-anchor="middle" font-size="11" fill="${COL.muted}" font-family="JetBrains Mono,monospace">${v}</text>`;
+        });
+        mods.forEach(([name, v], i) => {
+          const ym = pT + (i + 0.5) * rowH, bh = Math.min(18, rowH * 0.65);
+          const x1 = sx(v.tier1_clean), x2 = sx(v.tier1_clean + v.tier2_preprint_proto), x3 = sx(v.tier1_clean + v.tier2_preprint_proto + v.tier3_quarantined);
+          const tip = `${name}\nTier 1 Clean Peer-Reviewed: ${v.tier1_clean} (${v.tier1_rcts} RCTs)\nTier 2 Preprints/Protocols: ${v.tier2_preprint_proto}\nTier 3 Quarantined (Guard G24): ${v.tier3_quarantined}`;
+          s += `<g data-tip-title="${esc(name)}" data-tip="${esc(tip)}">`;
+          s += `<text x="${pL2 - 10}" y="${(ym + 4).toFixed(1)}" text-anchor="end" font-size="11" font-weight="700" fill="${COL.navyMid}">${esc(name)}</text>`;
+          if (v.tier1_clean > 0) s += `<rect x="${pL2}" y="${(ym - bh / 2).toFixed(1)}" width="${Math.max(2, x1 - pL2).toFixed(1)}" height="${bh}" fill="${COL.navy}" rx="2"/>`;
+          if (v.tier2_preprint_proto > 0) s += `<rect x="${x1.toFixed(1)}" y="${(ym - bh / 2).toFixed(1)}" width="${Math.max(2, x2 - x1).toFixed(1)}" height="${bh}" fill="${COL.amber}"/>`;
+          if (v.tier3_quarantined > 0) s += `<rect x="${x2.toFixed(1)}" y="${(ym - bh / 2).toFixed(1)}" width="${Math.max(2, x3 - x2).toFixed(1)}" height="${bh}" fill="${COL.crimson}"/>`;
+          s += `<text x="${(x3 + 6).toFixed(1)}" y="${(ym + 4).toFixed(1)}" font-size="10" font-family="JetBrains Mono,monospace" fill="${COL.navy}">T1:${v.tier1_clean} · T2:${v.tier2_preprint_proto} · Q:${v.tier3_quarantined}</text>`;
+          s += `</g>`;
+        });
+        s += `<text x="${(pL2 + W - pR2) / 2}" y="${H - 6}" text-anchor="middle" font-size="11" fill="${COL.navyMid}">Unified SSIAR 258 + PubMed Union (231 Tier-1 Clean · 14 Tier-2 · 25 Guard G24 Quarantined)</text>`;
+        svg.innerHTML = s;
+        const headers = ['AoL Research Modality', 'Tier-1 Clean', 'Tier-1 RCTs', 'Tier-2 Preprint/Proto', 'Tier-3 Quarantined (G24)'];
+        const rows = mods.map(([n, v]) => [n, v.tier1_clean, v.tier1_rcts, v.tier2_preprint_proto, v.tier3_quarantined]);
+        SKY.setTable('tbl-meta', headers, rows);
+        SKY.csvBuilders.meta = () => ({ filename: 'sky-unified-ssiar-10modality-ecosystem.csv', headers, rows });
       } else if (view === 'domains') {
         const doms = Object.entries(meta.domain_evidence_matrix).filter(([, v]) => v.pubmed_clean_total > 0).sort((a, b) => b[1].pubmed_clean_total - a[1].pubmed_clean_total);
         const pL2 = 250, pR2 = 80;

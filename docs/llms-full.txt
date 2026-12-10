@@ -1,9 +1,9 @@
-# SKY Open Science — Complete Verified Scientific Digest (v1.2.0, 2026-12-09)
+# SKY Open Science — Complete Verified Scientific Digest (v1.3.0, 2026-12-10)
 
 Author: Hemang Kumawat (MSc Physics, University of Münster, Germany)
 Portal: https://hemang.science/sky-open-science/
 Repository: https://github.com/HemangKumawat/sky-open-science
-Integrity Status: 4/4 Automated Audit PASS | 25 Kernel-Checked Lean 4 Theorems (0 sorryAx, pure Init) | 8/8 Adversarial Confound Unit Tests PASS | 12/12 Crossref+OpenAlex Citations OK | 21 Empirically Learned Guards (G1-G21)
+Integrity Status: 4/4 Automated Audit PASS | 32 Kernel-Checked Lean 4 Theorems across 4 Modules (0 sorryAx, pure Init) | 10/10 Adversarial Confound Unit Tests PASS | 12/12 Crossref+OpenAlex Citations OK | 24 Empirically Learned Guards (G1-G24)
 
 ## 1. Blood Transcriptomics (N = 709, 6 Independent Labs)
 - Cohorts: GSE174083 (N=388 retreat T1/T2/T3/T4), GSE44777 (Oslo SKY 2h RCT), GSE10041 (Harvard 8wk + chronic), GSE66824 (9wk IBS/IBD clinical), GSE252632 (7d twins), GSE348248 (chronic SKY, separated from longitudinal REML under Guard G2).
@@ -77,3 +77,10 @@ Integrity Status: 4/4 Automated Audit PASS | 25 Kernel-Checked Lean 4 Theorems (
   - Trial 2 (Longitudinal Blood RNA-seq RCT): N = 104 (IFN composite 80%) to N = 240-310 (3-gene XAF1/ISG15/IFITM3 Bonf).
   - Trial 3 (Capnography + HRV + EEG Crossover): N = 12 (EtCO2 cliff 90%), N = 53 (post-20m RMSSD), N = 112 (post-20m EEG).
   - Trial 4 (Primary Human Donor PBMC + CYP/MAOA/11b-HSD2 Assay): n = 6-12 donors x 3 technical reps.
+
+## 6. Waves A–D Multi-Modality Expansion & 32 Lean 4 Formal Proofs (v1.3.0)
+- Wave A1 (Blind N=709 Audit of SSIAR Claims): Telomere/Shelterin (Mony 2024) NULL (p=0.706); Antioxidant/SOD/NRF2 blood mRNA (Bhaskar 2023) NULL (p=0.177); Guard G22 circularity trap exposed (NF-kB brakes p=0.0041 with PARP10/SMYD5 vs strict out-of-sample p=0.420 longitudinally, yet chronic 15.8y GSE348248 holds p=0.0342); GSE66824 clinical IBS/IBD suppresses NF-kB/TLR (p=0.0050), Gut-Brain mucosal (p=0.0232), and Mony 2025 Day-30 cytoskeletal (p=0.0005).
+- Wave A2 (Guard G24 Unified SSIAR 258 + PubMed Ecosystem): 231 Tier-1 Clean across 10 AoL modalities (+16 clean RCTs), 14 Tier-2 preprints/protocols, 25 Tier-3 quarantined (20 predatory/OMICS inside SSIAR + 5 PubMed), 1 mislabeled review fixed, 2 Google redirects cleaned; expanded SKY Simonsohn P-curve Z=+3.704 (p=0.000106).
+- Wave B (Leh 3,500 m High-Altitude Biophysics + 8 Protocols + Lean 4): Safe fast-Kriya corridor (PAO2 >= 50 & PaCO2 >= 24) shrinks 55% from 110 mL (sea level) to 49 mL at Leh 3,500 m (0.255 L drops to PAO2=48.34 mmHg while 0.285 L stays safe at PAO2=58.36 / PaCO2=28.04) and collapses completely above 4,566 m (PB=429.2 mmHg); proved in proof/HighAltitudeGasExchange.lean (7 theorems, 0 sorryAx -> 32 total Lean 4 theorems); Nadi Shodhan yields 61.9x RSA & 10.3x CSF impulse.
+- Wave C (NAOQ19 / Kabasura DB-RCT Meta & Viral vs Host Vina): Clean CTRI NAOQ19 DB-RCT pooled meta (N=274, k=2, excluding predatory Fortune Journals): RT-PCR conversion -0.669 days (95% CI [-1.071, -0.267], I2=0.0%, p=0.00111), paired with AIIMS Kabasura Kudineer DB-RCT (PMID 37536025, N=110) and 64 Guard G20 AutoDock Vina 1.2.7 dockings on SARS-CoV-2 Mpro (7VH8) & PLpro (7CMD) vs host TLR2/SMYD5.
+- Wave D (Pillai 2026 LOSO-CV EMG Ablation & Modality Audits): Within-subject silent meditation LOSO-CV collapses to chance (0.51-0.54); between-subject India N=98 MLP drops -11.2% (AUC 0.776 -> 0.629) when 30-90 Hz EMG is ablated, while EMG-free Cartan-DEC topology beats <30 Hz spectral power on both continents (AUC 0.738 vs 0.629 India; 0.618 vs 0.431 Toulouse, where Age alone hits 0.708). Plus P300 ERP EMG-orthogonal track, Prajna ABR/OAE triple-blinding audit, IKS Yagna indoor PM2.5 aerosol box model (104-237x WHO 24h limit in rooms), and 3 Wave E data-exchange requests (Mony 2025 RNA-seq, Pillai 2026 EEG, Garg 2024 Yoga Nidra fMRI).

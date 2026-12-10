@@ -29,7 +29,7 @@ jobs:
           curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0-rc2
           echo "$HOME/.elan/bin" >> $GITHUB_PATH
 
-      - name: Kernel-verify Lean 4 formal proofs (25 theorems, 0 sorryAx)
+      - name: Kernel-verify Lean 4 formal proofs (32 theorems, 4 modules, 0 sorryAx)
         run: |
           lean --version
           for f in proof/*.lean; do
@@ -37,7 +37,7 @@ jobs:
             lean "$f"
           done
 
-      - name: Run 8/8 adversarial confound & physics guard unit tests
+      - name: Run 10/10 adversarial confound & physics guard unit tests
         run: python engine/test_discovery_guards.py
 
       - name: Run 4/4 scientific integrity, Lean 4 axiom & privacy audit

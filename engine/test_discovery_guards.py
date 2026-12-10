@@ -25,6 +25,7 @@ import simulate_sky_dynamics as sim
 import run_full_285_corpus_meta_audit as ma
 import run_ds001787_second_lab as s2
 import cartan_dec_eeg_engine as dec_eng
+import simulate_high_altitude_and_modalities as alt_sim
 
 
 def test_g1_globin_depletion_prevents_false_downregulation():
@@ -159,6 +160,42 @@ def test_g21_cartan_dec_eeg_wave_and_vortex_topology():
     assert abs(mv["vortex_density"] - 1.0 / len(simplices)) < 1e-6
 
 
+def test_g22_anti_circular_module_double_dipping_guard():
+    """Wave A1 Guard G22: Proves sneaking 2 pre-selected genome-wide hits into a null panel
+    falsely triggers p<0.01, and strict out-of-sample holdout restores honest null."""
+    rng = np.random.default_rng(20261210)
+    bg_z = rng.normal(0.0, 1.0, size=11045)
+    null_idx = rng.choice(len(bg_z), size=10, replace=False)
+    null_panel = bg_z[null_idx]
+    # Plant 2 previously discovered genome-wide top hits (like PARP10/SMYD5 Z~+3.5)
+    top2 = np.sort(bg_z)[-2:]
+    tainted_panel = np.concatenate([null_panel, top2])
+
+    def perm_p(vals, n_perm=4000):
+        idx = rng.integers(0, len(bg_z), size=(n_perm, len(vals)))
+        null_m = bg_z[idx].mean(axis=1)
+        return float((np.sum(np.abs(null_m) >= abs(float(np.mean(vals)))) + 1) / (n_perm + 1))
+
+    p_clean = perm_p(null_panel)
+    p_tainted = perm_p(tainted_panel)
+    assert p_clean > 0.15, f"Clean null panel should not trigger false positive (p={p_clean:.4f})"
+    assert p_tainted < 0.05, f"Double-dipped top-2 genes should expose circularity inflation (p={p_tainted:.4f})"
+
+
+def test_g23_high_altitude_corridor_narrowing_and_collapse_law():
+    """Wave B Guard G23: Verifies altitude narrowing (Sea Level > Leh 3,500m > Everest collapse),
+    and Leh 3,500m shallow-SKY hypoxia boundary (0.255 L < 50 mmHg vs 0.285 L safe)."""
+    c_sea = alt_sim.feasible_corridor(0.0, 0.95)
+    c_leh = alt_sim.feasible_corridor(3500.0, 0.95)
+    c_ev = alt_sim.feasible_corridor(5364.0, 0.95)
+    assert c_sea["feasible_corridor_width_L"] > c_leh["feasible_corridor_width_L"] > 0.0
+    assert c_ev["corridor_collapsed"] is True and c_ev["feasible_corridor_width_L"] == 0.0
+    leh_sweep = alt_sim.sweep_altitude_vt(3500.0, 0.95)["key_tidal_volumes"]
+    assert leh_sweep["shallow_SKY_0255L"]["PAO2_mmHg"] < 50.0
+    assert leh_sweep["moderate_0285L"]["in_safe_corridor"] is True
+    assert leh_sweep["naive_deep_0580L"]["PaCO2_mmHg"] < 24.0
+
+
 if __name__ == "__main__":
     for fn in [
         test_g1_globin_depletion_prevents_false_downregulation,
@@ -169,7 +206,9 @@ if __name__ == "__main__":
         test_g16_simonsohn_pcurve_detects_planted_phacking,
         test_g17_biosemi64_pinout_bijection_and_zo1_identity_invariance,
         test_g21_cartan_dec_eeg_wave_and_vortex_topology,
+        test_g22_anti_circular_module_double_dipping_guard,
+        test_g23_high_altitude_corridor_narrowing_and_collapse_law,
     ]:
         fn()
         print(f"PASS: {fn.__name__}")
-    print("ALL 8 ADVERSARIAL PLANTED-CONFOUND & PHYSICS INVARIANT TESTS PASSED!")
+    print("ALL 10 ADVERSARIAL PLANTED-CONFOUND & PHYSICS INVARIANT TESTS PASSED!")

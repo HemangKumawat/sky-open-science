@@ -1,0 +1,673 @@
+{
+  "generated_utc": "2026-12-10T12:10:46Z",
+  "source_audit": {
+    "ssiar_total_records": 258,
+    "sky_open_science_clean_pubmed": 104,
+    "sky_open_science_quarantined_pubmed": 5,
+    "sky_open_science_clean_clinicaltrials": 24,
+    "matched_overlap_ssiar_vs_our_pubmed": 97,
+    "ssiar_new_not_in_our_pubmed": 161,
+    "our_clean_pubmed_unique_not_in_ssiar": 7
+  },
+  "guard_G15_unified_tiers": {
+    "tier1_clean_total_union": 231,
+    "tier1_clean_from_our_pubmed": 104,
+    "tier1_clean_newly_added_from_ssiar": 127,
+    "tier2_preprints_protocols_abstracts_from_ssiar": 14,
+    "tier3_quarantined_total": 25,
+    "tier3_quarantined_from_ssiar_predatory": 20,
+    "ssiar_mislabeled_rcts_fixed": [
+      {
+        "year": 2025,
+        "title": "Efficacy of Interventions in Randomized Controlled Trials to Alleviate Physician Burnout: A Systematic Review Informing Suggested Interventions for Rheumatologists",
+        "ssiar_label": "Randomised Controlled Trial (RCT)",
+        "corrected_label": "Systematic Review"
+      }
+    ],
+    "ssiar_google_redirect_urls_cleaned": [
+      {
+        "year": 2023,
+        "title": "Effectiveness of a Meditation Technique, Sudarshan Kriya Yoga (SKY), on Depression and Anxiety: A Systematic Review and Meta-Analysis",
+        "cleaned_url": "https://www.populationmedicine.eu/Effectiveness-of-a-meditation-technique-sudarshan-kriya-yoga-sky-on-depression-and,164643,0,2.html"
+      },
+      {
+        "year": 2025,
+        "title": "A Multi-Site, Randomized, Parallel-Group, Controlled Trial of Virtually Delivered Sahaj Samadhi Meditation for the Management of Moderate Depressive Symptoms in Chronic Pain",
+        "cleaned_url": "https://www.dovepress.com/article/download/103868"
+      }
+    ]
+  },
+  "modality_evidence_matrix": {
+    "Sudarshan Kriya Yoga (SKY)": {
+      "tier1_clean": 184,
+      "tier1_rcts": 48,
+      "tier1_active_ctrl_rcts": 2,
+      "tier2_preprint_proto": 8,
+      "tier3_quarantined": 12
+    },
+    "Sri Sri Yoga / Yoga Nidra / Pranayama": {
+      "tier1_clean": 14,
+      "tier1_rcts": 3,
+      "tier1_active_ctrl_rcts": 0,
+      "tier2_preprint_proto": 0,
+      "tier3_quarantined": 1
+    },
+    "YES! / SKY Schools (Youth & Campus)": {
+      "tier1_clean": 8,
+      "tier1_rcts": 1,
+      "tier1_active_ctrl_rcts": 0,
+      "tier2_preprint_proto": 0,
+      "tier3_quarantined": 2
+    },
+    "Ayurveda (NAOQ19 / KSK / Herbal)": {
+      "tier1_clean": 8,
+      "tier1_rcts": 3,
+      "tier1_active_ctrl_rcts": 3,
+      "tier2_preprint_proto": 0,
+      "tier3_quarantined": 2
+    },
+    "Sahaj Samadhi Meditation (SSM)": {
+      "tier1_clean": 7,
+      "tier1_rcts": 1,
+      "tier1_active_ctrl_rcts": 1,
+      "tier2_preprint_proto": 3,
+      "tier3_quarantined": 0
+    },
+    "Other AoL / Contemplative": {
+      "tier1_clean": 4,
+      "tier1_rcts": 0,
+      "tier1_active_ctrl_rcts": 0,
+      "tier2_preprint_proto": 1,
+      "tier3_quarantined": 0
+    },
+    "Advanced Meditation Programme (AMP)": {
+      "tier1_clean": 3,
+      "tier1_rcts": 0,
+      "tier1_active_ctrl_rcts": 0,
+      "tier2_preprint_proto": 0,
+      "tier3_quarantined": 1
+    },
+    "Prajna Yoga / Intuition Process": {
+      "tier1_clean": 2,
+      "tier1_rcts": 0,
+      "tier1_active_ctrl_rcts": 0,
+      "tier2_preprint_proto": 0,
+      "tier3_quarantined": 2
+    },
+    "Gut-Health Meditation (VAM)": {
+      "tier1_clean": 1,
+      "tier1_rcts": 1,
+      "tier1_active_ctrl_rcts": 0,
+      "tier2_preprint_proto": 0,
+      "tier3_quarantined": 0
+    },
+    "Indian Knowledge Systems (Yagna/Homa)": {
+      "tier1_clean": 0,
+      "tier1_rcts": 0,
+      "tier1_active_ctrl_rcts": 0,
+      "tier2_preprint_proto": 2,
+      "tier3_quarantined": 0
+    }
+  },
+  "newly_recovered_clean_rcts": [
+    {
+      "year": 2025,
+      "title": "Effectiveness of Aerobic Exercise With Sudarshan Kriya Yoga on Pulmonary Function, Physical Fitness, and Quality of Life in Patients Recovering From Chronic Illness: An Intervention Study",
+      "journal": "Physiotherapy and Occupational Therapy Journal",
+      "design": "Randomised Controlled Trial (RCT)",
+      "modality": "Sudarshan Kriya Yoga (SKY)",
+      "pmid": null,
+      "url": "https://www.researchgate.net/profile/Hemang-Jani/publication/391339269_Effectiveness_of_Aerobic_Exercise_with_SudarshanKriya_Yoga_on_Pulmonary_Function_Physical_Fitness_and_Quality_of_Life_in_Patients_Recovering_from_Chronic_Illness_An_Intervention_Study/links/681327b9d1054b0207e5c50a/Effectiveness-of-Aerobic-Exercise-with-SudarshanKriya-Yoga-on-Pulmonary-Function-Physical-Fitness-and-Quality-of-Life-in-Patients-Recovering-from-Chronic-Illness-An-Intervention-Study.pdf",
+      "n_est": 60,
+      "min_exact_sig_p": null,
+      "has_active_control": true
+    },
+    {
+      "year": 2025,
+      "title": "Yogic Management of Hypothyroidism in Females: A Randomized Controlled Trial",
+      "journal": "Psychoneuroendocrinology",
+      "design": "Randomised Controlled Trial (RCT)",
+      "modality": "Sri Sri Yoga / Yoga Nidra / Pranayama",
+      "pmid": null,
+      "url": "https://www.sciencedirect.com/science/article/abs/pii/S0306453025003695",
+      "n_est": null,
+      "min_exact_sig_p": null,
+      "has_active_control": false
+    },
+    {
+      "year": 2025,
+      "title": "Effect of a Yogic Breathing Technique on Immune Parameters among Healthcare Workers: A Randomized Controlled Pilot Study",
+      "journal": "Traditional and Integrative Medicine",
+      "design": "Randomised Controlled Trial (RCT)",
+      "modality": "Sudarshan Kriya Yoga (SKY)",
+      "pmid": null,
+      "url": "https://publish.kne-publishing.com/index.php/tim/article/view/17474/16332",
+      "n_est": null,
+      "min_exact_sig_p": null,
+      "has_active_control": false
+    },
+    {
+      "year": 2025,
+      "title": "A Multi-Site, Randomized, Parallel-Group, Controlled Trial of Virtually Delivered Sahaj Samadhi Meditation for the Management of Moderate Depressive Symptoms in Chronic Pain",
+      "journal": "Journal of Pain Research",
+      "design": "Randomised Controlled Trial (RCT)",
+      "modality": "Sahaj Samadhi Meditation (SSM)",
+      "pmid": null,
+      "url": "https://www.dovepress.com/article/download/103868",
+      "n_est": 108,
+      "min_exact_sig_p": null,
+      "has_active_control": true
+    },
+    {
+      "year": 2025,
+      "title": "Role of Meditation as Adjuvant Therapy on Gastrointestinal Quality of Life Among Individuals With Functional Dyspepsia in an Outpatient Setting: A Randomized Pilot Trial",
+      "journal": "Journal of The Association of Physicians of India",
+      "design": "Randomized Trial (inferred from title; SSIAR design=None)",
+      "modality": "Gut-Health Meditation (VAM)",
+      "pmid": null,
+      "url": "https://www.japi.org/article/japi-73-3-30",
+      "n_est": null,
+      "min_exact_sig_p": null,
+      "has_active_control": false
+    },
+    {
+      "year": 2025,
+      "title": "An Exploratory Randomized Trial to Assess the Effect of Nadi Shodhan Pranayama as an Adjunct Versus Standard Non-Pharmacological Management in Hypertensive Patients",
+      "journal": "Annals of Neurosciences",
+      "design": "Randomized Trial (inferred from title; SSIAR design=None)",
+      "modality": "Sri Sri Yoga / Yoga Nidra / Pranayama",
+      "pmid": null,
+      "url": "https://journals.sagepub.com/doi/10.1177/09727531251318810",
+      "n_est": null,
+      "min_exact_sig_p": null,
+      "has_active_control": false
+    },
+    {
+      "year": 2025,
+      "title": "Effect of Home-Based Mobile Guided Pranayama and Yog Nidra Meditation on Blood Pressure and Sleep Quality of Elderly Hypertensive Individuals: A Randomized Controlled Trial",
+      "journal": "Annals of Neurosciences",
+      "design": "Randomised Controlled Trial (RCT)",
+      "modality": "Sri Sri Yoga / Yoga Nidra / Pranayama",
+      "pmid": null,
+      "url": "https://journals.sagepub.com/doi/epub/10.1177/09727531251359827",
+      "n_est": null,
+      "min_exact_sig_p": null,
+      "has_active_control": false
+    },
+    {
+      "year": 2025,
+      "title": "Effect of Virtual Breathwork Program on Wellness of Counselors-in-Training",
+      "journal": "Counselor Education and Supervision",
+      "design": "Randomised Controlled Trial (RCT)",
+      "modality": "Sudarshan Kriya Yoga (SKY)",
+      "pmid": null,
+      "url": "https://onlinelibrary.wiley.com/doi/10.1002/ceas.70007",
+      "n_est": 42,
+      "min_exact_sig_p": null,
+      "has_active_control": false
+    },
+    {
+      "year": 2023,
+      "title": "Effectiveness of Kabasura Kudineer Tablets in the Management of Asymptomatic and Mild Cases of COVID-19: A Pilot Double-Blinded, Randomized Controlled Trial",
+      "journal": "Journal of Ayurveda and integrative medicine",
+      "design": "Double-Blind RCT",
+      "modality": "Ayurveda (NAOQ19 / KSK / Herbal)",
+      "pmid": "37536025",
+      "url": "https://www.ncbi.nlm.nih.gov/pubmed/37536025",
+      "n_est": 110,
+      "min_exact_sig_p": null,
+      "has_active_control": true
+    },
+    {
+      "year": 2023,
+      "title": "Effectiveness of Ayurvedic Formulation, NAOQ19, Along With Standard Care in the Treatment of Mild-Moderate COVID-19 Patients: A Double-Blind, Randomized, Placebo-Controlled, Multicentric Trial",
+      "journal": "Journal of Ayurveda and integrative medicine",
+      "design": "Double-Blind RCT",
+      "modality": "Ayurveda (NAOQ19 / KSK / Herbal)",
+      "pmid": "37976809",
+      "url": "https://www.ncbi.nlm.nih.gov/pubmed/37976809",
+      "n_est": null,
+      "min_exact_sig_p": null,
+      "has_active_control": true
+    },
+    {
+      "year": 2023,
+      "title": "Efficacy of Polyherbal Formulation Along With Standard Care of Treatment in Early Recovery of COVID-19 Patients: A Randomised Placebo-Controlled Trial",
+      "journal": "Beni-Suef University Journal of Basic and Applied Sciences",
+      "design": "Double-Blind RCT",
+      "modality": "Ayurveda (NAOQ19 / KSK / Herbal)",
+      "pmid": null,
+      "url": "https://rdcu.be/d4fAK",
+      "n_est": 124,
+      "min_exact_sig_p": 0.022,
+      "has_active_control": true
+    },
+    {
+      "year": 2023,
+      "title": "Efficacy of mHealth-Aided 12-Week Meditation and Breath Intervention on Change in Burnout and Professional Quality of Life Among Health Care Providers of a Tertiary Care Hospital in North India: A Randomized Waitlist-Controlled Trial",
+      "journal": "Frontiers in public health",
+      "design": "Randomized Trial (inferred from title; SSIAR design=None)",
+      "modality": "Sudarshan Kriya Yoga (SKY)",
+      "pmid": "38026380",
+      "url": "https://www.ncbi.nlm.nih.gov/pubmed/38026380",
+      "n_est": 49,
+      "min_exact_sig_p": null,
+      "has_active_control": false
+    },
+    {
+      "year": 2015,
+      "title": "Sudarshan Kriya for Male Patients With Psychoactive Substance Dependence: A Randomized Controlled Trial",
+      "journal": "ASEAN Journal of Psychiatry",
+      "design": "Randomised Controlled Trial (RCT)",
+      "modality": "Sudarshan Kriya Yoga (SKY)",
+      "pmid": null,
+      "url": "https://citeseerx.ist.psu.edu/document?repid=rep1&type=pdf&doi=aaec8240b69cd6983b8918becddd1f726802fae8",
+      "n_est": null,
+      "min_exact_sig_p": 0.000158,
+      "has_active_control": false
+    },
+    {
+      "year": 2014,
+      "title": "Impact of a Sudarshan Kriya-Based Occupational Stress Management Intervention on Physiological and Psychological Outcomes",
+      "journal": "Management and Labour Studies",
+      "design": "Randomised Controlled Trial (RCT)",
+      "modality": "Sudarshan Kriya Yoga (SKY)",
+      "pmid": null,
+      "url": "https://journals.sagepub.com/doi/abs/10.1177/0258042X15578024?journalCode=mlsa",
+      "n_est": null,
+      "min_exact_sig_p": null,
+      "has_active_control": false
+    },
+    {
+      "year": 2006,
+      "title": "Antidepressant Efficacy and Hormonal Effects of Sudarshan Kriya Yoga (SKY) in Alcohol-Dependent Individuals",
+      "journal": "Journal of Affective Disorders",
+      "design": "Randomised Controlled Trial (RCT)",
+      "modality": "Sudarshan Kriya Yoga (SKY)",
+      "pmid": "16740317",
+      "url": "https://www.ncbi.nlm.nih.gov/pubmed/16740317",
+      "n_est": 60,
+      "min_exact_sig_p": null,
+      "has_active_control": false
+    },
+    {
+      "year": 2000,
+      "title": "A Comparative Study of Full and Partial Sudarshan Kriya Yoga (SKY) in Major Depressive Disorder",
+      "journal": "NIMHANS Journal",
+      "design": "Randomised Controlled Trial (RCT)",
+      "modality": "Sudarshan Kriya Yoga (SKY)",
+      "pmid": null,
+      "url": "https://psycnet.apa.org/record/2002-12746-004",
+      "n_est": null,
+      "min_exact_sig_p": null,
+      "has_active_control": true
+    }
+  ],
+  "tier2_frontier_preprints_highlight": [
+    {
+      "year": 2026,
+      "title": "Bactericidal Potential of Traditional Herbal Fire Ceremony, Yagnas: A Complete Microbiological Evaluation",
+      "journal": "Indian Knowledge System and Wellbeing (MBCC 2025), Studies in Rhythm Engineering",
+      "design": "In-vitro Study",
+      "modality": "Indian Knowledge Systems (Yagna/Homa)",
+      "pmid": null,
+      "url": "https://doi.org/10.1007/978-3-032-19974-4_22",
+      "n_est": null,
+      "min_exact_sig_p": null,
+      "has_active_control": false,
+      "tier2_reason": "Preprint / protocol / conference abstract (Conference Proceedings)"
+    },
+    {
+      "year": 2026,
+      "title": "Neurophysiological Effects of Sudarshan Kriya Revealed by Subject-Independent EEG Machine Learning",
+      "journal": "BioRxiv  - The Preprint Server for Biology",
+      "design": "Two-Arm Pre-Post Study",
+      "modality": "Sudarshan Kriya Yoga (SKY)",
+      "pmid": null,
+      "url": "https://www.biorxiv.org/content/10.64898/2026.03.09.710276v1",
+      "n_est": null,
+      "min_exact_sig_p": null,
+      "has_active_control": false,
+      "tier2_reason": "Preprint / protocol / conference abstract (Research Article)"
+    },
+    {
+      "year": 2026,
+      "title": "Sudarshan Kriya Yoga Practice Improves Psychological and Physiological Manifestations of Post-Traumatic Stress Disorder",
+      "journal": "Physiology",
+      "design": "Randomised Controlled Trial (RCT)",
+      "modality": "Sudarshan Kriya Yoga (SKY)",
+      "pmid": null,
+      "url": "https://journals.physiology.org/doi/abs/10.1152/physiol.2026.41.S1.2333439",
+      "n_est": null,
+      "min_exact_sig_p": 0.04,
+      "has_active_control": false,
+      "tier2_reason": "Preprint / protocol / conference abstract (Conference Proceedings)"
+    },
+    {
+      "year": 2025,
+      "title": "Neurological Responses to Meditation With EEG Analysis Using a Novel Empirical Fourier-Bessel Decomposition Approach",
+      "journal": "10th International Conference on Signal Processing and Communication (ICSC)",
+      "design": "Conference Proceedings",
+      "modality": "Other AoL / Contemplative",
+      "pmid": null,
+      "url": "https://ieeexplore.ieee.org/document/10968250/authors#authors",
+      "n_est": null,
+      "min_exact_sig_p": null,
+      "has_active_control": false,
+      "tier2_reason": "Preprint / protocol / conference abstract (Conference Proceedings)"
+    }
+  ],
+  "tier3_quarantined_ssiar_records": [
+    {
+      "year": 2023,
+      "title": "Effect of the 5 Pranayamas Versus Sudarshan Kriya on Neck Pain, Stress, and Anxiety in College-Going Students: An Experimental Study",
+      "journal": "International Journal of Scientific Research",
+      "design": "Randomised Controlled Trial (RCT)",
+      "modality": "Sudarshan Kriya Yoga (SKY)",
+      "pmid": null,
+      "url": "https://www.worldwidejournals.com/international-journal-of-scientific-research-(IJSR)/article/effect-of-the-5-pranayamas-versus-sudarshan-kriya-on-neck-pain-stress-and-anxiety-in-college-going-students-an-experimental-study/NDcwOTA=/",
+      "n_est": null,
+      "min_exact_sig_p": null,
+      "has_active_control": false,
+      "quarantine_reason": "Guard G15: predatory / OMICS / non-indexed questionable publisher domain"
+    },
+    {
+      "year": 2017,
+      "title": "Effect of Sudarshan Kriya on Serum Cortisol Level Before Terminal Examination in Undergraduate Medical Students",
+      "journal": "International Journal of Applied Research",
+      "design": "Quasi-Experimental Study",
+      "modality": "Sudarshan Kriya Yoga (SKY)",
+      "pmid": null,
+      "url": "https://www.allresearchjournal.com/archives/?year=2017&vol=3&issue=7&part=H&ArticleId=4094",
+      "n_est": null,
+      "min_exact_sig_p": null,
+      "has_active_control": false,
+      "quarantine_reason": "Guard G15: predatory / OMICS / non-indexed questionable publisher domain"
+    },
+    {
+      "year": 2019,
+      "title": "Effectiveness of Sudarshan Kriya Yoga Therapy for Reduction of Blood Pressure Among Hypertensive Clients in a Selected Rural Health Center",
+      "journal": "International Journal of Science and Research",
+      "design": "Research Article",
+      "modality": "Sudarshan Kriya Yoga (SKY)",
+      "pmid": null,
+      "url": "https://www.ijsr.net/archive/v8i5/ART20198322.pdf",
+      "n_est": null,
+      "min_exact_sig_p": null,
+      "has_active_control": false,
+      "quarantine_reason": "Guard G15: predatory / OMICS / non-indexed questionable publisher domain"
+    },
+    {
+      "year": 2014,
+      "title": "Quality of Life After Menopause: Effects of Hormone Replacement Therapy, Vitamin E, and Sudarshan Kriya Yoga Practice: A Comparative Study",
+      "journal": "Biomedical Research",
+      "design": "Non-Randomised Controlled Trial (Non-RCT)",
+      "modality": "Sudarshan Kriya Yoga (SKY)",
+      "pmid": null,
+      "url": "https://www.alliedacademies.org/articles/quality-of-life-after-menopause-effects-of-hormone-replacement-therapyvitamin-e-and-sudarhana-kriya-yoga-practice-a-comparative-study.pdf",
+      "n_est": null,
+      "min_exact_sig_p": null,
+      "has_active_control": false,
+      "quarantine_reason": "Guard G15: predatory / OMICS / non-indexed questionable publisher domain"
+    },
+    {
+      "year": 2013,
+      "title": "Effect of Sudarshan Kriya Yoga on Cardiorespiratory Parameters",
+      "journal": "International Journal of Recent Trends in Science And Technology",
+      "design": "Single-Arm Pre-Post Study",
+      "modality": "Sudarshan Kriya Yoga (SKY)",
+      "pmid": null,
+      "url": "https://www.statperson.com/Journal/ScienceAndTechnology/Article/Volume8Issue1/8_1_17.pdf",
+      "n_est": null,
+      "min_exact_sig_p": null,
+      "has_active_control": false,
+      "quarantine_reason": "Guard G15: predatory / OMICS / non-indexed questionable publisher domain"
+    },
+    {
+      "year": 2014,
+      "title": "Effect of Sudarshan Kriya Yoga on Cardiovascular Parameters and Comorbid Anxiety in Patients With Hypertension",
+      "journal": "Scholars Journal of Applied Medical Sciences",
+      "design": "Randomised Controlled Trial (RCT)",
+      "modality": "Sudarshan Kriya Yoga (SKY)",
+      "pmid": null,
+      "url": "https://www.saspublishers.com/article/7351/download/",
+      "n_est": null,
+      "min_exact_sig_p": null,
+      "has_active_control": false,
+      "quarantine_reason": "Guard G15: predatory / OMICS / non-indexed questionable publisher domain"
+    },
+    {
+      "year": 2014,
+      "title": "Electroencephalographic Evaluation of Sudarshan Kriya",
+      "journal": "International Journal of Science and Research",
+      "design": "Review Article",
+      "modality": "Sudarshan Kriya Yoga (SKY)",
+      "pmid": null,
+      "url": "https://www.ijsr.net/archive/v3i7/MDIwMTQ5NDk=.pdf",
+      "n_est": null,
+      "min_exact_sig_p": null,
+      "has_active_control": false,
+      "quarantine_reason": "Guard G15: predatory / OMICS / non-indexed questionable publisher domain"
+    },
+    {
+      "year": 2023,
+      "title": "Association of Sudarshan Kriya Yoga (A Yogic Breathing Practice) With Improved Cognitive Abilities: A Cross-Sectional Study on Adolescents",
+      "journal": "Journal of Positive School Psychology",
+      "design": "Cross-Sectional Study",
+      "modality": "YES! / SKY Schools (Youth & Campus)",
+      "pmid": null,
+      "url": "https://journalppw.com/index.php/jpsp/article/view/16145",
+      "n_est": 218,
+      "min_exact_sig_p": null,
+      "has_active_control": false,
+      "quarantine_reason": "Guard G15: predatory / OMICS / non-indexed questionable publisher domain"
+    },
+    {
+      "year": 2025,
+      "title": "Arbuda in Ayurveda and a Traditional Holistic Approach in the Management of Infiltrating Ductal Carcinoma of No Special Type (NST) Grade 2: A Case Study",
+      "journal": "Oncology and cancer case report 2025",
+      "design": "Report",
+      "modality": "Ayurveda (NAOQ19 / KSK / Herbal)",
+      "pmid": null,
+      "url": "https://www.iomcworld.org/open-access/arbuda-in-ayurveda-and-a-traditional-holistic-approach-in-the-management-of-infiltrating-ductal-carcinoma-of-nonspecial-.pdf",
+      "n_est": null,
+      "min_exact_sig_p": null,
+      "has_active_control": false,
+      "quarantine_reason": "Guard G15: predatory / OMICS / non-indexed questionable publisher domain"
+    },
+    {
+      "year": 2019,
+      "title": "Intuition Program: A Unique Yoga and Breathing Program That Enhances Intuitive Ability and Cognition in Children",
+      "journal": "International Journal of Current Advanced Research",
+      "design": "Single-Arm Pre-Post Study",
+      "modality": "Prajna Yoga / Intuition Process",
+      "pmid": null,
+      "url": "https://journalijcar.org/issues/intuition-program-unique-yoga-and-breathing-program-enhances-intuitive-ability-and-cognition",
+      "n_est": null,
+      "min_exact_sig_p": null,
+      "has_active_control": false,
+      "quarantine_reason": "Guard G15: predatory / OMICS / non-indexed questionable publisher domain"
+    },
+    {
+      "year": 2021,
+      "title": "Enhancement of the Cognitive Abilities in Visually Impaired Children Following a Yoga-Based Intervention",
+      "journal": "Annals of Yoga and Physical Therapy",
+      "design": "Single-Arm Pre-Post Study",
+      "modality": "Prajna Yoga / Intuition Process",
+      "pmid": null,
+      "url": "https://austinpublishinggroup.com/yoga-physical-therapy/fulltext/aypt-v5-id1046.php",
+      "n_est": null,
+      "min_exact_sig_p": null,
+      "has_active_control": false,
+      "quarantine_reason": "Guard G15: predatory / OMICS / non-indexed questionable publisher domain"
+    },
+    {
+      "year": 2023,
+      "title": "The Efficacy of a Plant-Based Formulation in the Symptomatic Management of Mild COVID-19 Cases: A Double-Blind, Randomized Controlled Trial",
+      "journal": "Archives of Clinical and Medical Case Reports",
+      "design": "Double-Blind RCT",
+      "modality": "Ayurveda (NAOQ19 / KSK / Herbal)",
+      "pmid": null,
+      "url": "https://www.fortunejournals.com/articles/the-efficacy-of-a-plant-based-formulation-in-the-symptomatic-management-of-mild-covid19-cases-a-double-blind-randomized-controlled.html",
+      "n_est": 50,
+      "min_exact_sig_p": null,
+      "has_active_control": true,
+      "quarantine_reason": "Guard G15: predatory / OMICS / non-indexed questionable publisher domain"
+    },
+    {
+      "year": 2019,
+      "title": "Yoga in India: A Study on Perception and Practice of Yoga Among the Indian Populace",
+      "journal": "International Journal of Current Advanced Research",
+      "design": "Cross-Sectional Study",
+      "modality": "Sri Sri Yoga / Yoga Nidra / Pranayama",
+      "pmid": null,
+      "url": "https://journalijcar.org/sites/default/files/issue-files/10139-A-2019.pdf",
+      "n_est": null,
+      "min_exact_sig_p": null,
+      "has_active_control": false,
+      "quarantine_reason": "Guard G15: predatory / OMICS / non-indexed questionable publisher domain"
+    },
+    {
+      "year": 2011,
+      "title": "Short-Term Effect of Sudarshan Kriya Yoga on Lipid and Hormone Profile of Type 2 Diabetic Patients",
+      "journal": "Research Journal of Chemical Sciences",
+      "design": "Single-Arm Pre-Post Study",
+      "modality": "Sudarshan Kriya Yoga (SKY)",
+      "pmid": null,
+      "url": "https://www.isca.in/rjcs/Archives/v1/i9/14.ISCA-RJCS-2011-205.pdf",
+      "n_est": null,
+      "min_exact_sig_p": null,
+      "has_active_control": false,
+      "quarantine_reason": "Guard G15: predatory / OMICS / non-indexed questionable publisher domain"
+    },
+    {
+      "year": 2021,
+      "title": "COVID-19 and High Altitude-Induced Hypoxic Conditions and Their Management: A Perspective on Managing Through Yoga",
+      "journal": "Turkish Online Journal of Qualitative Inquiry",
+      "design": "Review Article",
+      "modality": "Advanced Meditation Programme (AMP)",
+      "pmid": null,
+      "url": "https://www.tojqi.net/index.php/journal/article/view/8417",
+      "n_est": null,
+      "min_exact_sig_p": null,
+      "has_active_control": false,
+      "quarantine_reason": "Guard G15: predatory / OMICS / non-indexed questionable publisher domain"
+    },
+    {
+      "year": 2015,
+      "title": "Short-Term Effect of Sudarshan Kriya Yoga on Gingival Crevicular Fluid (GCF) Glucose Levels in Diabetic and Non-Diabetic Patients",
+      "journal": "Scholars Journal of Dental Sciences",
+      "design": "Research Article",
+      "modality": "Sudarshan Kriya Yoga (SKY)",
+      "pmid": null,
+      "url": "https://www.saspublishers.com/media/articles/SJDS_23A218-221.pdf",
+      "n_est": 30,
+      "min_exact_sig_p": 0.022,
+      "has_active_control": false,
+      "quarantine_reason": "Guard G15: predatory / OMICS / non-indexed questionable publisher domain"
+    },
+    {
+      "year": 2017,
+      "title": "Comparative Study of Pulmonary Function Tests among Practitioners of Sudarshan Kriya Yoga and Sport Persons",
+      "journal": "Scholars Journal of Applied Medical Sciences",
+      "design": "Cross-Sectional Study",
+      "modality": "Sudarshan Kriya Yoga (SKY)",
+      "pmid": null,
+      "url": "https://www.saspublishers.com/media/articles/SJAMS_59D3785-3788.pdf",
+      "n_est": null,
+      "min_exact_sig_p": null,
+      "has_active_control": false,
+      "quarantine_reason": "Guard G15: predatory / OMICS / non-indexed questionable publisher domain"
+    },
+    {
+      "year": 2013,
+      "title": "Multi-Component Yoga Breath Program for Vietnam Veteran Post Traumatic Stress Disorder: Randomized Controlled Trial",
+      "journal": "Journal of Traumatic Stress Disorders & Treatment",
+      "design": "Randomised Controlled Trial (RCT)",
+      "modality": "Sudarshan Kriya Yoga (SKY)",
+      "pmid": null,
+      "url": "https://www.scitechnol.com/multicomponent-yoga-breath-program-for-vietnam-veteran-post-traumatic-stress-disorder-randomized-controlled-trial-yOPd.php?article_id=1364",
+      "n_est": null,
+      "min_exact_sig_p": null,
+      "has_active_control": false,
+      "quarantine_reason": "Guard G15: predatory / OMICS / non-indexed questionable publisher domain"
+    },
+    {
+      "year": 2015,
+      "title": "Effectiveness of the Art of Living YES+ Programme on College Students",
+      "journal": "International Journal of Indian Psychology",
+      "design": "Single-Arm Observational Study",
+      "modality": "Sudarshan Kriya Yoga (SKY)",
+      "pmid": null,
+      "url": "https://ijip.in/wp-content/uploads/2020/05/B00367V2I42015.pdf",
+      "n_est": null,
+      "min_exact_sig_p": null,
+      "has_active_control": false,
+      "quarantine_reason": "Guard G15: predatory / OMICS / non-indexed questionable publisher domain"
+    },
+    {
+      "year": 2015,
+      "title": "Effectiveness of the Art of Living YES! Programme on School Students",
+      "journal": "International Journal of Indian Psychology",
+      "design": "Single-Arm Observational Study",
+      "modality": "YES! / SKY Schools (Youth & Campus)",
+      "pmid": null,
+      "url": "https://ijip.in/articles/effectiveness-of-the-art-of-living-yes-programme-on-school-students/",
+      "n_est": null,
+      "min_exact_sig_p": null,
+      "has_active_control": false,
+      "quarantine_reason": "Guard G15: predatory / OMICS / non-indexed questionable publisher domain"
+    }
+  ],
+  "pcurve_sensitivity_check": {
+    "baseline_sky_pubmed_pcurve": {
+      "k_full": 9,
+      "k_half": 7,
+      "stouffer_full_Z": 2.994,
+      "stouffer_full_p": 0.001375,
+      "stouffer_half_Z": 1.939,
+      "stouffer_half_p": 0.02625,
+      "verdict": "STRONG_EVIDENTIAL_VALUE"
+    },
+    "new_clean_sky_rct_exact_p_values_found": [
+      0.000158
+    ],
+    "new_clean_all_aol_rct_exact_p_values_found": [
+      0.000158,
+      0.022
+    ],
+    "expanded_sky_pcurve_recomputed": {
+      "k_full": 10,
+      "k_half": 8,
+      "stouffer_full_Z": 3.704,
+      "stouffer_full_p": 0.000106,
+      "stouffer_half_Z": 2.695,
+      "stouffer_half_p": 0.003515,
+      "verdict": "STRONG_EVIDENTIAL_VALUE"
+    },
+    "expanded_all_aol_pcurve_recomputed": {
+      "k_full": 11,
+      "k_half": 9,
+      "stouffer_full_Z": 3.577,
+      "stouffer_full_p": 0.000174,
+      "stouffer_half_Z": 2.15,
+      "stouffer_half_p": 0.015792,
+      "verdict": "STRONG_EVIDENTIAL_VALUE"
+    },
+    "new_clean_rct_sample_sizes": [
+      42,
+      49,
+      60,
+      60,
+      108,
+      110,
+      124
+    ],
+    "median_new_clean_rct_N": 60.0
+  },
+  "ssiar_ecosystem_context": {
+    "n_university_hospital_partners": 23,
+    "n_physical_labs": 6,
+    "n_resources": 0
+  }
+}
