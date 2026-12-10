@@ -547,7 +547,7 @@
         const rows = items.map(([lbl, td, th, ph]) => [lbl, td.toFixed(2), th.toFixed(2), ph.toFixed(4), 'FAILED REPLICATION']);
         SKY.setTable('tbl-eeg', headers, rows);
         SKY.csvBuilders.eeg = () => ({ filename: 'sky-eeg-replication-audit.csv', headers, rows });
-      } else {
+      } else if (view === 'vortex') {
         const l2 = dec.lab2_ds001787_Toulouse_N24.surrogate_topology_proof;
         const l1 = dec.lab1_ds003969_India_N98.surrogate_topology_proof;
         const bands = [['theta', 'Theta (4–8 Hz)'], ['alpha', 'Alpha (8–13 Hz)'], ['beta', 'Beta (13–30 Hz)']];

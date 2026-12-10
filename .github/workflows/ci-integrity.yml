@@ -47,6 +47,13 @@ jobs:
       - name: Run 10/10 adversarial confound & physics guard unit tests
         run: python engine/test_discovery_guards.py
 
+      - name: Syntax-check interactive portal JavaScript (docs/*.js)
+        run: |
+          for f in docs/*.js; do
+            echo "Checking $f"
+            node --check "$f"
+          done
+
       - name: Run 4/4 scientific integrity, Lean 4 axiom & privacy audit
         run: python engine/integrity_audit.py --offline-citations --require-lean
 
