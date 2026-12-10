@@ -2,7 +2,7 @@ numpy>=1.26
 pandas>=2.2
 scipy>=1.13
 statsmodels>=0.14
-scikit-learn>=1.5
+scikit-learn>=1.9.1
 matplotlib>=3.9
 
 # Optional (only needed to re-run AutoDock Vina / CellGemma raw inference from scratch):
