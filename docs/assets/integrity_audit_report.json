@@ -1,11 +1,11 @@
 {
-  "generated_utc": "2026-12-10T12:41:32Z",
+  "generated_utc": "2026-12-11T02:59:03Z",
   "overall_score": "4/4",
   "all_4_passed": true,
   "pillar1_score_verification": {
     "passed": true,
-    "n_passed": 20,
-    "n_total": 20,
+    "n_passed": 24,
+    "n_total": 24,
     "checks": [
       {
         "check": "Blood 6-cohort N=709 & IFN Z=+3.88",
@@ -106,6 +106,26 @@
         "check": "Wave C NAOQ19 pooled DB-RCT N=274 (MD=-0.67d, I2=0%, p<0.005) & Mpro/PLpro dual-mechanism Vina calibrated",
         "passed": true,
         "detail": "MD=-0.669d(p=0.001114), Nirm=-2.428, GRL=-5.03, Apig=DUAL_HOST_AND_VIRAL_SELECTIVE"
+      },
+      {
+        "check": "Frontier F1 N=711 blood deconvolution: r(NNLS,CIBERSORTx)>0.75, G25 PASS, TLR2 sharpens (Z_adj<-4.0), Type-I IFN survives",
+        "passed": true,
+        "detail": "r_cib=0.8123, TLR2=-3.92->-4.53, G25_atten=98.66%"
+      },
+      {
+        "check": "Frontier F2 human genetics (Open Targets/GTEx/gnomAD): 12/12 hard genetics, >=8/12 blood eQTLs, TNFAIP3 LoF hazard & TLR2 safe",
+        "passed": true,
+        "detail": "hard=12/12, eQTL=8/12, lit_strip=159, TNFAIP3_LOEUF=0.217"
+      },
+      {
+        "check": "Frontier F3 OpenMM 300K MD & covalent geometry: Apigenin & Nirmatrelvir stable (<3A), Withaferin A dissociates (>5A), Costunolide KEAP1 <4.8A",
+        "passed": true,
+        "detail": "Apig=2.804A, Nirm=2.982A, WithA=7.164A, Cost_KEAP1=4.562A"
+      },
+      {
+        "check": "Frontier F4 breath->cortex PDE (CORAL sealed Toulouse MAE<0.10, 0.10Hz beats rest & uncoupled) & 4/4 immutable ledger adjudicated",
+        "passed": true,
+        "detail": "SealedMAE=0.0817 (uncoupled=0.353), 0.10Hz_vs_rest=55.59%, adj=4/4"
       }
     ]
   },
@@ -113,18 +133,18 @@
     "passed": true,
     "adversarial_guard_suite_passed": true,
     "adversarial_output_tail": [
-      "PASS: test_g22_anti_circular_module_double_dipping_guard",
-      "PASS: test_g23_high_altitude_corridor_narrowing_and_collapse_law",
-      "ALL 10 ADVERSARIAL PLANTED-CONFOUND & PHYSICS INVARIANT TESTS PASSED!"
+      "PASS: test_g26_opentargets_genetic_vs_textmining_decoupling",
+      "PASS: test_g27_coral_sealed_grader_and_baroreflex_resonance_ordering",
+      "ALL 13 ADVERSARIAL PLANTED-CONFOUND & PHYSICS INVARIANT TESTS PASSED!"
     ],
-    "n_python_files_scanned": 27,
+    "n_python_files_scanned": 32,
     "dark_silent_catches": [],
     "lean4_formal_proofs": {
       "passed": true,
       "status": "kernel-verified",
       "lean_version": "Lean (version 4.36.0-rc2, x86_64-unknown-linux-gnu, commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a, Release)",
-      "n_files": 4,
-      "n_theorems": 32,
+      "n_files": 6,
+      "n_theorems": 44,
       "files": [
         {
           "file": "BiophysicsDeadspace.lean",
@@ -156,6 +176,18 @@
           ]
         },
         {
+          "file": "DeconvolutionConfoundGuard.lean",
+          "n_theorems": 6,
+          "theorems": [
+            "bulk_mixture_eq_baseline_plus_shift",
+            "zero_intracellular_false_positive",
+            "masking_suppression_theorem",
+            "uncentered_ols_recovers_intracellular",
+            "centered_covariate_fails_to_remove_mean_shift",
+            "g25_planted_shift_exact_cancellation"
+          ]
+        },
+        {
           "file": "HighAltitudeGasExchange.lean",
           "n_theorems": 7,
           "theorems": [
@@ -181,6 +213,18 @@
             "simonsohn_pp_strict_mono",
             "simonsohn_half_curve_iff"
           ]
+        },
+        {
+          "file": "NeuralFieldVortexCoupling.lean",
+          "n_theorems": 6,
+          "theorems": [
+            "baroreflex_denom_pos",
+            "baroreflex_peak_beats_dc_and_fast",
+            "effective_coupling_strict_mono_in_gain",
+            "effective_coupling_beats_uncoupled",
+            "sync_noise_ratio_strict_mono",
+            "sky_resonance_vs_rest_and_fast_kriya"
+          ]
         }
       ],
       "errors": []
@@ -203,7 +247,7 @@
   },
   "pillar4_method_code_and_privacy_parity": {
     "passed": true,
-    "n_links_checked": 46,
+    "n_links_checked": 56,
     "n_broken": 0,
     "broken": [],
     "json_errors": [],

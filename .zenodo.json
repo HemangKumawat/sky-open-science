@@ -1,8 +1,8 @@
 {
-  "title": "SKY Open Science: Confound-Audited Multi-Omics, High-Altitude Biophysics, Dual-Lab EEG/HRV, Viral-vs-Host Structural Pharmacology & 32 Lean 4 Proofs (v1.3.0)",
+  "title": "SKY Open Science: N=711 Blood Deconvolution, Human Genetics, OpenMM 300 K MD, Breath-to-Cortex PDE & 44 Lean 4 Proofs (v2.0.0)",
   "upload_type": "publication",
   "publication_type": "preprint",
-  "description": "Living, machine-readable open-science bundle containing three compiled LaTeX/PDF preprints, 300-DPI vector figures, 32 kernel-checked Lean 4 formal proofs across 4 modules (0 sorryAx, pure Init), curated multi-omics (N=709 blood transcriptomics + blind SSIAR telomere/AMP/PPAR-gamma audit), sea-level & high-altitude (3,500 m Leh) 8-protocol biophysical ODE/SDE simulation, PhysioNet HRV (N=58), dual-lab EEG topology & LOSO-CV EMG-ablation benchmark (N=122), Guard-G24 10-modality SSIAR unified meta-epidemiology, NAOQ19/Kabasura DB-RCT meta-analysis, ChEMBL safety, CellGemma single-cell replication, and AutoDock Vina host + SARS-CoV-2 Mpro/PLpro dual-mechanism docking datasets, verified under a 4/4 automated integrity audit, 10/10 adversarial guard unit tests (24 guards G1-G24), and 12/12 Crossref/OpenAlex citation checks.",
+  "description": "Living, machine-readable open-science bundle containing three compiled LaTeX/PDF preprints, 300-DPI vector figures, 44 kernel-checked Lean 4 formal proofs across 6 modules (0 sorryAx, pure Init), SHA-256 pre-registered Frontier F1-F4 causal/mechanistic studies (N=711 6-lineage NNLS blood deconvolution, live Open Targets/GTEx/gnomAD human genetics & LOEUF safety, 3-receptor covalent Michael-acceptor geometry + OpenMM 300 K GPU MD, and ShinkaEvolve/CORAL-sealed coupled breath-to-cortex 2D spherical Kuramoto PDE), sea-level & Leh 3,500 m 8-protocol biophysics, PhysioNet HRV (N=58), dual-lab EEG topology & LOSO-CV EMG-ablation (N=122), and Guard-G24 10-modality SSIAR meta-epidemiology, verified under a 4/4 automated integrity audit (24/24 numeric checks), 13/13 adversarial guard unit tests (27 guards G1-G27), and 12/12 Crossref/OpenAlex citation checks.",
   "creators": [
     {
       "name": "Kumawat, Hemang",
@@ -24,7 +24,7 @@
   ],
   "license": "CC-BY-4.0",
   "access_right": "open",
-  "version": "1.3.0",
+  "version": "2.0.0",
   "language": "eng",
   "related_identifiers": [
     {

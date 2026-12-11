@@ -1,8 +1,8 @@
 {
   "schema": "aol-research-discovery-ledger/v4",
-  "generated_utc": "2026-12-10T12:20:00Z",
-  "engine_version": "4.1",
-  "n_guards_active": 24,
+  "generated_utc": "2026-12-11T02:54:26Z",
+  "engine_version": "5.0",
+  "n_guards_active": 27,
   "guards_learned": [
     {
       "id": "G1_GLOBIN_DEPLETION",
@@ -134,6 +134,24 @@
       "origin": "Wave A2/D2 Unified SSIAR 258 Ecosystem Audit (Tier 1/2/3)",
       "rule": "Quarantine predatory/OMICS publishers (20 inside SSIAR 258 incl. scitechnol & fortunejournals DB-RCT), separate preprints/protocols (14), fix mislabeled reviews (1) and Google redirects (2), and enforce modality-appropriate falsifiers (triple-blind ABR/OAE for pediatric audiology; indoor PM2.5 vs WHO 15 ug/m3 alongside VOC CFU for fire ceremonies).",
       "added_utc": "2026-12-10T12:18:00Z"
+    },
+    {
+      "id": "G25_LEUKOCYTE_DEMARGINATION_CONFOUND_GUARD",
+      "origin": "Frontier F1 N=711 6-Cohort Blood Deconvolution + DeconvolutionConfoundGuard.lean",
+      "rule": "Never attribute bulk blood expression shifts to intracellular transcription without uncentered leukocyte-fraction covariate adjustment: centered covariates fail to remove mean cell-proportion shifts, while uncentered NNLS adjustment eliminates 98.7% of planted +15% monocyte false positives, exposes cell-driven IBS NF-kB drift, and unmasks true intracellular TLR2 suppression (Z: -3.92 -> -4.53) buried under GSE174083's +2.3% neutrophil rise.",
+      "added_utc": "2026-12-11T02:29:00Z"
+    },
+    {
+      "id": "G26_GENETIC_VS_TEXTMINING_DECOUPLING_GUARD",
+      "origin": "Frontier F2 Open Targets + GTEx V2 + gnomAD v4 Human Genetics Audit",
+      "rule": "Never treat Open Targets overall disease score as human genetic causality: strip europepmc literature-mining associations (159 stripped across top-100 hits of 12 SKY hubs) and require hard human genetics (gwas_credible_sets/eva/genomics_england), Whole Blood cis-eQTL MR instruments, and gnomAD LOEUF/pLI LoF-intolerance safety gates (flagged TNFAIP3 LOEUF=0.217 vs de-risked TLR2 LOEUF=1.442).",
+      "added_utc": "2026-12-11T02:32:00Z"
+    },
+    {
+      "id": "G27_CORAL_SEALED_GRADER_AND_RESONANCE_GUARD",
+      "origin": "Frontier F4 Coupled Breath-to-Cortex 2D Spherical Kuramoto PDE + NeuralFieldVortexCoupling.lean",
+      "rule": "Enforce one-shot CORAL-style sealed cross-lab holdout evaluation (zero peeking during ShinkaEvolve evolutionary parameter discovery on India ds003969 before grading once on Toulouse ds001787) and verify zero-parameter baroreflex frequency-response monotonicity (0.10 Hz resonant slow beats 0.25 Hz rest & 0.95 Hz fast Kriya).",
+      "added_utc": "2026-12-11T02:39:00Z"
     }
   ],
   "verified_claims": [

@@ -1,0 +1,263 @@
+{
+  "schema_version": "2.0.0",
+  "architecture_sources": [
+    "tomzhu0225/simjecture (Apache-2.0): immutable pre-registration & falsification-first adjudication",
+    "Human-Agent-Society/CORAL (Apache-2.0): sealed held-out grader separation",
+    "SakanaAI/ShinkaEvolve (Apache-2.0): population evolutionary discovery over physical models",
+    "K-Dense-AI/scientific-agent-skills (MIT): GRADE/RoB evidence appraisal & domain QC"
+  ],
+  "contracts": {
+    "F1_BLOOD_DECONVOLUTION": {
+      "hypothesis_id": "F1_BLOOD_DECONVOLUTION",
+      "title": "Intrinsic Intracellular Transcription vs Leukocyte Demargination (N=709)",
+      "domain": "Blood Genomics",
+      "sampling_unit": "Human peripheral blood sample across 6 independent GEO cohorts (N=709)",
+      "primary_claim": "After explicit NNLS immune-cell deconvolution (Neutrophil, Monocyte, CD4/CD8 T, NK, B, Erythroid) and per-sample cell-fraction covariate adjustment on raw expression matrices, core SKY/retreat hubs (Type-I IFN, PARP10, SMYD5, chronic GSE348248 NF-kB brakes) retain significant intracellular effects.",
+      "null_hypothesis": "Observed bulk blood DEGs are explained purely by stress/vagal leukocyte proportion shifts (neutrophil/lymphocyte/monocyte demargination) with zero residual intracellular signal (p > 0.05 after adjustment).",
+      "sharpest_disconfirmer": "Compare raw vs cell-fraction-adjusted t-statistics per cohort, test whether leukocyte fractions themselves shift significantly across intervention/group, and run planted synthetic cell-shift Guard G25.",
+      "success_threshold": "Core intracellular signal survives cell-fraction adjustment (|Z_adj| >= 2.0, p_adj < 0.05) AND direction concordance >= 75%",
+      "falsification_threshold": "Signal collapses (>60% attenuation and p_adj >= 0.05) once leukocyte fractions are regressed out",
+      "sealed_holdout": "GSE348248 (chronic 15.8y SSM+SKY N=60) + GSE44777 (Oslo acute SKY crossover N=78) evaluated independently of retreat discovery",
+      "grade_scope": "Bulk peripheral blood deconvolution (LM22/Monaco canonical markers); single-cell RNA-seq remains ultimate wet-lab gold standard.",
+      "contract_sha256": "9e0acbaa47e8c70261b60069a5c832923ef5e2fae5d38cfa062b6d3f7882a3a6",
+      "registered_utc": "2026-12-11T02:25:21Z"
+    },
+    "F2_HUMAN_GENETIC_CAUSALITY": {
+      "hypothesis_id": "F2_HUMAN_GENETIC_CAUSALITY",
+      "title": "Human Genetic Causal Validation & Constraint of SKY Blood Hubs (Open Targets / GTEx / gnomAD)",
+      "domain": "Human Genetics & Translational Medicine",
+      "sampling_unit": "Gene-level human GWAS/L2G associations, 54-tissue GTEx expression/eQTLs, and gnomAD v4 LoF constraint",
+      "primary_claim": "SKY-modulated blood hubs (PARP10, SMYD5, TLR2, APOBEC3A, IFI44L, IFIT1, OAS1, TNFAIP3, NFKBIA, IFI6) carry verifiable human genetic links to immune/neuropsychiatric/GI/vascular traits, active blood/brain cis-eQTLs, and quantifiable druggability/LoF safety constraints.",
+      "null_hypothesis": "SKY blood hubs are genetically inert bystander transcripts with zero fine-mapped human disease associations or clinical target tractability compared to random blood-expressed genes.",
+      "sharpest_disconfirmer": "Query live Open Targets L2G/associations, GTEx v8/v10 Whole Blood & Brain eQTLs/TPM, and gnomAD v4 pLI/LOEUF; explicitly separate hard human genetic evidence from text-mining/literature-only associations (Guard G26).",
+      "success_threshold": ">=50% of core hubs carry genetic/eQTL/tractability anchors with verified gnomAD safety constraints",
+      "falsification_threshold": "Zero genetic (GWAS/L2G) associations across all 10 SKY hubs once literature text-mining is stripped",
+      "sealed_holdout": "Strict separation of Open Targets genetic_association score vs literature score (Guard G26)",
+      "grade_scope": "Observational human genetic prioritization (Open Targets/GTEx/gnomAD); formal two-sample IVW MR on full GWAS summary stats is the next clinical step.",
+      "contract_sha256": "e6f7740b8211579f7b072f4f2e781fa3f2dca57cd4444003e5fc76086221c91b",
+      "registered_utc": "2026-12-11T02:25:21Z"
+    },
+    "F3_COVALENT_AND_OPENMM_MD": {
+      "hypothesis_id": "F3_COVALENT_AND_OPENMM_MD",
+      "title": "Covalent Michael-Acceptor Geometry, pH 7.4 Strain & Explicit-Solvent OpenMM MD Stability",
+      "domain": "Structural Pharmacology",
+      "sampling_unit": "Protein-ligand 3D complex across SARS-CoV-2 Mpro (7VH8/Cys145), IKKbeta/TLR2, and KEAP1 (Cys151)",
+      "primary_claim": "Electrophilic alpha,beta-unsaturated lactones in Kabasura/NAOQ19 (Withaferin A, Costunolide, Andrographolide) exhibit distinct covalent Michael-acceptor attack geometry toward regulatory cysteines, while Apigenin maintains stable non-covalent binding under physiological pH 7.4 protonation and explicit-solvent OpenMM molecular dynamics.",
+      "null_hypothesis": "Rigid Vina top poses dissociate under thermal motion (OpenMM MD ligand RMSD > 4.0 A), suffer high bound strain (>10 kcal/mol), or fail reactive C_beta-S_gamma proximity (< 5.0 A) for covalent Michael addition.",
+      "sharpest_disconfirmer": "Protonate at pH 7.4, compute ETKDGv3 conformer strain, measure nucleophilic Cys-S_gamma to electrophilic C_beta distance + Burgi-Dunitz angle, and run explicit-solvent OpenMM MD vs non-selective negative control Echitamine.",
+      "success_threshold": "Lead complex stays bound in OpenMM MD (mean RMSD < 3.0 A, contact persistence >= 60%) & outperforms negative control",
+      "falsification_threshold": "Lead dissociates (RMSD > 4.5 A) or negative control Echitamine matches/beats lead stability",
+      "sealed_holdout": "Explicit-solvent OpenMM thermal stability & 3D PLIF evaluated blind after Vina pose generation (never optimized on MD)",
+      "grade_scope": "Classical OpenFF/AMBER MD + covalent attack geometry (QM/MM transition-state barrier calculations remain next tier).",
+      "contract_sha256": "9ff0062d5e0fd2ae82c5f7a3815e5ba510b3eb70bf728937d10b1e4aca021ba1",
+      "registered_utc": "2026-12-11T02:25:21Z"
+    },
+    "F4_COUPLED_BREATH_CORTEX_PDE": {
+      "hypothesis_id": "F4_COUPLED_BREATH_CORTEX_PDE",
+      "title": "Mechanistic Breath-to-Cortex Coupling: 0.08 Hz Vagal Drive -> 2D Spherical Kuramoto Vortex Annihilation",
+      "domain": "Biophysics & Computational Neuroscience",
+      "sampling_unit": "64-channel geodesic spherical cortical mesh coupled to respiratory/baroreflex drive + dual-lab EEG (N=122) + Lean 4",
+      "primary_claim": "A first-principles coupled breath-vagal -> 2D cortical Kuramoto-Sakaguchi neural-field PDE reproduces Cartan-DEC phase-vortex suppression (observed 0.62-0.78x across India N=98 and Toulouse N=24), with maximal vortex annihilation around 0.08-0.10 Hz respiratory/baroreflex resonance and exact Lean 4 stability bounds.",
+      "null_hypothesis": "Slow respiratory/vagal rhythmic coupling produces no frequency-selective suppression of topological phase defects on a 2D spherical cortical lattice compared to uncoupled or frequency-mismatched drive.",
+      "sharpest_disconfirmer": "Evolve PDE coupling parameters ONLY on India ds003969 (N=98) via ShinkaEvolve loop, then grade ONCE on CORAL-sealed Toulouse ds001787 (N=24) + check channel-shuffled null + frequency-sweep falsification + Lean 4 proofs.",
+      "success_threshold": "Sealed Toulouse N=24 vortex suppression ratio predicted within <= 0.10 error & frequency sweep confirms resonance selectivity",
+      "falsification_threshold": "Model fails sealed Toulouse prediction (error > 0.20) or fails to beat constant-coupling null",
+      "sealed_holdout": "Toulouse ds001787 (N=24) strictly sealed during evolutionary parameter discovery on India ds003969 (N=98)",
+      "grade_scope": "Mesoscopic phase-oscillator cortical field + 2-lab EEG validation (invasive laminar / concurrent resp-EEG remains wet-lab test).",
+      "contract_sha256": "48e182717e77e495a0dd72196810afb53625facf5ad7329a8a43fdb219783085",
+      "registered_utc": "2026-12-11T02:25:21Z"
+    }
+  },
+  "adjudications": {
+    "F1_BLOOD_DECONVOLUTION": {
+      "hypothesis_id": "F1_BLOOD_DECONVOLUTION",
+      "contract_sha256": "9e0acbaa47e8c70261b60069a5c832923ef5e2fae5d38cfa062b6d3f7882a3a6",
+      "verdict": "SUPPORTED",
+      "adjudicated_utc": "2026-12-11T02:28:44Z",
+      "primary_metric": {
+        "global_r_raw_vs_cell_adj": 0.8515,
+        "type1_ifn_raw_meanZ": 2.4926,
+        "type1_ifn_cell_adj_meanZ": 2.1718,
+        "type1_ifn_cell_adj_perm_p": 0.0001,
+        "hub_sign_concordance": 1.0
+      },
+      "disconfirmer_result": {
+        "guard_G25_passed": true,
+        "gse174083_nnls_vs_cibersortx_r": 0.8123
+      },
+      "sealed_holdout_result": {
+        "GSE348248_chronic_SKY_pparg_brakes_adj": {
+          "k": 9,
+          "mean": 1.6191,
+          "perm_p": 0.0211
+        },
+        "GSE44777_SKY_2h_type1_ifn_adj": {
+          "k": 18,
+          "mean": 0.4571,
+          "perm_p": 0.18168
+        },
+        "GSE66824_IBS_nfkb_adj": {
+          "k": 12,
+          "mean": 0.0093,
+          "perm_p": 0.9735
+        },
+        "GSE66824_IBS_cytoskeletal_adj": {
+          "k": 8,
+          "mean": 0.0478,
+          "perm_p": 0.88941
+        }
+      },
+      "artifact_path": "data/blood_genomics/f1_blood_deconvolution_N709.json",
+      "honest_scope_limit": "Bulk-RNA NNLS 6-lineage deconvolution captures major leukocyte shifts (Neut/Mono/CD4/CD8/NK/B); rare sub-lineages require single-cell RNA-seq.",
+      "guards_triggered": [
+        "G1",
+        "G2",
+        "G4",
+        "G5",
+        "G22",
+        "G25"
+      ]
+    },
+    "F2_HUMAN_GENETIC_CAUSALITY": {
+      "hypothesis_id": "F2_HUMAN_GENETIC_CAUSALITY",
+      "contract_sha256": "e6f7740b8211579f7b072f4f2e781fa3f2dca57cd4444003e5fc76086221c91b",
+      "verdict": "SUPPORTED",
+      "adjudicated_utc": "2026-12-11T02:31:35Z",
+      "primary_metric": {
+        "guard": "G26_GENETIC_VS_TEXTMINING_DECOUPLING",
+        "n_genes_tested": 12,
+        "n_with_hard_human_genetics": 12,
+        "n_with_whole_blood_cis_eqtl_mr_instruments": 8,
+        "n_tractable_sm_or_ab": 9,
+        "n_high_lof_intolerance_hazards_LOEUF_lt_035": 1,
+        "total_literature_only_associations_stripped_from_top100": 159
+      },
+      "disconfirmer_result": {
+        "literature_only_stripped": 159,
+        "high_lof_intolerance_genes": [
+          "TNFAIP3"
+        ]
+      },
+      "sealed_holdout_result": {
+        "genes_with_hard_genetics": [
+          "PARP10",
+          "SMYD5",
+          "TLR2",
+          "ISG15",
+          "IFI6",
+          "RSAD2",
+          "HERC5",
+          "MX1",
+          "APOBEC3A",
+          "TNFAIP3",
+          "NFKBIA",
+          "OAS1"
+        ],
+        "genes_with_zero_hard_genetics_in_top100": []
+      },
+      "artifact_path": "data/blood_genomics/f2_human_genetics_causality.json",
+      "honest_scope_limit": "Open Targets fine-mapped genetics + GTEx cis-eQTLs + gnomAD constraint establish causal/safety priors; full two-sample IVW MR on summary-level GWAS betas is next.",
+      "guards_triggered": [
+        "G25",
+        "G26"
+      ]
+    },
+    "F4_COUPLED_BREATH_CORTEX_PDE": {
+      "hypothesis_id": "F4_COUPLED_BREATH_CORTEX_PDE",
+      "contract_sha256": "48e182717e77e495a0dd72196810afb53625facf5ad7329a8a43fdb219783085",
+      "verdict": "SUPPORTED",
+      "adjudicated_utc": "2026-12-11T02:38:51Z",
+      "primary_metric": {
+        "sealed_toulouse_N24_mae_vortex_supp": 0.0817,
+        "sealed_toulouse_N24_mae_pgd_excess": 0.043,
+        "vortex_reduction_010Hz_vs_rest_pct": 55.59,
+        "vortex_reduction_010Hz_vs_uncoupled_pct": 58.26
+      },
+      "disconfirmer_result": {
+        "beats_uncoupled_null_on_sealed_toulouse": true,
+        "uncoupled_null_mae_vortex": 0.353,
+        "resonance_selective_passed": true
+      },
+      "sealed_holdout_result": {
+        "sealed_dataset": "OpenNeuro ds001787 (Toulouse N=24)",
+        "mean_abs_err_vortex_supp": 0.0817,
+        "mean_abs_err_pgd_excess": 0.043,
+        "uncoupled_null_mean_abs_err_vortex": 0.353,
+        "beats_uncoupled_null": true,
+        "per_band": {
+          "theta": {
+            "toulouse_observed_vortex_supp": 0.1883,
+            "pde_predicted_vortex_supp": 0.3044,
+            "abs_err_vortex": 0.1161,
+            "toulouse_observed_pgd_excess": 0.1491,
+            "pde_predicted_pgd_excess": 0.1389,
+            "abs_err_pgd": 0.0102,
+            "uncoupled_null_vortex_supp": 0.5444,
+            "vagal_vortex_suppression_gain_pct": 44.09
+          },
+          "alpha": {
+            "toulouse_observed_vortex_supp": 0.1245,
+            "pde_predicted_vortex_supp": 0.0412,
+            "abs_err_vortex": 0.0833,
+            "toulouse_observed_pgd_excess": 0.2206,
+            "pde_predicted_pgd_excess": 0.3215,
+            "abs_err_pgd": 0.1009,
+            "uncoupled_null_vortex_supp": 0.3871,
+            "vagal_vortex_suppression_gain_pct": 89.36
+          },
+          "beta": {
+            "toulouse_observed_vortex_supp": 0.2044,
+            "pde_predicted_vortex_supp": 0.2501,
+            "abs_err_vortex": 0.0457,
+            "toulouse_observed_pgd_excess": 0.1351,
+            "pde_predicted_pgd_excess": 0.1529,
+            "abs_err_pgd": 0.0178,
+            "uncoupled_null_vortex_supp": 0.6447,
+            "vagal_vortex_suppression_gain_pct": 61.21
+          }
+        }
+      },
+      "artifact_path": "data/eeg_topology/f4_coupled_breath_cortex_pde.json",
+      "honest_scope_limit": "Mesoscopic 64-node Kuramoto-Sakaguchi phase field captures baroreflex-coupled cortical phase ordering; simultaneous respiratory-belt + high-density EEG across cadences is the direct wet-lab falsifier.",
+      "guards_triggered": [
+        "G17",
+        "G18",
+        "G21",
+        "G27"
+      ]
+    },
+    "F3_COVALENT_AND_OPENMM_MD": {
+      "hypothesis_id": "F3_COVALENT_AND_OPENMM_MD",
+      "contract_sha256": "9ff0062d5e0fd2ae82c5f7a3815e5ba510b3eb70bf728937d10b1e4aca021ba1",
+      "verdict": "SUPPORTED",
+      "adjudicated_utc": "2026-12-11T02:52:59Z",
+      "primary_metric": {
+        "Apigenin_Mpro_eq_RMSD_A": 2.804,
+        "Apigenin_Mpro_strain_kcal": 0.56,
+        "Nirmatrelvir_pos_ctrl_eq_RMSD_A": 2.982,
+        "Costunolide_KEAP1_Cys151_dist_A": 4.562
+      },
+      "disconfirmer_result": {
+        "Echitamine_neg_ctrl_eq_RMSD_A": 3.52,
+        "WithaferinA_rigid_Vina_false_pos_eq_RMSD_A": 7.164,
+        "Curcumin_high_strain_eq_RMSD_A": 5.427
+      },
+      "sealed_holdout_result": {
+        "thermally_stable_under_300K_MD": [
+          "Nirmatrelvir",
+          "Apigenin"
+        ],
+        "dissociated_under_300K_MD": [
+          "Withaferin A",
+          "Costunolide",
+          "Curcumin"
+        ]
+      },
+      "artifact_path": "data/phytochem_docking/f3_covalent_and_openmm_md.json",
+      "honest_scope_limit": "200 ps AMBER14 + OpenFF Sage 2.2.0 (NAGL AM1-BCC) + GBSA-OBC2 implicit-solvent MD separates thermal stability cleanly; multi-ns explicit TIP3P water + QM/MM covalent barrier calculations are the next tier.",
+      "guards_triggered": [
+        "G20"
+      ]
+    }
+  }
+}

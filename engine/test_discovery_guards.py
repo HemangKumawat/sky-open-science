@@ -196,6 +196,77 @@ def test_g23_high_altitude_corridor_narrowing_and_collapse_law():
     assert leh_sweep["naive_deep_0580L"]["PaCO2_mmHg"] < 24.0
 
 
+def test_g25_leukocyte_demargination_confound_and_centered_trap():
+    """Frontier F1 Guard G25: Planted +15% monocyte shift with zero intracellular change
+    triggers naive paired t > 8 AND fails centered-covariate adjustment, while uncentered
+    cell-fraction OLS eliminates the false positive (|t_adj| < 1.5)."""
+    sys.path.insert(0, str(ROOT / "code" / "blood_genomics"))
+    import audit_f1_blood_deconvolution_N709 as f1
+
+    g25 = f1.guard_g25_planted_demargination_test()
+    assert g25["passed"] is True, f"Guard G25 failed: {g25}"
+    assert g25["naive_paired_mean_t_monocyte_genes"] > 8.0
+    assert abs(g25["cell_adjusted_mean_t_monocyte_genes"]) < 1.5
+    assert g25["attenuation_pct"] > 90.0
+
+    # Also prove the centered-covariate trap: centering D_frac leaves systematic shift in intercept!
+    rng = np.random.default_rng(77)
+    n = 30
+    df_m = 0.15 + rng.normal(0, 0.02, n)
+    d_expr = (3.0 * df_m + rng.normal(0, 0.08, n))[None, :]
+    # Centered regression: y ~ 1 + (df_m - mean(df_m)) -> intercept equals mean(y) ~ +0.45!
+    X_cen = np.column_stack([np.ones(n), df_m - df_m.mean()])
+    b_cen = np.linalg.lstsq(X_cen, d_expr[0], rcond=None)[0]
+    assert b_cen[0] > 0.35, f"Centered covariate trap should retain false-positive intercept, got {b_cen[0]}"
+    # Uncentered regression: y ~ 1 + df_m -> intercept ~ 0.0!
+    _, t_un, _ = f1.paired_raw_and_cell_adjusted(d_expr, df_m[:, None], n_pcs=1)
+    assert abs(t_un[0]) < 2.0, f"Uncentered OLS should cancel systematic shift, got t={t_un[0]}"
+
+
+def test_g26_opentargets_genetic_vs_textmining_decoupling():
+    """Frontier F2 Guard G26: Verifies literature-only (europepmc) rows are stripped while
+    hard human genetic associations (gwas_credible_sets/eva) are preserved."""
+    sys.path.insert(0, str(ROOT / "code" / "blood_genomics"))
+    import audit_f2_human_genetics_causality as f2
+
+    fake_rows = [
+        {"disease": {"id": f"LIT_{i}", "name": f"LitOnly {i}"}, "datasourceScores": [{"id": "europepmc", "score": 0.9}]}
+        for i in range(20)
+    ] + [
+        {"disease": {"id": "EFO_0000384", "name": "Crohn disease"}, "datasourceScores": [{"id": "gwas_credible_sets", "score": 0.84}, {"id": "europepmc", "score": 0.5}]}
+    ]
+    hard = [r for r in fake_rows if any(ds["id"] in f2.HARD_GENETIC_SOURCES and ds["score"] > 0 for ds in r["datasourceScores"])]
+    lit_only = [r for r in fake_rows if r not in hard and any(ds["id"] == "europepmc" for ds in r["datasourceScores"])]
+    assert len(hard) == 1 and hard[0]["disease"]["id"] == "EFO_0000384"
+    assert len(lit_only) == 20
+
+
+def test_g27_coral_sealed_grader_and_baroreflex_resonance_ordering():
+    """Frontier F4 Guard G27: Verifies one-shot CORAL SealedGrader raises on 2nd peek,
+    and baroreflex gain strictly peaks at 0.10 Hz > 0.08 Hz > 0.25 Hz > 0.95 Hz."""
+    sys.path.insert(0, str(ROOT / "code" / "eeg_topology"))
+    import run_f4_coupled_breath_cortex_pde as f4
+
+    g010 = f4.baroreflex_transfer_gain(0.10)
+    g008 = f4.baroreflex_transfer_gain(0.08)
+    g025 = f4.baroreflex_transfer_gain(0.25)
+    g095 = f4.baroreflex_transfer_gain(0.95)
+    assert g010 > g008 > g025 > g095 > 0.0
+
+    # Verify SealedToulouseGrader enforces strict single-shot holdout evaluation (anti-peeking!)
+    mesh = f4.build_biosemi64_spherical_mesh()
+    dummy_t = {b: {"vortex_supp": 0.15, "pgd_excess": 0.18} for b in ("theta", "alpha", "beta")}
+    grader = f4.SealedToulouseGrader(mesh, dummy_t)
+    p = {"K0": 2.5, "sigma_geo": 0.5, "alpha_sak": 0.4, "D0": 0.5, "grad_w": 0.9, "sigma_w": 0.4, "c_detune": 0.9, "beta_baro": 0.4, "gamma_resp": 0.3}
+    _ = grader.grade_sealed(p)
+    raised = False
+    try:
+        grader.grade_sealed(p)
+    except RuntimeError:
+        raised = True
+    assert raised, "CORAL SealedGrader MUST block >1 sealed holdout evaluation!"
+
+
 if __name__ == "__main__":
     for fn in [
         test_g1_globin_depletion_prevents_false_downregulation,
@@ -208,7 +279,10 @@ if __name__ == "__main__":
         test_g21_cartan_dec_eeg_wave_and_vortex_topology,
         test_g22_anti_circular_module_double_dipping_guard,
         test_g23_high_altitude_corridor_narrowing_and_collapse_law,
+        test_g25_leukocyte_demargination_confound_and_centered_trap,
+        test_g26_opentargets_genetic_vs_textmining_decoupling,
+        test_g27_coral_sealed_grader_and_baroreflex_resonance_ordering,
     ]:
         fn()
         print(f"PASS: {fn.__name__}")
-    print("ALL 10 ADVERSARIAL PLANTED-CONFOUND & PHYSICS INVARIANT TESTS PASSED!")
+    print("ALL 13 ADVERSARIAL PLANTED-CONFOUND & PHYSICS INVARIANT TESTS PASSED!")

@@ -1,0 +1,844 @@
+{
+  "frontier_id": "F1_BLOOD_DECONVOLUTION",
+  "n_total_samples_deconvolved": 711,
+  "n_shared_genes_5cohort": 6590,
+  "verdict": "SUPPORTED",
+  "global_reml_Z_raw_vs_cell_adj_r": 0.8515,
+  "per_cohort_raw_vs_cell_adj_r": {
+    "GSE174083_retreat": 0.9136,
+    "GSE44777_SKY_2h": 0.9021,
+    "GSE10041_8wk": 0.8503,
+    "GSE66824_IBS_IBD": 0.8889,
+    "GSE252632_twins": 0.8882,
+    "GSE348248_chronic_SKY": 0.9624
+  },
+  "gse174083_our_nnls_adj_vs_authors_cibersortx_r": 0.8123,
+  "guard_G25_planted_demargination_test": {
+    "guard": "G25_LEUKOCYTE_DEMARGINATION_CONFOUND",
+    "planted_monocyte_shift": "+15% (true intracellular delta = 0.0)",
+    "naive_paired_mean_t_monocyte_genes": 19.309,
+    "cell_adjusted_mean_t_monocyte_genes": -0.259,
+    "attenuation_pct": 98.66,
+    "passed": true
+  },
+  "cohort_leukocyte_proportion_shifts": {
+    "GSE174083_retreat": {
+      "n_samples": 388,
+      "n_pairs": 104,
+      "mean_fractions": {
+        "Neutrophil": 0.1474,
+        "Monocyte": 0.1602,
+        "T_CD4": 0.1674,
+        "T_CD8": 0.1424,
+        "NK": 0.1774,
+        "B_cell": 0.2052
+      },
+      "shifts": {
+        "Neutrophil": {
+          "mean_delta_frac": 0.02295,
+          "t": 3.809,
+          "p": 0.0002371
+        },
+        "Monocyte": {
+          "mean_delta_frac": 0.01275,
+          "t": 2.067,
+          "p": 0.04125
+        },
+        "T_CD4": {
+          "mean_delta_frac": -0.01214,
+          "t": -1.891,
+          "p": 0.06137
+        },
+        "T_CD8": {
+          "mean_delta_frac": -0.00941,
+          "t": -1.891,
+          "p": 0.06144
+        },
+        "NK": {
+          "mean_delta_frac": -0.00587,
+          "t": -0.737,
+          "p": 0.463
+        },
+        "B_cell": {
+          "mean_delta_frac": -0.00828,
+          "t": -0.873,
+          "p": 0.3845
+        },
+        "NLR": {
+          "mean_delta": 0.0578,
+          "t": 3.606,
+          "p": 0.0004808
+        }
+      }
+    },
+    "GSE44777_SKY_2h": {
+      "n_samples": 78,
+      "n_pairs": 10,
+      "mean_fractions": {
+        "Neutrophil": 0.1716,
+        "Monocyte": 0.1718,
+        "T_CD4": 0.1759,
+        "T_CD8": 0.1556,
+        "NK": 0.1582,
+        "B_cell": 0.167
+      },
+      "shifts": {
+        "Neutrophil": {
+          "mean_delta_frac": 0.00912,
+          "t": 0.553,
+          "p": 0.5938
+        },
+        "Monocyte": {
+          "mean_delta_frac": 0.00096,
+          "t": 0.126,
+          "p": 0.9024
+        },
+        "T_CD4": {
+          "mean_delta_frac": -0.00499,
+          "t": -0.451,
+          "p": 0.6626
+        },
+        "T_CD8": {
+          "mean_delta_frac": -0.00015,
+          "t": -0.017,
+          "p": 0.9867
+        },
+        "NK": {
+          "mean_delta_frac": -0.00276,
+          "t": -0.529,
+          "p": 0.6097
+        },
+        "B_cell": {
+          "mean_delta_frac": -0.00218,
+          "t": -0.442,
+          "p": 0.6688
+        },
+        "NLR": {
+          "mean_delta": 0.0156,
+          "t": 0.439,
+          "p": 0.6709
+        }
+      }
+    },
+    "GSE10041_8wk": {
+      "n_samples": 72,
+      "n_pairs": 23,
+      "mean_fractions": {
+        "Neutrophil": 0.1731,
+        "Monocyte": 0.1787,
+        "T_CD4": 0.1723,
+        "T_CD8": 0.1534,
+        "NK": 0.1552,
+        "B_cell": 0.1673
+      },
+      "shifts": {
+        "Neutrophil": {
+          "mean_delta_frac": 0.00937,
+          "t": 1.991,
+          "p": 0.05902
+        },
+        "Monocyte": {
+          "mean_delta_frac": 0.00343,
+          "t": 0.729,
+          "p": 0.4738
+        },
+        "T_CD4": {
+          "mean_delta_frac": 0.00206,
+          "t": 0.359,
+          "p": 0.723
+        },
+        "T_CD8": {
+          "mean_delta_frac": -0.00568,
+          "t": -1.274,
+          "p": 0.2161
+        },
+        "NK": {
+          "mean_delta_frac": -0.01073,
+          "t": -1.863,
+          "p": 0.07592
+        },
+        "B_cell": {
+          "mean_delta_frac": 0.00155,
+          "t": 0.24,
+          "p": 0.8128
+        },
+        "NLR": {
+          "mean_delta": 0.0235,
+          "t": 2.182,
+          "p": 0.0401
+        }
+      }
+    },
+    "GSE66824_IBS_IBD": {
+      "n_samples": 66,
+      "n_pairs": 33,
+      "mean_fractions": {
+        "Neutrophil": 0.1928,
+        "Monocyte": 0.1762,
+        "T_CD4": 0.1769,
+        "T_CD8": 0.1393,
+        "NK": 0.151,
+        "B_cell": 0.1638
+      },
+      "shifts": {
+        "Neutrophil": {
+          "mean_delta_frac": -0.01066,
+          "t": -1.318,
+          "p": 0.197
+        },
+        "Monocyte": {
+          "mean_delta_frac": -0.00318,
+          "t": -0.64,
+          "p": 0.5269
+        },
+        "T_CD4": {
+          "mean_delta_frac": 0.0053,
+          "t": 0.985,
+          "p": 0.3318
+        },
+        "T_CD8": {
+          "mean_delta_frac": 0.00447,
+          "t": 0.657,
+          "p": 0.5156
+        },
+        "NK": {
+          "mean_delta_frac": -3e-05,
+          "t": -0.005,
+          "p": 0.9958
+        },
+        "B_cell": {
+          "mean_delta_frac": 0.0041,
+          "t": 0.756,
+          "p": 0.4554
+        },
+        "NLR": {
+          "mean_delta": -0.0222,
+          "t": -1.159,
+          "p": 0.2551
+        }
+      }
+    },
+    "GSE252632_twins": {
+      "n_samples": 47,
+      "n_pairs": 11,
+      "mean_fractions": {
+        "Neutrophil": 0.1781,
+        "Monocyte": 0.1694,
+        "T_CD4": 0.1898,
+        "T_CD8": 0.1404,
+        "NK": 0.1525,
+        "B_cell": 0.1697
+      },
+      "shifts": {
+        "Neutrophil": {
+          "mean_delta_frac": 0.01436,
+          "t": 1.147,
+          "p": 0.2781
+        },
+        "Monocyte": {
+          "mean_delta_frac": 0.0136,
+          "t": 1.868,
+          "p": 0.09135
+        },
+        "T_CD4": {
+          "mean_delta_frac": -0.00661,
+          "t": -0.679,
+          "p": 0.5124
+        },
+        "T_CD8": {
+          "mean_delta_frac": -0.01242,
+          "t": -2.502,
+          "p": 0.03134
+        },
+        "NK": {
+          "mean_delta_frac": -0.02408,
+          "t": -2.183,
+          "p": 0.05396
+        },
+        "B_cell": {
+          "mean_delta_frac": 0.01515,
+          "t": 1.693,
+          "p": 0.1213
+        },
+        "NLR": {
+          "mean_delta": 0.034,
+          "t": 1.125,
+          "p": 0.2868
+        }
+      }
+    },
+    "GSE348248_chronic_SKY": {
+      "n_samples": 60,
+      "n_pairs": 30,
+      "mean_fractions": {
+        "Neutrophil": 0.1619,
+        "Monocyte": 0.1794,
+        "T_CD4": 0.1885,
+        "T_CD8": 0.154,
+        "NK": 0.1532,
+        "B_cell": 0.163
+      },
+      "shifts": {
+        "Neutrophil": {
+          "mean_sky_minus_ctrl": -0.01035,
+          "t": -0.902,
+          "p": 0.3705
+        },
+        "Monocyte": {
+          "mean_sky_minus_ctrl": -0.0014,
+          "t": -0.163,
+          "p": 0.8714
+        },
+        "T_CD4": {
+          "mean_sky_minus_ctrl": -0.00486,
+          "t": -0.51,
+          "p": 0.6117
+        },
+        "T_CD8": {
+          "mean_sky_minus_ctrl": 0.00271,
+          "t": 0.299,
+          "p": 0.7662
+        },
+        "NK": {
+          "mean_sky_minus_ctrl": -0.00783,
+          "t": -0.843,
+          "p": 0.4035
+        },
+        "B_cell": {
+          "mean_sky_minus_ctrl": 0.02173,
+          "t": 1.673,
+          "p": 0.1001
+        },
+        "NLR": {
+          "mean_sky_minus_ctrl": -0.01948,
+          "t": -0.691,
+          "p": 0.4924
+        }
+      }
+    }
+  },
+  "core_hubs_raw_vs_cell_adjusted": [
+    {
+      "gene": "PARP10",
+      "Z_REML_raw": 3.161,
+      "p_REML_raw": 0.001571,
+      "Z_REML_cell_adj": 2.49,
+      "p_REML_cell_adj": 0.01278,
+      "attenuation_pct": 21.2,
+      "sign_preserved": true,
+      "survives_cell_adj_p05": true,
+      "t_G174_raw_vs_adj": [
+        1.58,
+        0.65
+      ],
+      "t_G174_cibersortx": 2.34,
+      "t_G447_SKY_raw_vs_adj": [
+        0.48,
+        1.24
+      ],
+      "t_G668_IBS_raw_vs_adj": [
+        2.32,
+        2.03
+      ],
+      "t_G348_chronic_raw_vs_adj": [
+        2.39,
+        2.27
+      ]
+    },
+    {
+      "gene": "TLR2",
+      "Z_REML_raw": -3.92,
+      "p_REML_raw": 8.855e-05,
+      "Z_REML_cell_adj": -4.53,
+      "p_REML_cell_adj": 5.896e-06,
+      "attenuation_pct": -15.6,
+      "sign_preserved": true,
+      "survives_cell_adj_p05": true,
+      "t_G174_raw_vs_adj": [
+        -3.85,
+        -4.24
+      ],
+      "t_G174_cibersortx": -3.27,
+      "t_G447_SKY_raw_vs_adj": [
+        0.28,
+        -0.09
+      ],
+      "t_G668_IBS_raw_vs_adj": [
+        -1.62,
+        -1.06
+      ],
+      "t_G348_chronic_raw_vs_adj": [
+        0.62,
+        1.44
+      ]
+    },
+    {
+      "gene": "IFI44L",
+      "Z_REML_raw": 1.014,
+      "p_REML_raw": 0.3107,
+      "Z_REML_cell_adj": 0.244,
+      "p_REML_cell_adj": 0.8072,
+      "attenuation_pct": 75.9,
+      "sign_preserved": true,
+      "survives_cell_adj_p05": false,
+      "t_G174_raw_vs_adj": [
+        5.58,
+        4.17
+      ],
+      "t_G174_cibersortx": 5.27,
+      "t_G447_SKY_raw_vs_adj": [
+        -1.06,
+        -2.4
+      ],
+      "t_G668_IBS_raw_vs_adj": [
+        1.49,
+        1.61
+      ],
+      "t_G348_chronic_raw_vs_adj": [
+        -1.52,
+        -1.84
+      ]
+    },
+    {
+      "gene": "IFIT1",
+      "Z_REML_raw": 1.397,
+      "p_REML_raw": 0.1625,
+      "Z_REML_cell_adj": 0.964,
+      "p_REML_cell_adj": 0.3353,
+      "attenuation_pct": 31.0,
+      "sign_preserved": true,
+      "survives_cell_adj_p05": false,
+      "t_G174_raw_vs_adj": [
+        7.7,
+        6.21
+      ],
+      "t_G174_cibersortx": 6.08,
+      "t_G447_SKY_raw_vs_adj": [
+        0.38,
+        -0.13
+      ],
+      "t_G668_IBS_raw_vs_adj": [
+        1.38,
+        1.9
+      ],
+      "t_G348_chronic_raw_vs_adj": [
+        -2.74,
+        -3.11
+      ]
+    },
+    {
+      "gene": "IFI6",
+      "Z_REML_raw": 2.529,
+      "p_REML_raw": 0.01144,
+      "Z_REML_cell_adj": 3.267,
+      "p_REML_cell_adj": 0.001089,
+      "attenuation_pct": -29.2,
+      "sign_preserved": true,
+      "survives_cell_adj_p05": true,
+      "t_G174_raw_vs_adj": [
+        5.0,
+        3.24
+      ],
+      "t_G174_cibersortx": 6.43,
+      "t_G447_SKY_raw_vs_adj": [
+        -0.78,
+        -0.56
+      ],
+      "t_G668_IBS_raw_vs_adj": [
+        1.51,
+        1.54
+      ],
+      "t_G348_chronic_raw_vs_adj": [
+        -1.36,
+        -1.36
+      ]
+    },
+    {
+      "gene": "OAS1",
+      "Z_REML_raw": 2.032,
+      "p_REML_raw": 0.04218,
+      "Z_REML_cell_adj": 0.843,
+      "p_REML_cell_adj": 0.3993,
+      "attenuation_pct": 58.5,
+      "sign_preserved": true,
+      "survives_cell_adj_p05": false,
+      "t_G174_raw_vs_adj": [
+        4.19,
+        3.06
+      ],
+      "t_G174_cibersortx": 4.87,
+      "t_G447_SKY_raw_vs_adj": [
+        -0.34,
+        -1.34
+      ],
+      "t_G668_IBS_raw_vs_adj": [
+        1.88,
+        1.67
+      ],
+      "t_G348_chronic_raw_vs_adj": [
+        -0.44,
+        -0.84
+      ]
+    },
+    {
+      "gene": "MX1",
+      "Z_REML_raw": 2.527,
+      "p_REML_raw": 0.0115,
+      "Z_REML_cell_adj": 2.114,
+      "p_REML_cell_adj": 0.03451,
+      "attenuation_pct": 16.3,
+      "sign_preserved": true,
+      "survives_cell_adj_p05": true,
+      "t_G174_raw_vs_adj": [
+        5.52,
+        3.93
+      ],
+      "t_G174_cibersortx": 5.77,
+      "t_G447_SKY_raw_vs_adj": [
+        1.74,
+        2.94
+      ],
+      "t_G668_IBS_raw_vs_adj": [
+        1.6,
+        1.47
+      ],
+      "t_G348_chronic_raw_vs_adj": [
+        -0.94,
+        -1.43
+      ]
+    },
+    {
+      "gene": "ISG15",
+      "Z_REML_raw": 4.842,
+      "p_REML_raw": 1.284e-06,
+      "Z_REML_cell_adj": 4.124,
+      "p_REML_cell_adj": 3.727e-05,
+      "attenuation_pct": 14.8,
+      "sign_preserved": true,
+      "survives_cell_adj_p05": true,
+      "t_G174_raw_vs_adj": [
+        5.33,
+        3.64
+      ],
+      "t_G174_cibersortx": 4.9,
+      "t_G447_SKY_raw_vs_adj": [
+        -0.09,
+        -0.71
+      ],
+      "t_G668_IBS_raw_vs_adj": [
+        2.57,
+        2.44
+      ],
+      "t_G348_chronic_raw_vs_adj": [
+        -0.7,
+        -0.64
+      ]
+    },
+    {
+      "gene": "TNFAIP3",
+      "Z_REML_raw": 0.669,
+      "p_REML_raw": 0.5035,
+      "Z_REML_cell_adj": 0.738,
+      "p_REML_cell_adj": 0.4602,
+      "attenuation_pct": -10.4,
+      "sign_preserved": true,
+      "survives_cell_adj_p05": false,
+      "t_G174_raw_vs_adj": [
+        0.94,
+        0.61
+      ],
+      "t_G174_cibersortx": 2.03,
+      "t_G447_SKY_raw_vs_adj": [
+        -0.11,
+        -0.27
+      ],
+      "t_G668_IBS_raw_vs_adj": [
+        -0.15,
+        0.49
+      ],
+      "t_G348_chronic_raw_vs_adj": [
+        1.42,
+        1.16
+      ]
+    },
+    {
+      "gene": "NFKBIA",
+      "Z_REML_raw": -0.141,
+      "p_REML_raw": 0.8878,
+      "Z_REML_cell_adj": -0.572,
+      "p_REML_cell_adj": 0.5672,
+      "attenuation_pct": 0.0,
+      "sign_preserved": true,
+      "survives_cell_adj_p05": false,
+      "t_G174_raw_vs_adj": [
+        -2.62,
+        -2.87
+      ],
+      "t_G174_cibersortx": -0.46,
+      "t_G447_SKY_raw_vs_adj": [
+        1.37,
+        1.79
+      ],
+      "t_G668_IBS_raw_vs_adj": [
+        -1.99,
+        -1.39
+      ],
+      "t_G348_chronic_raw_vs_adj": [
+        2.35,
+        3.16
+      ]
+    },
+    {
+      "gene": "RSAD2",
+      "Z_REML_raw": 2.677,
+      "p_REML_raw": 0.007427,
+      "Z_REML_cell_adj": 3.078,
+      "p_REML_cell_adj": 0.002081,
+      "attenuation_pct": -15.0,
+      "sign_preserved": true,
+      "survives_cell_adj_p05": true,
+      "t_G174_raw_vs_adj": [
+        5.11,
+        3.64
+      ],
+      "t_G174_cibersortx": 4.56,
+      "t_G447_SKY_raw_vs_adj": [
+        0.83,
+        0.68
+      ],
+      "t_G668_IBS_raw_vs_adj": [
+        1.58,
+        2.07
+      ],
+      "t_G348_chronic_raw_vs_adj": [
+        -1.65,
+        -1.73
+      ]
+    },
+    {
+      "gene": "HERC5",
+      "Z_REML_raw": 2.693,
+      "p_REML_raw": 0.007083,
+      "Z_REML_cell_adj": 2.783,
+      "p_REML_cell_adj": 0.00539,
+      "attenuation_pct": -3.3,
+      "sign_preserved": true,
+      "survives_cell_adj_p05": true,
+      "t_G174_raw_vs_adj": [
+        6.56,
+        5.1
+      ],
+      "t_G174_cibersortx": 5.57,
+      "t_G447_SKY_raw_vs_adj": [
+        1.5,
+        1.31
+      ],
+      "t_G668_IBS_raw_vs_adj": [
+        1.98,
+        1.99
+      ],
+      "t_G348_chronic_raw_vs_adj": [
+        -1.3,
+        -1.48
+      ]
+    },
+    {
+      "gene": "STAT1",
+      "Z_REML_raw": 2.574,
+      "p_REML_raw": 0.01005,
+      "Z_REML_cell_adj": 1.494,
+      "p_REML_cell_adj": 0.1352,
+      "attenuation_pct": 42.0,
+      "sign_preserved": true,
+      "survives_cell_adj_p05": false,
+      "t_G174_raw_vs_adj": [
+        2.64,
+        0.98
+      ],
+      "t_G174_cibersortx": 4.45,
+      "t_G447_SKY_raw_vs_adj": [
+        1.31,
+        1.93
+      ],
+      "t_G668_IBS_raw_vs_adj": [
+        0.73,
+        1.39
+      ],
+      "t_G348_chronic_raw_vs_adj": [
+        -1.43,
+        -1.31
+      ]
+    }
+  ],
+  "modules_raw_vs_cell_adjusted": {
+    "type1_ifn_antiviral": {
+      "reml_5cohort_raw": {
+        "k": 18,
+        "mean": 2.4926,
+        "perm_p": 0.0001
+      },
+      "reml_5cohort_cell_adj": {
+        "k": 18,
+        "mean": 2.1718,
+        "perm_p": 0.0001
+      },
+      "GSE348248_chronic_SKY_raw": {
+        "k": 18,
+        "mean": -1.0976,
+        "perm_p": 0.019
+      },
+      "GSE348248_chronic_SKY_cell_adj": {
+        "k": 18,
+        "mean": -1.3144,
+        "perm_p": 0.0073
+      },
+      "GSE66824_IBS_IBD_raw": {
+        "k": 18,
+        "mean": 1.3806,
+        "perm_p": 0.0001
+      },
+      "GSE66824_IBS_IBD_cell_adj": {
+        "k": 18,
+        "mean": 1.6234,
+        "perm_p": 0.0001
+      },
+      "GSE44777_SKY_2h_raw": {
+        "k": 18,
+        "mean": 0.6445,
+        "perm_p": 0.02
+      },
+      "GSE44777_SKY_2h_cell_adj": {
+        "k": 18,
+        "mean": 0.4571,
+        "perm_p": 0.18168
+      }
+    },
+    "nfkb_tlr_proinflam": {
+      "reml_5cohort_raw": {
+        "k": 10,
+        "mean": -0.3428,
+        "perm_p": 0.31877
+      },
+      "reml_5cohort_cell_adj": {
+        "k": 10,
+        "mean": -0.8653,
+        "perm_p": 0.0246
+      },
+      "GSE348248_chronic_SKY_raw": {
+        "k": 11,
+        "mean": 0.6862,
+        "perm_p": 0.24288
+      },
+      "GSE348248_chronic_SKY_cell_adj": {
+        "k": 11,
+        "mean": 1.1159,
+        "perm_p": 0.07569
+      },
+      "GSE66824_IBS_IBD_raw": {
+        "k": 12,
+        "mean": -0.4166,
+        "perm_p": 0.17358
+      },
+      "GSE66824_IBS_IBD_cell_adj": {
+        "k": 12,
+        "mean": 0.0093,
+        "perm_p": 0.9735
+      },
+      "GSE44777_SKY_2h_raw": {
+        "k": 12,
+        "mean": -0.1536,
+        "perm_p": 0.64384
+      },
+      "GSE44777_SKY_2h_cell_adj": {
+        "k": 12,
+        "mean": -0.6976,
+        "perm_p": 0.08959
+      }
+    },
+    "pparg_nfkb_brakes_oos": {
+      "reml_5cohort_raw": {
+        "k": 9,
+        "mean": -0.3131,
+        "perm_p": 0.37926
+      },
+      "reml_5cohort_cell_adj": {
+        "k": 9,
+        "mean": -0.4414,
+        "perm_p": 0.28527
+      },
+      "GSE348248_chronic_SKY_raw": {
+        "k": 9,
+        "mean": 1.1045,
+        "perm_p": 0.08839
+      },
+      "GSE348248_chronic_SKY_cell_adj": {
+        "k": 9,
+        "mean": 1.6191,
+        "perm_p": 0.0211
+      },
+      "GSE66824_IBS_IBD_raw": {
+        "k": 10,
+        "mean": -0.1923,
+        "perm_p": 0.56574
+      },
+      "GSE66824_IBS_IBD_cell_adj": {
+        "k": 10,
+        "mean": 0.3099,
+        "perm_p": 0.32687
+      },
+      "GSE44777_SKY_2h_raw": {
+        "k": 10,
+        "mean": 0.1289,
+        "perm_p": 0.71483
+      },
+      "GSE44777_SKY_2h_cell_adj": {
+        "k": 10,
+        "mean": -0.0702,
+        "perm_p": 0.87521
+      }
+    },
+    "mony2025_day30_cytoskeletal": {
+      "reml_5cohort_raw": {
+        "k": 8,
+        "mean": -0.2149,
+        "perm_p": 0.56294
+      },
+      "reml_5cohort_cell_adj": {
+        "k": 8,
+        "mean": -1.0043,
+        "perm_p": 0.018
+      },
+      "GSE348248_chronic_SKY_raw": {
+        "k": 9,
+        "mean": 0.9712,
+        "perm_p": 0.13709
+      },
+      "GSE348248_chronic_SKY_cell_adj": {
+        "k": 9,
+        "mean": 0.908,
+        "perm_p": 0.19198
+      },
+      "GSE66824_IBS_IBD_raw": {
+        "k": 8,
+        "mean": 0.085,
+        "perm_p": 0.81902
+      },
+      "GSE66824_IBS_IBD_cell_adj": {
+        "k": 8,
+        "mean": 0.0478,
+        "perm_p": 0.88941
+      },
+      "GSE44777_SKY_2h_raw": {
+        "k": 9,
+        "mean": -0.314,
+        "perm_p": 0.40076
+      },
+      "GSE44777_SKY_2h_cell_adj": {
+        "k": 9,
+        "mean": -1.0339,
+        "perm_p": 0.0277
+      }
+    }
+  },
+  "hub_sign_concordance_frac": 1.0
+}

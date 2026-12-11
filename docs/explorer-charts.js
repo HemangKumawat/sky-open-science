@@ -1,4 +1,4 @@
-/* SKY Open Science v1.3.0 — Five Data-Driven Interactive OWID-Style Explorers (MIT) */
+/* SKY Open Science v2.0.0 — Five Data-Driven Interactive OWID-Style Explorers (MIT) */
 (() => {
   'use strict';
   const SKY = window.SKY;
@@ -35,10 +35,12 @@
     let allGenes = [];
     const bySym = new Map();
 
-    // Load summary + Wave A1 SSIAR molecular claims audit immediately, then stream full 11,045-gene gzip CSV
-    const [summary, ssiarMod] = await Promise.all([
+    // Load summary + Wave A1 SSIAR audit + Frontier F1 deconvolution + Frontier F2 human genetics
+    const [summary, ssiarMod, f1Deconv, f2Gen] = await Promise.all([
       loadJSON('assets/data/gene_level_5cohort_REML_summary.json'),
       loadJSON('assets/data/ssiar_molecular_modules_audit_N709.json'),
+      loadJSON('assets/data/f1_blood_deconvolution_N709.json'),
+      loadJSON('assets/data/f2_human_genetics_causality.json'),
     ]);
     const hubSyms = ['XAF1', 'ISG15', 'IFITM3', 'IFI44L', 'OAS2', 'PARP10', 'SMYD5', 'TLR2', 'STS', 'GLDC'];
     let curView = 'hubs';
@@ -108,6 +110,85 @@
         });
         SKY.setTable('tbl-blood', headers, rows);
         SKY.csvBuilders.blood = () => ({ filename: 'sky-ssiar-molecular-audit-N709.csv', headers, rows });
+        return;
+      }
+
+      if (curView === 'deconv') {
+        const hubs = f1Deconv.core_hubs_raw_vs_cell_adjusted;
+        const W = 980, H = 370, padL = 105, padR = 165, padT = 28, padB = 42;
+        const zMin = -5.2, zMax = 5.4;
+        const sx = v => padL + ((v - zMin) / (zMax - zMin)) * (W - padL - padR);
+        const x0 = sx(0);
+        const rowH = (H - padT - padB) / hubs.length;
+        let out = '';
+        [-5, -4, -2, 0, 2, 4].forEach(t => {
+          const x = sx(t).toFixed(1);
+          out += `<line x1="${x}" y1="${padT}" x2="${x}" y2="${H - padB}" stroke="${t === 0 ? COL.navy : COL.grid}" stroke-width="${t === 0 ? 1.3 : 1}"/>`;
+          out += `<text x="${x}" y="${H - padB + 16}" text-anchor="middle" font-size="11" fill="${COL.muted}" font-family="JetBrains Mono,monospace">${t > 0 ? '+' : ''}${t}</text>`;
+        });
+        [-1.96, 1.96].forEach(t => { out += `<line x1="${sx(t).toFixed(1)}" y1="${padT}" x2="${sx(t).toFixed(1)}" y2="${H - padB}" stroke="${COL.steel}" stroke-dasharray="4,3"/>`; });
+        hubs.forEach((h, i) => {
+          const ym = padT + (i + 0.5) * rowH;
+          const zr = h.Z_REML_raw, za = h.Z_REML_cell_adj;
+          const tip = `${h.gene} (N=711 6-lineage NNLS deconvolution, Guard G25)\nRAW 5-cohort REML Z = ${zr > 0 ? '+' : ''}${zr.toFixed(2)} (p=${h.p_REML_raw})\nCELL-ADJUSTED REML Z = ${za > 0 ? '+' : ''}${za.toFixed(2)} (p=${h.p_REML_cell_adj})\nAttenuation = ${h.attenuation_pct}% (negative = sharpened after removing neutrophil noise!)\nChronic SKY GSE348248 raw->adj: ${h.t_G348_chronic_raw_vs_adj ? h.t_G348_chronic_raw_vs_adj.join(' -> ') : 'n/a'}`;
+          out += `<g data-tip-title="${esc(h.gene)} (F1 Deconvolution)" data-tip="${esc(tip)}">`;
+          out += `<text x="${padL - 10}" y="${(ym + 4).toFixed(1)}" text-anchor="end" font-size="11" font-weight="700" font-family="JetBrains Mono,monospace" fill="${COL.navyMid}">${esc(h.gene)}</text>`;
+          out += `<rect x="${Math.min(x0, sx(zr)).toFixed(1)}" y="${(ym - 7.5).toFixed(1)}" width="${Math.max(2, Math.abs(sx(zr) - x0)).toFixed(1)}" height="6.5" fill="${COL.steel}" opacity="0.6" rx="1.5"/>`;
+          out += `<rect x="${Math.min(x0, sx(za)).toFixed(1)}" y="${(ym + 0.5).toFixed(1)}" width="${Math.max(2, Math.abs(sx(za) - x0)).toFixed(1)}" height="7.5" fill="${h.survives_cell_adj_p05 ? (za < 0 ? COL.crimson : COL.teal) : COL.amber}" rx="1.5"/>`;
+          const note = h.survives_cell_adj_p05 ? `${za > 0 ? '+' : ''}${za.toFixed(2)} (INTRACELLULAR)` : `${za > 0 ? '+' : ''}${za.toFixed(2)} (attenuated)`;
+          out += `<text x="${W - padR + 8}" y="${(ym + 4).toFixed(1)}" font-size="9.5" font-family="JetBrains Mono,monospace" fill="${h.survives_cell_adj_p05 ? COL.navy : COL.muted}">${esc(note)}</text>`;
+          out += `</g>`;
+        });
+        out += `<text x="${(padL + W - padR) / 2}" y="${H - 6}" text-anchor="middle" font-size="11" fill="${COL.navyMid}">F1 Guard G25 (r=${f1Deconv.gse174083_our_nnls_adj_vs_authors_cibersortx_r} vs CIBERSORTx): Gray = RAW Z · Solid = Cell-Adjusted Intracellular Z</text>`;
+        svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+        svg.innerHTML = out;
+        SKY.bindTooltips(svg);
+        const headers = ['Gene', 'Z_REML Raw', 'Z_REML Cell-Adj', 'p Cell-Adj', 'Attenuation (%)', 'Survives p<0.05', 'Chronic SKY t (Raw->Adj)'];
+        const rows = hubs.map(h => [h.gene, h.Z_REML_raw, h.Z_REML_cell_adj, h.p_REML_cell_adj, h.attenuation_pct, h.survives_cell_adj_p05 ? 'YES' : 'NO', h.t_G348_chronic_raw_vs_adj ? h.t_G348_chronic_raw_vs_adj.join(' -> ') : '—']);
+        SKY.setTable('tbl-blood', headers, rows);
+        SKY.csvBuilders.blood = () => ({ filename: 'sky-f1-blood-deconvolution-N711.csv', headers, rows });
+        return;
+      }
+
+      if (curView === 'genetics') {
+        const gs = f2Gen.genes;
+        const W = 980, H = 370, padL = 105, padR = 230, padT = 28, padB = 42;
+        const xMax = 2.7;
+        const sx = v => padL + (Math.min(xMax, Math.max(0, v)) / xMax) * (W - padL - padR);
+        const rowH = (H - padT - padB) / gs.length;
+        let out = '';
+        [0, 0.35, 0.6, 1.0, 1.5, 2.0, 2.5].forEach(t => {
+          const x = sx(t).toFixed(1);
+          const isHaz = t === 0.35;
+          out += `<line x1="${x}" y1="${padT}" x2="${x}" y2="${H - padB}" stroke="${isHaz ? COL.crimson : COL.grid}" ${isHaz ? 'stroke-dasharray="5,3" stroke-width="1.4"' : ''}/>`;
+          out += `<text x="${x}" y="${H - padB + 16}" text-anchor="middle" font-size="10.5" fill="${isHaz ? COL.crimson : COL.muted}" font-family="JetBrains Mono,monospace">${t.toFixed(t === 0.35 ? 2 : 1)}</text>`;
+        });
+        gs.forEach((g, i) => {
+          const ym = padT + (i + 0.5) * rowH, bh = Math.min(16, rowH * 0.62);
+          const loeuf = g.gnomad_constraint.LOEUF_oe_lof_upper ?? 0;
+          const col = loeuf < 0.35 ? COL.crimson : (g.tractability.clinical_stage.includes('Phase') ? COL.cobalt : (loeuf < 0.6 ? COL.amber : COL.teal));
+          const topD = g.top5_hard_genetic_diseases[0] ? `${g.top5_hard_genetic_diseases[0].disease_name} (${g.top5_hard_genetic_diseases[0].max_genetic_source}=${g.top5_hard_genetic_diseases[0].max_genetic_score})` : 'None';
+          const tip = `${g.symbol} (${g.ensembl_id})\n${g.sky_f1_role}\ngnomAD v4 LOEUF = ${loeuf} (pLI=${g.gnomad_constraint.pLI})\nOpen Targets Hard Genetic Hits = ${g.opentargets_hard_genetic_hits_in_top100} (Lit-only stripped = ${g.opentargets_lit_only_in_top100})\nGTEx Whole Blood cis-eQTLs = ${g.gtex_whole_blood_cis_eqtl_count} (WB TPM=${g.gtex_v10_median_tpm.Whole_Blood ?? 'n/a'}, Brain=${g.gtex_v10_median_tpm.Brain_Cortex ?? 'n/a'})\nStage: ${g.tractability.clinical_stage}\nTop Genetic Disease: ${topD}`;
+          out += `<g data-tip-title="${esc(g.symbol)} (F2 Human Genetics)" data-tip="${esc(tip)}">`;
+          out += `<text x="${padL - 10}" y="${(ym + 4).toFixed(1)}" text-anchor="end" font-size="11" font-weight="700" font-family="JetBrains Mono,monospace" fill="${COL.navyMid}">${esc(g.symbol)}</text>`;
+          out += `<rect x="${padL}" y="${(ym - bh / 2).toFixed(1)}" width="${Math.max(4, sx(loeuf) - padL).toFixed(1)}" height="${bh.toFixed(1)}" fill="${col}" rx="2"/>`;
+          const lbl = `Gen=${g.opentargets_hard_genetic_hits_in_top100} · eQTL=${g.gtex_whole_blood_cis_eqtl_count} · ${loeuf < 0.35 ? 'LoF HAZARD' : (g.tractability.clinical_stage.includes('Phase') ? 'Phase 2/3' : 'LoF-safe')}`;
+          out += `<text x="${W - padR + 8}" y="${(ym + 4).toFixed(1)}" font-size="9.5" font-family="JetBrains Mono,monospace" fill="${loeuf < 0.35 ? COL.crimson : COL.navy}">${esc(lbl)}</text>`;
+          out += `</g>`;
+        });
+        out += `<text x="${(padL + W - padR) / 2}" y="${H - 6}" text-anchor="middle" font-size="11" fill="${COL.navyMid}">gnomAD v4 LOEUF Constraint (Red dashed <0.35 = LoF-Intolerant Hazard) · Guard G26: 159 Lit-Only Hits Stripped</text>`;
+        svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+        svg.innerHTML = out;
+        SKY.bindTooltips(svg);
+        const headers = ['Gene', 'Hard Gen Hits', 'Lit Stripped', 'Blood cis-eQTLs', 'WB / Brain TPM', 'gnomAD LOEUF', 'pLI', 'Stage', 'Top Hard Genetic Disease'];
+        const rows = gs.map(g => [
+          g.symbol, g.opentargets_hard_genetic_hits_in_top100, g.opentargets_lit_only_in_top100,
+          g.gtex_whole_blood_cis_eqtl_count, `${g.gtex_v10_median_tpm.Whole_Blood ?? '—'} / ${g.gtex_v10_median_tpm.Brain_Cortex ?? '—'}`,
+          g.gnomad_constraint.LOEUF_oe_lof_upper, g.gnomad_constraint.pLI, g.tractability.clinical_stage,
+          g.top5_hard_genetic_diseases[0] ? g.top5_hard_genetic_diseases[0].disease_name : '—'
+        ]);
+        SKY.setTable('tbl-blood', headers, rows);
+        SKY.csvBuilders.blood = () => ({ filename: 'sky-f2-human-genetics-causality.csv', headers, rows });
         return;
       }
 
@@ -501,10 +582,11 @@
      EXPLORER 3: DUAL-LAB EEG REPLICATION & CARTAN-DEC TRAVELING WAVES
      ========================================================================= */
   async function initEEGExplorer() {
-    const [eeg98, dec, loso] = await Promise.all([
+    const [eeg98, dec, loso, f4Pde] = await Promise.all([
       loadJSON('assets/data/ds003969_REPLICATION_held58_and_full98.json'),
       loadJSON('assets/data/cartan_dec_eeg_dual_lab_N122.json'),
       loadJSON('assets/data/pillai2026_losocv_emg_ablation_N122.json'),
+      loadJSON('assets/data/f4_coupled_breath_cortex_pde.json'),
     ]);
     const svg = document.getElementById('svg-eeg');
     let view = 'replication';
@@ -580,7 +662,7 @@
         const rows = bands.map(([b, lbl]) => [lbl, l2[b].vortex_suppression_mean.toFixed(4), l1[b].vortex_suppression_mean.toFixed(4), l2[b].pgd_excess_mean.toFixed(4), (l1[b].pgd_excess_over_shuf ?? l1[b].pgd_excess_mean).toFixed(4)]);
         SKY.setTable('tbl-eeg', headers, rows);
         SKY.csvBuilders.eeg = () => ({ filename: 'sky-eeg-cartan-dec-vortex.csv', headers, rows });
-      } else {
+      } else if (view === 'losocv') {
         const ind = loso.task_B_between_subject_ds003969_India_N98;
         const tou = loso.task_B_between_subject_ds001787_Toulouse_N24;
         const st = loso.task_A_within_subject_state_LOSO_CV_all98;
@@ -618,6 +700,35 @@
         const rows = arms.map(([ak, lbl]) => [lbl, st[ak] ? st[ak].mlp_pillai_style.roc_auc.toFixed(3) : 'N/A', ind[ak].mlp_pillai_style.roc_auc.toFixed(3), ind[ak].mlp_pillai_style.balanced_accuracy.toFixed(3), tou[ak].mlp_pillai_style.roc_auc.toFixed(3), tou[ak].mlp_pillai_style.balanced_accuracy.toFixed(3)]);
         SKY.setTable('tbl-eeg', headers, rows);
         SKY.csvBuilders.eeg = () => ({ filename: 'sky-pillai2026-losocv-emg-ablation.csv', headers, rows });
+      } else if (view === 'pde') {
+        const sw = f4Pde.zero_parameter_breath_frequency_sweep;
+        const seal = f4Pde.coral_sealed_toulouse_N24_holdout;
+        const pL2 = 205, pR2 = 135;
+        const xMax = 0.62;
+        const sx = v => pL2 + (Math.min(xMax, Math.max(0, v)) / xMax) * (W - pL2 - pR2);
+        const rowH = (H - pT - pB) / sw.length;
+        let s = '';
+        [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6].forEach(v => {
+          s += `<line x1="${sx(v).toFixed(1)}" y1="${pT}" x2="${sx(v).toFixed(1)}" y2="${H - pB}" stroke="${COL.grid}"/>`;
+          s += `<text x="${sx(v).toFixed(1)}" y="${H - pB + 16}" text-anchor="middle" font-size="10.5" fill="${COL.muted}" font-family="JetBrains Mono,monospace">${v.toFixed(1)}×</text>`;
+        });
+        sw.forEach((r, i) => {
+          const ym = pT + (i + 0.5) * rowH, bh = Math.min(18, rowH * 0.62);
+          const isRes = r.f_resp_hz === 0.10 || r.f_resp_hz === 0.08;
+          const col = r.f_resp_hz === 0.10 ? COL.teal : (r.f_resp_hz === 0.08 ? COL.cobalt : (r.f_resp_hz === 0 ? COL.crimson : COL.steel));
+          const tip = `${r.protocol.replace(/_/g, ' ')} (${r.f_resp_hz.toFixed(2)} Hz)\nBaroreflex Transfer Gain A = ${r.baroreflex_gain_A.toFixed(3)}\nAlpha Vortex Suppression (20-seed mean): ${r.alpha_vortex_suppression_mean.toFixed(4)} ± ${r.alpha_vortex_suppression_sd.toFixed(3)}\nTraveling-Wave PGD Excess: +${r.alpha_pgd_excess_mean.toFixed(4)}\nCORAL Sealed Toulouse N=24 MAE: ${seal.mean_abs_err_vortex_supp} (vs Uncoupled ${seal.uncoupled_null_mean_abs_err_vortex})`;
+          s += `<g data-tip-title="${esc(r.protocol.replace(/_/g, ' '))}" data-tip="${esc(tip)}">`;
+          s += `<text x="${pL2 - 10}" y="${(ym + 4).toFixed(1)}" text-anchor="end" font-size="10.8" font-weight="${isRes ? 700 : 500}" fill="${isRes ? COL.navy : COL.navyMid}">${esc(r.protocol.replace(/_/g, ' '))}</text>`;
+          s += `<rect x="${pL2}" y="${(ym - bh / 2).toFixed(1)}" width="${Math.max(4, sx(r.alpha_vortex_suppression_mean) - pL2).toFixed(1)}" height="${bh.toFixed(1)}" fill="${col}" rx="2"/>`;
+          s += `<text x="${W - pR2 + 8}" y="${(ym + 4).toFixed(1)}" font-size="10" font-family="JetBrains Mono,monospace" fill="${isRes ? COL.teal : COL.muted}">${r.alpha_vortex_suppression_mean.toFixed(3)}× · PGD +${r.alpha_pgd_excess_mean.toFixed(3)}</text>`;
+          s += `</g>`;
+        });
+        s += `<text x="${(pL2 + W - pR2) / 2}" y="${H - 6}" text-anchor="middle" font-size="10.8" fill="${COL.navyMid}">F4 Breath→64-Ch Kuramoto PDE (Zero-Param Sweep, 20 Seeds) · Sealed Toulouse MAE=${seal.mean_abs_err_vortex_supp} (Uncoupled ${seal.uncoupled_null_mean_abs_err_vortex})</text>`;
+        svg.innerHTML = s;
+        const headers = ['Breath Protocol', 'f_resp (Hz)', 'Baroreflex Gain A', 'Alpha Vortex Supp (mean±SD)', 'Traveling-Wave PGD Excess'];
+        const rows = sw.map(r => [r.protocol.replace(/_/g, ' '), r.f_resp_hz.toFixed(2), r.baroreflex_gain_A.toFixed(3), `${r.alpha_vortex_suppression_mean.toFixed(4)} ± ${r.alpha_vortex_suppression_sd.toFixed(3)}`, `+${r.alpha_pgd_excess_mean.toFixed(4)}`]);
+        SKY.setTable('tbl-eeg', headers, rows);
+        SKY.csvBuilders.eeg = () => ({ filename: 'sky-f4-coupled-breath-cortex-pde.csv', headers, rows });
       }
       SKY.bindTooltips(svg);
     }
@@ -636,10 +747,11 @@
      EXPLORER 4: STRUCTURAL PHARMACOLOGY (VINA POCKETS + CELLGEMMA 6-CELL)
      ========================================================================= */
   async function initPharmaExplorer() {
-    const [vina, cg, viral] = await Promise.all([
+    const [vina, cg, viral, f3Md] = await Promise.all([
       loadJSON('assets/data/cartan_pocket_vina_docking.json'),
       loadJSON('assets/data/cellgemma_replicated_and_crispr.json'),
       loadJSON('assets/data/ayurveda_viral_vs_host_dual_mechanism.json'),
+      loadJSON('assets/data/f3_covalent_and_openmm_md.json'),
     ]);
     const svg = document.getElementById('svg-pharma');
     const svgWrap = document.getElementById('pharma-svg-wrap');
@@ -764,6 +876,46 @@
         const rows = dt.map(r => [r.ligand, r.source, `${r.Mpro_dG} (${r.Mpro_ddG})`, `${r.PLpro_dG} (${r.PLpro_ddG})`, r.Host_TLR2_ddG ?? '—', r.mechanism_class]);
         SKY.setTable('tbl-pharma', headers, rows);
         SKY.csvBuilders.pharma = () => ({ filename: 'sky-viral-vs-host-dual-mechanism.csv', headers, rows });
+      } else if (view === 'openmm') {
+        const mds = f3Md.openmm_300K_md_Mpro_7VH8;
+        const mproMap = Object.fromEntries(f3Md.receptors_covalent_geometry.Mpro_7VH8_Cys145.docking_covalent_rows.map(x => [x.ligand, x]));
+        const keapMap = Object.fromEntries(f3Md.receptors_covalent_geometry.KEAP1_4CXI_Cys151.docking_covalent_rows.map(x => [x.ligand, x]));
+        const pL2 = 145, pR2 = 205;
+        const xMax = 8.0;
+        const sx = v => pL2 + (Math.min(xMax, Math.max(0, v)) / xMax) * (W - pL2 - pR2);
+        const rowH = (H - pT - pB) / mds.length;
+        let s = '';
+        [0, 1, 2, 3, 4, 5, 6, 7, 8].forEach(v => {
+          const isCut = v === 3;
+          s += `<line x1="${sx(v).toFixed(1)}" y1="${pT}" x2="${sx(v).toFixed(1)}" y2="${H - pB}" stroke="${isCut ? COL.teal : COL.grid}" ${isCut ? 'stroke-dasharray="5,3" stroke-width="1.5"' : ''}/>`;
+          s += `<text x="${sx(v).toFixed(1)}" y="${H - pB + 16}" text-anchor="middle" font-size="11" fill="${isCut ? COL.teal : COL.muted}" font-family="JetBrains Mono,monospace">${v} Å</text>`;
+        });
+        mds.forEach((r, i) => {
+          const ym = pT + (i + 0.5) * rowH, bh = Math.min(20, rowH * 0.62);
+          const mp = mproMap[r.ligand] || {};
+          const kp = keapMap[r.ligand] || {};
+          const col = r.stability_class === 'THERMALLY_STABLE_BOUND' ? (r.panel_role === 'covalent_pos_ctrl' ? COL.purple : COL.teal)
+            : (r.stability_class === 'METASTABLE_SHIFTED' ? COL.amber : COL.crimson);
+          const kDist = kp.covalent_geometry_top_pose ? `${kp.covalent_geometry_top_pose.cys_SG_to_electrophile_A} Å` : 'non-covalent';
+          const tip = `${r.ligand} (${r.panel_role})\nOpenMM 300 K MD (${r.duration_ps} ps, ${r.platform}): eq_RMSD = ${r.equilibrated_mean_RMSD_A} Å (final ${r.final_RMSD_A} Å)\nMpro Rigid Vina = ${mp.vina_dG_kcal_mol} kcal/mol (LE=${mp.ligand_efficiency_LE}, bound strain=${mp.bound_strain_kcal_mol} kcal/mol)\nCys145 eq mean = ${r.cys145_to_electrophile_or_min_eq_mean_A} Å (min ${r.cys145_min_distance_A} Å)\nKEAP1 Cys151 covalent d(SG->Cb) = ${kDist}\nVerdict: ${r.stability_class}`;
+          s += `<g data-tip-title="${esc(r.ligand)} (F3 OpenMM 300 K MD)" data-tip="${esc(tip)}">`;
+          s += `<text x="${pL2 - 10}" y="${(ym + 4).toFixed(1)}" text-anchor="end" font-size="11.5" font-weight="700" fill="${COL.navyMid}">${esc(r.ligand)}</text>`;
+          s += `<rect x="${pL2}" y="${(ym - bh / 2).toFixed(1)}" width="${Math.max(4, sx(r.equilibrated_mean_RMSD_A) - pL2).toFixed(1)}" height="${bh.toFixed(1)}" fill="${col}" rx="2"/>`;
+          const lbl = `${r.equilibrated_mean_RMSD_A.toFixed(2)} Å · ${r.stability_class === 'THERMALLY_STABLE_BOUND' ? 'STABLE' : (r.stability_class === 'METASTABLE_SHIFTED' ? 'SHIFTED' : 'DISSOCIATED')}`;
+          s += `<text x="${W - pR2 + 8}" y="${(ym + 4).toFixed(1)}" font-size="10" font-family="JetBrains Mono,monospace" fill="${col}">${esc(lbl)}</text>`;
+          s += `</g>`;
+        });
+        s += `<text x="${(pL2 + W - pR2) / 2}" y="${H - 6}" text-anchor="middle" font-size="11" fill="${COL.navyMid}">F3 OpenMM 300 K MD (AMBER14 + OpenFF Sage 2.2 + OBC2): Equilibrated Ligand RMSD in Mpro 7VH8 (&lt;3.0 Å = Stable)</text>`;
+        svg.innerHTML = s;
+        const headers = ['Ligand', 'Rigid Vina Mpro', 'Bound Strain (kcal/mol)', 'OpenMM eq_RMSD (Å)', 'Cys145 Mean (Min) Å', 'KEAP1 Cys151 d(SG→Cβ)', '300 K Thermal Verdict'];
+        const rows = mds.map(r => {
+          const mp = mproMap[r.ligand] || {};
+          const kp = keapMap[r.ligand] || {};
+          const kDist = kp.covalent_geometry_top_pose ? `${kp.covalent_geometry_top_pose.cys_SG_to_electrophile_A} Å` : 'non-covalent';
+          return [r.ligand, mp.vina_dG_kcal_mol ?? '—', mp.bound_strain_kcal_mol ?? '—', r.equilibrated_mean_RMSD_A, `${r.cys145_to_electrophile_or_min_eq_mean_A} (${r.cys145_min_distance_A})`, kDist, r.stability_class];
+        });
+        SKY.setTable('tbl-pharma', headers, rows);
+        SKY.csvBuilders.pharma = () => ({ filename: 'sky-f3-openmm-300k-md-and-covalent.csv', headers, rows });
       } else {
         const arm = cg.arm_a_multicell_6cell_replication_tahoe;
         const base = arm['D-Glucose'];

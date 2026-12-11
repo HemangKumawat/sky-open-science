@@ -1,0 +1,1082 @@
+{
+  "frontier_id": "F3_COVALENT_AND_OPENMM_MD",
+  "generated_utc": "2026-12-11T02:52:59Z",
+  "verdict": "SUPPORTED",
+  "receptors_covalent_geometry": {
+    "Mpro_7VH8_Cys145": {
+      "metadata": {
+        "pdb_id": "7VH8",
+        "chain": "A",
+        "target_resnum": 145,
+        "target_resname": "CYS",
+        "box_size": [
+          22.0,
+          22.0,
+          22.0
+        ],
+        "role": "SARS-CoV-2 Main Protease catalytic Cys145 (His41/Cys145 dyad)",
+        "actual_cys": "CYS145",
+        "sg_coord_A": [
+          -15.937,
+          18.658,
+          -30.181
+        ]
+      },
+      "docking_covalent_rows": [
+        {
+          "ligand": "Nirmatrelvir",
+          "vina_dG_kcal_mol": -7.772,
+          "ligand_efficiency_LE": 0.2221,
+          "n_heavy_atoms": 35,
+          "bound_strain_kcal_mol": 44.4,
+          "has_covalent_warhead": true,
+          "n_warheads": 1,
+          "covalent_geometry_top_pose": {
+            "warhead_type": "nitrile_covalent_warhead",
+            "cys_SG_to_electrophile_A": 3.893,
+            "burgi_dunitz_angle_deg": 75.4,
+            "preorganized_lt_4_8A": true,
+            "electrophile_atom_idx": 23
+          },
+          "plif_docked": {
+            "n_hbond_contacts": 3,
+            "n_hydrophobic_residues": 5,
+            "n_pocket_residues_4A": 16,
+            "pocket_residues_sample": [
+              "ASN142",
+              "ASP187",
+              "CYS145",
+              "GLN189",
+              "GLU166",
+              "GLY143",
+              "HIS163",
+              "HIS164",
+              "HIS41",
+              "LEU141",
+              "LEU27",
+              "MET165"
+            ]
+          },
+          "panel_role": "covalent_pos_ctrl"
+        },
+        {
+          "ligand": "Apigenin",
+          "vina_dG_kcal_mol": -7.34,
+          "ligand_efficiency_LE": 0.367,
+          "n_heavy_atoms": 20,
+          "bound_strain_kcal_mol": 0.56,
+          "has_covalent_warhead": false,
+          "n_warheads": 0,
+          "covalent_geometry_top_pose": null,
+          "plif_docked": {
+            "n_hbond_contacts": 5,
+            "n_hydrophobic_residues": 4,
+            "n_pocket_residues_4A": 9,
+            "pocket_residues_sample": [
+              "ARG188",
+              "GLN189",
+              "GLN192",
+              "GLU166",
+              "HIS164",
+              "HIS41",
+              "LEU141",
+              "MET165",
+              "PHE140"
+            ]
+          },
+          "panel_role": "noncovalent_dual_lead"
+        },
+        {
+          "ligand": "Withaferin A",
+          "vina_dG_kcal_mol": -8.076,
+          "ligand_efficiency_LE": 0.2447,
+          "n_heavy_atoms": 33,
+          "bound_strain_kcal_mol": 5.97,
+          "has_covalent_warhead": true,
+          "n_warheads": 1,
+          "covalent_geometry_top_pose": {
+            "warhead_type": "alpha_beta_unsat_carbonyl_michael",
+            "cys_SG_to_electrophile_A": 11.638,
+            "burgi_dunitz_angle_deg": 82.9,
+            "preorganized_lt_4_8A": false,
+            "electrophile_atom_idx": 22
+          },
+          "plif_docked": {
+            "n_hbond_contacts": 6,
+            "n_hydrophobic_residues": 5,
+            "n_pocket_residues_4A": 9,
+            "pocket_residues_sample": [
+              "ASN142",
+              "GLN189",
+              "GLN192",
+              "GLU166",
+              "LEU141",
+              "LEU167",
+              "MET165",
+              "PHE140",
+              "THR190"
+            ]
+          },
+          "panel_role": "covalent_lactone_host"
+        },
+        {
+          "ligand": "Costunolide",
+          "vina_dG_kcal_mol": -4.5,
+          "ligand_efficiency_LE": 0.2647,
+          "n_heavy_atoms": 17,
+          "bound_strain_kcal_mol": 3.45,
+          "has_covalent_warhead": true,
+          "n_warheads": 1,
+          "covalent_geometry_top_pose": {
+            "warhead_type": "alpha_beta_unsat_carbonyl_michael",
+            "cys_SG_to_electrophile_A": 6.222,
+            "burgi_dunitz_angle_deg": 89.5,
+            "preorganized_lt_4_8A": false,
+            "electrophile_atom_idx": 11
+          },
+          "plif_docked": {
+            "n_hbond_contacts": 1,
+            "n_hydrophobic_residues": 5,
+            "n_pocket_residues_4A": 10,
+            "pocket_residues_sample": [
+              "ARG188",
+              "ASN142",
+              "ASP187",
+              "CYS145",
+              "GLN189",
+              "GLU166",
+              "HIS164",
+              "HIS41",
+              "MET165",
+              "MET49"
+            ]
+          },
+          "panel_role": "covalent_lactone_host"
+        },
+        {
+          "ligand": "Andrographolide",
+          "vina_dG_kcal_mol": -6.834,
+          "ligand_efficiency_LE": 0.2848,
+          "n_heavy_atoms": 24,
+          "bound_strain_kcal_mol": 16.23,
+          "has_covalent_warhead": true,
+          "n_warheads": 1,
+          "covalent_geometry_top_pose": {
+            "warhead_type": "alpha_beta_unsat_carbonyl_michael",
+            "cys_SG_to_electrophile_A": 11.003,
+            "burgi_dunitz_angle_deg": 52.0,
+            "preorganized_lt_4_8A": false,
+            "electrophile_atom_idx": 19
+          },
+          "plif_docked": {
+            "n_hbond_contacts": 2,
+            "n_hydrophobic_residues": 7,
+            "n_pocket_residues_4A": 11,
+            "pocket_residues_sample": [
+              "ARG188",
+              "ASN142",
+              "CYS145",
+              "GLN189",
+              "GLN192",
+              "GLU166",
+              "HIS164",
+              "HIS41",
+              "LEU167",
+              "MET165",
+              "THR190"
+            ]
+          },
+          "panel_role": "covalent_lactone_dual"
+        },
+        {
+          "ligand": "Curcumin",
+          "vina_dG_kcal_mol": -7.382,
+          "ligand_efficiency_LE": 0.2734,
+          "n_heavy_atoms": 27,
+          "bound_strain_kcal_mol": 32.1,
+          "has_covalent_warhead": true,
+          "n_warheads": 2,
+          "covalent_geometry_top_pose": {
+            "warhead_type": "alpha_beta_unsat_carbonyl_michael",
+            "cys_SG_to_electrophile_A": 4.867,
+            "burgi_dunitz_angle_deg": 89.4,
+            "preorganized_lt_4_8A": false,
+            "electrophile_atom_idx": 13
+          },
+          "plif_docked": {
+            "n_hbond_contacts": 5,
+            "n_hydrophobic_residues": 7,
+            "n_pocket_residues_4A": 16,
+            "pocket_residues_sample": [
+              "ARG188",
+              "ASP187",
+              "CYS145",
+              "GLN189",
+              "GLN192",
+              "GLU166",
+              "HIS163",
+              "HIS164",
+              "HIS41",
+              "LEU141",
+              "LEU167",
+              "MET165"
+            ]
+          },
+          "panel_role": "covalent_enone_dual"
+        },
+        {
+          "ligand": "Echitamine",
+          "vina_dG_kcal_mol": -6.351,
+          "ligand_efficiency_LE": 0.2268,
+          "n_heavy_atoms": 28,
+          "bound_strain_kcal_mol": 18.96,
+          "has_covalent_warhead": false,
+          "n_warheads": 0,
+          "covalent_geometry_top_pose": null,
+          "plif_docked": {
+            "n_hbond_contacts": 3,
+            "n_hydrophobic_residues": 7,
+            "n_pocket_residues_4A": 12,
+            "pocket_residues_sample": [
+              "ARG188",
+              "ASN142",
+              "ASP187",
+              "CYS145",
+              "GLN189",
+              "GLU166",
+              "GLY143",
+              "HIS163",
+              "HIS164",
+              "HIS41",
+              "MET165",
+              "MET49"
+            ]
+          },
+          "panel_role": "negative_ctrl"
+        }
+      ]
+    },
+    "IKKb_4KIK_Cys179": {
+      "metadata": {
+        "pdb_id": "4KIK",
+        "chain": "A",
+        "target_resnum": 179,
+        "target_resname": "CYS",
+        "box_size": [
+          22.0,
+          22.0,
+          22.0
+        ],
+        "role": "Human IKKbeta NF-kB activation-loop regulatory Cys179",
+        "actual_cys": "CYS215",
+        "sg_coord_A": [
+          54.869,
+          15.663,
+          -60.82
+        ]
+      },
+      "docking_covalent_rows": [
+        {
+          "ligand": "Nirmatrelvir",
+          "vina_dG_kcal_mol": -5.51,
+          "ligand_efficiency_LE": 0.1574,
+          "n_heavy_atoms": 35,
+          "bound_strain_kcal_mol": 64.53,
+          "has_covalent_warhead": true,
+          "n_warheads": 1,
+          "covalent_geometry_top_pose": {
+            "warhead_type": "nitrile_covalent_warhead",
+            "cys_SG_to_electrophile_A": 13.536,
+            "burgi_dunitz_angle_deg": 145.5,
+            "preorganized_lt_4_8A": false,
+            "electrophile_atom_idx": 23
+          },
+          "plif_docked": {
+            "n_hbond_contacts": 7,
+            "n_hydrophobic_residues": 9,
+            "n_pocket_residues_4A": 13,
+            "pocket_residues_sample": [
+              "ALA121",
+              "ARG118",
+              "ASN113",
+              "ASN264",
+              "GLN438",
+              "GLU112",
+              "GLU378",
+              "GLY116",
+              "GLY379",
+              "LEU117",
+              "LEU160",
+              "TRP434"
+            ]
+          },
+          "panel_role": "covalent_pos_ctrl"
+        },
+        {
+          "ligand": "Apigenin",
+          "vina_dG_kcal_mol": -7.516,
+          "ligand_efficiency_LE": 0.3758,
+          "n_heavy_atoms": 20,
+          "bound_strain_kcal_mol": 2.23,
+          "has_covalent_warhead": false,
+          "n_warheads": 0,
+          "covalent_geometry_top_pose": null,
+          "plif_docked": {
+            "n_hbond_contacts": 6,
+            "n_hydrophobic_residues": 3,
+            "n_pocket_residues_4A": 13,
+            "pocket_residues_sample": [
+              "ARG105",
+              "ARG220",
+              "ARG427",
+              "ASN109",
+              "ASN225",
+              "CYS114",
+              "CYS115",
+              "GLN432",
+              "GLY218",
+              "GLY431",
+              "LYS428",
+              "PHE219"
+            ]
+          },
+          "panel_role": "noncovalent_dual_lead"
+        },
+        {
+          "ligand": "Withaferin A",
+          "vina_dG_kcal_mol": -7.386,
+          "ligand_efficiency_LE": 0.2238,
+          "n_heavy_atoms": 33,
+          "bound_strain_kcal_mol": 8.71,
+          "has_covalent_warhead": true,
+          "n_warheads": 1,
+          "covalent_geometry_top_pose": {
+            "warhead_type": "alpha_beta_unsat_carbonyl_michael",
+            "cys_SG_to_electrophile_A": 11.427,
+            "burgi_dunitz_angle_deg": 131.5,
+            "preorganized_lt_4_8A": false,
+            "electrophile_atom_idx": 22
+          },
+          "plif_docked": {
+            "n_hbond_contacts": 3,
+            "n_hydrophobic_residues": 7,
+            "n_pocket_residues_4A": 11,
+            "pocket_residues_sample": [
+              "ARG105",
+              "ARG427",
+              "ASN109",
+              "ASN225",
+              "CYS114",
+              "GLY431",
+              "LYS428",
+              "PHE219",
+              "PHE424",
+              "THR217",
+              "TYR571"
+            ]
+          },
+          "panel_role": "covalent_lactone_host"
+        },
+        {
+          "ligand": "Costunolide",
+          "vina_dG_kcal_mol": -4.067,
+          "ligand_efficiency_LE": 0.2392,
+          "n_heavy_atoms": 17,
+          "bound_strain_kcal_mol": 3.17,
+          "has_covalent_warhead": true,
+          "n_warheads": 1,
+          "covalent_geometry_top_pose": {
+            "warhead_type": "alpha_beta_unsat_carbonyl_michael",
+            "cys_SG_to_electrophile_A": 10.82,
+            "burgi_dunitz_angle_deg": 65.6,
+            "preorganized_lt_4_8A": false,
+            "electrophile_atom_idx": 11
+          },
+          "plif_docked": {
+            "n_hbond_contacts": 2,
+            "n_hydrophobic_residues": 5,
+            "n_pocket_residues_4A": 10,
+            "pocket_residues_sample": [
+              "ARG105",
+              "ARG427",
+              "ARG575",
+              "ASN109",
+              "CYS114",
+              "GLU214",
+              "GLY218",
+              "LEU108",
+              "LYS428",
+              "PHE219"
+            ]
+          },
+          "panel_role": "covalent_lactone_host"
+        },
+        {
+          "ligand": "Andrographolide",
+          "vina_dG_kcal_mol": -7.101,
+          "ligand_efficiency_LE": 0.2959,
+          "n_heavy_atoms": 24,
+          "bound_strain_kcal_mol": 9.94,
+          "has_covalent_warhead": true,
+          "n_warheads": 1,
+          "covalent_geometry_top_pose": {
+            "warhead_type": "alpha_beta_unsat_carbonyl_michael",
+            "cys_SG_to_electrophile_A": 13.72,
+            "burgi_dunitz_angle_deg": 25.3,
+            "preorganized_lt_4_8A": false,
+            "electrophile_atom_idx": 19
+          },
+          "plif_docked": {
+            "n_hbond_contacts": 7,
+            "n_hydrophobic_residues": 5,
+            "n_pocket_residues_4A": 11,
+            "pocket_residues_sample": [
+              "ARG105",
+              "ARG220",
+              "ARG427",
+              "ASN225",
+              "CYS114",
+              "GLU214",
+              "GLY218",
+              "LYS428",
+              "PHE219",
+              "PHE424",
+              "TYR571"
+            ]
+          },
+          "panel_role": "covalent_lactone_dual"
+        },
+        {
+          "ligand": "Curcumin",
+          "vina_dG_kcal_mol": -7.021,
+          "ligand_efficiency_LE": 0.26,
+          "n_heavy_atoms": 27,
+          "bound_strain_kcal_mol": 33.63,
+          "has_covalent_warhead": true,
+          "n_warheads": 2,
+          "covalent_geometry_top_pose": {
+            "warhead_type": "alpha_beta_unsat_carbonyl_michael",
+            "cys_SG_to_electrophile_A": 10.694,
+            "burgi_dunitz_angle_deg": 109.9,
+            "preorganized_lt_4_8A": false,
+            "electrophile_atom_idx": 13
+          },
+          "plif_docked": {
+            "n_hbond_contacts": 10,
+            "n_hydrophobic_residues": 10,
+            "n_pocket_residues_4A": 15,
+            "pocket_residues_sample": [
+              "ARG118",
+              "ASN113",
+              "ASN264",
+              "GLN438",
+              "GLU112",
+              "GLU378",
+              "GLU442",
+              "HIS162",
+              "HIS435",
+              "LEU104",
+              "LEU117",
+              "LEU153"
+            ]
+          },
+          "panel_role": "covalent_enone_dual"
+        },
+        {
+          "ligand": "Echitamine",
+          "vina_dG_kcal_mol": -5.079,
+          "ligand_efficiency_LE": 0.1814,
+          "n_heavy_atoms": 28,
+          "bound_strain_kcal_mol": 9.0,
+          "has_covalent_warhead": false,
+          "n_warheads": 0,
+          "covalent_geometry_top_pose": null,
+          "plif_docked": {
+            "n_hbond_contacts": 4,
+            "n_hydrophobic_residues": 6,
+            "n_pocket_residues_4A": 12,
+            "pocket_residues_sample": [
+              "ARG105",
+              "ARG220",
+              "ARG427",
+              "ASN109",
+              "ASN113",
+              "ASN225",
+              "CYS114",
+              "GLU214",
+              "GLY218",
+              "LEU108",
+              "LYS428",
+              "PHE219"
+            ]
+          },
+          "panel_role": "negative_ctrl"
+        }
+      ]
+    },
+    "KEAP1_4CXI_Cys151": {
+      "metadata": {
+        "pdb_id": "4CXI",
+        "chain": "A",
+        "target_resnum": 151,
+        "target_resname": "CYS",
+        "box_size": [
+          22.0,
+          22.0,
+          22.0
+        ],
+        "role": "Human KEAP1 BTB electrophile sensor Cys151 (NRF2 derepression)",
+        "actual_cys": "CYS151",
+        "sg_coord_A": [
+          3.982,
+          5.404,
+          -11.037
+        ]
+      },
+      "docking_covalent_rows": [
+        {
+          "ligand": "Nirmatrelvir",
+          "vina_dG_kcal_mol": -5.006,
+          "ligand_efficiency_LE": 0.143,
+          "n_heavy_atoms": 35,
+          "bound_strain_kcal_mol": 32.0,
+          "has_covalent_warhead": true,
+          "n_warheads": 1,
+          "covalent_geometry_top_pose": {
+            "warhead_type": "nitrile_covalent_warhead",
+            "cys_SG_to_electrophile_A": 9.235,
+            "burgi_dunitz_angle_deg": 163.5,
+            "preorganized_lt_4_8A": false,
+            "electrophile_atom_idx": 23
+          },
+          "plif_docked": {
+            "n_hbond_contacts": 4,
+            "n_hydrophobic_residues": 4,
+            "n_pocket_residues_4A": 6,
+            "pocket_residues_sample": [
+              "CYS151",
+              "HIS129",
+              "HIS154",
+              "LYS131",
+              "TYR85",
+              "VAL132"
+            ]
+          },
+          "panel_role": "covalent_pos_ctrl"
+        },
+        {
+          "ligand": "Apigenin",
+          "vina_dG_kcal_mol": -4.989,
+          "ligand_efficiency_LE": 0.2495,
+          "n_heavy_atoms": 20,
+          "bound_strain_kcal_mol": 1.35,
+          "has_covalent_warhead": false,
+          "n_warheads": 0,
+          "covalent_geometry_top_pose": null,
+          "plif_docked": {
+            "n_hbond_contacts": 7,
+            "n_hydrophobic_residues": 4,
+            "n_pocket_residues_4A": 8,
+            "pocket_residues_sample": [
+              "ARG135",
+              "GLU134",
+              "GLU138",
+              "ILE145",
+              "LYS131",
+              "SER144",
+              "SER146",
+              "THR142"
+            ]
+          },
+          "panel_role": "noncovalent_dual_lead"
+        },
+        {
+          "ligand": "Withaferin A",
+          "vina_dG_kcal_mol": -5.839,
+          "ligand_efficiency_LE": 0.1769,
+          "n_heavy_atoms": 33,
+          "bound_strain_kcal_mol": 4.1,
+          "has_covalent_warhead": true,
+          "n_warheads": 1,
+          "covalent_geometry_top_pose": {
+            "warhead_type": "alpha_beta_unsat_carbonyl_michael",
+            "cys_SG_to_electrophile_A": 12.017,
+            "burgi_dunitz_angle_deg": 128.2,
+            "preorganized_lt_4_8A": false,
+            "electrophile_atom_idx": 22
+          },
+          "plif_docked": {
+            "n_hbond_contacts": 1,
+            "n_hydrophobic_residues": 6,
+            "n_pocket_residues_4A": 8,
+            "pocket_residues_sample": [
+              "ALA90",
+              "ALA91",
+              "CYS151",
+              "HIS129",
+              "HIS154",
+              "LYS131",
+              "PRO130",
+              "PRO89"
+            ]
+          },
+          "panel_role": "covalent_lactone_host"
+        },
+        {
+          "ligand": "Costunolide",
+          "vina_dG_kcal_mol": -2.892,
+          "ligand_efficiency_LE": 0.1701,
+          "n_heavy_atoms": 17,
+          "bound_strain_kcal_mol": 3.24,
+          "has_covalent_warhead": true,
+          "n_warheads": 1,
+          "covalent_geometry_top_pose": {
+            "warhead_type": "alpha_beta_unsat_carbonyl_michael",
+            "cys_SG_to_electrophile_A": 4.562,
+            "burgi_dunitz_angle_deg": 69.3,
+            "preorganized_lt_4_8A": true,
+            "electrophile_atom_idx": 11
+          },
+          "plif_docked": {
+            "n_hbond_contacts": 0,
+            "n_hydrophobic_residues": 3,
+            "n_pocket_residues_4A": 6,
+            "pocket_residues_sample": [
+              "CYS151",
+              "HIS129",
+              "HIS154",
+              "LYS131",
+              "LYS150",
+              "VAL132"
+            ]
+          },
+          "panel_role": "covalent_lactone_host"
+        },
+        {
+          "ligand": "Andrographolide",
+          "vina_dG_kcal_mol": -4.686,
+          "ligand_efficiency_LE": 0.1953,
+          "n_heavy_atoms": 24,
+          "bound_strain_kcal_mol": 11.89,
+          "has_covalent_warhead": true,
+          "n_warheads": 1,
+          "covalent_geometry_top_pose": {
+            "warhead_type": "alpha_beta_unsat_carbonyl_michael",
+            "cys_SG_to_electrophile_A": 13.729,
+            "burgi_dunitz_angle_deg": 108.2,
+            "preorganized_lt_4_8A": false,
+            "electrophile_atom_idx": 19
+          },
+          "plif_docked": {
+            "n_hbond_contacts": 4,
+            "n_hydrophobic_residues": 5,
+            "n_pocket_residues_4A": 7,
+            "pocket_residues_sample": [
+              "ALA91",
+              "GLN92",
+              "GLU134",
+              "LYS131",
+              "PHE93",
+              "PRO130",
+              "PRO89"
+            ]
+          },
+          "panel_role": "covalent_lactone_dual"
+        },
+        {
+          "ligand": "Curcumin",
+          "vina_dG_kcal_mol": -4.943,
+          "ligand_efficiency_LE": 0.1831,
+          "n_heavy_atoms": 27,
+          "bound_strain_kcal_mol": 17.19,
+          "has_covalent_warhead": true,
+          "n_warheads": 2,
+          "covalent_geometry_top_pose": {
+            "warhead_type": "alpha_beta_unsat_carbonyl_michael",
+            "cys_SG_to_electrophile_A": 6.577,
+            "burgi_dunitz_angle_deg": 159.6,
+            "preorganized_lt_4_8A": false,
+            "electrophile_atom_idx": 13
+          },
+          "plif_docked": {
+            "n_hbond_contacts": 1,
+            "n_hydrophobic_residues": 4,
+            "n_pocket_residues_4A": 11,
+            "pocket_residues_sample": [
+              "ALA88",
+              "ALA91",
+              "CYS151",
+              "GLU134",
+              "HIS129",
+              "HIS154",
+              "LYS131",
+              "PHE93",
+              "PRO130",
+              "PRO89",
+              "VAL132"
+            ]
+          },
+          "panel_role": "covalent_enone_dual"
+        },
+        {
+          "ligand": "Echitamine",
+          "vina_dG_kcal_mol": -4.171,
+          "ligand_efficiency_LE": 0.149,
+          "n_heavy_atoms": 28,
+          "bound_strain_kcal_mol": 17.3,
+          "has_covalent_warhead": false,
+          "n_warheads": 0,
+          "covalent_geometry_top_pose": null,
+          "plif_docked": {
+            "n_hbond_contacts": 1,
+            "n_hydrophobic_residues": 6,
+            "n_pocket_residues_4A": 8,
+            "pocket_residues_sample": [
+              "ALA88",
+              "ALA91",
+              "GLU134",
+              "HIS129",
+              "LYS131",
+              "PHE93",
+              "PRO130",
+              "PRO89"
+            ]
+          },
+          "panel_role": "negative_ctrl"
+        }
+      ]
+    }
+  },
+  "openmm_300K_md_Mpro_7VH8": [
+    {
+      "ligand": "Nirmatrelvir",
+      "platform": "OpenCL",
+      "forcefield": "AMBER14 + OpenFF-Sage-2.2.0 (openff-gnn-am1bcc-0.1.0-rc.3.pt) + GBSA-OBC2",
+      "temperature_K": 300.0,
+      "duration_ps": 200.0,
+      "n_frames": 100,
+      "equilibrated_mean_RMSD_A": 2.982,
+      "final_RMSD_A": 3.105,
+      "max_RMSD_A": 3.192,
+      "pocket_contact_persistence_pct": 100.0,
+      "mean_heavy_atom_contacts_4A": 106.3,
+      "cys145_to_electrophile_or_min_eq_mean_A": 4.665,
+      "cys145_min_distance_A": 3.127,
+      "cys145_frames_lt_4_5A_pct": 16.0,
+      "stability_class": "THERMALLY_STABLE_BOUND",
+      "rmsd_trace_sampled_A": [
+        0.83,
+        1.5,
+        1.45,
+        1.67,
+        1.51,
+        1.75,
+        1.89,
+        1.97,
+        2.86,
+        3.0,
+        2.85,
+        2.87,
+        2.84,
+        3.03,
+        2.9,
+        3.01,
+        3.02,
+        3.02,
+        2.99,
+        2.79,
+        2.99,
+        2.96,
+        3.06,
+        3.01,
+        3.03
+      ],
+      "wall_seconds": 48.7,
+      "panel_role": "covalent_pos_ctrl"
+    },
+    {
+      "ligand": "Apigenin",
+      "platform": "OpenCL",
+      "forcefield": "AMBER14 + OpenFF-Sage-2.2.0 (openff-gnn-am1bcc-0.1.0-rc.3.pt) + GBSA-OBC2",
+      "temperature_K": 300.0,
+      "duration_ps": 200.0,
+      "n_frames": 100,
+      "equilibrated_mean_RMSD_A": 2.804,
+      "final_RMSD_A": 2.897,
+      "max_RMSD_A": 3.274,
+      "pocket_contact_persistence_pct": 100.0,
+      "mean_heavy_atom_contacts_4A": 86.5,
+      "cys145_to_electrophile_or_min_eq_mean_A": 3.009,
+      "cys145_min_distance_A": 2.772,
+      "cys145_frames_lt_4_5A_pct": 100.0,
+      "stability_class": "THERMALLY_STABLE_BOUND",
+      "rmsd_trace_sampled_A": [
+        1.25,
+        1.67,
+        1.6,
+        1.73,
+        1.73,
+        1.47,
+        1.66,
+        1.84,
+        1.71,
+        1.96,
+        2.11,
+        2.32,
+        2.23,
+        2.07,
+        2.37,
+        3.03,
+        2.98,
+        2.98,
+        2.86,
+        2.97,
+        2.86,
+        3.0,
+        3.11,
+        3.08,
+        3.07
+      ],
+      "wall_seconds": 47.3,
+      "panel_role": "noncovalent_dual_lead"
+    },
+    {
+      "ligand": "Withaferin A",
+      "platform": "OpenCL",
+      "forcefield": "AMBER14 + OpenFF-Sage-2.2.0 (openff-gnn-am1bcc-0.1.0-rc.3.pt) + GBSA-OBC2",
+      "temperature_K": 300.0,
+      "duration_ps": 200.0,
+      "n_frames": 100,
+      "equilibrated_mean_RMSD_A": 7.164,
+      "final_RMSD_A": 7.539,
+      "max_RMSD_A": 7.685,
+      "pocket_contact_persistence_pct": 100.0,
+      "mean_heavy_atom_contacts_4A": 34.5,
+      "cys145_to_electrophile_or_min_eq_mean_A": 4.995,
+      "cys145_min_distance_A": 4.672,
+      "cys145_frames_lt_4_5A_pct": 0.0,
+      "stability_class": "DISSOCIATED_UNSTABLE",
+      "rmsd_trace_sampled_A": [
+        2.04,
+        4.52,
+        5.39,
+        5.87,
+        6.08,
+        5.78,
+        6.18,
+        6.18,
+        6.22,
+        6.19,
+        6.41,
+        6.29,
+        6.23,
+        6.25,
+        6.31,
+        7.24,
+        7.29,
+        7.29,
+        7.25,
+        7.23,
+        7.37,
+        7.42,
+        7.55,
+        7.44,
+        7.41
+      ],
+      "wall_seconds": 49.2,
+      "panel_role": "covalent_lactone_host"
+    },
+    {
+      "ligand": "Costunolide",
+      "platform": "OpenCL",
+      "forcefield": "AMBER14 + OpenFF-Sage-2.2.0 (openff-gnn-am1bcc-0.1.0-rc.3.pt) + GBSA-OBC2",
+      "temperature_K": 300.0,
+      "duration_ps": 200.0,
+      "n_frames": 100,
+      "equilibrated_mean_RMSD_A": 5.266,
+      "final_RMSD_A": 5.376,
+      "max_RMSD_A": 5.624,
+      "pocket_contact_persistence_pct": 100.0,
+      "mean_heavy_atom_contacts_4A": 62.1,
+      "cys145_to_electrophile_or_min_eq_mean_A": 4.601,
+      "cys145_min_distance_A": 3.631,
+      "cys145_frames_lt_4_5A_pct": 36.0,
+      "stability_class": "DISSOCIATED_UNSTABLE",
+      "rmsd_trace_sampled_A": [
+        1.81,
+        3.84,
+        3.78,
+        4.09,
+        3.95,
+        4.21,
+        4.81,
+        4.76,
+        4.89,
+        5.14,
+        5.27,
+        5.2,
+        5.15,
+        5.24,
+        5.14,
+        5.36,
+        5.42,
+        5.12,
+        5.17,
+        5.22,
+        5.26,
+        5.27,
+        5.36,
+        5.22,
+        5.21
+      ],
+      "wall_seconds": 56.3,
+      "panel_role": "covalent_lactone_host"
+    },
+    {
+      "ligand": "Andrographolide",
+      "platform": "OpenCL",
+      "forcefield": "AMBER14 + OpenFF-Sage-2.2.0 (openff-gnn-am1bcc-0.1.0-rc.3.pt) + GBSA-OBC2",
+      "temperature_K": 300.0,
+      "duration_ps": 200.0,
+      "n_frames": 100,
+      "equilibrated_mean_RMSD_A": 4.425,
+      "final_RMSD_A": 4.704,
+      "max_RMSD_A": 4.704,
+      "pocket_contact_persistence_pct": 100.0,
+      "mean_heavy_atom_contacts_4A": 71.9,
+      "cys145_to_electrophile_or_min_eq_mean_A": 11.465,
+      "cys145_min_distance_A": 10.323,
+      "cys145_frames_lt_4_5A_pct": 0.0,
+      "stability_class": "METASTABLE_SHIFTED",
+      "rmsd_trace_sampled_A": [
+        1.46,
+        4.04,
+        4.33,
+        4.48,
+        4.33,
+        4.3,
+        4.41,
+        4.51,
+        4.54,
+        4.63,
+        4.34,
+        4.57,
+        4.4,
+        4.32,
+        4.41,
+        4.37,
+        4.4,
+        4.33,
+        4.38,
+        4.41,
+        4.19,
+        4.42,
+        4.57,
+        4.63,
+        4.52
+      ],
+      "wall_seconds": 60.2,
+      "panel_role": "covalent_lactone_dual"
+    },
+    {
+      "ligand": "Curcumin",
+      "platform": "OpenCL",
+      "forcefield": "AMBER14 + OpenFF-Sage-2.2.0 (openff-gnn-am1bcc-0.1.0-rc.3.pt) + GBSA-OBC2",
+      "temperature_K": 300.0,
+      "duration_ps": 200.0,
+      "n_frames": 100,
+      "equilibrated_mean_RMSD_A": 5.427,
+      "final_RMSD_A": 5.508,
+      "max_RMSD_A": 5.694,
+      "pocket_contact_persistence_pct": 100.0,
+      "mean_heavy_atom_contacts_4A": 110.3,
+      "cys145_to_electrophile_or_min_eq_mean_A": 3.778,
+      "cys145_min_distance_A": 3.283,
+      "cys145_frames_lt_4_5A_pct": 100.0,
+      "stability_class": "DISSOCIATED_UNSTABLE",
+      "rmsd_trace_sampled_A": [
+        1.25,
+        2.68,
+        4.74,
+        5.15,
+        5.25,
+        5.36,
+        5.33,
+        5.45,
+        5.25,
+        5.38,
+        5.24,
+        5.46,
+        5.65,
+        5.5,
+        5.43,
+        5.51,
+        5.48,
+        5.42,
+        5.34,
+        5.48,
+        5.4,
+        5.41,
+        5.31,
+        5.4,
+        5.24
+      ],
+      "wall_seconds": 60.7,
+      "panel_role": "covalent_enone_dual"
+    },
+    {
+      "ligand": "Echitamine",
+      "platform": "OpenCL",
+      "forcefield": "AMBER14 + OpenFF-Sage-2.2.0 (openff-gnn-am1bcc-0.1.0-rc.3.pt) + GBSA-OBC2",
+      "temperature_K": 300.0,
+      "duration_ps": 200.0,
+      "n_frames": 100,
+      "equilibrated_mean_RMSD_A": 3.52,
+      "final_RMSD_A": 3.86,
+      "max_RMSD_A": 3.86,
+      "pocket_contact_persistence_pct": 100.0,
+      "mean_heavy_atom_contacts_4A": 73.0,
+      "cys145_to_electrophile_or_min_eq_mean_A": 4.083,
+      "cys145_min_distance_A": 3.153,
+      "cys145_frames_lt_4_5A_pct": 94.0,
+      "stability_class": "METASTABLE_SHIFTED",
+      "rmsd_trace_sampled_A": [
+        1.82,
+        1.74,
+        1.95,
+        1.83,
+        2.02,
+        1.79,
+        2.0,
+        2.01,
+        2.01,
+        1.9,
+        2.4,
+        2.94,
+        3.24,
+        3.44,
+        3.31,
+        3.37,
+        3.67,
+        3.58,
+        3.5,
+        3.51,
+        3.47,
+        3.65,
+        3.51,
+        3.82,
+        3.5
+      ],
+      "wall_seconds": 61.3,
+      "panel_role": "negative_ctrl"
+    }
+  ],
+  "summary": {
+    "thermally_stable_phytochemical_leads": [
+      "Apigenin"
+    ],
+    "positive_ctrl_Nirmatrelvir_eq_RMSD_A": 2.982,
+    "lead_Apigenin_eq_RMSD_A": 2.804,
+    "negative_ctrl_Echitamine_eq_RMSD_A": 3.52
+  }
+}

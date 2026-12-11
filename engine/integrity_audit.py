@@ -225,6 +225,61 @@ def pillar1_score_verification() -> dict:
         f"MD={wc_m['pooled_MD_days']}d(p={wc_m['pooled_p_two_sided']}), Nirm={mpro_rows['Nirmatrelvir']['selectivity_ddG']}, GRL={plpro_rows['GRL0617']['selectivity_ddG']}, Apig={dual_rows['Apigenin']['mechanism_class']}",
     )
 
+    f1 = json.loads((DATA / "blood_genomics/f1_blood_deconvolution_N709.json").read_text())
+    f1_hubs = {h["gene"]: h for h in f1["core_hubs_raw_vs_cell_adjusted"]}
+    check(
+        "Frontier F1 N=711 blood deconvolution: r(NNLS,CIBERSORTx)>0.75, G25 PASS, TLR2 sharpens (Z_adj<-4.0), Type-I IFN survives",
+        f1["verdict"] == "SUPPORTED"
+        and f1["n_total_samples_deconvolved"] >= 709
+        and f1["gse174083_our_nnls_adj_vs_authors_cibersortx_r"] > 0.75
+        and f1["guard_G25_planted_demargination_test"]["passed"] is True
+        and f1_hubs["TLR2"]["Z_REML_cell_adj"] < -4.0
+        and f1["modules_raw_vs_cell_adjusted"]["type1_ifn_antiviral"]["reml_5cohort_cell_adj"]["perm_p"] < 0.005,
+        f"r_cib={f1['gse174083_our_nnls_adj_vs_authors_cibersortx_r']}, TLR2={f1_hubs['TLR2']['Z_REML_raw']}->{f1_hubs['TLR2']['Z_REML_cell_adj']}, G25_atten={f1['guard_G25_planted_demargination_test']['attenuation_pct']}%",
+    )
+
+    f2 = json.loads((DATA / "blood_genomics/f2_human_genetics_causality.json").read_text())
+    f2_s = f2["guard_G26_literature_decoupling_summary"]
+    f2_g = {g["symbol"]: g for g in f2["genes"]}
+    check(
+        "Frontier F2 human genetics (Open Targets/GTEx/gnomAD): 12/12 hard genetics, >=8/12 blood eQTLs, TNFAIP3 LoF hazard & TLR2 safe",
+        f2["verdict"] == "SUPPORTED"
+        and f2_s["n_with_hard_human_genetics"] == 12
+        and f2_s["n_with_whole_blood_cis_eqtl_mr_instruments"] >= 8
+        and f2_s["total_literature_only_associations_stripped_from_top100"] > 100
+        and f2_g["TNFAIP3"]["gnomad_constraint"]["LOEUF_oe_lof_upper"] < 0.35
+        and f2_g["TLR2"]["gnomad_constraint"]["LOEUF_oe_lof_upper"] > 1.0,
+        f"hard={f2_s['n_with_hard_human_genetics']}/12, eQTL={f2_s['n_with_whole_blood_cis_eqtl_mr_instruments']}/12, lit_strip={f2_s['total_literature_only_associations_stripped_from_top100']}, TNFAIP3_LOEUF={f2_g['TNFAIP3']['gnomad_constraint']['LOEUF_oe_lof_upper']}",
+    )
+
+    f3 = json.loads((DATA / "phytochem_docking/f3_covalent_and_openmm_md.json").read_text())
+    f3_md = {r["ligand"]: r for r in f3["openmm_300K_md_Mpro_7VH8"]}
+    f3_keap = {r["ligand"]: r for r in f3["receptors_covalent_geometry"]["KEAP1_4CXI_Cys151"]["docking_covalent_rows"]}
+    check(
+        "Frontier F3 OpenMM 300K MD & covalent geometry: Apigenin & Nirmatrelvir stable (<3A), Withaferin A dissociates (>5A), Costunolide KEAP1 <4.8A",
+        f3["verdict"] == "SUPPORTED"
+        and f3_md["Apigenin"]["equilibrated_mean_RMSD_A"] < 3.0
+        and f3_md["Nirmatrelvir"]["equilibrated_mean_RMSD_A"] < 3.0
+        and f3_md["Withaferin A"]["equilibrated_mean_RMSD_A"] > 5.0
+        and f3_keap["Costunolide"]["covalent_geometry_top_pose"]["cys_SG_to_electrophile_A"] < 4.8,
+        f"Apig={f3_md['Apigenin']['equilibrated_mean_RMSD_A']}A, Nirm={f3_md['Nirmatrelvir']['equilibrated_mean_RMSD_A']}A, WithA={f3_md['Withaferin A']['equilibrated_mean_RMSD_A']}A, Cost_KEAP1={f3_keap['Costunolide']['covalent_geometry_top_pose']['cys_SG_to_electrophile_A']}A",
+    )
+
+    f4 = json.loads((DATA / "eeg_topology/f4_coupled_breath_cortex_pde.json").read_text())
+    f4_seal = f4["coral_sealed_toulouse_N24_holdout"]
+    f4_res = f4["resonance_selectivity_check"]
+    f_ledger = json.loads((ROOT / "engine/frontier_v2_falsification_ledger.json").read_text())
+    check(
+        "Frontier F4 breath->cortex PDE (CORAL sealed Toulouse MAE<0.10, 0.10Hz beats rest & uncoupled) & 4/4 immutable ledger adjudicated",
+        f4["verdict"] == "SUPPORTED"
+        and f4_seal["mean_abs_err_vortex_supp"] < 0.10
+        and f4_seal["beats_uncoupled_null"] is True
+        and f4_res["resonance_selective_passed"] is True
+        and len(f_ledger["adjudications"]) == 4
+        and all(f_ledger["adjudications"][k]["contract_sha256"] == f_ledger["contracts"][k]["contract_sha256"] for k in f_ledger["contracts"]),
+        f"SealedMAE={f4_seal['mean_abs_err_vortex_supp']} (uncoupled={f4_seal['uncoupled_null_mean_abs_err_vortex']}), 0.10Hz_vs_rest={f4_res['vortex_reduction_010_vs_rest_pct']}%, adj={len(f_ledger['adjudications'])}/4",
+    )
+
     return {
         "passed": all(c["passed"] for c in checks),
         "n_passed": sum(c["passed"] for c in checks),

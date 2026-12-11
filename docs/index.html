@@ -15,11 +15,11 @@
     "@graph": [
       {
         "@type": "Dataset",
-        "name": "SKY Open Science: Confound-Audited Multi-Omics, Biophysics, Dual-Lab EEG/HRV, Structural Pharmacology & Lean 4 Proofs (v1.3.0)",
-        "description": "Living interactive open-science data explorer and preprint archive spanning six-cohort blood transcriptomics (N=709, 11,045 genes + SSIAR telomere/AMP/PPAR-gamma audit), sea-level and high-altitude (3,500 m Leh) SKY cardiopulmonary ODE/SDE simulation (8 protocols), PhysioNet ECG HRV (N=58), dual-lab Cartan-DEC EEG topology & LOSO-CV EMG-ablation benchmark (N=122), Guard-G24 stratified 10-modality SSIAR ecosystem audit, NAOQ19/Kabasura DB-RCT meta-analysis, ChEMBL safety, CellGemma 6-cell replication, AutoDock Vina host + SARS-CoV-2 Mpro/PLpro dual-mechanism docking, and 32 kernel-checked Lean 4 formal proofs (0 sorryAx).",
+        "name": "SKY Open Science: Confound-Audited Multi-Omics, Biophysics, Dual-Lab EEG/HRV, Structural Pharmacology & Lean 4 Proofs (v2.0.0)",
+        "description": "Living interactive open-science data explorer and preprint archive spanning six-cohort blood transcriptomics & N=711 6-lineage NNLS immune deconvolution (11,045 genes + SSIAR audit), live Open Targets/GTEx/gnomAD human genetic causality & LoF constraint, sea-level and Leh 3,500 m SKY cardiopulmonary ODE/SDE simulation (8 protocols), coupled breath-to-cortex 2D spherical Kuramoto neural-field PDE (ShinkaEvolve + CORAL sealed Toulouse holdout), PhysioNet ECG HRV (N=58), dual-lab Cartan-DEC EEG topology & LOSO-CV EMG-ablation (N=122), Guard-G24 10-modality SSIAR ecosystem audit, NAOQ19/Kabasura DB-RCT meta-analysis, ChEMBL safety, CellGemma 6-cell replication, AutoDock Vina host/viral docking + 3-receptor covalent Michael-acceptor geometry + OpenMM 300 K GPU MD, and 44 kernel-checked Lean 4 formal proofs across 6 modules (0 sorryAx).",
         "url": "https://hemang.science/sky-open-science/",
         "sameAs": "https://github.com/HemangKumawat/sky-open-science",
-        "version": "1.3.0",
+        "version": "2.0.0",
         "datePublished": "2026-12-08",
         "license": "https://creativecommons.org/licenses/by/4.0/",
         "creator": {
@@ -61,14 +61,14 @@
 
 <header class="masthead">
   <div class="container head-inner">
-    <a class="brand" href="#top">SKY Open Science <span class="brand-ver">v1.3.0</span></a>
+    <a class="brand" href="#top">SKY Open Science <span class="brand-ver">v2.0.0</span></a>
     <nav class="primary-nav" aria-label="Primary sections">
       <a href="#chart-blood">Blood (11,045 Genes)</a>
       <a href="#chart-biophysics">Biophysics &amp; Altitude</a>
-      <a href="#chart-eeg">EEG Topology</a>
-      <a href="#chart-pharma">Docking &amp; Safety</a>
+      <a href="#chart-eeg">EEG &amp; Cortex PDE</a>
+      <a href="#chart-pharma">OpenMM MD &amp; Docking</a>
       <a href="#chart-meta">Meta-Epi &amp; Power</a>
-      <a href="#guards">24 Guards</a>
+      <a href="#guards">27 Guards</a>
       <a href="#preprints">Preprints</a>
       <a href="https://github.com/HemangKumawat/sky-open-science">GitHub</a>
     </nav>
@@ -81,7 +81,7 @@
       <div class="hero-kicker">Interactive Open-Science Research Explorer &mdash; Hemang Kumawat (University of M&uuml;nster) &mdash; CC BY 4.0 / MIT</div>
       <h1>Sudarshan Kriya Yoga, Breathwork Biophysics &amp; Ayurvedic Pharmacology — in Open Data</h1>
       <p class="hero-lead">
-        Every empirical claim below is interactive, inspectable down to individual human genes and study records, downloadable as CSV or SVG, embeddable via <code>&lt;iframe&gt;</code>, and guarded against <span class="num">21</span> documented confounds across blood transcriptomics (<span class="num">N = 709</span>), cardiopulmonary ODE/SDE dynamics, PhysioNet ECG (<span class="num">N = 58</span>), dual-lab scalp EEG (<span class="num">N = 122</span>), and <span class="num">285</span> published clinical studies.
+        Every empirical claim below is interactive, inspectable down to individual human genes, OpenMM 300 K MD trajectories, and study records, downloadable as CSV or SVG, embeddable via <code>&lt;iframe&gt;</code>, and guarded against <span class="num">27</span> documented confounds across deconvolved blood transcriptomics (<span class="num">N = 711</span>), human genetics (Open Targets/GTEx/gnomAD), coupled breath&rarr;cortex PDE dynamics, PhysioNet ECG (<span class="num">N = 58</span>), dual-lab scalp EEG (<span class="num">N = 122</span>), and <span class="num">231</span> clean studies.
       </p>
       <div class="topic-pills">
         <a class="pill-link primary" href="#chart-blood">Search 11,045 Blood Genes</a>
@@ -95,19 +95,19 @@
       <div class="audit-strip" aria-label="Verification status">
         <div class="audit-cell">
           <div class="audit-val teal">4 / 4 PASS</div>
-          <div class="audit-lbl">Automated integrity audit (<span class="num">20/20</span> JSON checks)</div>
+          <div class="audit-lbl">Automated integrity audit (<span class="num">24/24</span> JSON checks)</div>
         </div>
         <div class="audit-cell">
-          <div class="audit-val">32 Lean 4</div>
-          <div class="audit-lbl">Kernel-checked theorems (<span class="num">0</span> sorryAx) &middot; <span class="num">10/10</span> CI tests</div>
+          <div class="audit-val">44 Lean 4</div>
+          <div class="audit-lbl">Kernel-checked theorems (<span class="num">0</span> sorryAx) &middot; <span class="num">13/13</span> CI tests</div>
         </div>
         <div class="audit-cell">
-          <div class="audit-val teal">23 + 12 OK</div>
-          <div class="audit-lbl">Live PubMed, GEO, OpenNeuro &amp; Crossref citations</div>
+          <div class="audit-val teal">4 / 4 Sealed</div>
+          <div class="audit-lbl">SHA-256 pre-registered frontier contracts adjudicated</div>
         </div>
         <div class="audit-cell">
-          <div class="audit-val crimson">24 Guards</div>
-          <div class="audit-lbl">Empirical traps codified (<span class="num">G1&ndash;G24</span>), <span class="num">0</span> silent catches</div>
+          <div class="audit-val crimson">27 Guards</div>
+          <div class="audit-lbl">Empirical traps codified (<span class="num">G1&ndash;G27</span>), <span class="num">0</span> silent catches</div>
         </div>
       </div>
     </div>
@@ -136,6 +136,8 @@
             <button type="button" class="seg-btn" data-blood-view="strict">Strict LOCO Gold (13)</button>
             <button type="button" class="seg-btn" data-blood-view="down">Top Downregulated (10)</button>
             <button type="button" class="seg-btn" data-blood-view="ssiar">SSIAR Claims Audit (G22)</button>
+            <button type="button" class="seg-btn" data-blood-view="deconv">F1: N=711 Deconvolution (G25)</button>
+            <button type="button" class="seg-btn" data-blood-view="genetics">F2: Human Genetics (G26)</button>
           </div>
           <div class="inline-search">
             <input type="search" id="gene-search-input" list="gene-datalist" placeholder="Search any of 11,045 genes (e.g., XAF1, TLR2, STAT1, IL6)..." aria-label="Search human gene symbol">
@@ -343,6 +345,7 @@
             <button type="button" class="seg-btn active" data-eeg-view="replication">Discovery N=40 vs Held-Out N=58</button>
             <button type="button" class="seg-btn" data-eeg-view="vortex">Cartan-DEC Traveling Waves (N=122)</button>
             <button type="button" class="seg-btn" data-eeg-view="losocv">Pillai 2026 LOSO-CV EMG Ablation</button>
+            <button type="button" class="seg-btn" data-eeg-view="pde">F4: Breath&rarr;Cortex PDE (G27)</button>
           </div>
         </div>
 
@@ -409,6 +412,7 @@
             <button type="button" class="seg-btn" data-pharma-view="SMYD5">Vina: SMYD5 (SET)</button>
             <button type="button" class="seg-btn" data-pharma-view="PARP10">Vina: PARP10 (5LX6)</button>
             <button type="button" class="seg-btn" data-pharma-view="viral">Viral Mpro/PLpro vs Host</button>
+            <button type="button" class="seg-btn" data-pharma-view="openmm">F3: OpenMM 300 K MD &amp; Covalent</button>
             <button type="button" class="seg-btn" data-pharma-view="cellgemma">CellGemma 6-Cell Matrix</button>
             <button type="button" class="seg-btn" data-pharma-view="safety">ChEMBL Safety Flags (6)</button>
           </div>
