@@ -626,6 +626,17 @@ def pillar4_method_code_and_privacy_parity() -> dict:
             except Exception as e:
                 json_errors.append(f"{jf.relative_to(ROOT)}: {e}")
 
+    # Portal mirror parity check: docs/assets/* mirrors MUST match canonical engine/ & root copies
+    mirror_pairs = [
+        (ROOT / "engine" / "trust_ledger.json", ROOT / "docs" / "assets" / "trust_ledger.json"),
+        (ROOT / "engine" / "claims.json", ROOT / "docs" / "assets" / "claims.json"),
+        (ROOT / "croissant.json", ROOT / "docs" / "assets" / "croissant.json"),
+        (ROOT / "engine" / "frontier_v2_falsification_ledger.json", ROOT / "docs" / "assets" / "data" / "frontier_v2_falsification_ledger.json"),
+    ]
+    for src, dst in mirror_pairs:
+        if not dst.exists() or src.read_text() != dst.read_text():
+            json_errors.append(f"mirror drift: {dst.relative_to(ROOT)} != {src.relative_to(ROOT)}")
+
     # Privacy check: zero absolute user home paths in repo text files
     privacy_hits = []
     pat = re.compile(r"/home/[a-zA-Z0-9_-]+/|ALETHEIA-NEXUS|taile0ca12")

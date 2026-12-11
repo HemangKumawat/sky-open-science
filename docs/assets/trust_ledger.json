@@ -1,6 +1,6 @@
 {
-  "version": "4.0",
-  "updated_utc": "2026-12-06",
+  "version": "4.2",
+  "updated_utc": "2026-12-11",
   "guards_learned": [
     {
       "id": "G1_GLOBIN_DEPLETION",
@@ -114,6 +114,60 @@
       "origin": "Cartan-DEC Dual-Lab EEG (N=122, 416 recs) & DosePFN Monotone Audit",
       "rule": "Validate topological EEG wave observables against spatial-shuffle surrogates (alpha vortex suppression 0.124-0.131x, p<1e-31) AND require cross-lab replication + within-site permutation for continuous dose-response (cross-site tenure htr 24y vs sny 7.5y turned pooled monotone p=0.0020 into within-site null p=0.345).",
       "added_utc": "2026-12-07T20:52:06Z"
+    },
+    {
+      "id": "G22_ANTI_CIRCULAR_MODULE_VALIDATION_GUARD",
+      "origin": "Wave A1 Blind N=709 Audit of SSIAR Telomere/AMP/PPAR-gamma Claims",
+      "rule": "Never validate a claimed literature pathway while retaining previously discovered genome-wide top hits (PARP10/SMYD5) inside the test panel: circular inclusion flipped Ramamoorthy 2020 NF-kB brakes from strict out-of-sample longitudinal null (p=0.420) to false p=0.0041 (FDR=0.0287), whereas strict out-of-sample chronic GSE348248 still held (p=0.0342).",
+      "added_utc": "2026-12-10T12:12:00Z"
+    },
+    {
+      "id": "G23_HIGH_ALTITUDE_HYPOXIA_CORRIDOR_GUARD",
+      "origin": "Wave B Leh 3,500 m Alveolar Gas-Exchange ODE + Lean 4 Proof (HighAltitudeGasExchange.lean)",
+      "rule": "Above sea level, fast-Kriya breathing safety is two-sided (PAO2 >= 50 mmHg AND PaCO2 >= 24 mmHg): rising altitude strictly narrows the safe tidal-volume corridor (110 mL at sea level -> 49 mL at Leh 3,500 m, where sea-level 0.255 L drops below PAO2=50 while 0.285 L stays safe -> 0 mL collapse above 4,566 m).",
+      "added_utc": "2026-12-10T12:14:00Z"
+    },
+    {
+      "id": "G24_PUBLISHER_TIER_AND_MODALITY_FIT_GUARD",
+      "origin": "Wave A2/D2 Unified SSIAR 258 Ecosystem Audit (Tier 1/2/3)",
+      "rule": "Quarantine predatory/OMICS publishers (20 inside SSIAR 258 incl. scitechnol & fortunejournals DB-RCT), separate preprints/protocols (14), fix mislabeled reviews (1) and Google redirects (2), and enforce modality-appropriate falsifiers (triple-blind ABR/OAE for pediatric audiology; indoor PM2.5 vs WHO 15 ug/m3 alongside VOC CFU for fire ceremonies).",
+      "added_utc": "2026-12-10T12:18:00Z"
+    },
+    {
+      "id": "G25_LEUKOCYTE_DEMARGINATION_CONFOUND_GUARD",
+      "origin": "Frontier F1 N=711 6-Cohort Blood Deconvolution + DeconvolutionConfoundGuard.lean",
+      "rule": "Never attribute bulk blood expression shifts to intracellular transcription without uncentered leukocyte-fraction covariate adjustment: centered covariates fail to remove mean cell-proportion shifts, while uncentered NNLS adjustment eliminates 98.7% of planted +15% monocyte false positives, exposes cell-driven IBS NF-kB drift, and unmasks true intracellular TLR2 suppression (Z: -3.92 -> -4.53) buried under GSE174083's +2.3% neutrophil rise.",
+      "added_utc": "2026-12-11T02:29:00Z"
+    },
+    {
+      "id": "G26_GENETIC_VS_TEXTMINING_DECOUPLING_GUARD",
+      "origin": "Frontier F2 Open Targets + GTEx V2 + gnomAD v4 Human Genetics Audit",
+      "rule": "Never treat Open Targets overall disease score as human genetic causality: strip europepmc literature-mining associations (159 stripped across top-100 hits of 12 SKY hubs) and require hard human genetics (gwas_credible_sets/eva/genomics_england), Whole Blood cis-eQTL MR instruments, and gnomAD LOEUF/pLI LoF-intolerance safety gates (flagged TNFAIP3 LOEUF=0.217 vs de-risked TLR2 LOEUF=1.442).",
+      "added_utc": "2026-12-11T02:32:00Z"
+    },
+    {
+      "id": "G27_CORAL_SEALED_GRADER_AND_RESONANCE_GUARD",
+      "origin": "Frontier F4 Coupled Breath-to-Cortex 2D Spherical Kuramoto PDE + NeuralFieldVortexCoupling.lean",
+      "rule": "Enforce one-shot CORAL-style sealed cross-lab holdout evaluation (zero peeking during ShinkaEvolve evolutionary parameter discovery on India ds003969 before grading once on Toulouse ds001787) and verify zero-parameter baroreflex frequency-response monotonicity (0.10 Hz resonant slow beats 0.25 Hz rest & 0.95 Hz fast Kriya).",
+      "added_utc": "2026-12-11T02:39:00Z"
+    },
+    {
+      "id": "G28_MR_WEAK_INSTRUMENT_STEIGER_AND_COLOC",
+      "origin": "Frontier F5 Two-Sample Cis-eQTL MR + MendelianRandomizationGuards.lean",
+      "rule": "Never claim gene-to-disease causality from overlapping GWAS/eQTL signals without Stock-Yogo instrument strength (F >= 10), Steiger causal directionality (R2_exp > R2_out), and Bayesian colocalization PP.H4 >= 0.75 vs PP.H3 LD confounding: across 10 SKY hubs, Guard G28 rejected 179 LD-confounded pairs (incl. 93 on ISG15 & 72 on PARP10) while isolating 116 colocalized pairs & 24 exact-lead MR hits (OAS1->COVID-19 beta=-0.090, PP.H4=0.967; PARP10->Waist-adj-BMI & HDL, PP.H4=1.00; APOBEC3A->Breast cancer beta=-0.093, PP.H4=1.00).",
+      "added_utc": "2026-12-11T03:12:00Z"
+    },
+    {
+      "id": "G29_EXPLICIT_TIP3P_SOLVATION_AND_COVALENT_GUARD",
+      "origin": "Frontier F6 2.0 ns Explicit-Water TIP3P PME NPT OpenMM GPU MD (82,745 H2O)",
+      "rule": "Always evaluate docking leads under multi-ns explicit-water TIP3P + 0.15 M NaCl PME NPT dynamics with C_alpha Kabsch alignment, direct vs water-bridged H-bond accounting, and negative controls: Apigenin locks into Mpro 7VH8 at 0.934 +/- 0.162 A (4.76 direct + 3.12 H2O-bridged H-bonds) and covalent Costunolide-KEAP1 Cys151 stabilizes at 1.68 A (SG-Cb 1.83 A), whereas Apigenin shifts in open IKKbeta (3.48 A) and non-selective Echitamine stays sterically trapped at 2.10 A (2.3x looser, 2.0x fewer H-bonds) proving short-ns RMSD measures kinetic retention and must pair with G20 selectivity + wet-lab IC50.",
+      "added_utc": "2026-12-11T04:12:00Z"
+    },
+    {
+      "id": "G30_3RD_CONTINENT_CROSS_HARDWARE_AND_EMG_IMMUNITY_GUARD",
+      "origin": "Frontier F7 USA OpenNeuro ds006466 (EGI 65-ch, 64 recs) & India ds003969 Simultaneous Resp-EEG (N=74)",
+      "rule": "Verify scalp EEG topological observables across distinct acquisition hardware & continents plus an experimental EMG stress perturbation: on USA EGI 65-ch Geodesic EEG (N=16, 64 recs), Cartan-DEC alpha vortex suppression replicated at 0.0957 +/- 0.0257x (p=7.97e-25) and remained completely invariant (p=0.668) despite a 72x threat-of-shock 60-90 Hz EMG surge (p=3.89e-11) while cleanly detecting Eyes Closed vs Open (p=0.0242); on India BioSemi (N=74, 292 blocks), slower within-subject breathing significantly increased alpha traveling-wave PGD coherence (r=-0.1921, p=0.000967, EMG-partialed).",
+      "added_utc": "2026-12-11T03:35:00Z"
     }
   ],
   "graded_verdicts": {
