@@ -1,10 +1,10 @@
-# SKY Open Science (`v2.0.0`)
+# SKY Open Science (`v2.1.0`)
 
-**Confound-Audited Multi-Omics (N=711 Blood Deconvolution & Human Genetics), Coupled Breath-to-Cortex Neural-Field PDE, OpenMM 300 K GPU Molecular Dynamics & 44 Lean 4 Formal Proofs for Sudarshan Kriya Yoga and Ayurvedic Formulations**
+**Confound-Audited Multi-Omics (`N=711` Deconvolution & Cis-eQTL Mendelian Randomization), 2.0 ns Explicit-Water TIP3P GPU MD, 3-Continent Cross-Hardware EEG & Breath-to-Cortex PDE + 50 Lean 4 Formal Proofs for Sudarshan Kriya Yoga and Ayurvedic Formulations**
 
 [![Integrity Audit](https://img.shields.io/badge/Integrity%20Audit-4%2F4%20PASS-0F5257)](engine/integrity_audit_report.json)
-[![Lean 4 Proofs](https://img.shields.io/badge/Lean%204-44%20Theorems%20%C2%B7%200%20sorryAx-0F5257)](proof/README.md)
-[![Adversarial Guards](https://img.shields.io/badge/Guards%20G1--G27-13%2F13%20Tests%20PASS-1D4ED8)](engine/test_discovery_guards.py)
+[![Lean 4 Proofs](https://img.shields.io/badge/Lean%204-50%20Theorems%20%C2%B7%200%20sorryAx-0F5257)](proof/README.md)
+[![Adversarial Guards](https://img.shields.io/badge/Guards%20G1--G30-16%2F16%20Tests%20PASS-1D4ED8)](engine/test_discovery_guards.py)
 [![Citations](https://img.shields.io/badge/Citations-12%2F12%20Crossref%2BOpenAlex-0F5257)](papers/references.bib)
 [![Croissant 1.0](https://img.shields.io/badge/MLCommons-Croissant%201.0-1D4ED8)](croissant.json)
 [![License: MIT / CC-BY-4.0](https://img.shields.io/badge/License-MIT%20%2F%20CC--BY--4.0-475569)](LICENSE)
@@ -19,10 +19,10 @@
 
 | Surface / Standard | Status | Artifact |
 |---|---|---|
-| Automated 4-Pillar Integrity Audit | `4/4 PASS` (24/24 numeric, 0 silent catches) | [`engine/integrity_audit.py`](engine/integrity_audit.py) |
-| Lean 4 Kernel-Checked Formal Proofs | `44 Theorems` (`6` modules, `0 sorryAx`, pure `Init`, CI-gated) | [`proof/README.md`](proof/README.md) · [`proof/`](proof/) |
-| Adversarial Guard Unit Tests (`G1`–`G27`) | `13/13 PASS` (planted confounds + physics, deconvolution & sealed-grader laws) | [`engine/test_discovery_guards.py`](engine/test_discovery_guards.py) |
-| Immutable Falsification Ledger (`F1`–`F4`) | `4/4 SUPPORTED` (SHA-256 pre-registered, CORAL-sealed holdouts) | [`engine/frontier_v2_falsification_ledger.json`](engine/frontier_v2_falsification_ledger.json) |
+| Automated 4-Pillar Integrity Audit | `4/4 PASS` (27/27 numeric, 0 silent catches) | [`engine/integrity_audit.py`](engine/integrity_audit.py) |
+| Lean 4 Kernel-Checked Formal Proofs | `50 Theorems` (`7` modules, `0 sorryAx`, pure `Init`, CI-gated) | [`proof/README.md`](proof/README.md) · [`proof/`](proof/) |
+| Adversarial Guard Unit Tests (`G1`–`G30`) | `16/16 PASS` (planted confounds, MR, TIP3P Kabsch, EGI DEC & physics laws) | [`engine/test_discovery_guards.py`](engine/test_discovery_guards.py) |
+| Immutable Falsification Ledger (`F1`–`F7`) | `7/7 SUPPORTED` (SHA-256 pre-registered, CORAL-sealed holdouts) | [`engine/frontier_v2_falsification_ledger.json`](engine/frontier_v2_falsification_ledger.json) |
 | Crossref + OpenAlex Citation Audit (`claimguard`) | `12/12 OK` (0 mismatches, 0 missing) | [`papers/references.bib`](papers/references.bib) |
 | MLCommons Croissant 1.0 & Schema.org JSON-LD | Validated | [`croissant.json`](croissant.json) |
 | Zenodo Archive & GitHub Citation Metadata | Ready | [`.zenodo.json`](.zenodo.json) · [`CITATION.cff`](CITATION.cff) |
@@ -31,9 +31,13 @@
 
 ---
 
-## Frontier Causal, Structural & Mechanistic Science (`v2.0.0`) & Three Preprints (`papers/`)
+## Frontier Causal, Structural & Mechanistic Science (`v2.0–v2.1`) & Three Preprints (`papers/`)
 
-Executed under an immutable SHA-256 pre-registered falsification & CORAL-sealed grader architecture ([`engine/falsification_loop.py`](engine/falsification_loop.py), synthesizing patterns from `simjecture`, `CORAL`, `ShinkaEvolve`, and `K-Dense Scientific Skills`):
+Executed under an immutable SHA-256 pre-registered falsification & CORAL-sealed grader architecture ([`engine/falsification_loop.py`](engine/falsification_loop.py), synthesizing patterns from `simjecture`, `CORAL`, `ShinkaEvolve`, and `K-Dense Scientific Skills`, **7/7 `SUPPORTED`**):
+
+- **Frontier F5 (`v2.1.0`) — Two-Sample Cis-eQTL Mendelian Randomization & Bayesian Colocalization ([`run_f5_twosample_cis_mr.py`](code/blood_genomics/run_f5_twosample_cis_mr.py) + [`proof/MendelianRandomizationGuards.lean`](proof/MendelianRandomizationGuards.lean), Guard `G28`):** Queries Open Targets v4 SuSiE fine-mapped blood/immune cis-eQTLs & GWAS colocalisation across 10 SKY blood hubs: **Guard `G28` rejects `179` LD-confounded (`PP.H3`) pairs** (`93` on `ISG15`, `72` on `PARP10`) while proving **`9/10` hubs carry Steiger-passed colocalized traits (`PP.H4 ≥ 0.75`, `116` unique pairs, `24` exact lead-variant Wald MR hits)**: `OAS1` → COVID-19 severity (`β_MR = -0.0897`, `PP.H4 = 0.967, F = 935.2`), `PARP10` (`rs11544989`, `F = 253.1`) → Waist circumference adj BMI (`β_MR = -0.013, p = 1.33e-9, PP.H4 = 1.00`) & Medium HDL (`+0.024, PP.H4 = 1.00`), `APOBEC3A` (`rs12628403`, `F = 278.3`) → Breast cancer (`-0.093, p = 1.08e-11, PP.H4 = 1.00`), `MX1` → circulating Mx1 protein (`+1.207, p = 4.56e-38, PP.H4 = 1.00`), and `TNFAIP3` → Eosinophils & Type 1 Diabetes (`PP.H4 = 1.00/0.999`). Six new Lean 4 theorems formally prove Wald unbiasedness, pleiotropy bias, Stock–Yogo `F ≥ 10`, IVW consistency, and Steiger monotonicity.
+- **Frontier F6 (`v2.1.0`) — 2.0 ns Explicit-Water TIP3P + 0.15 M NaCl PME NPT OpenMM GPU MD & Covalent Costunolide–KEAP1 ([`run_f6_explicit_tip3p_and_covalent_md.py`](code/phytochem_docking/run_f6_explicit_tip3p_and_covalent_md.py), Guard `G29`):** Across `8.0` cumulative ns (`82,745` explicit TIP3P waters, `300 K / 1.0 bar` on RTX 5070 Ti), **`Apigenin` locks into SARS-CoV-2 `Mpro` (`7VH8`) at sub-angstrom `eq_RMSD = 0.934 ± 0.162 Å`** (`100%` contact, `4.76` direct H-bonds + `3.12` explicit TIP3P water-bridged H-bonds, `Cys145 = 3.40 Å`), and the **covalent Michael adduct `Costunolide–Cys151` in human `KEAP1 BTB` (`4CXI`)** stabilizes cleanly in the hydrophobic groove (`eq_RMSD = 1.68 ± 0.64 Å`, `100%` contact, thioether `S_γ–C_β` locked at `1.83 Å`), while `Apigenin` is more mobile in open `IKKβ` (`3.48 ± 1.04 Å`) and non-selective negative control `Echitamine` remains kinetically trapped at `2.10 ± 0.36 Å` (`2.3×` looser & `2.0×` fewer direct H-bonds than `Apigenin`), codifying Guard `G29`.
+- **Frontier F7 (`v2.1.0`) — 3-Continent Cross-Hardware EEG Replication (`USA OpenNeuro ds006466`, EGI 65-ch) & Simultaneous Resp-EEG Locking ([`run_f7_multilab_resp_eeg_locking.py`](code/eeg_topology/run_f7_multilab_resp_eeg_locking.py), Guard `G30`):** Streaming `64` unseen USA EGI 65-ch Geodesic EEG recordings (`N = 16` paired subjects, USC HeartBEAM, CC0) replicates `Cartan-DEC` alpha vortex suppression on a **3rd continent & completely different hardware (`0.0957 ± 0.0257×, p = 7.97e-25`, `PGD +0.2083, p = 1.27e-11`, bringing total to `N = 138`)**, proves an **experimental double dissociation** — completely invariant (`p = 0.668`) despite a **`72×` threat-of-shock `60–90 Hz` EMG surge (`p = 3.89e-11`)**, yet cleanly sensitive to Eyes Closed vs Eyes Open (`0.0967× vs 0.1056×, t = -2.51, p = 0.0242`) — and on India `ds003969` (`N = 74`, `292` simultaneous BioSemi Resp-Belt + EEG blocks) demonstrates **within-subject EMG-partialed breath-rate → cortical traveling-wave locking (`r = -0.1921, p = 0.000967`: slower breathing increases alpha PGD coherence, matching Frontier F4's Kuramoto PDE)**.
 
 - **Frontier F1 — `N = 711` 6-Cohort Bulk Blood Single-Cell Deconvolution ([`audit_f1_blood_deconvolution_N709.py`](code/blood_genomics/audit_f1_blood_deconvolution_N709.py) + [`proof/DeconvolutionConfoundGuard.lean`](proof/DeconvolutionConfoundGuard.lean), Guard `G25`):** Unified 6-lineage NNLS immune deconvolution (`r = 0.812` vs authors' CIBERSORTx on `GSE174083`; Guard `G25` eliminates `98.7%` of planted `+15%` monocyte demargination false positives) proves intracellular reprogramming survives cell-proportion adjustment (`Type-I IFN Z = +2.17, p = 0.0001`; `ISG15 +4.12`; `PARP10 +2.49`; sealed chronic SKY `GSE348248` NF-κB brakes strengthen to `p = 0.0211`, `NFKBIA t = +3.16`), discovers that `GSE174083`'s `+2.30%` neutrophil rise (`p = 0.00024`) was *masking* true intracellular `TLR2` suppression (`Z: -3.92 → -4.53, p = 5.9e-6`) and full `NF-κB/TLR` suppression (`p = 0.0246`), and exposes clinical IBS/IBD `NF-κB` shift as cell-composition-driven (`-0.417 → +0.009`).
 - **Frontier F2 — Human Genetic Causality & LoF Safety Constraint ([`audit_f2_human_genetics_causality.py`](code/blood_genomics/audit_f2_human_genetics_causality.py), Guard `G26`):** Live Open Targets + GTEx V2 + gnomAD v4 audit across 12 deconvolution-verified SKY hubs strips `159` literature-only text-mining hits yet verifies **12/12** hubs carry hard human genetics (`NFKBIA` GWAS hits Psoriasis `0.863` & Crohn's `0.839`; `OAS1` COVID-19 `0.856`; `TNFAIP3` Mendelian Behçet-like autoinflammation `LOEUF = 0.217, pLI = 1.00`), **8/12** carry Whole Blood cis-eQTL MR instruments (`PARP10`: `443` eQTLs), and **`TLR2`** (`LOEUF = 1.442`, `Phase 2/3 Clinical`, `152×` blood-vs-brain TPM) is the #1 genetically de-risked peripheral target.
@@ -73,14 +77,14 @@ cd sky-open-science
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 
-# 1. Run all 13 planted-confound & physics-conservation unit tests
+# 1. Run all 16 planted-confound, MR, TIP3P, EGI-DEC & physics-conservation unit tests
 python engine/test_discovery_guards.py
 
 # 2. Run the full 4/4 automated scientific integrity & Lean 4 axiom audit
 python engine/integrity_audit.py --require-lean
 
-# 3. Kernel-verify all 44 Lean 4 theorems across 6 modules (Lean 4.36.0-rc2, zero Mathlib)
-lean proof/CartanDecTopology.lean proof/BiophysicsDeadspace.lean proof/HighAltitudeGasExchange.lean proof/MetaAndConfoundGuards.lean proof/DeconvolutionConfoundGuard.lean proof/NeuralFieldVortexCoupling.lean
+# 3. Kernel-verify all 50 Lean 4 theorems across 7 modules (Lean 4.36.0-rc2, zero Mathlib)
+lean proof/CartanDecTopology.lean proof/BiophysicsDeadspace.lean proof/HighAltitudeGasExchange.lean proof/MetaAndConfoundGuards.lean proof/DeconvolutionConfoundGuard.lean proof/NeuralFieldVortexCoupling.lean proof/MendelianRandomizationGuards.lean
 
 # 4. Regenerate all 3 publication-grade 300-DPI PNG + vector PDF figures from ./data/
 python code/generate_figures.py
@@ -91,8 +95,8 @@ python code/generate_figures.py
 ```text
 sky-open-science/
 ├── papers/                 # 3 compiled PDFs, LaTeX sources, verified BibTeX, 300-DPI figures
-├── proof/                  # 44 kernel-checked Lean 4 theorems (6 modules, 0 sorryAx) + Non-Goals ledger
-├── data/                   # Curated JSON/CSV results across Waves A-D & Frontiers F1-F4
+├── proof/                  # 50 kernel-checked Lean 4 theorems (7 modules, 0 sorryAx) + Non-Goals ledger
+├── data/                   # Curated JSON/CSV results across Waves A-D & Frontiers F1-F7
 ├── code/                   # Portable Python analysis, OpenMM MD, breath->cortex PDE & docking scripts
 ├── engine/                 # 27 anti-confound guards (G1-G27), sealed falsification loop, claims, 4/4 audit
 ├── docs/                   # Living GitHub Pages interactive portal, llms.txt & downloadable assets

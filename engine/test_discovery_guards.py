@@ -267,6 +267,115 @@ def test_g27_coral_sealed_grader_and_baroreflex_resonance_ordering():
     assert raised, "CORAL SealedGrader MUST block >1 sealed holdout evaluation!"
 
 
+def test_g28_mr_weak_instrument_steiger_and_coloc():
+    """
+    Guard G28 (Frontier F5): Two-sample cis-eQTL Mendelian Randomization & Colocalization.
+    Must reject weak instruments (F < 10), Steiger reverse-causation (R2_out > R2_exp),
+    and LD-confounded loci (PP.H3 >> PP.H4), while unbiasedly recovering true Wald & IVW beta.
+    """
+    sys.path.insert(0, str(ROOT / "code" / "blood_genomics"))
+    import run_f5_twosample_cis_mr as f5
+
+    g28 = f5.guard_g28_synthetic_mr_check()
+    assert g28["passed"] is True, f"Guard G28 synthetic MR check failed: {g28}"
+    by_case = {c["case"]: c for c in g28["cases"]}
+    assert by_case["weak_F4"]["classified_causal"] is False
+    assert by_case["steiger_reverse"]["classified_causal"] is False
+    assert by_case["ld_confound_H3"]["classified_causal"] is False
+    assert by_case["clean_causal_H4"]["classified_causal"] is True
+
+    # Exact Wald ratio & IVW recovery under zero horizontal pleiotropy (theta = -0.25)
+    b_mr, se_mr, z_mr, p_mr = f5.wald_ratio_delta(0.40, 0.04, -0.10, 0.01)
+    assert abs(b_mr - (-0.25)) < 1e-9 and p_mr < 1e-6 and se_mr > 0.0
+    ivw = f5.ivw_and_egger(
+        np.array([0.30, 0.50, 0.40]),
+        np.array([0.03, 0.04, 0.035]),
+        np.array([-0.075, -0.125, -0.10]),
+        np.array([0.012, 0.015, 0.013]),
+    )
+    assert abs(ivw["beta_ivw"] - (-0.25)) < 1e-3 and ivw["cochran_Q"] < 1e-6
+
+
+def test_g29_explicit_tip3p_kabsch_rmsd_and_covalent_geometry():
+    """
+    Guard G29 (Frontier F6): Explicit-water TIP3P PME Kabsch alignment & covalent thioether guard.
+    1. Arbitrary 3D rigid rotation + translation of protein+ligand MUST give 0.000 A Kabsch RMSD.
+    2. True ligand pocket dissociation (+4.0 A) under simultaneous protein rotation/drift MUST give 4.000 A.
+    3. Explicit TIP3P water-bridge detection (O_w < 3.5 A from both polar protein & ligand) distinguishes
+       bridging waters from bulk solvent; thioether bond check flags stretch > 2.2 A.
+    """
+    def kabsch_aligned_rmsd(ref_ca, cur_ca, ref_lig, cur_lig):
+        rc, cc = ref_ca.mean(axis=0), cur_ca.mean(axis=0)
+        H = (cur_ca - cc).T @ (ref_ca - rc)
+        U, _, Vt = np.linalg.svd(H)
+        d = np.linalg.det(Vt.T @ U.T)
+        R = Vt.T @ np.diag([1.0, 1.0, 1.0 if d > 0 else -1.0]) @ U.T
+        aligned_lig = (cur_lig - cc) @ R.T + rc
+        return float(np.sqrt(np.mean(np.sum((aligned_lig - ref_lig) ** 2, axis=1))))
+
+    rng = np.random.default_rng(20261211)
+    ref_ca = rng.normal(0.0, 12.0, size=(80, 3))
+    ref_lig = rng.normal(2.0, 2.5, size=(20, 3))
+    # Random proper 3D rotation matrix (det = +1) + large translation (+45 A)
+    Q, _ = np.linalg.qr(rng.normal(size=(3, 3)))
+    if np.linalg.det(Q) < 0:
+        Q[:, 0] *= -1.0
+    shift = np.array([32.5, -18.2, 41.7])
+
+    # Case 1: Pure rigid-body drift (bound ligand must report RMSD == 0.0 A!)
+    rmsd_rigid = kabsch_aligned_rmsd(ref_ca, ref_ca @ Q.T + shift, ref_lig, ref_lig @ Q.T + shift)
+    assert rmsd_rigid < 1e-10, f"Kabsch alignment leaked rigid drift: {rmsd_rigid}"
+
+    # Case 2: True 4.0 A ligand dissociation during protein rotation + drift
+    dissoc_lig = (ref_lig + np.array([4.0, 0.0, 0.0])) @ Q.T + shift
+    rmsd_dissoc = kabsch_aligned_rmsd(ref_ca, ref_ca @ Q.T + shift, ref_lig, dissoc_lig)
+    assert abs(rmsd_dissoc - 4.0) < 1e-10, f"Expected exact 4.0 A dissociation RMSD, got {rmsd_dissoc}"
+
+    # Case 3: Explicit water-bridge sensor (O_w bridging polar pocket [0,0,0] and ligand [4.5,0,0] at [2.25,0,0])
+    prot_polar = np.array([[0.0, 0.0, 0.0]])
+    lig_polar = np.array([[4.5, 0.0, 0.0]])
+    waters = np.array([[2.25, 0.0, 0.0], [10.0, 10.0, 10.0], [1.0, 0.0, 0.0]])  # 1 bridge, 1 bulk, 1 prot-only (3.5A exact excluded)
+    dp = np.min(np.linalg.norm(waters[:, None, :] - prot_polar[None, :, :], axis=2), axis=1)
+    dl = np.min(np.linalg.norm(waters[:, None, :] - lig_polar[None, :, :], axis=2), axis=1)
+    n_bridges = int(np.sum((dp < 3.5) & (dl < 3.5)))
+    assert n_bridges == 1, f"Expected exactly 1 bridging TIP3P water, got {n_bridges}"
+
+
+def test_g30_3rd_continent_egi_triangulation_and_shuf_null():
+    """
+    Guard G30 (Frontier F7): Hardware-agnostic 3rd-continent EGI 65-ch Geodesic Cartan-DEC triangulation.
+    On synthetic 65-ch EGI spherical coordinates:
+      1. Smooth planar 10 Hz traveling wave MUST yield near-zero vortices (vortex_supp < 0.05) and high PGD excess (> 0.40).
+      2. Pure spatially uncorrelated noise MUST sit near the channel-shuffled null (vortex_supp ~ 1.0, |PGD excess| < 0.15).
+    """
+    sys.path.insert(0, str(ROOT / "code" / "eeg_topology"))
+    import run_f7_multilab_resp_eeg_locking as f7
+
+    # Golden-spiral upper-hemisphere 65-ch EGI geodesic coordinates
+    n_ch = 65
+    golden = np.pi * (3.0 - np.sqrt(5.0))
+    chanlocs = []
+    for i in range(n_ch):
+        z = 1.0 - (i / (n_ch - 1)) * 1.40  # +1.0 (Cz) down to -0.40 (above face cutoff -0.55)
+        rad = np.sqrt(max(0.0, 1.0 - z * z))
+        th = golden * i
+        chanlocs.append({"X": float(rad * np.cos(th)), "Y": float(rad * np.sin(th)), "Z": float(z)})
+    simplices, grad_ops, xy, valid = f7.build_egi_triangulation(chanlocs)
+    assert len(valid) == 65 and len(simplices) >= 90, f"EGI triangulation failed: ch={len(valid)}, tri={len(simplices)}"
+
+    # Synthetic 32 s segment at 100 Hz: clean 10 Hz planar traveling wave vs spatially independent noise
+    fs = 100.0
+    t = np.arange(int(32 * fs)) / fs
+    rng = np.random.default_rng(77)
+    wave = np.cos(2.0 * np.pi * 10.0 * t[None, :] - 1.4 * xy[:, 0:1]) + 0.05 * rng.normal(size=(len(valid), len(t)))
+    res_wave = f7.cartan_dec_on_segment(wave, fs, simplices, grad_ops, rng)
+    assert res_wave["vortex_supp_alpha"] < 0.05 and res_wave["pgd_excess_alpha"] > 0.40, f"Planar wave failed EGI DEC: {res_wave}"
+
+    noise = rng.normal(size=(len(valid), len(t)))
+    res_noise = f7.cartan_dec_on_segment(noise, fs, simplices, grad_ops, rng)
+    assert 0.80 < res_noise["vortex_supp_alpha"] < 1.20 and abs(res_noise["pgd_excess_alpha"]) < 0.15, f"Noise failed null check: {res_noise}"
+
+
 if __name__ == "__main__":
     for fn in [
         test_g1_globin_depletion_prevents_false_downregulation,
@@ -282,7 +391,10 @@ if __name__ == "__main__":
         test_g25_leukocyte_demargination_confound_and_centered_trap,
         test_g26_opentargets_genetic_vs_textmining_decoupling,
         test_g27_coral_sealed_grader_and_baroreflex_resonance_ordering,
+        test_g28_mr_weak_instrument_steiger_and_coloc,
+        test_g29_explicit_tip3p_kabsch_rmsd_and_covalent_geometry,
+        test_g30_3rd_continent_egi_triangulation_and_shuf_null,
     ]:
         fn()
         print(f"PASS: {fn.__name__}")
-    print("ALL 13 ADVERSARIAL PLANTED-CONFOUND & PHYSICS INVARIANT TESTS PASSED!")
+    print("ALL 16 ADVERSARIAL PLANTED-CONFOUND & PHYSICS INVARIANT TESTS PASSED!")

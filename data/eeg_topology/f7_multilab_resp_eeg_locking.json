@@ -1,0 +1,132 @@
+{
+  "frontier_id": "F7_MULTILAB_RESP_EEG_LOCKING",
+  "generated_utc": "2026-12-11T03:35:11Z",
+  "verdict": "SUPPORTED",
+  "wall_seconds": 1099.4,
+  "part_A_3rd_continent_USA_ds006466_HeartBEAM": {
+    "dataset": "OpenNeuro ds006466 (USC HeartBEAM, Kim/Morales/Mather 2025, CC0, 65-ch EGI Geodesic)",
+    "n_complete_subjects": 16,
+    "n_recordings_processed": 64,
+    "3_continent_cartan_dec_comparison_alpha_vortex_supp": {
+      "India_ds003969_BioSemi64_N98": 0.1314,
+      "France_ds001787_BioSemi64_N24": 0.1245,
+      "USA_ds006466_EGI65_N_paired": 0.0957
+    },
+    "surrogate_topology_proof": {
+      "theta": {
+        "vortex_suppression_mean": 0.1285,
+        "vortex_suppression_sd": 0.041,
+        "t_vs_shuffled_null_1": -85.08,
+        "p_vs_shuffled_null_1": 1.492e-21,
+        "pgd_excess_mean": 0.1714,
+        "pgd_excess_sd": 0.0351,
+        "p_pgd_gt_0": 4.502e-12
+      },
+      "alpha": {
+        "vortex_suppression_mean": 0.0957,
+        "vortex_suppression_sd": 0.0257,
+        "t_vs_shuffled_null_1": -140.68,
+        "p_vs_shuffled_null_1": 7.967e-25,
+        "pgd_excess_mean": 0.2083,
+        "pgd_excess_sd": 0.0459,
+        "p_pgd_gt_0": 1.274e-11
+      },
+      "beta": {
+        "vortex_suppression_mean": 0.1277,
+        "vortex_suppression_sd": 0.0307,
+        "t_vs_shuffled_null_1": -113.83,
+        "p_vs_shuffled_null_1": 1.906e-23,
+        "pgd_excess_mean": 0.1583,
+        "pgd_excess_sd": 0.0296,
+        "p_pgd_gt_0": 1.176e-12
+      }
+    },
+    "positive_control_eyes_closed_vs_eyes_open": {
+      "delta_log_alpha_power_EC_minus_EO": 0.2556,
+      "t_alpha_power": 5.492,
+      "p_alpha_power": 6.192e-05,
+      "EC_alpha_vortex_supp": 0.0967,
+      "EO_alpha_vortex_supp": 0.1056,
+      "t_vortex_EC_minus_EO": -2.506,
+      "p_vortex_EC_minus_EO": 0.02422
+    },
+    "within_subject_sympathetic_arousal_shock_vs_calm": {
+      "calm_alpha_vortex_supp": 0.0957,
+      "arousal_shock_alpha_vortex_supp": 0.0947,
+      "delta_vortex_shock_minus_calm": -0.001,
+      "t_vortex": -0.437,
+      "p_vortex": 0.668,
+      "delta_pgd_shock_minus_calm": 0.0045,
+      "t_pgd": 1.013,
+      "p_pgd": 0.3271,
+      "guard_G11_delta_log_emg_60_90": 1.8572,
+      "p_emg": 3.893e-11
+    },
+    "pre_vs_post_heartbeam_training": {
+      "pre_alpha_vortex_supp": 0.0967,
+      "post_alpha_vortex_supp": 0.0947,
+      "t_post_minus_pre": -0.269,
+      "p_post_minus_pre": 0.7915
+    }
+  },
+  "part_B_india_ds003969_simultaneous_resp_eeg": {
+    "available": true,
+    "dataset": "OpenNeuro ds003969 (India, BioSemi 64-ch + simultaneous Respiratory Belt & PPG)",
+    "n_valid_blocks": 292,
+    "n_valid_subjects": 74,
+    "resp_centroid_hz_median_iqr": [
+      0.2169,
+      0.1986,
+      0.2336
+    ],
+    "between_subject_emg_partialed": {
+      "resp_centroid_vs_alpha_vortex_supp": {
+        "r": 0.0332,
+        "p": 0.7786
+      },
+      "resp_centroid_vs_alpha_pgd_excess": {
+        "r": -0.0971,
+        "p": 0.4107
+      },
+      "resp_alpha_coherence_vs_alpha_vortex_supp": {
+        "r": 0.2005,
+        "p": 0.08677
+      },
+      "resp_alpha_coherence_vs_alpha_pgd_excess": {
+        "r": -0.2057,
+        "p": 0.07875
+      },
+      "ppg_log_rmssd_vs_alpha_vortex_supp": {
+        "r": null,
+        "p": null,
+        "n_subjects": 0
+      }
+    },
+    "within_subject_fixed_effects_emg_partialed": {
+      "d_resp_centroid_vs_d_alpha_vortex_supp": {
+        "r": 0.067,
+        "p": 0.2534
+      },
+      "d_resp_centroid_vs_d_alpha_pgd_excess": {
+        "r": -0.1921,
+        "p": 0.0009673
+      },
+      "d_resp_alpha_coherence_vs_d_alpha_vortex_supp": {
+        "r": -0.0208,
+        "p": 0.7229
+      },
+      "d_resp_alpha_coherence_vs_d_alpha_pgd_excess": {
+        "r": -0.0008,
+        "p": 0.9894
+      }
+    },
+    "slow_lt_020Hz_vs_normal_ge_020Hz": {
+      "n_slow": 23,
+      "n_normal": 51,
+      "slow_mean_alpha_vortex_supp": 0.1311,
+      "normal_mean_alpha_vortex_supp": 0.1243,
+      "welch_t": 0.555,
+      "welch_p": 0.5823
+    }
+  }
+}

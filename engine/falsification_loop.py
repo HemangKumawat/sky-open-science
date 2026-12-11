@@ -302,6 +302,78 @@ V2_FRONTIER_CONTRACTS: list[HypothesisContract] = [
         sealed_holdout="Toulouse ds001787 (N=24) strictly sealed during evolutionary parameter discovery on India ds003969 (N=98)",
         grade_scope="Mesoscopic phase-oscillator cortical field + 2-lab EEG validation (invasive laminar / concurrent resp-EEG remains wet-lab test).",
     ),
+    HypothesisContract(
+        hypothesis_id="F5_TWOSAMPLE_CIS_MR",
+        title="Two-Sample cis-eQTL Mendelian Randomization & Bayesian Colocalization (PP.H4) on SKY Blood Hubs",
+        domain="Causal Human Genetics",
+        sampling_unit="Fine-mapped SuSiE blood/immune cis-eQTL instruments paired with harmonized GWAS outcomes via Open Targets v4",
+        primary_claim=(
+            "Using strong fine-mapped blood/immune cis-eQTL instruments (F-stat > 10) for SKY-modulated blood hubs "
+            "(PARP10, TLR2, ISG15, MX1, OAS1, APOBEC3A, TNFAIP3, NFKBIA, HERC5, SMYD5), two-sample MR (Wald/IVW) "
+            "coupled with Bayesian colocalization (PP.H4 >= 0.75 vs PP.H3) identifies causally supported gene->disease axes "
+            "while rejecting LD-confounded (high PP.H3) or weak-instrument (F < 10) associations."
+        ),
+        null_hypothesis=(
+            "Zero SKY blood hub cis-eQTLs show both statistically significant causal MR effects (FDR < 0.05) AND "
+            "high posterior colocalization (PP.H4 >= 0.75) with human immune, cardiometabolic, GI, or neuropsychiatric GWAS."
+        ),
+        sharpest_disconfirmer=(
+            "Enforce Guard G28: require F = (beta_exp/se_exp)^2 >= 10, exact allele harmonization, Steiger variance-explained "
+            "directionality (R2_exp > R2_out), and explicit PP.H4 >= 0.75 vs PP.H3 LD-confound rejection."
+        ),
+        success_threshold=">=3 distinct SKY blood hubs exhibit Steiger-passed MR (p < 0.01) AND colocalized shared causal variant (PP.H4 >= 0.75)",
+        falsification_threshold="All candidate MR hits collapse under PP.H4 < 0.50 (LD confounding) or Steiger reversal",
+        sealed_holdout="Strict separation of colocalized (PP.H4 >= 0.75) vs LD-confounded (PP.H3 > 0.25) loci + MR-Egger pleiotropy check where k >= 3",
+        grade_scope="Fine-mapped cis-eQTL MR + coloc (Open Targets v4 Gentropy); multi-tissue trans-pQTL MR and clinical trials remain gold standard.",
+    ),
+    HypothesisContract(
+        hypothesis_id="F6_EXPLICIT_TIP3P_AND_COVALENT_MD",
+        title="Multi-ns Explicit-Water TIP3P MD (Apigenin Mpro/IKKbeta) & Covalent Costunolide-KEAP1 Cys151 Adduct",
+        domain="Explicit-Solvent Structural Biophysics",
+        sampling_unit="Full solvated protein-ligand complex in explicit TIP3P water box + 0.15 M NaCl (PME, 300 K, 2.0 ns OpenMM GPU)",
+        primary_claim=(
+            "Under 2.0 ns explicit-water TIP3P + 0.15 M NaCl PME dynamics at 300 K, Apigenin maintains stable non-covalent "
+            "binding in SARS-CoV-2 Mpro (7VH8) and human IKKbeta (4KIK) outperforming negative control Echitamine, while "
+            "the covalent Michael-adduct Costunolide-Cys151 in human KEAP1 BTB (4CXI) remains sterically accommodated "
+            "with stable thioether groove geometry."
+        ),
+        null_hypothesis=(
+            "Competitive explicit TIP3P water molecules displace Apigenin from Mpro/IKKbeta (equilibrated RMSD > 4.0 A) "
+            "or force steric clash/unfolding around covalently bound Costunolide-Cys151 in KEAP1."
+        ),
+        sharpest_disconfirmer=(
+            "Compare 2.0 ns explicit TIP3P water MD equilibrated ligand RMSD, protein-ligand vs water-bridged H-bond "
+            "persistence, and pocket contact survival of Apigenin (Mpro & IKKbeta) directly against negative control Echitamine."
+        ),
+        success_threshold="Apigenin stays bound (eq_RMSD < 3.5 A, pocket contact >= 80%) in Mpro/IKKbeta AND Costunolide-KEAP1 covalent adduct stays stable (< 3.5 A)",
+        falsification_threshold="Explicit water strips Apigenin out of both pockets (eq_RMSD > 4.5 A) or Echitamine beats Apigenin",
+        sealed_holdout="Explicit TIP3P + 0.15 M NaCl PME MD evaluated blind after rigid docking (never tuned on solvated dynamics)",
+        grade_scope="2.0 ns classical explicit TIP3P PME MD (AMBER14 + OpenFF Sage 2.2.0); microsecond enhanced sampling & wet-lab IC50/SPR remain next step.",
+    ),
+    HypothesisContract(
+        hypothesis_id="F7_MULTILAB_RESP_EEG_LOCKING",
+        title="3rd-Continent Public Slow-Breathing EEG RCT (OpenNeuro ds006466) & Simultaneous Breath-Vortex Coupling",
+        domain="Multi-Lab Experimental Neurophysics",
+        sampling_unit="Independent 3rd-continent EEG cohort (OpenNeuro ds006466 HeartBEAM, USA) + India ds003969 simultaneous Resp-EEG (N=98)",
+        primary_claim=(
+            "Cartan-DEC cortical phase-vortex suppression (< 1.0x vs channel-shuffled null, p < 1e-6) replicates in a "
+            "3rd independent continent/hardware system (OpenNeuro ds006466 HeartBEAM slow-breathing RCT, USA), and real "
+            "human breathing cadence / pre-post slow-breathing training is evaluated without peeking against Frontier F4's "
+            "vortex-suppression prediction."
+        ),
+        null_hypothesis=(
+            "Cartan-DEC vortex suppression fails to generalize to OpenNeuro ds006466 (ratio >= 0.90 vs channel-shuffled null), "
+            "or respiratory-rate variation shows zero empirical association with cortical phase vorticity."
+        ),
+        sharpest_disconfirmer=(
+            "Run exact BioSemi/10-20 Delaunay Cartan-DEC + spatial-shuffle null + 60-90 Hz EMG control (Guard G11/G21) "
+            "blind on OpenNeuro ds006466 pre/post EEG AND test India ds003969 simultaneous respiratory centroid vs vortex density."
+        ),
+        success_threshold="3rd-continent ds006466 alpha vortex suppression < 0.50x (p < 1e-6 vs channel-shuffled null) across subjects",
+        falsification_threshold="ds006466 fails spatial-shuffle topology replication (vortex suppression >= 0.85 or p >= 0.05)",
+        sealed_holdout="OpenNeuro ds006466 (USC HeartBEAM, USA) completely unseen during v1.0-v2.0 development",
+        grade_scope="Public multi-lab resting/paced-breathing scalp EEG; continuous simultaneous capnography + high-density EEG during SKY remains wet-lab Trial 3.",
+    ),
 ]
 
 

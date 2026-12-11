@@ -66,6 +66,51 @@
       "grade_scope": "Mesoscopic phase-oscillator cortical field + 2-lab EEG validation (invasive laminar / concurrent resp-EEG remains wet-lab test).",
       "contract_sha256": "48e182717e77e495a0dd72196810afb53625facf5ad7329a8a43fdb219783085",
       "registered_utc": "2026-12-11T02:25:21Z"
+    },
+    "F5_TWOSAMPLE_CIS_MR": {
+      "hypothesis_id": "F5_TWOSAMPLE_CIS_MR",
+      "title": "Two-Sample cis-eQTL Mendelian Randomization & Bayesian Colocalization (PP.H4) on SKY Blood Hubs",
+      "domain": "Causal Human Genetics",
+      "sampling_unit": "Fine-mapped SuSiE blood/immune cis-eQTL instruments paired with harmonized GWAS outcomes via Open Targets v4",
+      "primary_claim": "Using strong fine-mapped blood/immune cis-eQTL instruments (F-stat > 10) for SKY-modulated blood hubs (PARP10, TLR2, ISG15, MX1, OAS1, APOBEC3A, TNFAIP3, NFKBIA, HERC5, SMYD5), two-sample MR (Wald/IVW) coupled with Bayesian colocalization (PP.H4 >= 0.75 vs PP.H3) identifies causally supported gene->disease axes while rejecting LD-confounded (high PP.H3) or weak-instrument (F < 10) associations.",
+      "null_hypothesis": "Zero SKY blood hub cis-eQTLs show both statistically significant causal MR effects (FDR < 0.05) AND high posterior colocalization (PP.H4 >= 0.75) with human immune, cardiometabolic, GI, or neuropsychiatric GWAS.",
+      "sharpest_disconfirmer": "Enforce Guard G28: require F = (beta_exp/se_exp)^2 >= 10, exact allele harmonization, Steiger variance-explained directionality (R2_exp > R2_out), and explicit PP.H4 >= 0.75 vs PP.H3 LD-confound rejection.",
+      "success_threshold": ">=3 distinct SKY blood hubs exhibit Steiger-passed MR (p < 0.01) AND colocalized shared causal variant (PP.H4 >= 0.75)",
+      "falsification_threshold": "All candidate MR hits collapse under PP.H4 < 0.50 (LD confounding) or Steiger reversal",
+      "sealed_holdout": "Strict separation of colocalized (PP.H4 >= 0.75) vs LD-confounded (PP.H3 > 0.25) loci + MR-Egger pleiotropy check where k >= 3",
+      "grade_scope": "Fine-mapped cis-eQTL MR + coloc (Open Targets v4 Gentropy); multi-tissue trans-pQTL MR and clinical trials remain gold standard.",
+      "contract_sha256": "6558697deed6f198b56451f1f28715785042d1fab313a04185f011808daba582",
+      "registered_utc": "2026-12-11T03:09:18Z"
+    },
+    "F6_EXPLICIT_TIP3P_AND_COVALENT_MD": {
+      "hypothesis_id": "F6_EXPLICIT_TIP3P_AND_COVALENT_MD",
+      "title": "Multi-ns Explicit-Water TIP3P MD (Apigenin Mpro/IKKbeta) & Covalent Costunolide-KEAP1 Cys151 Adduct",
+      "domain": "Explicit-Solvent Structural Biophysics",
+      "sampling_unit": "Full solvated protein-ligand complex in explicit TIP3P water box + 0.15 M NaCl (PME, 300 K, 2.0 ns OpenMM GPU)",
+      "primary_claim": "Under 2.0 ns explicit-water TIP3P + 0.15 M NaCl PME dynamics at 300 K, Apigenin maintains stable non-covalent binding in SARS-CoV-2 Mpro (7VH8) and human IKKbeta (4KIK) outperforming negative control Echitamine, while the covalent Michael-adduct Costunolide-Cys151 in human KEAP1 BTB (4CXI) remains sterically accommodated with stable thioether groove geometry.",
+      "null_hypothesis": "Competitive explicit TIP3P water molecules displace Apigenin from Mpro/IKKbeta (equilibrated RMSD > 4.0 A) or force steric clash/unfolding around covalently bound Costunolide-Cys151 in KEAP1.",
+      "sharpest_disconfirmer": "Compare 2.0 ns explicit TIP3P water MD equilibrated ligand RMSD, protein-ligand vs water-bridged H-bond persistence, and pocket contact survival of Apigenin (Mpro & IKKbeta) directly against negative control Echitamine.",
+      "success_threshold": "Apigenin stays bound (eq_RMSD < 3.5 A, pocket contact >= 80%) in Mpro/IKKbeta AND Costunolide-KEAP1 covalent adduct stays stable (< 3.5 A)",
+      "falsification_threshold": "Explicit water strips Apigenin out of both pockets (eq_RMSD > 4.5 A) or Echitamine beats Apigenin",
+      "sealed_holdout": "Explicit TIP3P + 0.15 M NaCl PME MD evaluated blind after rigid docking (never tuned on solvated dynamics)",
+      "grade_scope": "2.0 ns classical explicit TIP3P PME MD (AMBER14 + OpenFF Sage 2.2.0); microsecond enhanced sampling & wet-lab IC50/SPR remain next step.",
+      "contract_sha256": "a7e18f243f98b96fed2634edd774fb6df2a685e954462cf9158daf0723ece357",
+      "registered_utc": "2026-12-11T03:09:18Z"
+    },
+    "F7_MULTILAB_RESP_EEG_LOCKING": {
+      "hypothesis_id": "F7_MULTILAB_RESP_EEG_LOCKING",
+      "title": "3rd-Continent Public Slow-Breathing EEG RCT (OpenNeuro ds006466) & Simultaneous Breath-Vortex Coupling",
+      "domain": "Multi-Lab Experimental Neurophysics",
+      "sampling_unit": "Independent 3rd-continent EEG cohort (OpenNeuro ds006466 HeartBEAM, USA) + India ds003969 simultaneous Resp-EEG (N=98)",
+      "primary_claim": "Cartan-DEC cortical phase-vortex suppression (< 1.0x vs channel-shuffled null, p < 1e-6) replicates in a 3rd independent continent/hardware system (OpenNeuro ds006466 HeartBEAM slow-breathing RCT, USA), and real human breathing cadence / pre-post slow-breathing training is evaluated without peeking against Frontier F4's vortex-suppression prediction.",
+      "null_hypothesis": "Cartan-DEC vortex suppression fails to generalize to OpenNeuro ds006466 (ratio >= 0.90 vs channel-shuffled null), or respiratory-rate variation shows zero empirical association with cortical phase vorticity.",
+      "sharpest_disconfirmer": "Run exact BioSemi/10-20 Delaunay Cartan-DEC + spatial-shuffle null + 60-90 Hz EMG control (Guard G11/G21) blind on OpenNeuro ds006466 pre/post EEG AND test India ds003969 simultaneous respiratory centroid vs vortex density.",
+      "success_threshold": "3rd-continent ds006466 alpha vortex suppression < 0.50x (p < 1e-6 vs channel-shuffled null) across subjects",
+      "falsification_threshold": "ds006466 fails spatial-shuffle topology replication (vortex suppression >= 0.85 or p >= 0.05)",
+      "sealed_holdout": "OpenNeuro ds006466 (USC HeartBEAM, USA) completely unseen during v1.0-v2.0 development",
+      "grade_scope": "Public multi-lab resting/paced-breathing scalp EEG; continuous simultaneous capnography + high-density EEG during SKY remains wet-lab Trial 3.",
+      "contract_sha256": "1e85e107822fccc277c2f2d2e66290dcba501c65028e46b9654eafea723fb67a",
+      "registered_utc": "2026-12-11T03:09:18Z"
     }
   },
   "adjudications": {
@@ -257,6 +302,156 @@
       "honest_scope_limit": "200 ps AMBER14 + OpenFF Sage 2.2.0 (NAGL AM1-BCC) + GBSA-OBC2 implicit-solvent MD separates thermal stability cleanly; multi-ns explicit TIP3P water + QM/MM covalent barrier calculations are the next tier.",
       "guards_triggered": [
         "G20"
+      ]
+    },
+    "F5_TWOSAMPLE_CIS_MR": {
+      "hypothesis_id": "F5_TWOSAMPLE_CIS_MR",
+      "contract_sha256": "6558697deed6f198b56451f1f28715785042d1fab313a04185f011808daba582",
+      "verdict": "SUPPORTED",
+      "adjudicated_utc": "2026-12-11T03:11:58Z",
+      "primary_metric": {
+        "n_sky_hubs_tested": 10,
+        "n_hubs_with_colocalized_causal_traits_H4_ge_075": 9,
+        "n_hubs_with_exact_lead_matched_MR": 8,
+        "total_unique_colocalized_gene_trait_pairs": 116,
+        "total_exact_lead_matched_MR_pairs": 24,
+        "total_LD_confounded_pairs_rejected_by_Guard_G28": 179
+      },
+      "disconfirmer_result": {
+        "guard_G28_passed": true,
+        "n_ld_confounded_rejected": 179,
+        "hubs_with_zero_colocalized_traits": [
+          "HERC5"
+        ]
+      },
+      "sealed_holdout_result": {
+        "top5_exact_mr_coloc_hits": [
+          {
+            "gene": "APOBEC3A",
+            "trait": "Breast cancer",
+            "H4": 1.0,
+            "beta_mr": -0.0926,
+            "p_mr": 1.08e-11,
+            "F": 278.28
+          },
+          {
+            "gene": "APOBEC3A",
+            "trait": "Malignant neoplasm of breast, ER-positive, excluding all cancers (controls excluding all cancers)",
+            "H4": 1.0,
+            "beta_mr": -0.1195,
+            "p_mr": 7.865e-11,
+            "F": 278.28
+          },
+          {
+            "gene": "APOBEC3A",
+            "trait": "Hemoglobin A1c (HbA1c, minimum, inv-norm transformed)",
+            "H4": 1.0,
+            "beta_mr": 0.0302,
+            "p_mr": 1.191e-10,
+            "F": 278.28
+          },
+          {
+            "gene": "APOBEC3A",
+            "trait": "Malignant neoplasm of breast, excluding all cancers (controls excluding all cancers)",
+            "H4": 1.0,
+            "beta_mr": -0.0935,
+            "p_mr": 1.866e-10,
+            "F": 278.28
+          },
+          {
+            "gene": "PARP10",
+            "trait": "Waist circumference adjusted for body mass index",
+            "H4": 1.0,
+            "beta_mr": -0.0128,
+            "p_mr": 1.328e-09,
+            "F": 253.09
+          }
+        ]
+      },
+      "artifact_path": "data/blood_genomics/f5_twosample_cis_mr.json",
+      "honest_scope_limit": "Fine-mapped cis-eQTL Wald/IVW MR + Bayesian coloc (PP.H4>=0.75) establishes strong genetic causal instruments; cis-pQTL plasma protein MR and clinical RCTs remain the next confirmatory step.",
+      "guards_triggered": [
+        "G25",
+        "G26",
+        "G28"
+      ]
+    },
+    "F7_MULTILAB_RESP_EEG_LOCKING": {
+      "hypothesis_id": "F7_MULTILAB_RESP_EEG_LOCKING",
+      "contract_sha256": "1e85e107822fccc277c2f2d2e66290dcba501c65028e46b9654eafea723fb67a",
+      "verdict": "SUPPORTED",
+      "adjudicated_utc": "2026-12-11T03:35:11Z",
+      "primary_metric": {
+        "USA_ds006466_alpha_vortex_supp": 0.0957,
+        "USA_ds006466_p_vs_shuffled": 7.967e-25,
+        "USA_EC_vs_EO_vortex_p": 0.02422,
+        "USA_arousal_vs_calm_vortex_p": 0.668
+      },
+      "disconfirmer_result": {
+        "positive_ctrl_EC_alpha_surge_p": 6.192e-05,
+        "guard_G11_arousal_emg_p": 3.893e-11,
+        "india_within_subj_resp_vortex": {
+          "d_resp_centroid_vs_d_alpha_vortex_supp": {
+            "r": 0.067,
+            "p": 0.2534
+          },
+          "d_resp_centroid_vs_d_alpha_pgd_excess": {
+            "r": -0.1921,
+            "p": 0.0009673
+          },
+          "d_resp_alpha_coherence_vs_d_alpha_vortex_supp": {
+            "r": -0.0208,
+            "p": 0.7229
+          },
+          "d_resp_alpha_coherence_vs_d_alpha_pgd_excess": {
+            "r": -0.0008,
+            "p": 0.9894
+          }
+        }
+      },
+      "sealed_holdout_result": {
+        "India_ds003969_BioSemi64_N98": 0.1314,
+        "France_ds001787_BioSemi64_N24": 0.1245,
+        "USA_ds006466_EGI65_N_paired": 0.0957
+      },
+      "artifact_path": "data/eeg_topology/f7_multilab_resp_eeg_locking.json",
+      "honest_scope_limit": "3-continent scalp EEG replication across BioSemi 64-ch and EGI 65-ch (N=138 total); ds006466 does not expose Osc+/Osc- arm randomization codes in public BIDS metadata, so pre-vs-post is pooled across trial arms while restingS vs resting gives clean within-subject sympathetic perturbation.",
+      "guards_triggered": [
+        "G11",
+        "G17",
+        "G21",
+        "G30"
+      ]
+    },
+    "F6_EXPLICIT_TIP3P_AND_COVALENT_MD": {
+      "hypothesis_id": "F6_EXPLICIT_TIP3P_AND_COVALENT_MD",
+      "contract_sha256": "a7e18f243f98b96fed2634edd774fb6df2a685e954462cf9158daf0723ece357",
+      "verdict": "SUPPORTED",
+      "adjudicated_utc": "2026-12-11T04:11:52Z",
+      "primary_metric": {
+        "Apigenin_Mpro_eq_RMSD_A": 0.934,
+        "Apigenin_Mpro_direct_HB": 4.76,
+        "Apigenin_Mpro_water_bridge_HB": 3.12,
+        "Costunolide_Covalent_KEAP1_eq_RMSD_A": 1.677,
+        "Costunolide_Covalent_SG_Cb_A": 1.833
+      },
+      "disconfirmer_result": {
+        "Apigenin_IKKb_eq_RMSD_A": 3.484,
+        "Apigenin_IKKb_borderline_note": "3.48 +/- 1.04 A mobile in open IKKbeta ATP cleft vs sub-angstrom 0.93 +/- 0.16 A lock in Mpro",
+        "Echitamine_NegCtrl_Mpro_eq_RMSD_A": 2.098,
+        "Echitamine_NegCtrl_Mpro_direct_HB": 2.36,
+        "Guard_G29_finding": "Echitamine stays sterically trapped over 2.0 ns (2.10 A, 2.36 HB) though 2.3x looser & 2.0x fewer H-bonds than Apigenin (0.93 A, 4.76 HB + 3.12 H2O bridges) -> proves short-ns RMSD alone measures kinetic pocket retention, requiring pairing with G20 decoy selectivity & wet-lab IC50."
+      },
+      "sealed_holdout_result": {
+        "Apigenin_Mpro_vs_Echitamine_RMSD_ratio": 2.25,
+        "Apigenin_Mpro_vs_Echitamine_HB_ratio": 2.02,
+        "Costunolide_KEAP1_loop_RMSF_A": 0.549
+      },
+      "artifact_path": "data/phytochem_docking/f6_explicit_tip3p_and_covalent_md.json",
+      "honest_scope_limit": "2.0 ns explicit-water TIP3P+0.15M NaCl PME NPT MD tests short-timescale solvation stability & covalent groove accommodation, NOT absolute free energy of binding (FEP/ABFE) or wet-lab enzyme IC50 (Trial 4).",
+      "guards_triggered": [
+        "G20",
+        "G29"
       ]
     }
   }

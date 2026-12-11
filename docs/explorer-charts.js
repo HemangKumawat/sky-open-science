@@ -1,4 +1,4 @@
-/* SKY Open Science v2.0.0 — Five Data-Driven Interactive OWID-Style Explorers (MIT) */
+/* SKY Open Science v2.1.0 — Five Data-Driven Interactive OWID-Style Explorers (MIT) */
 (() => {
   'use strict';
   const SKY = window.SKY;
@@ -35,12 +35,13 @@
     let allGenes = [];
     const bySym = new Map();
 
-    // Load summary + Wave A1 SSIAR audit + Frontier F1 deconvolution + Frontier F2 human genetics
-    const [summary, ssiarMod, f1Deconv, f2Gen] = await Promise.all([
+    // Load summary + Wave A1 SSIAR audit + Frontier F1 deconvolution + Frontier F2 human genetics + Frontier F5 MR
+    const [summary, ssiarMod, f1Deconv, f2Gen, f5Mr] = await Promise.all([
       loadJSON('assets/data/gene_level_5cohort_REML_summary.json'),
       loadJSON('assets/data/ssiar_molecular_modules_audit_N709.json'),
       loadJSON('assets/data/f1_blood_deconvolution_N709.json'),
       loadJSON('assets/data/f2_human_genetics_causality.json'),
+      loadJSON('assets/data/f5_twosample_cis_mr.json'),
     ]);
     const hubSyms = ['XAF1', 'ISG15', 'IFITM3', 'IFI44L', 'OAS2', 'PARP10', 'SMYD5', 'TLR2', 'STS', 'GLDC'];
     let curView = 'hubs';
@@ -189,6 +190,54 @@
         ]);
         SKY.setTable('tbl-blood', headers, rows);
         SKY.csvBuilders.blood = () => ({ filename: 'sky-f2-human-genetics-causality.csv', headers, rows });
+        return;
+      }
+
+      if (curView === 'mr') {
+        // Pick diverse top exact-lead colocalized MR hits across hubs (deduplicated by gene+short trait)
+        const seen = new Set();
+        const picked = [];
+        for (const h of f5Mr.top20_exact_lead_colocalized_MR_hits) {
+          const shortT = h.gwas_trait.replace(/\s*\(.*?\)\s*/g, '').slice(0, 34);
+          const key = `${h.gene}|${shortT.slice(0, 14)}`;
+          if (seen.has(key)) continue;
+          seen.add(key);
+          picked.push({ ...h, shortT });
+          if (picked.length >= 11) break;
+        }
+        const W = 980, H = 370, padL = 268, padR = 175, padT = 24, padB = 40;
+        const zLim = 13.5;
+        const sx = v => padL + ((Math.max(-zLim, Math.min(zLim, v)) + zLim) / (2 * zLim)) * (W - padL - padR);
+        const x0 = sx(0), rowH = (H - padT - padB) / Math.max(1, picked.length);
+        let out = '';
+        [-12, -8, -4, 0, 4, 8, 12].forEach(z => {
+          out += `<line x1="${sx(z).toFixed(1)}" y1="${padT}" x2="${sx(z).toFixed(1)}" y2="${H - padB}" stroke="${z === 0 ? COL.navy : COL.grid}" stroke-width="${z === 0 ? 1.3 : 1}"/>`;
+          out += `<text x="${sx(z).toFixed(1)}" y="${H - padB + 16}" text-anchor="middle" font-size="10.5" fill="${COL.muted}" font-family="JetBrains Mono,monospace">${z > 0 ? '+' : ''}${z}</text>`;
+        });
+        picked.forEach((h, i) => {
+          const ym = padT + (i + 0.5) * rowH, bh = Math.min(18, rowH * 0.62);
+          const zc = Math.max(-zLim, Math.min(zLim, h.wald_z_mr));
+          const col = h.wald_beta_mr < 0 ? COL.teal : COL.cobalt;
+          const lbl = `${h.gene} → ${h.shortT}`;
+          const tip = `${h.gene} (${h.eqtl_rsid}, F=${h.F_stat}) → ${h.gwas_trait}\nExact-lead Wald β_MR = ${h.wald_beta_mr > 0 ? '+' : ''}${h.wald_beta_mr} ± ${h.wald_se_mr} (Z=${h.wald_z_mr}, p=${Number(h.wald_p_mr).toExponential(2)})\nColoc PP.H4 = ${h.coloc_PP_H4.toFixed(3)} vs PP.H3 = ${h.coloc_PP_H3.toFixed(3)} · Steiger PASS\nGWAS N = ${h.gwas_n.toLocaleString()} (${h.gwas_study})`;
+          out += `<g data-tip-title="${esc(h.gene)} → ${esc(h.shortT)} (F5 MR)" data-tip="${esc(tip)}">`;
+          out += `<text x="${padL - 8}" y="${(ym + 4).toFixed(1)}" text-anchor="end" font-size="10.4" font-weight="700" font-family="JetBrains Mono,monospace" fill="${COL.navyMid}">${esc(lbl)}</text>`;
+          out += `<rect x="${Math.min(x0, sx(zc)).toFixed(1)}" y="${(ym - bh / 2).toFixed(1)}" width="${Math.max(3, Math.abs(sx(zc) - x0)).toFixed(1)}" height="${bh.toFixed(1)}" fill="${col}" rx="2"/>`;
+          out += `<text x="${W - padR + 8}" y="${(ym + 4).toFixed(1)}" font-size="9.6" font-family="JetBrains Mono,monospace" fill="${COL.navy}">β=${h.wald_beta_mr > 0 ? '+' : ''}${h.wald_beta_mr.toFixed(3)} · H4=${h.coloc_PP_H4.toFixed(2)}</text>`;
+          out += `</g>`;
+        });
+        out += `<text x="${(padL + W - padR) / 2}" y="${H - 6}" text-anchor="middle" font-size="10.8" fill="${COL.navyMid}">F5 Two-Sample Cis-eQTL Wald MR Z-Score (Guard G28: F≥10, Steiger PASS, PP.H4≥0.75; 179 LD-Confounded Pairs Rejected)</text>`;
+        svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+        svg.innerHTML = out;
+        SKY.bindTooltips(svg);
+        const headers = ['SKY Hub', 'SKY Dir', 'Blood CS', 'Coloc (H4≥0.75)', 'Exact Lead MR', 'LD Rejected (G28)', 'Top Causal Colocalized Trait'];
+        const rows = f5Mr.per_gene_mr_and_coloc.map(g => [
+          g.gene, g.sky_f1_direction > 0 ? 'UP' : 'DOWN', g.blood_immune_eqtl_credible_sets_scanned,
+          g.n_causal_colocalized_unique_traits, g.n_exact_lead_matched_mr_hits, g.n_ld_confounded_rejected_H3,
+          g.top5_causal_colocalized_traits[0] ? `${g.top5_causal_colocalized_traits[0].gwas_trait} (H4=${g.top5_causal_colocalized_traits[0].coloc_PP_H4})` : 'None'
+        ]);
+        SKY.setTable('tbl-blood', headers, rows);
+        SKY.csvBuilders.blood = () => ({ filename: 'sky-f5-twosample-cis-mr.csv', headers, rows });
         return;
       }
 
@@ -582,11 +631,12 @@
      EXPLORER 3: DUAL-LAB EEG REPLICATION & CARTAN-DEC TRAVELING WAVES
      ========================================================================= */
   async function initEEGExplorer() {
-    const [eeg98, dec, loso, f4Pde] = await Promise.all([
+    const [eeg98, dec, loso, f4Pde, f7Cont] = await Promise.all([
       loadJSON('assets/data/ds003969_REPLICATION_held58_and_full98.json'),
       loadJSON('assets/data/cartan_dec_eeg_dual_lab_N122.json'),
       loadJSON('assets/data/pillai2026_losocv_emg_ablation_N122.json'),
       loadJSON('assets/data/f4_coupled_breath_cortex_pde.json'),
+      loadJSON('assets/data/f7_multilab_resp_eeg_locking.json'),
     ]);
     const svg = document.getElementById('svg-eeg');
     let view = 'replication';
@@ -729,6 +779,53 @@
         const rows = sw.map(r => [r.protocol.replace(/_/g, ' '), r.f_resp_hz.toFixed(2), r.baroreflex_gain_A.toFixed(3), `${r.alpha_vortex_suppression_mean.toFixed(4)} ± ${r.alpha_vortex_suppression_sd.toFixed(3)}`, `+${r.alpha_pgd_excess_mean.toFixed(4)}`]);
         SKY.setTable('tbl-eeg', headers, rows);
         SKY.csvBuilders.eeg = () => ({ filename: 'sky-f4-coupled-breath-cortex-pde.csv', headers, rows });
+      } else if (view === 'continent3') {
+        const usa = f7Cont.part_A_3rd_continent_USA_ds006466_HeartBEAM;
+        const indB = f7Cont.part_B_india_ds003969_simultaneous_resp_eeg;
+        const l1 = dec.lab1_ds003969_India_N98.surrogate_topology_proof;
+        const l2 = dec.lab2_ds001787_Toulouse_N24.surrogate_topology_proof;
+        const l3 = usa.surrogate_topology_proof;
+        const bands = [['theta', 'Theta (4–8 Hz)'], ['alpha', 'Alpha (8–13 Hz)'], ['beta', 'Beta (13–30 Hz)']];
+        const sy = v => pT + ((1.12 - v) / 1.12) * (H - pT - pB);
+        const slot = (W - pL - pR) / bands.length;
+        let s = '';
+        [0, 0.2, 0.4, 0.6, 0.8, 1.0].forEach(v => {
+          s += `<line x1="${pL}" y1="${sy(v).toFixed(1)}" x2="${W - pR}" y2="${sy(v).toFixed(1)}" stroke="${v === 1 ? COL.crimson : COL.grid}" ${v === 1 ? 'stroke-dasharray="6,4" stroke-width="1.3"' : ''}/>`;
+          s += `<text x="${pL - 8}" y="${(sy(v) + 4).toFixed(1)}" text-anchor="end" font-size="11" fill="${COL.muted}" font-family="JetBrains Mono,monospace">${v.toFixed(1)}×</text>`;
+        });
+        s += `<text x="${pL + 8}" y="${(sy(1.0) - 6).toFixed(1)}" font-size="10.5" font-weight="700" fill="${COL.crimson}">Spatial-Shuffle Null (1.0×) — 3 Continents &amp; 2 Hardware Systems (BioSemi 64 vs EGI 65)</text>`;
+        bands.forEach(([b, lbl], i) => {
+          const cx = pL + (i + 0.5) * slot, bw = 42;
+          const vInd = l1[b].vortex_suppression_mean, vFra = l2[b].vortex_suppression_mean, vUsa = l3[b].vortex_suppression_mean;
+          const tip = `3-Continent Cartan-DEC ${lbl}\nIndia BioSemi 64-ch (N=98): ${vInd.toFixed(4)}×\nFrance BioSemi 64-ch (N=24): ${vFra.toFixed(4)}×\nUSA EGI 65-ch Geodesic (N=${usa.n_complete_subjects}, ${usa.n_recordings_processed} recs): ${vUsa.toFixed(4)}× (p=${Number(l3[b].p_vs_shuffled_null_1).toExponential(2)})\nUSA Positive Ctrl EC vs EO α-power: p=${Number(usa.positive_control_eyes_closed_vs_eyes_open.p_alpha_power).toExponential(2)}\nUSA Sympathetic Shock vs Calm α-vortex: ${usa.within_subject_sympathetic_arousal_shock_vs_calm.arousal_shock_alpha_vortex_supp} vs ${usa.within_subject_sympathetic_arousal_shock_vs_calm.calm_alpha_vortex_supp} (p=${usa.within_subject_sympathetic_arousal_shock_vs_calm.p_vortex})`;
+          s += `<g data-tip-title="3-Continent ${esc(lbl)} (F7)" data-tip="${esc(tip)}">`;
+          [[vInd, -bw - 4, COL.navy, 'IN'], [vFra, -bw / 2, COL.cobalt, 'FR'], [vUsa, 4, COL.teal, 'US']].forEach(([val, dx, col]) => {
+            const x = dx === -bw / 2 ? cx - bw / 2 : (dx < 0 ? cx - 1.5 * bw - 5 : cx + 0.5 * bw + 5);
+            s += `<rect x="${x.toFixed(1)}" y="${sy(val).toFixed(1)}" width="${bw}" height="${(sy(0) - sy(val)).toFixed(1)}" fill="${col}" rx="2.5"/>`;
+            s += `<text x="${(x + bw / 2).toFixed(1)}" y="${(sy(val) - 5).toFixed(1)}" text-anchor="middle" font-size="9.5" font-weight="700" font-family="JetBrains Mono,monospace" fill="${col}">${val.toFixed(3)}×</text>`;
+          });
+          s += `<text x="${cx.toFixed(1)}" y="${H - 22}" text-anchor="middle" font-size="11.5" font-weight="700" fill="${COL.navyMid}">${esc(lbl)}</text>`;
+          s += `</g>`;
+        });
+        const rWs = indB.within_subject_fixed_effects_emg_partialed ? indB.within_subject_fixed_effects_emg_partialed.d_resp_centroid_vs_d_alpha_pgd_excess : { r: 0, p: 1 };
+        const rWsV = indB.within_subject_fixed_effects_emg_partialed ? indB.within_subject_fixed_effects_emg_partialed.d_resp_centroid_vs_d_alpha_vortex_supp : { r: 0, p: 1 };
+        s += `<rect x="${W - 430}" y="${pT + 20}" width="402" height="24" rx="4" fill="#f0f4fa" stroke="${COL.grid}"/>`;
+        s += `<rect x="${W - 420}" y="${pT + 27}" width="10" height="10" fill="${COL.navy}"/><text x="${W - 406}" y="${pT + 36}" font-size="10" fill="${COL.navy}">India (BioSemi, N=98)</text>`;
+        s += `<rect x="${W - 285}" y="${pT + 27}" width="10" height="10" fill="${COL.cobalt}"/><text x="${W - 271}" y="${pT + 36}" font-size="10" fill="${COL.navy}">France (N=24)</text>`;
+        s += `<rect x="${W - 185}" y="${pT + 27}" width="10" height="10" fill="${COL.teal}"/><text x="${W - 171}" y="${pT + 36}" font-size="10" fill="${COL.navy}">USA EGI 65-ch (N=${usa.n_complete_subjects})</text>`;
+        s += `<text x="${(pL + W - pR) / 2}" y="${H - 5}" text-anchor="middle" font-size="10.1" fill="${COL.navyMid}">India N=${indB.n_valid_subjects} Within-Subj Slower Breath→Higher α-PGD r=${rWs.r} (p=${rWs.p}, EMG-partialed) · USA Shock EMG p=${usa.within_subject_sympathetic_arousal_shock_vs_calm.p_emg} yet Vortex p=${usa.within_subject_sympathetic_arousal_shock_vs_calm.p_vortex}</text>`;
+        svg.innerHTML = s;
+        const ec = usa.positive_control_eyes_closed_vs_eyes_open;
+        const ar = usa.within_subject_sympathetic_arousal_shock_vs_calm;
+        const headers = ['Band / Test (Guard G30)', 'India BioSemi (N=98)', 'France BioSemi (N=24)', `USA EGI 65-ch (N=${usa.n_complete_subjects})`, 'p-value / Scientific Finding'];
+        const rows = [
+          ...bands.map(([b, lbl]) => [`Cartan-DEC ${lbl} Vortex`, l1[b].vortex_suppression_mean.toFixed(4), l2[b].vortex_suppression_mean.toFixed(4), `${l3[b].vortex_suppression_mean.toFixed(4)} ± ${l3[b].vortex_suppression_sd.toFixed(4)}`, `p=${Number(l3[b].p_vs_shuffled_null_1).toExponential(2)}`]),
+          ['USA Positive Ctrl: EC vs EO α-Vortex', '—', '—', `EC ${ec.EC_alpha_vortex_supp} vs EO ${ec.EO_alpha_vortex_supp}`, `t=${ec.t_vortex_EC_minus_EO}, p=${ec.p_vortex_EC_minus_EO} (αPow p=${ec.p_alpha_power})`],
+          ['USA Sympathetic Shock vs Calm', '—', '—', `Shock ${ar.arousal_shock_alpha_vortex_supp} vs Calm ${ar.calm_alpha_vortex_supp}`, `Vortex invariant p=${ar.p_vortex} despite 72× EMG surge (p=${ar.p_emg})!`],
+          [`India Within-Subj Resp→α-PGD (N=${indB.n_valid_subjects})`, `r=${rWs.r} (p=${rWs.p})`, '—', '292 BioSemi blocks (EMG-adj)', `Slower breath → higher α-PGD coherence (vortex r=${rWsV.r}, p=${rWsV.p})`],
+        ];
+        SKY.setTable('tbl-eeg', headers, rows);
+        SKY.csvBuilders.eeg = () => ({ filename: 'sky-f7-3continent-eeg-and-resp-locking.csv', headers, rows });
       }
       SKY.bindTooltips(svg);
     }
@@ -747,11 +844,12 @@
      EXPLORER 4: STRUCTURAL PHARMACOLOGY (VINA POCKETS + CELLGEMMA 6-CELL)
      ========================================================================= */
   async function initPharmaExplorer() {
-    const [vina, cg, viral, f3Md] = await Promise.all([
+    const [vina, cg, viral, f3Md, f6Tip] = await Promise.all([
       loadJSON('assets/data/cartan_pocket_vina_docking.json'),
       loadJSON('assets/data/cellgemma_replicated_and_crispr.json'),
       loadJSON('assets/data/ayurveda_viral_vs_host_dual_mechanism.json'),
       loadJSON('assets/data/f3_covalent_and_openmm_md.json'),
+      loadJSON('assets/data/f6_explicit_tip3p_and_covalent_md.json'),
     ]);
     const svg = document.getElementById('svg-pharma');
     const svgWrap = document.getElementById('pharma-svg-wrap');
@@ -916,6 +1014,50 @@
         });
         SKY.setTable('tbl-pharma', headers, rows);
         SKY.csvBuilders.pharma = () => ({ filename: 'sky-f3-openmm-300k-md-and-covalent.csv', headers, rows });
+      } else if (view === 'tip3p') {
+        const cpx = f6Tip.complexes;
+        const pL2 = 66, pR2 = 225, pT2 = 26, pB2 = 46;
+        const maxR = Math.max(5.5, ...cpx.flatMap(c => c.rmsd_trace_25pt_A)) * 1.08;
+        const sx = i => pL2 + (i / 24) * (W - pL2 - pR2);
+        const sy = v => pT2 + ((maxR - v) / maxR) * (H - pT2 - pB2);
+        const colors = [COL.teal, COL.cobalt, COL.crimson, COL.purple];
+        let s = '';
+        for (let v = 0; v <= Math.ceil(maxR); v += Math.max(1, Math.round(maxR / 6))) {
+          s += `<line x1="${pL2}" y1="${sy(v).toFixed(1)}" x2="${W - pR2}" y2="${sy(v).toFixed(1)}" stroke="${COL.grid}"/>`;
+          s += `<text x="${pL2 - 8}" y="${(sy(v) + 4).toFixed(1)}" text-anchor="end" font-size="10.5" fill="${COL.muted}" font-family="JetBrains Mono,monospace">${v} Å</text>`;
+        }
+        s += `<line x1="${pL2}" y1="${sy(3.5).toFixed(1)}" x2="${W - pR2}" y2="${sy(3.5).toFixed(1)}" stroke="${COL.amber}" stroke-dasharray="6,4" stroke-width="1.4"/>`;
+        s += `<text x="${pL2 + 6}" y="${(sy(3.5) - 5).toFixed(1)}" font-size="10" font-weight="700" fill="${COL.amber}">Explicit-TIP3P Stability Threshold (3.5 Å)</text>`;
+        [0, 0.5, 1.0, 1.5, 2.0].forEach(ns => {
+          const x = sx((ns / (f6Tip.md_duration_ns || 2.0)) * 24);
+          s += `<line x1="${x.toFixed(1)}" y1="${pT2}" x2="${x.toFixed(1)}" y2="${H - pB2}" stroke="${COL.grid}"/>`;
+          s += `<text x="${x.toFixed(1)}" y="${H - pB2 + 16}" text-anchor="middle" font-size="10.5" fill="${COL.muted}" font-family="JetBrains Mono,monospace">${ns.toFixed(1)} ns</text>`;
+        });
+        cpx.forEach((c, idx) => {
+          const col = colors[idx % colors.length];
+          const tr = c.rmsd_trace_25pt_A || [];
+          const pts = tr.map((v, i) => `${sx((i / Math.max(1, tr.length - 1)) * 24).toFixed(1)},${sy(v).toFixed(1)}`).join(' ');
+          const tip = `${c.complex} (${c.total_atoms.toLocaleString()} atoms, ${c.n_explicit_water_molecules.toLocaleString()} TIP3P H2O)\nEquilibrated (1–2 ns) RMSD: ${c.equilibrated_mean_RMSD_A} ± ${c.equilibrated_sd_RMSD_A} Å (final ${c.final_RMSD_A} Å)\nPocket Contact (<4 Å): ${c.pocket_contact_persistence_pct}% (${c.mean_heavy_contacts_4A} heavy atoms)\nDirect H-bonds: ${c.mean_direct_hbonds_eq} · TIP3P Water-Bridged H-bonds: ${c.mean_water_bridged_hbonds_eq}\n${c.covalent_adduct ? `Covalent Cys151 Sγ–Cβ Bond: ${c.cys_target_eq_mean_dist_A} Å · Loop RMSF: ${c.cys_loop_ca_RMSF_A} Å` : `Target Cys dist: ${c.cys_target_eq_mean_dist_A} Å · Loop RMSF: ${c.cys_loop_ca_RMSF_A} Å`}\nVerdict: ${c.stability_class}`;
+          s += `<g data-tip-title="${esc(c.complex)} (F6 Explicit TIP3P)" data-tip="${esc(tip)}">`;
+          s += `<polyline fill="none" stroke="${col}" stroke-width="2.4" points="${pts}"/>`;
+          const ly = pT2 + 18 + idx * 66;
+          s += `<rect x="${W - pR2 + 10}" y="${ly - 12}" width="206" height="58" rx="4" fill="#f8fafd" stroke="${col}" stroke-width="1.2"/>`;
+          s += `<text x="${W - pR2 + 18}" y="${ly + 2}" font-size="10" font-weight="700" fill="${col}">${esc(c.complex.replace(/_/g, ' ').slice(0, 26))}</text>`;
+          s += `<text x="${W - pR2 + 18}" y="${ly + 17}" font-size="9.5" font-family="JetBrains Mono,monospace" fill="${COL.navy}">eq=${c.equilibrated_mean_RMSD_A}±${c.equilibrated_sd_RMSD_A} Å · ${c.pocket_contact_persistence_pct}%</text>`;
+          s += `<text x="${W - pR2 + 18}" y="${ly + 32}" font-size="9" font-family="JetBrains Mono,monospace" fill="${COL.muted}">HB=${c.mean_direct_hbonds_eq} · H₂O=${c.mean_water_bridged_hbonds_eq}${c.covalent_adduct ? ` · S–C=${c.cys_target_eq_mean_dist_A}Å` : ''}</text>`;
+          s += `</g>`;
+        });
+        s += `<text x="${(pL2 + W - pR2) / 2}" y="${H - 6}" text-anchor="middle" font-size="10.8" fill="${COL.navyMid}">F6 Explicit-Water TIP3P + 0.15 M NaCl PME NPT MD (2.0 ns, 300 K, 1 bar) — Cα-Aligned Ligand RMSD (Guard G29)</text>`;
+        svg.innerHTML = s;
+        const headers = ['Complex', 'Total Atoms (TIP3P H₂O)', 'eq RMSD (Å)', 'Contact %', 'Direct HB', 'H₂O-Bridged HB', 'Target Cys (Å)', 'Loop RMSF (Å)', 'TIP3P Verdict'];
+        const rows = cpx.map(c => [
+          c.complex, `${c.total_atoms.toLocaleString()} (${c.n_explicit_water_molecules.toLocaleString()})`,
+          `${c.equilibrated_mean_RMSD_A} ± ${c.equilibrated_sd_RMSD_A}`, `${c.pocket_contact_persistence_pct}%`,
+          c.mean_direct_hbonds_eq, c.mean_water_bridged_hbonds_eq, c.cys_target_eq_mean_dist_A ?? '—',
+          c.cys_loop_ca_RMSF_A, c.stability_class
+        ]);
+        SKY.setTable('tbl-pharma', headers, rows);
+        SKY.csvBuilders.pharma = () => ({ filename: 'sky-f6-explicit-tip3p-and-covalent-md.csv', headers, rows });
       } else {
         const arm = cg.arm_a_multicell_6cell_replication_tahoe;
         const base = arm['D-Glucose'];

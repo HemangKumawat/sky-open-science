@@ -41,14 +41,14 @@
   },
   "@type": "sc:Dataset",
   "conformsTo": "http://mlcommons.org/croissant/1.0",
-  "name": "SKY Open Science Multi-Omics, Biophysics, Breath-to-Cortex PDE, OpenMM MD & 44 Lean 4 Proofs (v2.0.0)",
-  "headline": "Confound-Audited Multi-Omics, Biophysics, Dual-Lab EEG/HRV & Structural Pharmacology of Sudarshan Kriya Yoga and Ayurvedic Formulations",
-  "description": "Machine-readable, confound-audited scientific benchmark and living publication bundle spanning six-cohort blood transcriptomics (N=709, 11,045-gene REML + blind SSIAR telomere/AMP/PPAR-gamma audit), Cartan-DEC protein curvature and dual-lab EEG traveling-wave topology & LOSO-CV EMG-ablation (N=122, 416 blocks), coupled sea-level & high-altitude (3,500 m Leh) 8-protocol SKY ODE/SDE simulation, PhysioNet ECG HRV validation (N=58), Guard-G24 unified 10-modality SSIAR meta-epidemiology, NAOQ19/Kabasura DB-RCT meta-analysis, ChEMBL human pharmacovigilance, CellGemma-e4b 6-cell replication and K562 CRISPRi validation, AutoDock Vina host + SARS-CoV-2 Mpro/PLpro decoy-box-controlled docking, 32 kernel-checked Lean 4 formal proofs across 4 modules (0 sorryAx), and 24 empirically learned anti-confound guards (G1-G24).",
+  "name": "SKY Open Science Multi-Omics, Cis-eQTL MR, 2ns TIP3P MD, 3-Continent EEG & 50 Lean 4 Proofs (v2.1.0)",
+  "headline": "Confound-Audited Multi-Omics, Cis-eQTL MR, Biophysics, 3-Continent EEG/HRV & Explicit-Solvent Structural Pharmacology of SKY and Ayurvedic Formulations",
+  "description": "Machine-readable, confound-audited scientific benchmark and living publication bundle spanning six-cohort blood transcriptomics & N=711 6-lineage NNLS deconvolution (11,045-gene REML + blind SSIAR audit), live Open Targets/GTEx/gnomAD human genetics & two-sample cis-eQTL Mendelian Randomization + colocalization (Guard G28), Cartan-DEC protein curvature and 3-continent cross-hardware EEG traveling-wave topology & EMG-immunity audit (India BioSemi N=98 + France BioSemi N=24 + USA OpenNeuro ds006466 EGI 65-ch N=16/64 recs + simultaneous Resp-EEG locking, Guard G30), coupled sea-level & Leh 3,500 m 8-protocol SKY ODE/SDE & breath-to-cortex 2D Kuramoto PDE, PhysioNet ECG HRV (N=58), Guard-G24 unified 10-modality SSIAR meta-epidemiology, NAOQ19/Kabasura DB-RCT meta-analysis, ChEMBL pharmacovigilance, CellGemma-e4b 6-cell replication, AutoDock Vina + 2.0 ns explicit-water TIP3P PME NPT OpenMM GPU MD & covalent Costunolide-KEAP1 Cys151 adduct (Guard G29), 50 kernel-checked Lean 4 formal proofs across 7 modules (0 sorryAx), and 30 empirically learned anti-confound guards (G1-G30).",
   "url": "https://hemang.science/sky-open-science/",
   "sameAs": "https://github.com/HemangKumawat/sky-open-science",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "datePublished": "2026-12-11",
-  "dateModified": "2026-12-10",
+  "dateModified": "2026-12-11",
   "license": "https://creativecommons.org/licenses/by/4.0/",
   "isLiveDataset": true,
   "creator": [
@@ -75,7 +75,7 @@
     "meta-epidemiology",
     "open science"
   ],
-  "citeAs": "Kumawat, H. (2026). SKY Open Science: Confound-Audited Multi-Omics, Biophysics, Dual-Lab EEG/HRV & Structural Pharmacology of Sudarshan Kriya Yoga and Ayurvedic Formulations (v1.0.0). https://github.com/HemangKumawat/sky-open-science",
+  "citeAs": "Kumawat, H. (2026). SKY Open Science: Confound-Audited Multi-Omics, Cis-eQTL MR, Biophysics, 3-Continent EEG/HRV, Explicit TIP3P MD & 50 Lean 4 Proofs (v2.1.0). https://github.com/HemangKumawat/sky-open-science",
   "distribution": [
     {
       "@type": "cr:FileObject",
@@ -97,7 +97,7 @@
       "@type": "cr:FileObject",
       "@id": "claims-ledger-json",
       "name": "claims.json",
-      "description": "Structured scientific claims, falsified traps, safety flags, and 21 anti-confound guards (G1-G21).",
+      "description": "Structured scientific claims, falsified traps, safety flags, and 30 anti-confound guards (G1-G30).",
       "contentUrl": "https://raw.githubusercontent.com/HemangKumawat/sky-open-science/main/engine/claims.json",
       "encodingFormat": "application/json"
     },

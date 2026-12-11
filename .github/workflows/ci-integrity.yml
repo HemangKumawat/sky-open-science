@@ -36,7 +36,7 @@ jobs:
           curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0-rc2
           echo "$HOME/.elan/bin" >> $GITHUB_PATH
 
-      - name: Kernel-verify Lean 4 formal proofs (44 theorems, 6 modules, 0 sorryAx)
+      - name: Kernel-verify Lean 4 formal proofs (50 theorems, 7 modules, 0 sorryAx)
         run: |
           lean --version
           for f in proof/*.lean; do
@@ -44,7 +44,7 @@ jobs:
             lean "$f"
           done
 
-      - name: Run 13/13 adversarial confound & physics guard unit tests
+      - name: Run 16/16 adversarial confound & physics guard unit tests
         run: python engine/test_discovery_guards.py
 
       - name: Syntax-check interactive portal JavaScript (docs/*.js)

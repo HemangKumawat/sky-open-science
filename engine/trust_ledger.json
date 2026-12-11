@@ -1,6 +1,6 @@
 {
-  "version": "4.1",
-  "updated_utc": "2026-12-10",
+  "version": "4.2",
+  "updated_utc": "2026-12-11",
   "guards_learned": [
     {
       "id": "G1_GLOBIN_DEPLETION",
@@ -150,6 +150,24 @@
       "origin": "Frontier F4 Coupled Breath-to-Cortex 2D Spherical Kuramoto PDE + NeuralFieldVortexCoupling.lean",
       "rule": "Enforce one-shot CORAL-style sealed cross-lab holdout evaluation (zero peeking during ShinkaEvolve evolutionary parameter discovery on India ds003969 before grading once on Toulouse ds001787) and verify zero-parameter baroreflex frequency-response monotonicity (0.10 Hz resonant slow beats 0.25 Hz rest & 0.95 Hz fast Kriya).",
       "added_utc": "2026-12-11T02:39:00Z"
+    },
+    {
+      "id": "G28_MR_WEAK_INSTRUMENT_STEIGER_AND_COLOC",
+      "origin": "Frontier F5 Two-Sample Cis-eQTL MR + MendelianRandomizationGuards.lean",
+      "rule": "Never claim gene-to-disease causality from overlapping GWAS/eQTL signals without Stock-Yogo instrument strength (F >= 10), Steiger causal directionality (R2_exp > R2_out), and Bayesian colocalization PP.H4 >= 0.75 vs PP.H3 LD confounding: across 10 SKY hubs, Guard G28 rejected 179 LD-confounded pairs (incl. 93 on ISG15 & 72 on PARP10) while isolating 116 colocalized pairs & 24 exact-lead MR hits (OAS1->COVID-19 beta=-0.090, PP.H4=0.967; PARP10->Waist-adj-BMI & HDL, PP.H4=1.00; APOBEC3A->Breast cancer beta=-0.093, PP.H4=1.00).",
+      "added_utc": "2026-12-11T03:12:00Z"
+    },
+    {
+      "id": "G29_EXPLICIT_TIP3P_SOLVATION_AND_COVALENT_GUARD",
+      "origin": "Frontier F6 2.0 ns Explicit-Water TIP3P PME NPT OpenMM GPU MD (82,745 H2O)",
+      "rule": "Always evaluate docking leads under multi-ns explicit-water TIP3P + 0.15 M NaCl PME NPT dynamics with C_alpha Kabsch alignment, direct vs water-bridged H-bond accounting, and negative controls: Apigenin locks into Mpro 7VH8 at 0.934 +/- 0.162 A (4.76 direct + 3.12 H2O-bridged H-bonds) and covalent Costunolide-KEAP1 Cys151 stabilizes at 1.68 A (SG-Cb 1.83 A), whereas Apigenin shifts in open IKKbeta (3.48 A) and non-selective Echitamine stays sterically trapped at 2.10 A (2.3x looser, 2.0x fewer H-bonds) proving short-ns RMSD measures kinetic retention and must pair with G20 selectivity + wet-lab IC50.",
+      "added_utc": "2026-12-11T04:12:00Z"
+    },
+    {
+      "id": "G30_3RD_CONTINENT_CROSS_HARDWARE_AND_EMG_IMMUNITY_GUARD",
+      "origin": "Frontier F7 USA OpenNeuro ds006466 (EGI 65-ch, 64 recs) & India ds003969 Simultaneous Resp-EEG (N=74)",
+      "rule": "Verify scalp EEG topological observables across distinct acquisition hardware & continents plus an experimental EMG stress perturbation: on USA EGI 65-ch Geodesic EEG (N=16, 64 recs), Cartan-DEC alpha vortex suppression replicated at 0.0957 +/- 0.0257x (p=7.97e-25) and remained completely invariant (p=0.668) despite a 72x threat-of-shock 60-90 Hz EMG surge (p=3.89e-11) while cleanly detecting Eyes Closed vs Open (p=0.0242); on India BioSemi (N=74, 292 blocks), slower within-subject breathing significantly increased alpha traveling-wave PGD coherence (r=-0.1921, p=0.000967, EMG-partialed).",
+      "added_utc": "2026-12-11T03:35:00Z"
     }
   ],
   "graded_verdicts": {

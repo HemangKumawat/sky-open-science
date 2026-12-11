@@ -1,8 +1,8 @@
 {
   "schema": "aol-research-discovery-ledger/v4",
-  "generated_utc": "2026-12-11T02:54:26Z",
-  "engine_version": "5.0",
-  "n_guards_active": 27,
+  "generated_utc": "2026-12-11T04:13:46Z",
+  "engine_version": "5.1",
+  "n_guards_active": 30,
   "guards_learned": [
     {
       "id": "G1_GLOBIN_DEPLETION",
@@ -152,6 +152,24 @@
       "origin": "Frontier F4 Coupled Breath-to-Cortex 2D Spherical Kuramoto PDE + NeuralFieldVortexCoupling.lean",
       "rule": "Enforce one-shot CORAL-style sealed cross-lab holdout evaluation (zero peeking during ShinkaEvolve evolutionary parameter discovery on India ds003969 before grading once on Toulouse ds001787) and verify zero-parameter baroreflex frequency-response monotonicity (0.10 Hz resonant slow beats 0.25 Hz rest & 0.95 Hz fast Kriya).",
       "added_utc": "2026-12-11T02:39:00Z"
+    },
+    {
+      "id": "G28_MR_WEAK_INSTRUMENT_STEIGER_AND_COLOC",
+      "origin": "Frontier F5 Two-Sample Cis-eQTL MR + MendelianRandomizationGuards.lean",
+      "rule": "Never claim gene-to-disease causality from overlapping GWAS/eQTL signals without Stock-Yogo instrument strength (F >= 10), Steiger causal directionality (R2_exp > R2_out), and Bayesian colocalization PP.H4 >= 0.75 vs PP.H3 LD confounding: across 10 SKY hubs, Guard G28 rejected 179 LD-confounded pairs (incl. 93 on ISG15 & 72 on PARP10) while isolating 116 colocalized pairs & 24 exact-lead MR hits (OAS1->COVID-19 beta=-0.090, PP.H4=0.967; PARP10->Waist-adj-BMI & HDL, PP.H4=1.00; APOBEC3A->Breast cancer beta=-0.093, PP.H4=1.00).",
+      "added_utc": "2026-12-11T03:12:00Z"
+    },
+    {
+      "id": "G29_EXPLICIT_TIP3P_SOLVATION_AND_COVALENT_GUARD",
+      "origin": "Frontier F6 2.0 ns Explicit-Water TIP3P PME NPT OpenMM GPU MD (82,745 H2O)",
+      "rule": "Always evaluate docking leads under multi-ns explicit-water TIP3P + 0.15 M NaCl PME NPT dynamics with C_alpha Kabsch alignment, direct vs water-bridged H-bond accounting, and negative controls: Apigenin locks into Mpro 7VH8 at 0.934 +/- 0.162 A (4.76 direct + 3.12 H2O-bridged H-bonds) and covalent Costunolide-KEAP1 Cys151 stabilizes at 1.68 A (SG-Cb 1.83 A), whereas Apigenin shifts in open IKKbeta (3.48 A) and non-selective Echitamine stays sterically trapped at 2.10 A (2.3x looser, 2.0x fewer H-bonds) proving short-ns RMSD measures kinetic retention and must pair with G20 selectivity + wet-lab IC50.",
+      "added_utc": "2026-12-11T04:12:00Z"
+    },
+    {
+      "id": "G30_3RD_CONTINENT_CROSS_HARDWARE_AND_EMG_IMMUNITY_GUARD",
+      "origin": "Frontier F7 USA OpenNeuro ds006466 (EGI 65-ch, 64 recs) & India ds003969 Simultaneous Resp-EEG (N=74)",
+      "rule": "Verify scalp EEG topological observables across distinct acquisition hardware & continents plus an experimental EMG stress perturbation: on USA EGI 65-ch Geodesic EEG (N=16, 64 recs), Cartan-DEC alpha vortex suppression replicated at 0.0957 +/- 0.0257x (p=7.97e-25) and remained completely invariant (p=0.668) despite a 72x threat-of-shock 60-90 Hz EMG surge (p=3.89e-11) while cleanly detecting Eyes Closed vs Open (p=0.0242); on India BioSemi (N=74, 292 blocks), slower within-subject breathing significantly increased alpha traveling-wave PGD coherence (r=-0.1921, p=0.000967, EMG-partialed).",
+      "added_utc": "2026-12-11T03:35:00Z"
     }
   ],
   "verified_claims": [
@@ -260,6 +278,84 @@
       },
       "median_rct_N": 57.0,
       "median_power_d050_pct": 47.1
+    },
+    {
+      "domain": "frontier_F5_twosample_cis_mr",
+      "target": "10_sky_blood_hubs_opentargets_susie_coloc_and_wald_mr",
+      "direction": "9_OF_10_COLOCALIZED_179_LD_CONFOUNDS_REJECTED",
+      "n_coloc_pairs_H4_ge_075": 116,
+      "n_exact_lead_mr_pairs": 24,
+      "n_ld_confounded_rejected_G28": 179,
+      "highlights": {
+        "OAS1_COVID19_severity": {
+          "wald_beta_mr": -0.0897,
+          "PP_H4": 0.9673,
+          "F": 935.2
+        },
+        "PARP10_waist_adj_BMI": {
+          "wald_beta_mr": -0.013,
+          "PP_H4": 1.0,
+          "F": 253.1
+        },
+        "APOBEC3A_breast_cancer": {
+          "wald_beta_mr": -0.0926,
+          "PP_H4": 1.0,
+          "F": 278.3
+        },
+        "TNFAIP3_eosinophils_T1D": {
+          "PP_H4": 1.0,
+          "F": 15.3
+        }
+      },
+      "lean4_module": "proof/MendelianRandomizationGuards.lean (6 theorems, 0 sorryAx)"
+    },
+    {
+      "domain": "frontier_F6_explicit_tip3p_and_covalent_md",
+      "target": "2ns_explicit_tip3p_pme_npt_mpro_ikkb_covalent_keap1",
+      "direction": "APIGENIN_MPRO_SUBANGSTROM_AND_COSTUNOLIDE_KEAP1_COVALENT_STABLE",
+      "Apigenin_Mpro_7VH8": {
+        "eq_RMSD_A": 0.934,
+        "sd_A": 0.162,
+        "contact_pct": 100.0,
+        "direct_HB": 4.76,
+        "water_bridged_HB": 3.12,
+        "n_waters": 23361
+      },
+      "Costunolide_Covalent_KEAP1_Cys151": {
+        "eq_RMSD_A": 1.68,
+        "SG_Cb_bond_A": 1.83,
+        "contact_pct": 100.0,
+        "direct_HB": 1.54,
+        "n_waters": 20116
+      },
+      "Apigenin_IKKb_4KIK": {
+        "eq_RMSD_A": 3.484,
+        "sd_A": 1.045,
+        "contact_pct": 100.0,
+        "direct_HB": 3.54,
+        "note": "mobile shift into secondary ATP cleft sub-pose at ~1.3 ns"
+      },
+      "Echitamine_NegCtrl_Mpro_7VH8": {
+        "eq_RMSD_A": 2.098,
+        "direct_HB": 2.36,
+        "guard_G29_note": "2.3x looser & 2.0x fewer H-bonds than Apigenin; kinetic trapping proves short-ns RMSD must pair with G20 decoy selectivity & wet-lab IC50"
+      }
+    },
+    {
+      "domain": "frontier_F7_3continent_usa_egi_eeg_and_india_resp_locking",
+      "target": "openneuro_ds006466_usa_egi65_64recs_and_ds003969_resp_belt_N74",
+      "direction": "3_CONTINENT_REPLICATED_EMG_IMMUNE_AND_WITHIN_SUBJ_BREATH_PGD_LOCKED",
+      "USA_ds006466_alpha_vortex_supp": 0.0957,
+      "USA_ds006466_p_vs_shuffled": 7.967e-25,
+      "USA_EC_vs_EO_alpha_vortex_p": 0.02422,
+      "USA_shock_72x_EMG_p": 3.893e-11,
+      "USA_shock_vortex_invariance_p": 0.668,
+      "India_N74_within_subj_slower_breath_higher_alpha_PGD": {
+        "r": -0.1921,
+        "p": 0.0009673,
+        "n_blocks": 292,
+        "emg_partialed": true
+      }
     }
   ],
   "falsified_traps": [

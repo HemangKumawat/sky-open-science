@@ -1,11 +1,11 @@
 {
-  "generated_utc": "2026-12-11T02:59:03Z",
+  "generated_utc": "2026-12-11T04:15:37Z",
   "overall_score": "4/4",
   "all_4_passed": true,
   "pillar1_score_verification": {
     "passed": true,
-    "n_passed": 24,
-    "n_total": 24,
+    "n_passed": 27,
+    "n_total": 27,
     "checks": [
       {
         "check": "Blood 6-cohort N=709 & IFN Z=+3.88",
@@ -123,9 +123,24 @@
         "detail": "Apig=2.804A, Nirm=2.982A, WithA=7.164A, Cost_KEAP1=4.562A"
       },
       {
-        "check": "Frontier F4 breath->cortex PDE (CORAL sealed Toulouse MAE<0.10, 0.10Hz beats rest & uncoupled) & 4/4 immutable ledger adjudicated",
+        "check": "Frontier F4 breath->cortex PDE: CORAL sealed Toulouse MAE<0.10, 0.10Hz beats rest & uncoupled",
         "passed": true,
-        "detail": "SealedMAE=0.0817 (uncoupled=0.353), 0.10Hz_vs_rest=55.59%, adj=4/4"
+        "detail": "SealedMAE=0.0817 (uncoupled=0.353), 0.10Hz_vs_rest=55.59%"
+      },
+      {
+        "check": "Frontier F5 two-sample cis-eQTL MR (G28): synthetic check PASS, >=8/10 coloc hubs, >=20 exact MR hits, >100 LD confounds rejected",
+        "passed": true,
+        "detail": "coloc_hubs=9/10, exact_MR=24, LD_rej=179"
+      },
+      {
+        "check": "Frontier F6 2.0ns explicit TIP3P MD (G29): Apigenin Mpro <1.5A & beats Echitamine RMSD/HB, Covalent Costunolide KEAP1 <2.5A & SG-Cb<2.0A",
+        "passed": true,
+        "detail": "Apig_Mpro=0.934A(HB=4.76+H2O=3.12), Echi=2.098A, Cost_KEAP1=1.677A(SG-Cb=1.833A)"
+      },
+      {
+        "check": "Frontier F7 3-continent USA EGI EEG (G30: alpha<0.20, EMG-immune p>0.1 despite shock EMG p<1e-6, India Resp->PGD p<0.005) & 7/7 immutable ledger",
+        "passed": true,
+        "detail": "USA_alpha=0.0957x, Shock_EMG_p=3.893e-11, Shock_Vort_p=0.668, Ind_RespPGD_r=-0.1921, adj=7/7"
       }
     ]
   },
@@ -133,18 +148,18 @@
     "passed": true,
     "adversarial_guard_suite_passed": true,
     "adversarial_output_tail": [
-      "PASS: test_g26_opentargets_genetic_vs_textmining_decoupling",
-      "PASS: test_g27_coral_sealed_grader_and_baroreflex_resonance_ordering",
-      "ALL 13 ADVERSARIAL PLANTED-CONFOUND & PHYSICS INVARIANT TESTS PASSED!"
+      "PASS: test_g29_explicit_tip3p_kabsch_rmsd_and_covalent_geometry",
+      "PASS: test_g30_3rd_continent_egi_triangulation_and_shuf_null",
+      "ALL 16 ADVERSARIAL PLANTED-CONFOUND & PHYSICS INVARIANT TESTS PASSED!"
     ],
-    "n_python_files_scanned": 32,
+    "n_python_files_scanned": 35,
     "dark_silent_catches": [],
     "lean4_formal_proofs": {
       "passed": true,
       "status": "kernel-verified",
       "lean_version": "Lean (version 4.36.0-rc2, x86_64-unknown-linux-gnu, commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a, Release)",
-      "n_files": 6,
-      "n_theorems": 44,
+      "n_files": 7,
+      "n_theorems": 50,
       "files": [
         {
           "file": "BiophysicsDeadspace.lean",
@@ -201,6 +216,18 @@
           ]
         },
         {
+          "file": "MendelianRandomizationGuards.lean",
+          "n_theorems": 6,
+          "theorems": [
+            "wald_ratio_unbiased_zero_pleiotropy",
+            "wald_ratio_pleiotropy_bias_exact",
+            "weak_instrument_fstat_iff",
+            "ivw_two_instrument_unbiased",
+            "steiger_r2_strict_mono_in_z2",
+            "guard_g28_strong_vs_weak_instrument"
+          ]
+        },
+        {
           "file": "MetaAndConfoundGuards.lean",
           "n_theorems": 8,
           "theorems": [
@@ -233,21 +260,21 @@
   "pillar3_citation_verification": {
     "passed": true,
     "mode": "live-api-verified",
-    "total_identifiers_verified": 24,
+    "total_identifiers_verified": 25,
     "n_hallucinated_or_missing": 0,
     "breakdown": {
       "PMIDs": "14/14",
       "PMCIDs": "1/1",
       "GEO_GSEs": "6/6",
       "arXiv_IDs": "1/1",
-      "OpenNeuro_ds": "2/2",
+      "OpenNeuro_ds": "3/3",
       "ClinicalTrials_NCT": "0/0"
     },
     "missing_ids": []
   },
   "pillar4_method_code_and_privacy_parity": {
     "passed": true,
-    "n_links_checked": 56,
+    "n_links_checked": 61,
     "n_broken": 0,
     "broken": [],
     "json_errors": [],

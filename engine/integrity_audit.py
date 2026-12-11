@@ -268,16 +268,56 @@ def pillar1_score_verification() -> dict:
     f4 = json.loads((DATA / "eeg_topology/f4_coupled_breath_cortex_pde.json").read_text())
     f4_seal = f4["coral_sealed_toulouse_N24_holdout"]
     f4_res = f4["resonance_selectivity_check"]
-    f_ledger = json.loads((ROOT / "engine/frontier_v2_falsification_ledger.json").read_text())
     check(
-        "Frontier F4 breath->cortex PDE (CORAL sealed Toulouse MAE<0.10, 0.10Hz beats rest & uncoupled) & 4/4 immutable ledger adjudicated",
+        "Frontier F4 breath->cortex PDE: CORAL sealed Toulouse MAE<0.10, 0.10Hz beats rest & uncoupled",
         f4["verdict"] == "SUPPORTED"
         and f4_seal["mean_abs_err_vortex_supp"] < 0.10
         and f4_seal["beats_uncoupled_null"] is True
-        and f4_res["resonance_selective_passed"] is True
-        and len(f_ledger["adjudications"]) == 4
+        and f4_res["resonance_selective_passed"] is True,
+        f"SealedMAE={f4_seal['mean_abs_err_vortex_supp']} (uncoupled={f4_seal['uncoupled_null_mean_abs_err_vortex']}), 0.10Hz_vs_rest={f4_res['vortex_reduction_010_vs_rest_pct']}%",
+    )
+
+    f5 = json.loads((DATA / "blood_genomics/f5_twosample_cis_mr.json").read_text())
+    f5_s = f5["summary"]
+    check(
+        "Frontier F5 two-sample cis-eQTL MR (G28): synthetic check PASS, >=8/10 coloc hubs, >=20 exact MR hits, >100 LD confounds rejected",
+        f5["verdict"] == "SUPPORTED"
+        and f5["guard_G28_synthetic_validation"]["passed"] is True
+        and f5_s["n_hubs_with_colocalized_causal_traits_H4_ge_075"] >= 8
+        and f5_s["total_exact_lead_matched_MR_pairs"] >= 20
+        and f5_s["total_LD_confounded_pairs_rejected_by_Guard_G28"] > 100,
+        f"coloc_hubs={f5_s['n_hubs_with_colocalized_causal_traits_H4_ge_075']}/10, exact_MR={f5_s['total_exact_lead_matched_MR_pairs']}, LD_rej={f5_s['total_LD_confounded_pairs_rejected_by_Guard_G28']}",
+    )
+
+    f6 = json.loads((DATA / "phytochem_docking/f6_explicit_tip3p_and_covalent_md.json").read_text())
+    f6_c = {c["complex"]: c for c in f6["complexes"]}
+    am, em, ck = f6_c["Apigenin_Mpro_7VH8"], f6_c["Echitamine_NegCtrl_Mpro_7VH8"], f6_c["Costunolide_Covalent_KEAP1_Cys151"]
+    check(
+        "Frontier F6 2.0ns explicit TIP3P MD (G29): Apigenin Mpro <1.5A & beats Echitamine RMSD/HB, Covalent Costunolide KEAP1 <2.5A & SG-Cb<2.0A",
+        f6["verdict"] == "SUPPORTED"
+        and am["equilibrated_mean_RMSD_A"] < 1.5
+        and am["equilibrated_mean_RMSD_A"] < em["equilibrated_mean_RMSD_A"]
+        and am["mean_direct_hbonds_eq"] > em["mean_direct_hbonds_eq"]
+        and ck["equilibrated_mean_RMSD_A"] < 2.5
+        and ck["cys_target_eq_mean_dist_A"] < 2.0,
+        f"Apig_Mpro={am['equilibrated_mean_RMSD_A']}A(HB={am['mean_direct_hbonds_eq']}+H2O={am['mean_water_bridged_hbonds_eq']}), Echi={em['equilibrated_mean_RMSD_A']}A, Cost_KEAP1={ck['equilibrated_mean_RMSD_A']}A(SG-Cb={ck['cys_target_eq_mean_dist_A']}A)",
+    )
+
+    f7 = json.loads((DATA / "eeg_topology/f7_multilab_resp_eeg_locking.json").read_text())
+    f7_a = f7["part_A_3rd_continent_USA_ds006466_HeartBEAM"]
+    f7_b = f7["part_B_india_ds003969_simultaneous_resp_eeg"]
+    f_ledger = json.loads((ROOT / "engine/frontier_v2_falsification_ledger.json").read_text())
+    check(
+        "Frontier F7 3-continent USA EGI EEG (G30: alpha<0.20, EMG-immune p>0.1 despite shock EMG p<1e-6, India Resp->PGD p<0.005) & 7/7 immutable ledger",
+        f7["verdict"] == "SUPPORTED"
+        and f7_a["surrogate_topology_proof"]["alpha"]["vortex_suppression_mean"] < 0.20
+        and f7_a["surrogate_topology_proof"]["alpha"]["p_vs_shuffled_null_1"] < 1e-12
+        and f7_a["within_subject_sympathetic_arousal_shock_vs_calm"]["p_emg"] < 1e-6
+        and f7_a["within_subject_sympathetic_arousal_shock_vs_calm"]["p_vortex"] > 0.10
+        and f7_b["within_subject_fixed_effects_emg_partialed"]["d_resp_centroid_vs_d_alpha_pgd_excess"]["p"] < 0.005
+        and len(f_ledger["adjudications"]) == 7
         and all(f_ledger["adjudications"][k]["contract_sha256"] == f_ledger["contracts"][k]["contract_sha256"] for k in f_ledger["contracts"]),
-        f"SealedMAE={f4_seal['mean_abs_err_vortex_supp']} (uncoupled={f4_seal['uncoupled_null_mean_abs_err_vortex']}), 0.10Hz_vs_rest={f4_res['vortex_reduction_010_vs_rest_pct']}%, adj={len(f_ledger['adjudications'])}/4",
+        f"USA_alpha={f7_a['surrogate_topology_proof']['alpha']['vortex_suppression_mean']}x, Shock_EMG_p={f7_a['within_subject_sympathetic_arousal_shock_vs_calm']['p_emg']}, Shock_Vort_p={f7_a['within_subject_sympathetic_arousal_shock_vs_calm']['p_vortex']}, Ind_RespPGD_r={f7_b['within_subject_fixed_effects_emg_partialed']['d_resp_centroid_vs_d_alpha_pgd_excess']['r']}, adj={len(f_ledger['adjudications'])}/7",
     )
 
     return {

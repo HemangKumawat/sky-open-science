@@ -1,6 +1,6 @@
 # Lean 4 Formal Verification (`proof/`)
 
-> **44 kernel-checked theorems · 6 standalone modules · Lean `4.36.0-rc2` core `Init` only (0 Mathlib dependencies) · 0 `sorry` · 0 `sorryAx` · verified on every push in GitHub Actions CI.**
+> **50 kernel-checked theorems · 7 standalone modules · Lean `4.36.0-rc2` core `Init` only (0 Mathlib dependencies) · 0 `sorry` · 0 `sorryAx` · verified on every push in GitHub Actions CI.**
 
 ## Why Lean 4 here — and where the boundary stops
 
@@ -16,6 +16,7 @@ Machine-checked proofs belong on the **exact mathematical, topological, conserva
 | [MetaAndConfoundGuards.lean](MetaAndConfoundGuards.lean) | **8** | **Guard G1**: equal non-globin counts under higher globin burden strictly produce false naive CPM downregulation, and pre-normalization globin subtraction restores exact null identity; **Guard G20**: same-protein decoy-box subtraction (`ΔΔG = ΔG_pocket - ΔG_decoy`) cancels additive per-heavy-atom stickiness identically, and Ligand Efficiency (`LE = -ΔG / N_heavy`) is identically size-invariant under linear heavy-atom inflation; **Zo-1 Eq. 11** (`arXiv:2612.04139`): exact identity transport (`μ_B = μ_A`) and exact groupoid transitivity (`A → B → C = A → C`); **Guard G16**: Simonsohn P-curve `pp(p) = p / α` strict monotonicity and exact half-curve boundary (`p < α/2 ↔ pp(p) < 1/2`). | G1, G16, G20 · Papers 1 & 3 |
 | [DeconvolutionConfoundGuard.lean](DeconvolutionConfoundGuard.lean) | **6** | **Guard G25 (Frontier F1)**: exact algebraic decomposition of bulk blood expression delta (`Δy = Δe_int + (e_M - e_L) Δf_M`), false-positive demargination theorem under zero intracellular change, **Masking Suppression Theorem** (proving why GSE174083's `+2.30%` neutrophil rise masked true intracellular `TLR2` suppression `Z: -3.92 → -4.53`), exact uncentered OLS recovery of `Δe_int`, **Centered-Covariate Trap** (proving centered `Δf - mean(Δf)` leaves systematic shifts in the intercept), and concrete Guard `G25` `+15%` monocyte shift cancellation. | G25 · Frontier F1 |
 | [NeuralFieldVortexCoupling.lean](NeuralFieldVortexCoupling.lean) | **6** | **Guard G27 (Frontier F4)**: strict positivity of the baroreflex Mayer-wave resonance denominator, **Peak Selectivity Theorem** (proving exact resonance `r = 1` strictly beats both DC `r = 0` and fast breathing `r ≥ 2` whenever `Q > 1`), exact `iff` strict monotonicity of effective cortical Kuramoto coupling `K_eff = K_0(1 + β A)` and synchronization-to-noise ratio `K_eff / D`, dominance over uncoupled null, and concrete Frontier F4 cadence ordering (`Fast 0.95 Hz < Rest 0.25 Hz < Nadi Shodhan 0.08 Hz < Resonant Slow 0.10 Hz`). | G27 · Frontier F4 |
+| [MendelianRandomizationGuards.lean](MendelianRandomizationGuards.lean) | **6** | **Guard G28 (Frontier F5)**: exact unbiasedness of the Wald ratio (`β_MR = β_Y / β_X = θ`) under zero horizontal pleiotropy, exact closed-form pleiotropy bias (`β_MR - θ = γ / β_X`), exact `iff` characterization of the Stock–Yogo weak-instrument gate (`F = (β_X / σ_X)² ≥ 10 ↔ β_X² ≥ 10 σ_X²`), exact unbiasedness of inverse-variance-weighted (IVW) two-instrument MR, strict monotonicity of the Steiger variance-explained ratio `R² = z² / (z² + n)` in `z²` (justifying causal-direction filtering), and concrete Guard G28 separation between strong (`F = 100`) and weak (`F = 4`) cis-eQTL instruments. | G28 · Frontier F5 |
 
 ## Explicit Non-Goals (Honest Boundary Ledger)
 
@@ -32,13 +33,14 @@ The Lean 4 kernel proves the mathematical machinery above — it does **not** an
 # Install Lean 4.36.0-rc2 via elan (takes ~15 seconds, zero Mathlib)
 curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0-rc2
 
-# Kernel-check all 6 modules directly (0 output = 0 errors, 0 warnings)
+# Kernel-check all 7 modules directly (0 output = 0 errors, 0 warnings)
 lean proof/CartanDecTopology.lean
 lean proof/BiophysicsDeadspace.lean
 lean proof/HighAltitudeGasExchange.lean
 lean proof/MetaAndConfoundGuards.lean
 lean proof/DeconvolutionConfoundGuard.lean
 lean proof/NeuralFieldVortexCoupling.lean
+lean proof/MendelianRandomizationGuards.lean
 
 # Run the full 4/4 scientific integrity + Lean 4 #print axioms gate
 python engine/integrity_audit.py --offline-citations --require-lean
