@@ -46,7 +46,8 @@ def read_bdf(path):
 
     rec_samples = int(n_samp_rec.sum())
     rec_bytes = rec_samples * 3
-    actual_records = min(n_records, len(payload) // rec_bytes)
+    available = len(payload) // rec_bytes
+    actual_records = available if n_records < 0 else min(n_records, available)  # -1 = unknown
     payload = payload[:actual_records * rec_bytes].reshape(actual_records, rec_bytes)
 
     b = payload.reshape(actual_records, rec_samples, 3).astype(np.int32)

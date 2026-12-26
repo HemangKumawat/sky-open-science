@@ -32,6 +32,16 @@ from scipy import signal, stats
 OUT_DIR = str(pathlib.Path(__file__).resolve().parents[2] / "data" / "biophysics")
 os.makedirs(OUT_DIR, exist_ok=True)
 
+V_D = 0.15       # anatomical dead space (L)
+V_CO2 = 0.25     # resting metabolic CO2 production (L/min)
+
+
+def alveolar_equilibrium(f_r, vt, v_d=V_D, v_co2=V_CO2):
+    """Equilibrium PaCO2 (mmHg), or None with no breathing or at/below dead space (Lean: eqPaCO2)."""
+    if f_r <= 0.0 or vt <= v_d:
+        return None
+    return 863.0 * v_co2 / (f_r * 60.0 * (vt - v_d))
+
 
 def protocol_schedule(t_s, name, bhastrika_breaths=20, fast_kriya_vt=0.255):
     """Returns instantaneous (resp_freq_Hz, tidal_vol_L, effort_amp, phase_label) at time t_s in [0, 4200]."""
@@ -129,6 +139,7 @@ def simulate_protocol(name, bhastrika_breaths=20, fast_kriya_vt=0.255, n_mc=200,
 
     # Cranial CSF 1st-order Windkessel filter alpha
     alpha_csf = dt / (1.0 / (2.0 * np.pi * fc_csf) + dt)
+    assert dt <= tau_co2, f"explicit Euler stability requires dt ({dt}) <= tau_co2 ({tau_co2})"
 
     prev_f = 0.25
     for i in range(n_steps):

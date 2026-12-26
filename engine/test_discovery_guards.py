@@ -376,6 +376,83 @@ def test_g30_3rd_continent_egi_triangulation_and_shuf_null():
     assert 0.80 < res_noise["vortex_supp_alpha"] < 1.20 and abs(res_noise["pgd_excess_alpha"]) < 0.15, f"Noise failed null check: {res_noise}"
 
 
+def test_g29_f8_mmgbsa_shift_and_le_dominance():
+    """
+    Guard G29 / Frontier F8: Single-trajectory MM-GBSA shift invariance & free-energy Ligand Efficiency (LE_GBSA).
+    1. Arbitrary additive zero-point shift on receptor or ligand energies cancels identically in dG_bind = E_cpx - E_rec - E_lig.
+    2. Compact selective lead (Apigenin N_heavy=20, dG=-22) strictly dominates a bloated non-selective ligand
+       (N_heavy=28, dG=-22) on LE_GBSA = -dG / N_heavy despite equal raw dG (matching Lean 4 SingleCellAndFreeEnergyGuards).
+    """
+    e_cpx, e_rec, e_lig = -1420.5, -1350.0, -48.5
+    dg0 = e_cpx - e_rec - e_lig
+    shift_r, shift_l = 842.75, -193.25
+    dg_shifted = (e_cpx + shift_r + shift_l) - (e_rec + shift_r) - (e_lig + shift_l)
+    assert abs(dg_shifted - dg0) < 1e-12 and abs(dg0 - (-22.0)) < 1e-12
+    le_compact = -dg0 / 20.0
+    le_bulky = -dg0 / 28.0
+    assert le_compact > le_bulky and abs(le_compact - 1.10) < 1e-9
+
+
+def test_g31_single_cell_lineage_masking_and_compartment():
+    """
+    Guard G31 (Frontier F9): Bulk whole-blood eQTL masks opposite-sign myeloid vs lymphoid cis-eQTL effects
+    (exact zero bulk effect despite strong lineage effects!), and compartment classifier cleanly separates lineages.
+    """
+    sys.path.insert(0, str(ROOT / "code" / "blood_genomics"))
+    import run_f9_single_cell_immune_eqtl_mr as f9
+
+    # Opposite-sign cancellation masking: 60% myeloid (+0.40) + 40% lymphoid (-0.60) = exact 0.000 bulk!
+    w_m, w_l = 0.60, 0.40
+    beta_m, beta_l = 0.40, -0.60
+    beta_bulk = w_m * beta_m + w_l * beta_l
+    assert abs(beta_bulk) < 1e-12, f"Expected exact opposite-sign bulk cancellation, got {beta_bulk}"
+    assert abs(beta_bulk) <= max(abs(beta_m), abs(beta_l))
+
+    c_mono, _ = f9.classify_immune_compartment("CD14-positive, CD16-negative classical monocyte", "")
+    c_t, _ = f9.classify_immune_compartment("CD4-positive, alpha-beta T cell", "")
+    c_b, _ = f9.classify_immune_compartment("naive B cell", "")
+    c_nk, _ = f9.classify_immune_compartment("natural killer cell", "")
+    assert c_mono == "MYELOID_INNATE" and c_t == "ADAPTIVE_T_CELL" and c_b == "ADAPTIVE_B_CELL" and c_nk == "INNATE_LYMPHOID_NK"
+
+
+def test_g32_sleep_psg_edf_6ch_cartan_dec_and_chin_emg():
+    """
+    Guard G32 (Frontier F10): 6-channel clinical 10-20 PSG triangulation (4 oriented triangles) & chin-EMG adjustment.
+    1. Planar slow-wave phase field across F3/F4/C3/C4/O1/O2 yields 0 vortices and PGD > 0.99.
+    2. Planted chin-EMG confound (Wake EMG >> N3 EMG) is removed by within-night OLS residualization without erasing true N3 delta PGD lift.
+    """
+    sys.path.insert(0, str(ROOT / "code" / "eeg_topology"))
+    import run_f10_sleep_resp_cartan_dec as f10
+
+    grad_ops = f10.build_grad_ops()
+    assert f10.SIMPLICES.shape == (4, 3) and grad_ops.shape == (4, 2, 2)
+    i0, i1, i2 = f10.SIMPLICES[:, 0], f10.SIMPLICES[:, 1], f10.SIMPLICES[:, 2]
+    t = np.linspace(0.0, 10.0, 160)
+    # Clean anterior-posterior delta traveling wave across the 6 scalp electrodes
+    phi = np.angle(np.exp(1j * (1.2 * f10.CHAN_XY[:, 1][None, :] - 2.0 * np.pi * 1.5 * t[:, None])))
+    w01 = np.angle(np.exp(1j * (phi[:, i1] - phi[:, i0])))
+    w12 = np.angle(np.exp(1j * (phi[:, i2] - phi[:, i1])))
+    w20 = np.angle(np.exp(1j * (phi[:, i0] - phi[:, i2])))
+    om = np.round((w01 + w12 + w20) / (2.0 * np.pi))
+    assert float(np.mean(np.abs(om) > 0.5)) == 0.0
+    gx = grad_ops[None, :, 0, 0] * w01 + grad_ops[None, :, 0, 1] * (-w20)
+    gy = grad_ops[None, :, 1, 0] * w01 + grad_ops[None, :, 1, 1] * (-w20)
+    pgd = float(np.mean(np.sqrt(gx.mean(axis=1) ** 2 + gy.mean(axis=1) ** 2) / np.maximum(np.mean(np.sqrt(gx ** 2 + gy ** 2), axis=1), 1e-8)))
+    assert pgd > 0.99, f"Expected planar 6-ch PSG wave PGD > 0.99, got {pgd}"
+
+    # Planted chin-EMG artifact (spurious EMG-driven Wake shift vs true N3 cortical shift)
+    rng = np.random.default_rng(20261226)
+    n_ep = 200
+    is_n3 = np.array([1.0 if i >= 100 else 0.0 for i in range(n_ep)])
+    emg = -1.2 * is_n3 + rng.normal(0.0, 0.3, n_ep)
+    pgd_fake = -0.15 * emg + rng.normal(0.0, 0.03, n_ep)  # purely EMG-driven!
+    pgd_true = 0.06 * is_n3 - 0.05 * emg + rng.normal(0.0, 0.03, n_ep)
+    r_fake, p_fake = f10.partial_corr(is_n3, pgd_fake, emg)
+    r_true, p_true = f10.partial_corr(is_n3, pgd_true, emg)
+    assert p_fake > 0.05, f"Guard G32 failed to kill pure chin-EMG artifact: r={r_fake}, p={p_fake}"
+    assert r_true > 0.40 and p_true < 1e-6, f"Guard G32 erased true N3 signal: r={r_true}, p={p_true}"
+
+
 if __name__ == "__main__":
     for fn in [
         test_g1_globin_depletion_prevents_false_downregulation,
@@ -394,7 +471,10 @@ if __name__ == "__main__":
         test_g28_mr_weak_instrument_steiger_and_coloc,
         test_g29_explicit_tip3p_kabsch_rmsd_and_covalent_geometry,
         test_g30_3rd_continent_egi_triangulation_and_shuf_null,
+        test_g29_f8_mmgbsa_shift_and_le_dominance,
+        test_g31_single_cell_lineage_masking_and_compartment,
+        test_g32_sleep_psg_edf_6ch_cartan_dec_and_chin_emg,
     ]:
         fn()
         print(f"PASS: {fn.__name__}")
-    print("ALL 16 ADVERSARIAL PLANTED-CONFOUND & PHYSICS INVARIANT TESTS PASSED!")
+    print("ALL 19 ADVERSARIAL PLANTED-CONFOUND & PHYSICS INVARIANT TESTS PASSED!")

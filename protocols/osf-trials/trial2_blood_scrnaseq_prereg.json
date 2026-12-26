@@ -1,0 +1,16 @@
+{
+  "schema": "osf-preregistration-template/v1",
+  "trial_id": "SKY-TRIAL-2",
+  "title": "Prospective Longitudinal Whole-Blood & Single-Cell PBMC RNA-seq RCT of Sudarshan Kriya Yoga with Uncentered Deconvolution and Pre-Intervention Negative Control",
+  "design": "Randomized active-controlled longitudinal trial with T1 (run-in -7d), T2 (pre-intervention 0d negative control), T3 (acute +2h / Day 8), and T4 (Week 8 sustained follow-up)",
+  "planned_enrollment_N": 240,
+  "minimum_enrollment_N_ifn_composite": 104,
+  "expected_attrition_pct": 15,
+  "power_basis": "2,000 Monte Carlo runs calibrated to 5-cohort REML Hedges' g=+0.38 (XAF1/ISG15/IFITM3) and deconvolved TLR2 Z=-4.53",
+  "primary_hypothesis": "After globin depletion (G1) and uncentered 6-lineage immune deconvolution (G25), SKY upregulates intracellular Type-I IFN hubs (XAF1, ISG15, IFITM3, PARP10, SMYD5) and suppresses myeloid TLR2 while T2-vs-T1 negative control remains null (G3).",
+  "primary_outcomes": ["Deconvolved intracellular Type-I IFN composite (XAF1/ISG15/IFITM3)", "Uncentered cell-adjusted myeloid TLR2 & lymphoid OAS1/TNFAIP3 scRNA-seq shift", "T2-vs-T1 negative-control drift audit"],
+  "safety_and_confound_guards": ["G1_GLOBIN_DEPLETION", "G3_NEGATIVE_CONTROL_DRIFT", "G4_REGRESSION_TO_MEAN", "G6_EXPRESSION_MATCHED_DECOYS", "G9_INTERGENE_PC1_PERMUTATION_GUARD", "G22_ANTI_CIRCULAR_MODULE_VALIDATION_GUARD", "G25_LEUKOCYTE_DEMARGINATION_CONFOUND_GUARD", "G28_MR_WEAK_INSTRUMENT_STEIGER_AND_COLOC", "G31_SINGLE_CELL_LINEAGE_MASKING_GUARD"],
+  "analysis_code": "code/blood_genomics/audit_f1_blood_deconvolution_N709.py",
+  "lean4_specifications": ["proof/MetaAndConfoundGuards.lean", "proof/DeconvolutionConfoundGuard.lean", "proof/MendelianRandomizationGuards.lean", "proof/SingleCellAndFreeEnergyGuards.lean"],
+  "license": "CC-BY-4.0"
+}

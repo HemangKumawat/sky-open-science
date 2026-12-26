@@ -15,12 +15,13 @@
     "@graph": [
       {
         "@type": "Dataset",
-        "name": "SKY Open Science: Confound-Audited Multi-Omics, Biophysics, 3-Continent EEG/HRV, Explicit TIP3P MD & Lean 4 Proofs (v2.1.0)",
-        "description": "Living interactive open-science data explorer and preprint archive spanning six-cohort blood transcriptomics & N=711 6-lineage NNLS immune deconvolution (11,045 genes + SSIAR audit), live Open Targets/GTEx/gnomAD human genetic causality & two-sample cis-eQTL Mendelian Randomization + Bayesian colocalization (G28), sea-level and Leh 3,500 m SKY cardiopulmonary ODE/SDE simulation (8 protocols), coupled breath-to-cortex 2D spherical Kuramoto neural-field PDE (ShinkaEvolve + CORAL sealed Toulouse holdout), PhysioNet ECG HRV (N=58), 3-continent cross-hardware Cartan-DEC EEG topology & LOSO-CV EMG-ablation (India BioSemi N=98 + France BioSemi N=24 + USA OpenNeuro ds006466 EGI 65-ch), Guard-G24 10-modality SSIAR ecosystem audit, NAOQ19/Kabasura DB-RCT meta-analysis, ChEMBL safety, CellGemma 6-cell replication, AutoDock Vina host/viral docking + 2.0 ns explicit-water TIP3P PME NPT OpenMM GPU MD + covalent Costunolide-KEAP1 Cys151 Michael adduct (G29), and 50 kernel-checked Lean 4 formal proofs across 7 modules (0 sorryAx).",
+        "name": "SKY Open Science: Confound-Audited Multi-Omics, Single-Cell Immune MR, MM-GBSA TIP3P MD, 4-Lab EEG/PSG, Rust/WASM & 105 Lean 4 Proofs (v2.2.0)",
+        "description": "Living interactive open-science data explorer, browser-local Rust/WASM analyzer, BioConfound-30 benchmark, and 4-preprint archive spanning six-cohort blood transcriptomics & N=711 6-lineage NNLS immune deconvolution (11,045 genes + SSIAR audit), live Open Targets/GTEx/gnomAD human genetic causality, two-sample cis-eQTL & single-cell/purified immune lineage Mendelian Randomization + Bayesian colocalization (G28, G31), sea-level and Leh 3,500 m SKY cardiopulmonary ODE/SDE simulation (8 protocols), coupled breath-to-cortex 2D spherical Kuramoto neural-field PDE (ShinkaEvolve + CORAL sealed Toulouse holdout), PhysioNet ECG HRV (N=58), 4-lab cross-hardware Cartan-DEC EEG & overnight clinical PSG topology (India BioSemi N=98 + France BioSemi N=24 + USA OpenNeuro ds006466 EGI 65-ch + Spain OpenNeuro ds005555 BOAS PSG, G30, G32), Guard-G24 10-modality SSIAR ecosystem audit, NAOQ19/Kabasura DB-RCT meta-analysis, ChEMBL safety, CellGemma 6-cell replication, AutoDock Vina host/viral docking + 2.0 ns explicit-water TIP3P PME NPT OpenMM GPU MD + multi-replica MM-GBSA binding free energy (G29), zero-unsafe Rust/WASM kernel, and 105 kernel-checked Lean 4 formal proofs across 8 modules (0 sorryAx).",
         "url": "https://hemang.science/sky-open-science/",
+        "identifier": "https://doi.org/10.5281/zenodo.25654335",
         "sameAs": "https://github.com/HemangKumawat/sky-open-science",
-        "version": "2.1.0",
-        "datePublished": "2026-12-08",
+        "version": "2.2.0",
+        "datePublished": "2026-12-26",
         "license": "https://creativecommons.org/licenses/by/4.0/",
         "creator": {
           "@type": "Person",
@@ -52,6 +53,13 @@
         "author": { "@type": "Person", "name": "Hemang Kumawat" },
         "datePublished": "2026-12-08",
         "url": "https://hemang.science/sky-open-science/assets/Paper3_SKY_MetaEpidemiology_Safety_Trial_Protocols.pdf"
+      },
+      {
+        "@type": "ScholarlyArticle",
+        "headline": "Frontier Causal, Atomistic, and Four-Laboratory Neurophysical Synthesis of Breathwork and Ayurvedic Pharmacology Verified by 105 Lean 4 Theorems and Browser-Local Rust/WASM",
+        "author": { "@type": "Person", "name": "Hemang Kumawat" },
+        "datePublished": "2026-12-26",
+        "url": "https://hemang.science/sky-open-science/assets/Paper4_Frontier_Causal_Atomistic_3Continent_Lean4.pdf"
       }
     ]
   }
@@ -61,14 +69,15 @@
 
 <header class="masthead">
   <div class="container head-inner">
-    <a class="brand" href="#top">SKY Open Science <span class="brand-ver">v2.1.0</span></a>
+    <a class="brand" href="#top">SKY Open Science <span class="brand-ver">v2.2.0</span></a>
     <nav class="primary-nav" aria-label="Primary sections">
       <a href="#chart-blood">Blood &amp; MR</a>
-      <a href="#chart-biophysics">Biophysics &amp; Altitude</a>
-      <a href="#chart-eeg">3-Continent EEG &amp; PDE</a>
-      <a href="#chart-pharma">TIP3P MD &amp; Docking</a>
-      <a href="#chart-meta">Meta-Epi &amp; Power</a>
-      <a href="#guards">30 Guards</a>
+      <a href="#chart-biophysics">Biophysics</a>
+      <a href="#chart-eeg">4-Lab EEG/PSG</a>
+      <a href="#chart-pharma">MD &amp; MM-GBSA</a>
+      <a href="#chart-meta">Meta-Epi</a>
+      <a href="#wasm-lab">WASM Lab</a>
+      <a href="#guards">32 Guards</a>
       <a href="#preprints">Preprints</a>
       <a href="https://github.com/HemangKumawat/sky-open-science">GitHub</a>
     </nav>
@@ -81,33 +90,34 @@
       <div class="hero-kicker">Interactive Open-Science Research Explorer &mdash; Hemang Kumawat (University of M&uuml;nster) &mdash; CC BY 4.0 / MIT</div>
       <h1>Sudarshan Kriya Yoga, Breathwork Biophysics &amp; Ayurvedic Pharmacology — in Open Data</h1>
       <p class="hero-lead">
-        Every empirical claim below is interactive, inspectable down to individual human genes, two-sample cis-eQTL Mendelian Randomization loci, <span class="num">2.0 ns</span> explicit-water TIP3P MD trajectories, and study records, downloadable as CSV or SVG, embeddable via <code>&lt;iframe&gt;</code>, and guarded against <span class="num">30</span> documented confounds across deconvolved blood transcriptomics (<span class="num">N = 711</span>), coupled breath&rarr;cortex PDE dynamics, PhysioNet ECG (<span class="num">N = 58</span>), 3-continent scalp EEG (<span class="num">N = 138</span> across BioSemi &amp; EGI), and <span class="num">231</span> clean studies.
+        Every empirical claim below is interactive, inspectable down to individual human genes, single-cell/lineage cis-eQTL Mendelian Randomization loci, multi-replica explicit-water TIP3P MM-GBSA free-energy trajectories, and study records, testable locally in-browser via our verified <span class="num">51 KB</span> Rust/WASM kernel, and guarded against <span class="num">32</span> documented confounds across deconvolved blood transcriptomics (<span class="num">N = 711</span>), coupled breath&rarr;cortex PDE dynamics, PhysioNet ECG (<span class="num">N = 58</span>), 4-lab scalp EEG &amp; overnight clinical PSG (<span class="num">N = 154</span> across BioSemi, EGI &amp; Micromed), and <span class="num">231</span> clean studies.
       </p>
       <div class="topic-pills">
-        <a class="pill-link primary" href="#chart-blood">Search 11,045 Blood Genes</a>
+        <a class="pill-link primary" href="#wasm-lab">Run Browser-Local WASM Analyzer</a>
+        <a class="pill-link" href="#chart-blood">Search 11,045 Blood Genes</a>
         <a class="pill-link" href="#chart-biophysics">SKY Biophysics Simulator</a>
-        <a class="pill-link" href="#chart-eeg">Dual-Lab EEG Audit</a>
-        <a class="pill-link" href="#chart-pharma">Vina Docking &amp; CellGemma</a>
-        <a class="pill-link" href="#chart-meta">P-Curve &amp; Power Calculator</a>
+        <a class="pill-link" href="#chart-eeg">4-Lab EEG &amp; Sleep PSG</a>
+        <a class="pill-link" href="#chart-pharma">TIP3P MD &amp; MM-GBSA</a>
+        <a class="pill-link" href="#chart-meta">P-Curve &amp; Power</a>
         <a class="pill-link alert" href="https://github.com/HemangKumawat/sky-open-science/issues/new?template=correction-or-review.yml">Challenge a Claim</a>
       </div>
 
       <div class="audit-strip" aria-label="Verification status">
         <div class="audit-cell">
           <div class="audit-val teal">4 / 4 PASS</div>
-          <div class="audit-lbl">Automated integrity audit (<span class="num">27/27</span> JSON checks)</div>
+          <div class="audit-lbl">Automated integrity audit (<span class="num">30/30</span> JSON checks)</div>
         </div>
         <div class="audit-cell">
-          <div class="audit-val">50 Lean 4</div>
-          <div class="audit-lbl">Kernel-checked theorems (<span class="num">0</span> sorryAx) &middot; <span class="num">16/16</span> CI tests</div>
+          <div class="audit-val">105 Lean 4</div>
+          <div class="audit-lbl">Kernel-checked theorems (<span class="num">8</span> modules, <span class="num">0</span> sorryAx) &middot; <span class="num">19/19</span> CI tests</div>
         </div>
         <div class="audit-cell">
-          <div class="audit-val teal">7 / 7 Sealed</div>
+          <div class="audit-val teal">10 / 10 Sealed</div>
           <div class="audit-lbl">SHA-256 pre-registered frontier contracts adjudicated</div>
         </div>
         <div class="audit-cell">
-          <div class="audit-val crimson">30 Guards</div>
-          <div class="audit-lbl">Empirical traps codified (<span class="num">G1&ndash;G30</span>), <span class="num">0</span> silent catches</div>
+          <div class="audit-val crimson">32 Guards</div>
+          <div class="audit-lbl">Empirical traps (<span class="num">G1&ndash;G32</span>) &middot; <code>BioConfound-30</code> <span class="num">30/30</span></div>
         </div>
       </div>
     </div>
@@ -139,6 +149,7 @@
             <button type="button" class="seg-btn" data-blood-view="deconv">F1: N=711 Deconvolution (G25)</button>
             <button type="button" class="seg-btn" data-blood-view="genetics">F2: Human Genetics (G26)</button>
             <button type="button" class="seg-btn" data-blood-view="mr">F5: Two-Sample MR &amp; Coloc (G28)</button>
+            <button type="button" class="seg-btn" data-blood-view="scmr">F9: Single-Cell Immune MR (G31)</button>
           </div>
           <div class="inline-search">
             <input type="search" id="gene-search-input" list="gene-datalist" placeholder="Search any of 11,045 genes (e.g., XAF1, TLR2, STAT1, IL6)..." aria-label="Search human gene symbol">
@@ -348,6 +359,7 @@
             <button type="button" class="seg-btn" data-eeg-view="losocv">Pillai 2026 LOSO-CV EMG Ablation</button>
             <button type="button" class="seg-btn" data-eeg-view="pde">F4: Breath&rarr;Cortex PDE (G27)</button>
             <button type="button" class="seg-btn" data-eeg-view="continent3">F7: 3-Continent &amp; Resp-EEG (G30)</button>
+            <button type="button" class="seg-btn" data-eeg-view="sleep4">F10: 4th-Lab Sleep PSG (G32)</button>
           </div>
         </div>
 
@@ -416,6 +428,7 @@
             <button type="button" class="seg-btn" data-pharma-view="viral">Viral Mpro/PLpro vs Host</button>
             <button type="button" class="seg-btn" data-pharma-view="openmm">F3: OpenMM 300 K MD &amp; Covalent</button>
             <button type="button" class="seg-btn" data-pharma-view="tip3p">F6: 2ns Explicit TIP3P &amp; Covalent (G29)</button>
+            <button type="button" class="seg-btn" data-pharma-view="mmgbsa">F8: Multi-Rep TIP3P MM-GBSA</button>
             <button type="button" class="seg-btn" data-pharma-view="cellgemma">CellGemma 6-Cell Matrix</button>
             <button type="button" class="seg-btn" data-pharma-view="safety">ChEMBL Safety Flags (6)</button>
           </div>
@@ -561,12 +574,76 @@
     </div>
   </section>
 
-  <!-- 30 ANTI-CONFOUND GUARDS -->
-  <section id="guards" class="block alt">
+  <!-- EXPLORER 6: BROWSER-LOCAL RUST/WASM LAB ANALYZER -->
+  <section id="wasm-lab" class="block alt" data-embed-id="wasm-lab">
     <div class="container">
-      <h2>30 Empirically Learned Anti-Confound Guards (G1&ndash;G30)</h2>
+      <h2>6. Browser-Local Verified Rust/WASM Lab Analyzer (Zero Upload)</h2>
       <p class="section-intro">
-        Every methodological trap encountered during this study was codified into a permanent, unit-tested guard in <code>engine/trust_ledger.json</code> and enforced continuously on GitHub Actions CI.
+        Drop your own de-identified EEG phase matrix CSV (<code>rows = frames, cols = channels</code>) or multi-cohort effect-size CSV (<code>effect, se</code>) directly into the browser. All math executes <strong>100% locally on your device</strong> inside our <span class="num">51 KB</span> <code>sky_core.wasm</code> kernel compiled from <code>#![forbid(unsafe_code)]</code> Rust matching our Lean 4 formal proofs &mdash; zero patient data ever leaves your computer.
+      </p>
+
+      <article class="grapher-card" id="wasm-lab-card">
+        <div class="grapher-head">
+          <div>
+            <h3 class="grapher-title">Zero-Upload Cartan-DEC EEG Topology, REML Meta-Analysis &amp; Altitude Biophysics Engine</h3>
+            <p class="grapher-sub">Compiled directly from <code>rust/sky-core</code> &rarr; <code>docs/assets/sky_core.wasm</code> (exact branch-cut antisymmetric <code>wrap_edge</code>, Stokes <code>d&sup2;=0</code>, REML fixed-point solver, and two-sided altitude corridor).</p>
+          </div>
+          <span class="grapher-badge" id="wasm-status-badge">Loading sky_core.wasm...</span>
+        </div>
+
+        <div class="grapher-toolbar">
+          <div class="seg-group" role="group" aria-label="WASM built-in benchmarks">
+            <button type="button" class="seg-btn active" data-wasm-demo="eeg-wave">Demo: 64-ch Traveling Wave</button>
+            <button type="button" class="seg-btn" data-wasm-demo="eeg-vortex">Demo: Quantized Vortex (q=+1)</button>
+            <button type="button" class="seg-btn" data-wasm-demo="eeg-null">Demo: Shuffled Spatial Null</button>
+            <button type="button" class="seg-btn" data-wasm-demo="reml-xaf1">Demo: XAF1 5-Cohort REML</button>
+            <button type="button" class="seg-btn" data-wasm-demo="reml-het">Demo: Confounded Heterogeneity</button>
+            <button type="button" class="seg-btn" data-wasm-demo="bio-leh">Demo: Leh 3,500 m Altitude</button>
+          </div>
+        </div>
+
+        <div class="grapher-body">
+          <div id="wasm-dropzone" class="wasm-dropzone" role="button" tabindex="0" aria-label="Drop CSV file for local WebAssembly analysis">
+            <strong>Drop a local CSV file here (or click to browse) &mdash; runs 100% client-side in WebAssembly</strong>
+            <span>Accepts 2&ndash;3 col REML summary CSV (<code>cohort, effect, se</code>) or &ge;4 col EEG phase CSV (<code>t &times; ch</code> in radians). Zero network upload.</span>
+            <input type="file" id="wasm-file-input" accept=".csv,.tsv,.txt" hidden>
+          </div>
+
+          <div class="slider-grid">
+            <div class="ctrl">
+              <label for="wasm-alt"><span>WASM Elevation</span><output id="wasm-alt-out">3500 m</output></label>
+              <input id="wasm-alt" type="range" min="0" max="5400" step="100" value="3500">
+              <div class="ctrl-hint">Sea level (0 m) &rarr; Leh (3,500 m) &rarr; Collapse (4,566 m)</div>
+            </div>
+            <div class="ctrl">
+              <label for="wasm-vt"><span>WASM Fast-Kriya V<sub>T</sub></span><output id="wasm-vt-out">0.285 L</output></label>
+              <input id="wasm-vt" type="range" min="0.16" max="0.45" step="0.005" value="0.285">
+              <div class="ctrl-hint">0.255 L = Leh hypoxia breach &middot; 0.285 L = Leh safe</div>
+            </div>
+            <div class="ctrl">
+              <label for="wasm-f"><span>WASM Breathing Frequency</span><output id="wasm-f-out">0.95 Hz</output></label>
+              <input id="wasm-f" type="range" min="0.10" max="1.40" step="0.05" value="0.95">
+              <div class="ctrl-hint">Exact Rust/WASM <code>eq_paco2</code> &amp; <code>altitude_pao2</code></div>
+            </div>
+          </div>
+
+          <div id="wasm-output" class="wasm-output-panel" aria-live="polite">Initializing verified WebAssembly kernel...</div>
+        </div>
+
+        <div class="grapher-provenance">
+          <span>Runtime: <code>docs/assets/sky_core.wasm</code> (51 KB, <code>#![forbid(unsafe_code)]</code> core) &middot; Parity: <code>tests/test_sky_regressions.py</code></span>
+          <span>MIT License &middot; 100% Client-Local Privacy</span>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 32 ANTI-CONFOUND GUARDS -->
+  <section id="guards" class="block">
+    <div class="container">
+      <h2>32 Empirically Learned Anti-Confound Guards (G1&ndash;G32) &amp; <code>BioConfound-30</code></h2>
+      <p class="section-intro">
+        Every methodological trap encountered during this study was codified into a permanent, unit-tested guard in <code>engine/trust_ledger.json</code>, benchmarked in <a href="https://github.com/HemangKumawat/sky-open-science/tree/main/benchmarks/bioconfound30"><code>BioConfound-30</code></a> (Naive standard-stats baseline <span class="num">0/30</span> vs Guarded <span class="num">30/30</span>), and enforced continuously on GitHub Actions CI.
       </p>
       <div class="inline-search" style="margin-bottom:0.85rem;">
         <input type="search" id="guard-search" placeholder="Filter guards (globin, EMG, deadspace, Vina, permutation)..." aria-label="Filter guards">
@@ -581,12 +658,12 @@
     </div>
   </section>
 
-  <!-- THREE PREPRINTS & AI MANIFESTS -->
-  <section id="preprints" class="block">
+  <!-- FOUR PREPRINTS & AI MANIFESTS -->
+  <section id="preprints" class="block alt">
     <div class="container">
-      <h2>Three Compiled Preprints, 300-DPI Plates &amp; AI-Native Manifests</h2>
+      <h2>Four Compiled Preprints, 300-DPI Plates, Turnkey OSF Trials &amp; AI-Native Manifests</h2>
       <p class="section-intro">
-        Download the peer-review-ready PDFs, inspect full-resolution vector plates in a modal lightbox, or ingest our machine-readable <code>llms.txt</code> and MLCommons Croissant 1.0 JSON-LD feeds.
+        Download all four peer-review-ready PDFs, inspect full-resolution vector plates in a modal lightbox, clone turnkey OSF Stage-1 Registered Report templates (<code>protocols/osf-trials/</code>), or ingest our machine-readable <code>llms.txt</code> and MLCommons Croissant 1.0 JSON-LD feeds.
       </p>
 
       <div>
@@ -623,6 +700,17 @@
             <a class="btn-sm" href="https://github.com/HemangKumawat/sky-open-science/blob/main/papers/Paper3_SKY_MetaEpidemiology_Safety_Trial_Protocols.tex">LaTeX</a>
           </div>
         </article>
+        <article class="paper-row">
+          <div>
+            <span class="tag tag-ok">Paper 4 (v2.2.0) &middot; Frontier Synthesis</span>
+            <h3>Causal Single-Cell Immune MR, Multi-Replica TIP3P MM-GBSA, 4-Lab EEG/Sleep PSG, Rust/WASM &amp; 105 Lean 4 Formal Proofs</h3>
+            <p>Unified frontier synthesis of F1&ndash;F10 &amp; Waves A&ndash;D: N=711 blood deconvolution, single-cell/purified immune eQTL MR (410 coloc hits, 269 LD confounds rejected), explicit TIP3P MD + MM-GBSA free energy, 4-lab EEG/PSG Cartan-DEC topology (India, France, USA, Spain), BioConfound-30 benchmark, Rust/WASM kernel, and 105 kernel-verified Lean 4 theorems.</p>
+          </div>
+          <div class="paper-actions">
+            <a class="btn-sm" href="assets/Paper4_Frontier_Causal_Atomistic_3Continent_Lean4.pdf">Download PDF</a>
+            <a class="btn-sm" href="https://github.com/HemangKumawat/sky-open-science/blob/main/papers/Paper4_Frontier_Causal_Atomistic_3Continent_Lean4.tex">LaTeX</a>
+          </div>
+        </article>
       </div>
 
       <div class="fig-grid" style="margin-top:1.7rem;">
@@ -644,6 +732,12 @@
           </button>
           <figcaption><strong>Figure 3 (300 DPI printable plate).</strong> Click to inspect full resolution.</figcaption>
         </figure>
+        <figure class="plate">
+          <button type="button" class="fig-trigger" data-img="assets/fig4_frontier_f1_to_f10.png" data-title="Figure 4. Frontier F1&ndash;F10 Synthesis: Single-Cell Immune MR (F9), Explicit TIP3P MM-GBSA Free Energy (F8) &amp; 4-Lab EEG/Sleep PSG Cartan-DEC (F7/F10)">
+            <img src="assets/fig4_frontier_f1_to_f10.png" alt="Figure 4: Single-cell immune MR compartments, TIP3P MM-GBSA binding free energy, and 4-lab EEG/sleep PSG Cartan-DEC topology" loading="lazy">
+          </button>
+          <figcaption><strong>Figure 4 (v2.2.0 Frontier F1&ndash;F10 plate).</strong> Click to inspect full resolution.</figcaption>
+        </figure>
       </div>
 
       <div class="table-scroll" style="margin-top:1.7rem;">
@@ -652,8 +746,12 @@
           <tbody>
             <tr><td><code>llms.txt</code> &amp; <code>llms-full.txt</code></td><td>Concise index and full verified scientific digest for AI research agents</td><td><a href="llms.txt">llms.txt</a> &middot; <a href="llms-full.txt">llms-full.txt</a></td></tr>
             <tr><td><code>croissant.json</code></td><td>MLCommons Croissant 1.0 JSON-LD (Google Dataset Search / Hugging Face)</td><td><a href="assets/croissant.json">assets/croissant.json</a></td></tr>
-            <tr><td><code>proof/*.lean</code> (Lean 4.36)</td><td>32 kernel-checked formal theorems (Cartan-DEC topology &amp; charge quantization, dead-space safety cliff, Leh 3,500 m high-altitude corridor &amp; collapse ceiling, G1/G16/G20 &amp; Zo-1 guards; 0 sorryAx, pure Init, explicit empirical Non-Goals)</td><td><a href="https://github.com/HemangKumawat/sky-open-science/blob/main/proof/README.md">proof/README.md</a> &middot; <a href="https://github.com/HemangKumawat/sky-open-science/blob/main/proof/CartanDecTopology.lean">CartanDec</a> &middot; <a href="https://github.com/HemangKumawat/sky-open-science/blob/main/proof/BiophysicsDeadspace.lean">Biophysics</a> &middot; <a href="https://github.com/HemangKumawat/sky-open-science/blob/main/proof/HighAltitudeGasExchange.lean">Altitude</a> &middot; <a href="https://github.com/HemangKumawat/sky-open-science/blob/main/proof/MetaAndConfoundGuards.lean">Guards</a></td></tr>
-            <tr><td><code>claims.json</code> &amp; <code>integrity_audit_report.json</code></td><td>Structured claims ledger, 21 guards &amp; live 4/4 CI audit proof</td><td><a href="assets/claims.json">claims.json</a> &middot; <a href="assets/integrity_audit_report.json">integrity_audit_report.json</a></td></tr>
+            <tr><td><code>proof/*.lean</code> (Lean 4.36)</td><td>105 kernel-checked formal theorems across 8 modules (Cartan-DEC topology, dead-space cliff, Leh 3,500 m altitude corridor, G1/G16/G20/REML, F1 deconvolution, F4 Kuramoto resonance, F5 MR Wald/Steiger, F8/F9 MM-GBSA &amp; single-cell lineage masking; 0 sorryAx, pure Init)</td><td><a href="https://github.com/HemangKumawat/sky-open-science/blob/main/proof/README.md">proof/README.md</a> &middot; <a href="https://github.com/HemangKumawat/sky-open-science/tree/main/proof">All 8 .lean modules</a></td></tr>
+            <tr><td><code>rust/sky-core</code> &amp; <code>sky_core.wasm</code></td><td>Zero-unsafe Rust kernel + 51 KB WebAssembly browser module with Lean-4 differential fuzz parity</td><td><a href="assets/sky_core.wasm">sky_core.wasm</a> &middot; <a href="https://github.com/HemangKumawat/sky-open-science/tree/main/rust">rust/ source</a></td></tr>
+            <tr><td><code>BioConfound-30</code> Benchmark</td><td>Executable 30-task adversarial AI-for-Science confound benchmark (Naive 0/30 vs Guarded 30/30; 13/30 Lean-4-backed)</td><td><a href="https://github.com/HemangKumawat/sky-open-science/tree/main/benchmarks/bioconfound30">benchmarks/bioconfound30/</a> &middot; <a href="assets/data/bioconfound30_results.json">results.json</a></td></tr>
+            <tr><td>OSF Registered Reports (Trials 1&ndash;4)</td><td>Turnkey Stage-1 OSF pre-registration JSON templates &amp; power curves for clinical/wet-lab partners</td><td><a href="https://github.com/HemangKumawat/sky-open-science/tree/main/protocols/osf-trials">protocols/osf-trials/</a></td></tr>
+            <tr><td><code>claims.json</code> &amp; <code>integrity_audit_report.json</code></td><td>Structured claims ledger, 32 guards &amp; live 4/4 CI audit proof (10/10 sealed frontier contracts)</td><td><a href="assets/claims.json">claims.json</a> &middot; <a href="assets/integrity_audit_report.json">integrity_audit_report.json</a></td></tr>
+            <tr><td>CERN Zenodo DOI &amp; Hugging Face</td><td>Permanent archival DOI + public Croissant &amp; BioConfound-30 datasets on HF Hub</td><td><a href="https://doi.org/10.5281/zenodo.25654335">10.5281/zenodo.25654335</a> &middot; <a href="https://huggingface.co/datasets/Menace6699/sky-open-science">HF sky-open-science</a> &middot; <a href="https://huggingface.co/datasets/Menace6699/bioconfound-30">HF bioconfound-30</a></td></tr>
             <tr><td>Living Peer Review</td><td>Open a structured correction or replication issue to trigger automated CI re-verification</td><td><a href="https://github.com/HemangKumawat/sky-open-science/issues/new?template=correction-or-review.yml">Submit Correction / Review</a></td></tr>
           </tbody>
         </table>
@@ -665,8 +763,8 @@
 <footer>
   <div class="container footer-grid">
     <div>
-      <strong>SKY Open Science (v1.3.0)</strong> &mdash; Hemang Kumawat, University of M&uuml;nster.<br>
-      Clean-room MIT interactive explorer &middot; Curated data, charts &amp; preprints licensed CC BY 4.0.
+      <strong>SKY Open Science (v2.2.0)</strong> &mdash; Hemang Kumawat, University of M&uuml;nster.<br>
+      Clean-room MIT interactive explorer &amp; Rust/WASM kernel &middot; Curated data, charts &amp; 4 preprints licensed CC BY 4.0.
     </div>
     <div class="footer-links">
       <a href="https://github.com/HemangKumawat/sky-open-science">GitHub Repo</a>
@@ -691,5 +789,6 @@
 
 <script src="explorer-core.js" defer></script>
 <script src="explorer-charts.js" defer></script>
+<script src="wasm-lab.js" defer></script>
 </body>
 </html>

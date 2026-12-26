@@ -8,4 +8,8 @@ venv/
 *.log
 *.out
 *.toc
+*.bbl
+*.blg
+.gitnexus/
+rust/target/
 .DS_Store

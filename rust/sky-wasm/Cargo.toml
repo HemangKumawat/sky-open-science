@@ -1,0 +1,31 @@
+[package]
+name = "sky-wasm"
+version = "0.1.0"
+edition = "2021"
+description = "Zero-unsafe WebAssembly browser kernel wrapping sky-core for client-local EEG Cartan-DEC, REML meta-analysis, and SKY biophysics verification"
+publish = false
+
+[workspace]
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+sky-core = { path = "../sky-core" }
+
+[lints.rust]
+unsafe_code = "deny"
+missing_docs = "deny"
+rust_2018_idioms = { level = "deny", priority = -1 }
+
+[lints.clippy]
+all = { level = "deny", priority = -1 }
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+strip = "symbols"

@@ -125,7 +125,8 @@ def analyze_recording(rel_path):
 
     def band_pow(f_lo, f_hi):
         m = (freqs >= f_lo) & (freqs < f_hi)
-        return float(np.trapezoid(psd[m], freqs[m])) if m.sum() >= 2 else 0.0
+        trapezoid = getattr(np, "trapezoid", None) or np.trapz  # NumPy 1.26 has only trapz
+        return float(trapezoid(psd[m], freqs[m])) if m.sum() >= 2 else 0.0
 
     vlf = band_pow(0.0033, 0.04)
     lf = band_pow(0.04, 0.15)

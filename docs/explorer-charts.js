@@ -1,4 +1,4 @@
-/* SKY Open Science v2.1.0 — Five Data-Driven Interactive OWID-Style Explorers (MIT) */
+/* SKY Open Science v2.2.0 — Five Data-Driven Interactive OWID-Style Explorers (MIT) */
 (() => {
   'use strict';
   const SKY = window.SKY;
@@ -35,13 +35,14 @@
     let allGenes = [];
     const bySym = new Map();
 
-    // Load summary + Wave A1 SSIAR audit + Frontier F1 deconvolution + Frontier F2 human genetics + Frontier F5 MR
-    const [summary, ssiarMod, f1Deconv, f2Gen, f5Mr] = await Promise.all([
+    // Load summary + Wave A1 SSIAR audit + Frontier F1 deconvolution + Frontier F2 human genetics + Frontier F5 MR + Frontier F9 Single-Cell MR
+    const [summary, ssiarMod, f1Deconv, f2Gen, f5Mr, f9ScMr] = await Promise.all([
       loadJSON('assets/data/gene_level_5cohort_REML_summary.json'),
       loadJSON('assets/data/ssiar_molecular_modules_audit_N709.json'),
       loadJSON('assets/data/f1_blood_deconvolution_N709.json'),
       loadJSON('assets/data/f2_human_genetics_causality.json'),
       loadJSON('assets/data/f5_twosample_cis_mr.json'),
+      loadJSON('assets/data/f9_single_cell_immune_eqtl_mr.json'),
     ]);
     const hubSyms = ['XAF1', 'ISG15', 'IFITM3', 'IFI44L', 'OAS2', 'PARP10', 'SMYD5', 'TLR2', 'STS', 'GLDC'];
     let curView = 'hubs';
@@ -238,6 +239,53 @@
         ]);
         SKY.setTable('tbl-blood', headers, rows);
         SKY.csvBuilders.blood = () => ({ filename: 'sky-f5-twosample-cis-mr.csv', headers, rows });
+        return;
+      }
+
+      if (curView === 'scmr') {
+        const gs = f9ScMr.per_gene_lineage_mr;
+        const W = 980, H = 365, padL = 108, padR = 235, padT = 26, padB = 42;
+        const maxC = Math.max(25, ...gs.map(g => g.n_lineage_coloc_traits));
+        const sx = v => padL + (v / (maxC * 1.06)) * (W - padL - padR);
+        const rowH = (H - padT - padB) / gs.length;
+        const compCol = {
+          MYELOID_INNATE: COL.teal,
+          ADAPTIVE_T_CELL: COL.cobalt,
+          ADAPTIVE_B_CELL: COL.purple,
+          INNATE_LYMPHOID_NK: COL.amber,
+          NONE: COL.steel,
+        };
+        let out = '';
+        [0, 50, 100, 150, 200].filter(v => v <= maxC * 1.05).forEach(v => {
+          out += `<line x1="${sx(v).toFixed(1)}" y1="${padT}" x2="${sx(v).toFixed(1)}" y2="${H - padB}" stroke="${COL.grid}"/>`;
+          out += `<text x="${sx(v).toFixed(1)}" y="${H - padB + 16}" text-anchor="middle" font-size="10.5" fill="${COL.muted}" font-family="JetBrains Mono,monospace">${v}</text>`;
+        });
+        gs.forEach((g, i) => {
+          const ym = padT + (i + 0.5) * rowH, bh = Math.min(18, rowH * 0.62);
+          const col = compCol[g.dominant_compartment] || COL.steel;
+          const topH = g.top5_lineage_hits && g.top5_lineage_hits[0]
+            ? `${g.top5_lineage_hits[0].lineage}: ${g.top5_lineage_hits[0].gwas_trait} (H4=${g.top5_lineage_hits[0].coloc_PP_H4})`
+            : 'No coloc >= 0.75';
+          const tip = `${g.gene} — Dominant Compartment: ${g.dominant_compartment}\nOneK1K/sceQTL CS: ${g.sceqtl_cs_scanned} · Purified Lineage CS: ${g.purified_immune_eqtl_cs_scanned}\nLineage Coloc Hits (PP.H4>=0.75): ${g.n_lineage_coloc_traits} · Exact-Lead MR: ${g.n_exact_lead_mr}\nLD Confounds Rejected (G28/G31): ${g.n_ld_confounded_rejected_G28}\nTop Hit: ${topH}`;
+          out += `<g data-tip-title="${esc(g.gene)} (F9 Single-Cell Immune MR)" data-tip="${esc(tip)}">`;
+          out += `<text x="${padL - 10}" y="${(ym + 4).toFixed(1)}" text-anchor="end" font-size="11" font-weight="700" font-family="JetBrains Mono,monospace" fill="${COL.navyMid}">${esc(g.gene)}</text>`;
+          out += `<rect x="${padL}" y="${(ym - bh / 2).toFixed(1)}" width="${Math.max(4, sx(g.n_lineage_coloc_traits) - padL).toFixed(1)}" height="${bh.toFixed(1)}" fill="${col}" rx="2"/>`;
+          const note = `${g.dominant_compartment.replace(/_/g, ' ')} · ${g.n_lineage_coloc_traits} coloc · ${g.n_exact_lead_mr} MR`;
+          out += `<text x="${W - padR + 8}" y="${(ym + 4).toFixed(1)}" font-size="9.5" font-family="JetBrains Mono,monospace" fill="${col}">${esc(note)}</text>`;
+          out += `</g>`;
+        });
+        out += `<text x="${(padL + W - padR) / 2}" y="${H - 6}" text-anchor="middle" font-size="10.8" fill="${COL.navyMid}">F9 Cell-Type-Resolved Immune eQTL MR (Guard G31): ${f9ScMr.summary.total_lineage_resolved_coloc_hits} Coloc Hits · ${f9ScMr.summary.total_exact_lead_lineage_MR_hits} Exact MR · ${f9ScMr.summary.total_LD_confounded_rejected_G28} LD Rejected</text>`;
+        svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+        svg.innerHTML = out;
+        SKY.bindTooltips(svg);
+        const headers = ['SKY Hub', 'Dominant Compartment', 'sceQTL CS', 'Purified CS', 'Coloc (H4≥0.75)', 'Exact MR', 'LD Rejected', 'Top Lineage-Trait Hit'];
+        const rows = gs.map(g => [
+          g.gene, g.dominant_compartment, g.sceqtl_cs_scanned, g.purified_immune_eqtl_cs_scanned,
+          g.n_lineage_coloc_traits, g.n_exact_lead_mr, g.n_ld_confounded_rejected_G28,
+          g.top5_lineage_hits && g.top5_lineage_hits[0] ? `${g.top5_lineage_hits[0].lineage} → ${g.top5_lineage_hits[0].gwas_trait}` : 'None'
+        ]);
+        SKY.setTable('tbl-blood', headers, rows);
+        SKY.csvBuilders.blood = () => ({ filename: 'sky-f9-single-cell-immune-mr.csv', headers, rows });
         return;
       }
 
@@ -631,12 +679,13 @@
      EXPLORER 3: DUAL-LAB EEG REPLICATION & CARTAN-DEC TRAVELING WAVES
      ========================================================================= */
   async function initEEGExplorer() {
-    const [eeg98, dec, loso, f4Pde, f7Cont] = await Promise.all([
+    const [eeg98, dec, loso, f4Pde, f7Cont, f10Sleep] = await Promise.all([
       loadJSON('assets/data/ds003969_REPLICATION_held58_and_full98.json'),
       loadJSON('assets/data/cartan_dec_eeg_dual_lab_N122.json'),
       loadJSON('assets/data/pillai2026_losocv_emg_ablation_N122.json'),
       loadJSON('assets/data/f4_coupled_breath_cortex_pde.json'),
       loadJSON('assets/data/f7_multilab_resp_eeg_locking.json'),
+      loadJSON('assets/data/f10_sleep_resp_cartan_dec.json'),
     ]);
     const svg = document.getElementById('svg-eeg');
     let view = 'replication';
@@ -826,6 +875,47 @@
         ];
         SKY.setTable('tbl-eeg', headers, rows);
         SKY.csvBuilders.eeg = () => ({ filename: 'sky-f7-3continent-eeg-and-resp-locking.csv', headers, rows });
+      } else if (view === 'sleep4') {
+        const stages = ['Wake', 'N1', 'N2', 'N3', 'REM'];
+        const traj = f10Sleep.sleep_stage_trajectory_emg_adjusted;
+        const ctr = f10Sleep.paired_sleep_stage_contrasts;
+        const resp = f10Sleep.within_night_respiratory_coupling_emg_partialed;
+        const syP = v => pT + ((0.32 - v) / 0.16) * (H - pT - pB);
+        const slot = (W - pL - pR) / stages.length;
+        let s = '';
+        [0.18, 0.22, 0.26, 0.30].forEach(v => {
+          s += `<line x1="${pL}" y1="${syP(v).toFixed(1)}" x2="${W - pR}" y2="${syP(v).toFixed(1)}" stroke="${COL.grid}"/>`;
+          s += `<text x="${pL - 8}" y="${(syP(v) + 4).toFixed(1)}" text-anchor="end" font-size="10.5" fill="${COL.muted}" font-family="JetBrains Mono,monospace">+${v.toFixed(2)}</text>`;
+        });
+        const pts = stages.map((st, i) => `${(pL + (i + 0.5) * slot).toFixed(1)},${syP(traj[st].delta_pgd_emg_adj).toFixed(1)}`).join(' ');
+        s += `<polyline fill="none" stroke="${COL.navy}" stroke-width="2.5" points="${pts}"/>`;
+        stages.forEach((st, i) => {
+          const cx = pL + (i + 0.5) * slot, bw = 54;
+          const v = traj[st].delta_pgd_emg_adj;
+          const vs = traj[st].delta_vsupp_emg_adj;
+          const col = st === 'N3' ? COL.teal : (st === 'N2' ? COL.cobalt : (st === 'REM' ? COL.purple : COL.steel));
+          const tip = `Sleep Stage ${st} (OpenNeuro ds005555 BOAS, N=${f10Sleep.n_nights} nights = ${f10Sleep.total_sleep_hours} h)\nEMG-Adjusted Delta PGD Excess: +${v.toFixed(4)}\nEMG-Adjusted Delta Vortex Supp: ${vs.toFixed(4)}×\nEMG-Adjusted Alpha Vortex Supp: ${traj[st].alpha_vsupp_emg_adj.toFixed(4)}×\nN3 vs Wake Delta PGD: t=${ctr.N3_vs_Wake_delta_pgd_emg_adj.t}, p=${ctr.N3_vs_Wake_delta_pgd_emg_adj.p}\nN3 vs REM Delta PGD: t=${ctr.N3_vs_REM_delta_pgd_emg_adj.t}, p=${ctr.N3_vs_REM_delta_pgd_emg_adj.p}`;
+          s += `<g data-tip-title="BOAS Sleep Stage: ${st} (F10)" data-tip="${esc(tip)}">`;
+          s += `<rect x="${(cx - bw / 2).toFixed(1)}" y="${syP(v).toFixed(1)}" width="${bw}" height="${Math.max(4, syP(0.16) - syP(v)).toFixed(1)}" fill="${col}" fill-opacity="0.82" rx="3"/>`;
+          s += `<circle cx="${cx.toFixed(1)}" cy="${syP(v).toFixed(1)}" r="5" fill="${col}" stroke="#fff" stroke-width="1.8"/>`;
+          s += `<text x="${cx.toFixed(1)}" y="${(syP(v) - 9).toFixed(1)}" text-anchor="middle" font-size="10.5" font-weight="700" font-family="JetBrains Mono,monospace" fill="${col}">+${v.toFixed(3)}</text>`;
+          s += `<text x="${cx.toFixed(1)}" y="${H - 22}" text-anchor="middle" font-size="11.5" font-weight="700" fill="${COL.navyMid}">${st}</text>`;
+          s += `<text x="${cx.toFixed(1)}" y="${H - 7}" text-anchor="middle" font-size="9.5" font-family="JetBrains Mono,monospace" fill="${COL.muted}">v=${vs.toFixed(2)}×</text>`;
+          s += `</g>`;
+        });
+        s += `<rect x="${pL + 10}" y="${pT + 2}" width="440" height="44" rx="4" fill="#f0f4fa" stroke="${COL.grid}"/>`;
+        s += `<text x="${pL + 20}" y="${pT + 18}" font-size="10.3" font-weight="700" fill="${COL.navy}">4th-Lab Spain PSG (N=${f10Sleep.n_nights}, ${f10Sleep.total_sleep_hours} h, Micromed, Guard G32)</text>`;
+        s += `<text x="${pL + 20}" y="${pT + 35}" font-size="9.6" font-family="JetBrains Mono,monospace" fill="${COL.teal}">N3>Wake p=${ctr.N3_vs_Wake_delta_pgd_emg_adj.p} · N3>REM p=${ctr.N3_vs_REM_delta_pgd_emg_adj.p} · Resp→δPGD r=${resp.r_resp_conc_vs_delta_pgd_emg_adj.mean_r} (p=${resp.r_resp_conc_vs_delta_pgd_emg_adj.p})</text>`;
+        svg.innerHTML = s;
+        const headers = ['Stage / Paired Test (Guard G32)', 'Delta PGD (EMG-Adj)', 'Delta Vortex Supp', 'Alpha Vortex Supp', 't-stat / p-value'];
+        const rows = [
+          ...stages.map(st => [`Stage: ${st}`, `+${traj[st].delta_pgd_emg_adj}`, `${traj[st].delta_vsupp_emg_adj}×`, `${traj[st].alpha_vsupp_emg_adj}×`, `N=${f10Sleep.n_nights} nights (${f10Sleep.total_clean_30s_epochs} epochs)`]),
+          ['Paired: N3 vs Wake Delta PGD (EMG-adj)', `+${ctr.N3_vs_Wake_delta_pgd_emg_adj.delta_a_minus_b}`, `${ctr.N3_vs_Wake_delta_vsupp_emg_adj.delta_a_minus_b}`, `${ctr.N3_vs_Wake_alpha_vsupp_emg_adj.delta_a_minus_b}`, `t=${ctr.N3_vs_Wake_delta_pgd_emg_adj.t}, p=${ctr.N3_vs_Wake_delta_pgd_emg_adj.p}`],
+          ['Paired: N3 vs REM Delta PGD (EMG-adj)', `+${ctr.N3_vs_REM_delta_pgd_emg_adj.delta_a_minus_b}`, `${ctr.N3_vs_REM_delta_vsupp_emg_adj.delta_a_minus_b}`, `${ctr.N3_vs_REM_alpha_vsupp_emg_adj.delta_a_minus_b}`, `t=${ctr.N3_vs_REM_delta_pgd_emg_adj.t}, p=${ctr.N3_vs_REM_delta_pgd_emg_adj.p}`],
+          ['Within-Night Resp Regularity → δ-PGD', `r=${resp.r_resp_conc_vs_delta_pgd_emg_adj.mean_r}`, 'EMG-partialed', 'Thoracic/Abd belt', `t=${resp.r_resp_conc_vs_delta_pgd_emg_adj.t}, p=${resp.r_resp_conc_vs_delta_pgd_emg_adj.p}`],
+        ];
+        SKY.setTable('tbl-eeg', headers, rows);
+        SKY.csvBuilders.eeg = () => ({ filename: 'sky-f10-4th-lab-sleep-psg-cartan-dec.csv', headers, rows });
       }
       SKY.bindTooltips(svg);
     }
@@ -844,12 +934,13 @@
      EXPLORER 4: STRUCTURAL PHARMACOLOGY (VINA POCKETS + CELLGEMMA 6-CELL)
      ========================================================================= */
   async function initPharmaExplorer() {
-    const [vina, cg, viral, f3Md, f6Tip] = await Promise.all([
+    const [vina, cg, viral, f3Md, f6Tip, f8Mmgbsa] = await Promise.all([
       loadJSON('assets/data/cartan_pocket_vina_docking.json'),
       loadJSON('assets/data/cellgemma_replicated_and_crispr.json'),
       loadJSON('assets/data/ayurveda_viral_vs_host_dual_mechanism.json'),
       loadJSON('assets/data/f3_covalent_and_openmm_md.json'),
       loadJSON('assets/data/f6_explicit_tip3p_and_covalent_md.json'),
+      loadJSON('assets/data/f8_mmgbsa_binding_free_energy.json').catch(() => null),
     ]);
     const svg = document.getElementById('svg-pharma');
     const svgWrap = document.getElementById('pharma-svg-wrap');
@@ -1058,6 +1149,40 @@
         ]);
         SKY.setTable('tbl-pharma', headers, rows);
         SKY.csvBuilders.pharma = () => ({ filename: 'sky-f6-explicit-tip3p-and-covalent-md.csv', headers, rows });
+      } else if (view === 'mmgbsa' && f8Mmgbsa) {
+        const cpx = f8Mmgbsa.complexes;
+        const pL2 = 215, pR2 = 210;
+        const minDG = Math.min(-45, ...cpx.map(c => c.dG_mmgbsa_pooled_mean_kcal_mol - c.dG_mmgbsa_pooled_sd_kcal_mol)) * 1.08;
+        const sx = v => pL2 + ((0 - v) / (0 - minDG)) * (W - pL2 - pR2);
+        const rowH = (H - pT - pB) / cpx.length;
+        let s = '';
+        [0, -10, -20, -30, -40, -50].filter(v => v >= minDG).forEach(v => {
+          s += `<line x1="${sx(v).toFixed(1)}" y1="${pT}" x2="${sx(v).toFixed(1)}" y2="${H - pB}" stroke="${v === -15 ? COL.teal : COL.grid}" ${v === -15 ? 'stroke-dasharray="5,3"' : ''}/>`;
+          s += `<text x="${sx(v).toFixed(1)}" y="${H - pB + 16}" text-anchor="middle" font-size="10.5" fill="${COL.muted}" font-family="JetBrains Mono,monospace">${v}</text>`;
+        });
+        cpx.forEach((c, i) => {
+          const ym = pT + (i + 0.5) * rowH, bh = Math.min(24, rowH * 0.58);
+          const col = c.role.includes('positive') ? COL.purple : (c.role.includes('negative') ? COL.crimson : (c.complex.includes('TLR2') ? COL.cobalt : COL.teal));
+          const xEnd = sx(c.dG_mmgbsa_pooled_mean_kcal_mol);
+          const xLo = sx(c.dG_mmgbsa_pooled_mean_kcal_mol - c.dG_mmgbsa_pooled_sd_kcal_mol);
+          const xHi = sx(Math.min(0, c.dG_mmgbsa_pooled_mean_kcal_mol + c.dG_mmgbsa_pooled_sd_kcal_mol));
+          const tip = `${c.complex} (${c.role}, N_heavy=${c.n_heavy})\nMulti-Replica Explicit TIP3P (${c.n_replicas}×, ${c.total_md_ns} ns, ${c.n_mmgbsa_snapshots} frames)\nMM-GBSA ΔG_bind = ${c.dG_mmgbsa_pooled_mean_kcal_mol} ± ${c.dG_mmgbsa_pooled_sd_kcal_mol} kcal/mol (rep SEM ±${c.dG_mmgbsa_replica_sem_kcal_mol})\nFree-Energy Ligand Efficiency LE_GBSA = ${c.LE_mmgbsa_kcal_per_heavy} kcal/mol/heavy\nMean eq_RMSD = ${c.mean_eq_RMSD_A} Å · Direct HB = ${c.mean_direct_hbonds} · H2O HB = ${c.mean_water_bridged_hbonds}`;
+          s += `<g data-tip-title="${esc(c.complex)} (F8 MM-GBSA)" data-tip="${esc(tip)}">`;
+          s += `<text x="${pL2 - 10}" y="${(ym + 4).toFixed(1)}" text-anchor="end" font-size="10.8" font-weight="700" fill="${COL.navyMid}">${esc(c.complex.replace(/_/g, ' '))}</text>`;
+          s += `<rect x="${pL2}" y="${(ym - bh / 2).toFixed(1)}" width="${Math.max(4, xEnd - pL2).toFixed(1)}" height="${bh.toFixed(1)}" fill="${col}" fill-opacity="0.88" rx="2.5"/>`;
+          s += `<line x1="${xHi.toFixed(1)}" y1="${ym.toFixed(1)}" x2="${xLo.toFixed(1)}" y2="${ym.toFixed(1)}" stroke="${COL.navy}" stroke-width="1.5"/>`;
+          s += `<text x="${W - pR2 + 8}" y="${(ym + 4).toFixed(1)}" font-size="9.8" font-family="JetBrains Mono,monospace" fill="${col}">${c.dG_mmgbsa_pooled_mean_kcal_mol.toFixed(1)} · LE=${c.LE_mmgbsa_kcal_per_heavy.toFixed(3)}</text>`;
+          s += `</g>`;
+        });
+        s += `<text x="${(pL2 + W - pR2) / 2}" y="${H - 6}" text-anchor="middle" font-size="10.6" fill="${COL.navyMid}">F8 Multi-Replica Explicit TIP3P → OpenMM MM-GBSA ΔG_bind (kcal/mol; further right = stronger binding) &amp; LE_GBSA</text>`;
+        svg.innerHTML = s;
+        const headers = ['Complex', 'Role', 'N_heavy', 'MD (ns)', 'MM-GBSA ΔG (kcal/mol)', 'Rep SEM', 'LE_GBSA', 'Mean eq_RMSD (Å)', 'Direct / H₂O HB'];
+        const rows = cpx.map(c => [
+          c.complex, c.role, c.n_heavy, c.total_md_ns, `${c.dG_mmgbsa_pooled_mean_kcal_mol} ± ${c.dG_mmgbsa_pooled_sd_kcal_mol}`,
+          c.dG_mmgbsa_replica_sem_kcal_mol, c.LE_mmgbsa_kcal_per_heavy, c.mean_eq_RMSD_A, `${c.mean_direct_hbonds} / ${c.mean_water_bridged_hbonds}`
+        ]);
+        SKY.setTable('tbl-pharma', headers, rows);
+        SKY.csvBuilders.pharma = () => ({ filename: 'sky-f8-mmgbsa-binding-free-energy.csv', headers, rows });
       } else {
         const arm = cg.arm_a_multicell_6cell_replication_tahoe;
         const base = arm['D-Glucose'];

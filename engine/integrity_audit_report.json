@@ -1,11 +1,11 @@
 {
-  "generated_utc": "2026-12-11T04:19:28Z",
+  "generated_utc": "2026-12-26T10:39:39Z",
   "overall_score": "4/4",
   "all_4_passed": true,
   "pillar1_score_verification": {
     "passed": true,
-    "n_passed": 27,
-    "n_total": 27,
+    "n_passed": 30,
+    "n_total": 30,
     "checks": [
       {
         "check": "Blood 6-cohort N=709 & IFN Z=+3.88",
@@ -138,9 +138,24 @@
         "detail": "Apig_Mpro=0.934A(HB=4.76+H2O=3.12), Echi=2.098A, Cost_KEAP1=1.677A(SG-Cb=1.833A)"
       },
       {
-        "check": "Frontier F7 3-continent USA EGI EEG (G30: alpha<0.20, EMG-immune p>0.1 despite shock EMG p<1e-6, India Resp->PGD p<0.005) & 7/7 immutable ledger",
+        "check": "Frontier F7 3-continent USA EGI EEG (G30: alpha<0.20, EMG-immune p>0.1 despite shock EMG p<1e-6, India Resp->PGD p<0.005)",
         "passed": true,
-        "detail": "USA_alpha=0.0957x, Shock_EMG_p=3.893e-11, Shock_Vort_p=0.668, Ind_RespPGD_r=-0.1921, adj=7/7"
+        "detail": "USA_alpha=0.0957x, Shock_EMG_p=3.893e-11, Shock_Vort_p=0.668, Ind_RespPGD_r=-0.1921"
+      },
+      {
+        "check": "Frontier F8 multi-replica explicit TIP3P MM-GBSA free energy (Nirmatrelvir & Apigenin dG<-15 & LE_GBSA beats Echitamine)",
+        "passed": true,
+        "detail": "Nirm=-39.179(LE=1.1194), ApigMpro=-29.485(LE=1.4742), ApigTLR2=-33.436(LE=1.6718), Echi=-31.589(LE=1.1282)"
+      },
+      {
+        "check": "Frontier F9 single-cell & purified immune-lineage eQTL MR (G31: >=8/10 hubs, >=300 coloc, >=30 exact MR, >200 LD rejected)",
+        "passed": true,
+        "detail": "hubs=9/10, coloc=410, exactMR=44, LD_rej=269"
+      },
+      {
+        "check": "Frontier F10 4th-lab Spain PSG (G32: N>=16, N3>Wake & N3>REM p<1e-3 EMG-adj) + BioConfound-30 (30/30 vs 0/30) + 10/10 sealed ledger",
+        "passed": true,
+        "detail": "F10_N=16(120.3h), N3vsWake_p=8.036e-07, N3vsREM_p=0.000627, BC30=30/30, adj=10/10"
       }
     ]
   },
@@ -148,35 +163,51 @@
     "passed": true,
     "adversarial_guard_suite_passed": true,
     "adversarial_output_tail": [
-      "PASS: test_g29_explicit_tip3p_kabsch_rmsd_and_covalent_geometry",
-      "PASS: test_g30_3rd_continent_egi_triangulation_and_shuf_null",
-      "ALL 16 ADVERSARIAL PLANTED-CONFOUND & PHYSICS INVARIANT TESTS PASSED!"
+      "PASS: test_g31_single_cell_lineage_masking_and_compartment",
+      "PASS: test_g32_sleep_psg_edf_6ch_cartan_dec_and_chin_emg",
+      "ALL 19 ADVERSARIAL PLANTED-CONFOUND & PHYSICS INVARIANT TESTS PASSED!"
     ],
-    "n_python_files_scanned": 35,
+    "n_python_files_scanned": 38,
     "dark_silent_catches": [],
     "lean4_formal_proofs": {
       "passed": true,
       "status": "kernel-verified",
       "lean_version": "Lean (version 4.36.0-rc2, x86_64-unknown-linux-gnu, commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a, Release)",
-      "n_files": 7,
-      "n_theorems": 50,
+      "n_files": 8,
+      "n_theorems": 105,
       "files": [
         {
           "file": "BiophysicsDeadspace.lean",
-          "n_theorems": 7,
+          "n_theorems": 23,
           "theorems": [
             "alveolarVent_zero_le_deadspace",
             "alveolarVent_pos_gt_deadspace",
             "alveolarVent_strict_mono",
+            "eqPaCO2Raw_strict_antimono",
+            "eqPaCO2Raw_safety_floor_iff_crit_vt",
+            "crit_vt_strict_antimono_in_freq",
+            "shallow_sky_safe_vs_deep_breach_raw",
+            "eqPaCO2_some",
+            "eqPaCO2_none_of_deadspace",
+            "eqPaCO2_none_of_no_breathing",
+            "eqPaCO2_some_iff",
+            "eqPaCO2_none_iff",
+            "eqPaCO2_some_pos",
             "eqPaCO2_strict_antimono",
             "safety_floor_iff_crit_vt",
-            "crit_vt_strict_antimono_in_freq",
-            "shallow_sky_safe_vs_deep_breach"
+            "shallow_sky_safe_vs_deep_breach",
+            "eqPaCO2Raw_zero_at_deadspace",
+            "eqPaCO2Raw_deadspace_reads_below_any_floor",
+            "deadspace_has_no_verdict",
+            "fast_kriya_crit_vt_exact",
+            "safety_floor_iff_crit_deadspace",
+            "fast_kriya_crit_deadspace_exact",
+            "eulerStep_preserves_floor"
           ]
         },
         {
           "file": "CartanDecTopology.lean",
-          "n_theorems": 10,
+          "n_theorems": 32,
           "theorems": [
             "edgeForm_antisymm",
             "edgeForm_gauge_invariant",
@@ -187,7 +218,29 @@
             "small_step_zero_vorticity",
             "wrapInt_gauge_invariant",
             "wrapped_holonomy_quantized",
-            "biosemi64_bijection"
+            "biosemi64_bijection",
+            "unwrapped_curvature_identically_zero",
+            "wrapInt_decomp",
+            "wrapInt_range",
+            "wrapInt_unique",
+            "wrapInt_periodic",
+            "wrapInt_idem",
+            "wrapInt_large_gauge_invariant",
+            "wrapInt_rewrapped_gauge_invariant",
+            "wrappedCurv_rewrapped_gauge_invariant",
+            "wrapInt_neg_off_cut",
+            "wrapInt_neg_on_cut",
+            "wrapInt_antisymm_iff_off_cut",
+            "wrapInt_symmetric_at_cut",
+            "wrappedCurv_orientation_flip_off_cut",
+            "branch_cut_breaks_orientation_flip",
+            "offcut_vortex_flips_sign",
+            "unoriented_wrap_breaks_stokes_on_cut",
+            "wrapPy_eq_neg_wrapInt_neg",
+            "wrapPy_symmetric_at_cut",
+            "wrapOriented_antisymm",
+            "wrapped_stokes_adjacent_triangles",
+            "noDupStrings_sound"
           ]
         },
         {
@@ -229,7 +282,7 @@
         },
         {
           "file": "MetaAndConfoundGuards.lean",
-          "n_theorems": 8,
+          "n_theorems": 19,
           "theorems": [
             "globin_confound_false_drop",
             "globin_depletion_restores_null",
@@ -238,7 +291,18 @@
             "zo1_identity_transport",
             "zo1_transport_transitive",
             "simonsohn_pp_strict_mono",
-            "simonsohn_half_curve_iff"
+            "simonsohn_half_curve_iff",
+            "simonsohn_pp_lt_one_iff",
+            "simonsohn_pp_unit_interval",
+            "simonsohn_pp_ge_one_outside_domain",
+            "simonsohnPPGuarded_some_unit_interval",
+            "residual_depletion_perfect",
+            "residual_depletion_none",
+            "residual_depletion_bias_exact",
+            "residual_depletion_false_drop",
+            "decoy_selectivity_residual_bias",
+            "zo1_eps_identity_transport",
+            "zo1_eps_transport_transitive"
           ]
         },
         {
@@ -252,6 +316,18 @@
             "sync_noise_ratio_strict_mono",
             "sky_resonance_vs_rest_and_fast_kriya"
           ]
+        },
+        {
+          "file": "SingleCellAndFreeEnergyGuards.lean",
+          "n_theorems": 6,
+          "theorems": [
+            "mmgbsa_shift_invariance",
+            "mmgbsa_cycle_closure_ddg",
+            "le_gbsa_compact_dominance",
+            "bulk_eqtl_upper_bound",
+            "lineage_cancellation_masking",
+            "concrete_f8_efficiency_beats_raw_mw_bias"
+          ]
         }
       ],
       "errors": []
@@ -259,24 +335,22 @@
   },
   "pillar3_citation_verification": {
     "passed": true,
-    "mode": "offline-syntax-validated",
-    "total_identifiers_verified": 0,
-    "total_identifiers_syntax_checked": 25,
-    "n_unverified": 25,
+    "mode": "live-api-verified",
+    "total_identifiers_verified": 26,
     "n_hallucinated_or_missing": 0,
     "breakdown": {
       "PMIDs": "14/14",
       "PMCIDs": "1/1",
       "GEO_GSEs": "6/6",
       "arXiv_IDs": "1/1",
-      "OpenNeuro_ds": "3/3",
+      "OpenNeuro_ds": "4/4",
       "ClinicalTrials_NCT": "0/0"
     },
     "missing_ids": []
   },
   "pillar4_method_code_and_privacy_parity": {
     "passed": true,
-    "n_links_checked": 61,
+    "n_links_checked": 75,
     "n_broken": 0,
     "broken": [],
     "json_errors": [],

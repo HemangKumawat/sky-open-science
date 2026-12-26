@@ -1,0 +1,17 @@
+{
+  "schema": "osf-preregistration-template/v1",
+  "trial_id": "SKY-TRIAL-3",
+  "title": "Within-Subject Crossover Study of Capnography Dead-Space Cliff, Post-Practice Tonic RMSSD, and High-Density Cartan-DEC EEG Under Paced 0.10 Hz vs Multi-Rate SKY",
+  "design": "Single-site randomized within-subject crossover (0.10 Hz resonant slow vs trained shallow fast Kriya vs spontaneous rest) with continuous EtCO2 capnography, ECG, respiratory belt, and 64-ch EEG + 20-min post-practice spontaneous recovery",
+  "planned_enrollment_N": 112,
+  "substudy_N_capnography_cliff": 12,
+  "substudy_N_post20m_rmssd": 53,
+  "expected_attrition_pct": 15,
+  "power_basis": "2,000 Monte Carlo runs (90% power at N=12 for EtCO2 cliff; 80% at N=53 for post-20m tonic RMSSD; 80% at N=112 for post-20m Cartan-DEC vortex suppression)",
+  "primary_hypothesis": "Trained shallow fast Kriya (Vt~0.255 L) preserves normocapnic EtCO2 (>=30 mmHg) vs deep fast breathing (<24 mmHg cliff); 0.10 Hz slow breathing maximizes EMG-immune Cartan-DEC alpha PGD coherence & vortex annihilation (F4/F7), and true tonic vagal gain is evaluated strictly during post-practice spontaneous recovery (G15).",
+  "primary_outcomes": ["Minimum EtCO2 & Vt safety cliff (G14/G23)", "Post-20m spontaneous RMSSD (G15)", "EMG-partialed Cartan-DEC alpha vortex suppression & PGD excess (G11/G21/G30)"],
+  "safety_and_confound_guards": ["G10_SENSOR_RAIL_GUARD", "G11_MYOGENIC_SPATIAL_GUARD", "G12_RESP_CENTROID_GUARD", "G14_DEADSPACE_VENTILATION_BOUNDARY", "G15_BAROREFLEX_RSA_RESONANCE_GUARD", "G17_CROSS_LAB_AGE_AND_MONTAGE_GUARD", "G21_TOPOLOGICAL_WAVE_AND_SITE_DOSE_GUARD", "G23_HIGH_ALTITUDE_HYPOXIA_CORRIDOR_GUARD", "G27_CORAL_SEALED_GRADER_AND_RESONANCE_GUARD", "G30_3RD_CONTINENT_CROSS_HARDWARE_AND_EMG_IMMUNITY_GUARD"],
+  "analysis_code": "code/eeg_topology/run_f4_coupled_breath_cortex_pde.py",
+  "lean4_specifications": ["proof/CartanDecTopology.lean", "proof/BiophysicsDeadspace.lean", "proof/HighAltitudeGasExchange.lean", "proof/NeuralFieldVortexCoupling.lean"],
+  "license": "CC-BY-4.0"
+}

@@ -1,0 +1,16 @@
+{
+  "schema": "osf-preregistration-template/v1",
+  "trial_id": "SKY-TRIAL-4",
+  "title": "Primary Human Donor PBMC Perturbation, SARS-CoV-2 Mpro / Human TLR2 Binding & KEAP1 Covalent Assay, and Botanical Drug-Interaction Safety Panel (NAOQ19 / Kabasura)",
+  "design": "Ex-vivo human donor PBMC dose-response assay (n=6-12 healthy donors x 3 technical replicates) paired with biochemical SPR/FRET Mpro & TLR2 IC50/Kd, MS/MS KEAP1 Cys151 covalent adduct verification, and CYP3A4/2C9/1A2 + MAOA + 11beta-HSD2 safety panel",
+  "planned_enrollment_N": 12,
+  "minimum_donors_N": 6,
+  "expected_attrition_pct": 0,
+  "power_basis": "2,000 Monte Carlo paired donor simulations calibrated to 6-cell CellGemma-e4b effect sizes (NRF2/NF-kB/IFN)",
+  "primary_hypothesis": "Apigenin exhibits selective direct binding & inhibition at Mpro and TLR2 outperforming negative control Echitamine (F6/F8), Costunolide forms a verifiable covalent Michael adduct at KEAP1 Cys151 driving NRF2 activation (F3/F6), and Piperine / Glycyrrhizic acid reproduce ChEMBL MAOA / 11beta-HSD2 / NF-kB safety liabilities requiring clinical exclusion screening.",
+  "primary_outcomes": ["Mpro FRET IC50 & TLR2 SPR Kd (Apigenin vs Nirmatrelvir vs Echitamine)", "KEAP1 Cys151 intact-protein MS/MS adduct (Costunolide vs Withaferin A)", "Primary PBMC CC50/EC50 therapeutic index & CYP/MAOA/11beta-HSD2 IC50"],
+  "safety_and_confound_guards": ["G19_MULTICELL_REPLICATION_GUARD", "G20_LIGAND_EFFICIENCY_AND_DECOY_BOX_GUARD", "G24_PUBLISHER_TIER_AND_MODALITY_FIT_GUARD", "G29_EXPLICIT_TIP3P_SOLVATION_AND_COVALENT_GUARD"],
+  "analysis_code": "code/phytochem_docking/run_f8_mmgbsa_binding_free_energy.py",
+  "lean4_specifications": ["proof/MetaAndConfoundGuards.lean", "proof/SingleCellAndFreeEnergyGuards.lean"],
+  "license": "CC-BY-4.0"
+}

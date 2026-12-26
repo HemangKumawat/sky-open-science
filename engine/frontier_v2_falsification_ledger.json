@@ -111,6 +111,51 @@
       "grade_scope": "Public multi-lab resting/paced-breathing scalp EEG; continuous simultaneous capnography + high-density EEG during SKY remains wet-lab Trial 3.",
       "contract_sha256": "1e85e107822fccc277c2f2d2e66290dcba501c65028e46b9654eafea723fb67a",
       "registered_utc": "2026-12-11T03:09:18Z"
+    },
+    "F8_THERMODYNAMIC_FREE_ENERGY_MD": {
+      "hypothesis_id": "F8_THERMODYNAMIC_FREE_ENERGY_MD",
+      "title": "Multi-Replica Explicit TIP3P PME MD + OpenMM MM-GBSA Thermodynamic Binding Free Energy (Mpro & TLR2)",
+      "domain": "Thermodynamic Structural Biophysics",
+      "sampling_unit": "2 independent explicit-TIP3P + 0.15 M NaCl NPT replicas (2x1.0 ns = 2.0 ns/complex, 80+ snapshots) + MM-GBSA OBC2 free energy",
+      "primary_claim": "Evaluating thermodynamic MM-GBSA binding free energy (dG_bind = <E_complex - E_receptor - E_ligand>) and free-energy ligand efficiency (LE_GBSA = -dG_bind / N_heavy) across multi-replica explicit TIP3P MD trajectories separates FDA inhibitor Nirmatrelvir and selective flavonoid Apigenin (Mpro 7VH8 & host TLR2 2Z7X) from non-selective negative control Echitamine, resolving Frontier F6's kinetic-trapping limit (Guard G29).",
+      "null_hypothesis": "Apigenin shows unfavorable or indistinguishable MM-GBSA free energy / ligand efficiency compared to negative control Echitamine across independent explicit-solvent replicas (Welch p >= 0.05 or dG_bind > -10 kcal/mol).",
+      "sharpest_disconfirmer": "Compare multi-replica MM-GBSA dG_bind, LE_GBSA, and polar/nonpolar decomposition of Apigenin (Mpro & TLR2) directly against FDA positive control Nirmatrelvir and negative control Echitamine under identical forcefield & salt.",
+      "success_threshold": "Nirmatrelvir & Apigenin achieve dG_bind < -15 kcal/mol with Apigenin LE_GBSA strictly exceeding Echitamine across replicas",
+      "falsification_threshold": "Apigenin dG_bind > -10 kcal/mol in both Mpro and TLR2 OR Echitamine outperforms Apigenin on both dG_bind and LE_GBSA",
+      "sealed_holdout": "Independent random velocity seeds (42, 137) evaluated blind with single-trajectory MM-GBSA without post-hoc dielectric tuning",
+      "grade_scope": "End-point MM-GBSA (AMBER14 + OpenFF Sage 2.2.0 + OBC2, no explicit conformational entropy); alchemical ABFE & wet-lab SPR/IC50 remain Trial 4.",
+      "contract_sha256": "e0f84f255a59f811d720b82141d81e95469236a1607df0607a1492a8b0fde926",
+      "registered_utc": "2026-12-26T09:31:03Z"
+    },
+    "F9_SINGLE_CELL_IMMUNE_EQTL_MR": {
+      "hypothesis_id": "F9_SINGLE_CELL_IMMUNE_EQTL_MR",
+      "title": "Cell-Type-Resolved Single-Cell & Purified-Lineage Immune eQTL MR Across All 10 SKY Blood Hubs",
+      "domain": "Single-Cell Functional Human Genetics",
+      "sampling_unit": "Open Targets v4 sceqtl (OneK1K N=982, 14 immune lineages) + purified leukocyte eQTLs (DICE/Blueprint/Fairfax/Schmiedel) across 10 SKY hubs",
+      "primary_claim": "Decomposing bulk whole-blood cis-eQTLs into specific human immune lineages (CD14+ monocytes, neutrophils, CD4+/CD8+ T cells, NK cells, B cells) reveals lineage-specific causal MR + colocalized (PP.H4 >= 0.75) disease pathways across SKY hubs, distinguishing innate myeloid vs adaptive lymphoid genetic causality.",
+      "null_hypothesis": "Cell-type-resolved sceqtl / purified-leukocyte eQTLs yield zero Steiger-passed colocalized (PP.H4 >= 0.75) disease links across the 10 SKY blood hubs or fail to separate myeloid vs lymphoid mechanisms.",
+      "sharpest_disconfirmer": "Enforce Guard G28 (F >= 10, Steiger R2_exp > R2_out, PP.H4 >= 0.75 vs PP.H3 LD rejection) strictly per immune lineage and report honest cell-type nulls (including TLR2 myeloid vs lymphoid coverage).",
+      "success_threshold": ">=5 SKY hubs show lineage-resolved Steiger-passed colocalized causal traits (PP.H4 >= 0.75) mapping cleanly to myeloid vs lymphoid compartments",
+      "falsification_threshold": "Fewer than 2 SKY hubs carry lineage-resolved colocalized (PP.H4 >= 0.75) causal traits under Guard G28",
+      "sealed_holdout": "Cell-type-specific biosample credible sets (sceqtl & purified leukocyte studies) excluded from bulk Whole Blood summary counts",
+      "grade_scope": "Fine-mapped human immune cis-eQTL/sceqtl MR (Open Targets v4); prospective single-cell SKY PBMC RNA-seq remains Trial 2.",
+      "contract_sha256": "d16faabe8092d1d52ca330514bf4fdeaf294d82364ff4e4b6638c98bb0e5587f",
+      "registered_utc": "2026-12-26T09:31:03Z"
+    },
+    "F10_SLEEP_RESP_CARTAN_DEC_EEG": {
+      "hypothesis_id": "F10_SLEEP_RESP_CARTAN_DEC_EEG",
+      "title": "4th-Lab Human Polysomnography (OpenNeuro ds005555 BOAS): Sleep-Stage Cartan-DEC Waves & Breath Coupling",
+      "domain": "Clinical Sleep & Autonomic Neurophysics",
+      "sampling_unit": "OpenNeuro ds005555 (BOAS, Zaragoza Spain, CC0): N>=16 full nights (~120 h) 6-ch scalp EEG + thoracic/abdominal belts + chin EMG + expert staging",
+      "primary_claim": "Across full-night human polysomnography (4th independent lab & Micromed clinical PSG hardware), Cartan-DEC cortical traveling-wave coherence and vortex suppression track physiological sleep depth (N3 Slow-Wave Sleep vs Wake/REM, controlling for chin EMG Guard G11) and couple within-night with respiratory rhythm.",
+      "null_hypothesis": "Cartan-DEC wave coherence and vortex suppression show zero difference between N3 Slow-Wave Sleep and Wake/REM (paired p >= 0.05) once chin EMG is controlled, or respiratory rate shows zero within-night association.",
+      "sharpest_disconfirmer": "Test within-subject paired N3 vs Wake and N3 vs REM across all N nights on both real and channel-shuffled spatial nulls while partialing simultaneous chin EMG (PSG_EMG) and checking respiratory-belt coherence.",
+      "success_threshold": "N3 Slow-Wave Sleep differs from Wake/REM in delta/alpha Cartan-DEC topology at paired p < 1e-3 surviving chin-EMG control across >=16 nights",
+      "falsification_threshold": "N3 vs Wake/REM Cartan-DEC differences vanish (p >= 0.05) after chin-EMG adjustment or fail spatial-shuffle null",
+      "sealed_holdout": "OpenNeuro ds005555 (Bitbrain BOAS, Spain, CC0) completely unseen across v1.0-v2.1 development",
+      "grade_scope": "6-channel clinical 10-20 PSG montage (4 oriented scalp triangles); high-density 64-ch overnight post-SKY polysomnography remains prospective clinical study.",
+      "contract_sha256": "55e21c7d940479444eb6a8a28c7002f0811d13eafe49e8a1dd9382ceba17c3c0",
+      "registered_utc": "2026-12-26T09:31:03Z"
     }
   },
   "adjudications": {
@@ -449,6 +494,180 @@
       },
       "artifact_path": "data/phytochem_docking/f6_explicit_tip3p_and_covalent_md.json",
       "honest_scope_limit": "2.0 ns explicit-water TIP3P+0.15M NaCl PME NPT MD tests short-timescale solvation stability & covalent groove accommodation, NOT absolute free energy of binding (FEP/ABFE) or wet-lab enzyme IC50 (Trial 4).",
+      "guards_triggered": [
+        "G20",
+        "G29"
+      ]
+    },
+    "F9_SINGLE_CELL_IMMUNE_EQTL_MR": {
+      "hypothesis_id": "F9_SINGLE_CELL_IMMUNE_EQTL_MR",
+      "contract_sha256": "d16faabe8092d1d52ca330514bf4fdeaf294d82364ff4e4b6638c98bb0e5587f",
+      "verdict": "SUPPORTED",
+      "adjudicated_utc": "2026-12-26T09:33:43Z",
+      "primary_metric": {
+        "n_sky_hubs_tested": 10,
+        "n_hubs_with_lineage_resolved_coloc_H4_ge_075": 9,
+        "n_hubs_with_direct_sceqtl_hits": 2,
+        "total_lineage_resolved_coloc_hits": 410,
+        "total_exact_lead_lineage_MR_hits": 44,
+        "total_LD_confounded_rejected_G28": 269
+      },
+      "disconfirmer_result": {
+        "total_LD_confounded_rejected_G28": 269,
+        "TLR2_lineage_status": {
+          "MYELOID_INNATE": 2
+        }
+      },
+      "sealed_holdout_result": {
+        "ADAPTIVE_B_CELL": 104,
+        "ADAPTIVE_T_CELL": 133,
+        "INNATE_LYMPHOID_NK": 11,
+        "MYELOID_INNATE": 162
+      },
+      "artifact_path": "data/blood_genomics/f9_single_cell_immune_eqtl_mr.json",
+      "honest_scope_limit": "Single-cell & purified-leukocyte cis-eQTL MR (Open Targets v4); prospective SKY single-cell PBMC RNA-seq (Trial 2) remains the gold standard for direct breathwork cell-state perturbation.",
+      "guards_triggered": [
+        "G25",
+        "G26",
+        "G28",
+        "G31"
+      ]
+    },
+    "F10_SLEEP_RESP_CARTAN_DEC_EEG": {
+      "hypothesis_id": "F10_SLEEP_RESP_CARTAN_DEC_EEG",
+      "contract_sha256": "55e21c7d940479444eb6a8a28c7002f0811d13eafe49e8a1dd9382ceba17c3c0",
+      "verdict": "SUPPORTED",
+      "adjudicated_utc": "2026-12-26T09:53:06Z",
+      "primary_metric": {
+        "n_nights": 16,
+        "total_sleep_hours": 120.3,
+        "delta_vortex_supp_vs_shuf": 0.511,
+        "N3_vs_Wake_delta_pgd_emg_adj": {
+          "n_nights": 14,
+          "mean_a": 0.2468,
+          "mean_b": 0.1926,
+          "delta_a_minus_b": 0.0542,
+          "t": 8.773,
+          "p": 8.036e-07
+        },
+        "N3_vs_REM_delta_pgd_emg_adj": {
+          "n_nights": 14,
+          "mean_a": 0.2468,
+          "mean_b": 0.2109,
+          "delta_a_minus_b": 0.0359,
+          "t": 4.473,
+          "p": 0.000627
+        }
+      },
+      "disconfirmer_result": {
+        "Guard_G11_N3_vs_Wake_chin_EMG": {
+          "n_nights": 16,
+          "mean_a": 0.1448,
+          "mean_b": 1.6329,
+          "delta_a_minus_b": -1.4881,
+          "t": -5.319,
+          "p": 8.588e-05
+        },
+        "N3_vs_Wake_resp_conc": {
+          "n_nights": 12,
+          "mean_a": 0.3422,
+          "mean_b": 0.2884,
+          "delta_a_minus_b": 0.0537,
+          "t": 2.587,
+          "p": 0.02527
+        },
+        "r_resp_conc_vs_N3_emg_adj": {
+          "n_nights": 16,
+          "mean_r": 0.039,
+          "sd_r": 0.0711,
+          "t": 2.192,
+          "p": 0.04455
+        }
+      },
+      "sealed_holdout_result": {
+        "Wake": {
+          "delta_pgd_emg_adj": 0.1766,
+          "delta_vsupp_emg_adj": 0.5671,
+          "alpha_vsupp_emg_adj": 0.5922
+        },
+        "N1": {
+          "delta_pgd_emg_adj": 0.1857,
+          "delta_vsupp_emg_adj": 0.5523,
+          "alpha_vsupp_emg_adj": 0.5874
+        },
+        "N2": {
+          "delta_pgd_emg_adj": 0.213,
+          "delta_vsupp_emg_adj": 0.4947,
+          "alpha_vsupp_emg_adj": 0.5768
+        },
+        "N3": {
+          "delta_pgd_emg_adj": 0.2468,
+          "delta_vsupp_emg_adj": 0.4235,
+          "alpha_vsupp_emg_adj": 0.52
+        },
+        "REM": {
+          "delta_pgd_emg_adj": 0.198,
+          "delta_vsupp_emg_adj": 0.5326,
+          "alpha_vsupp_emg_adj": 0.5917
+        }
+      },
+      "artifact_path": "data/eeg_topology/f10_sleep_resp_cartan_dec.json",
+      "honest_scope_limit": "6-channel clinical 10-20 PSG montage (4 triangles) across 16 healthy Spanish adult nights (120.3 h); overnight post-SKY high-density 64-ch polysomnography remains prospective clinical validation.",
+      "guards_triggered": [
+        "G11",
+        "G12",
+        "G21",
+        "G30",
+        "G32"
+      ]
+    },
+    "F8_THERMODYNAMIC_FREE_ENERGY_MD": {
+      "hypothesis_id": "F8_THERMODYNAMIC_FREE_ENERGY_MD",
+      "contract_sha256": "e0f84f255a59f811d720b82141d81e95469236a1607df0607a1492a8b0fde926",
+      "verdict": "SUPPORTED",
+      "adjudicated_utc": "2026-12-26T10:32:16Z",
+      "primary_metric": {
+        "Nirmatrelvir_Mpro_dG_kcal_mol": -39.179,
+        "Apigenin_TLR2_dG_kcal_mol": -33.436,
+        "Apigenin_TLR2_LE_GBSA": 1.6718,
+        "Apigenin_Mpro_dG_kcal_mol": -29.485,
+        "Apigenin_Mpro_LE_GBSA": 1.4742
+      },
+      "disconfirmer_result": {
+        "Echitamine_NegCtrl_dG_kcal_mol": -31.589,
+        "Echitamine_NegCtrl_LE_GBSA": 1.1282,
+        "Echitamine_NegCtrl_direct_HB": 2.0,
+        "welch_p_LE_Apigenin_TLR2_vs_Echitamine": 1.406e-40,
+        "welch_p_LE_Apigenin_Mpro_vs_Echitamine": 5.693e-24
+      },
+      "sealed_holdout_result": {
+        "Nirmatrelvir_Mpro_vs_Echitamine": {
+          "delta_dG_kcal_mol": -7.59,
+          "welch_t_dG": -10.55,
+          "welch_p_dG": 1.166e-18,
+          "delta_LE_kcal_per_heavy": -0.0088,
+          "welch_t_LE": -0.37,
+          "welch_p_LE": 0.7101
+        },
+        "Apigenin_Mpro_vs_Echitamine": {
+          "delta_dG_kcal_mol": 2.105,
+          "welch_t_dG": 3.18,
+          "welch_p_dG": 0.001907,
+          "delta_LE_kcal_per_heavy": 0.346,
+          "welch_t_LE": 12.76,
+          "welch_p_LE": 5.693e-24
+        },
+        "Apigenin_TLR2_vs_Echitamine": {
+          "delta_dG_kcal_mol": -1.847,
+          "welch_t_dG": -2.83,
+          "welch_p_dG": 0.005547,
+          "delta_LE_kcal_per_heavy": 0.5436,
+          "welch_t_LE": 20.47,
+          "welch_p_LE": 1.406e-40
+        }
+      },
+      "artifact_path": "data/phytochem_docking/f8_mmgbsa_binding_free_energy.json",
+      "honest_scope_limit": "2x0.72 ns (60 snapshots/complex) single-trajectory OpenMM GBSA-OBC2 MM-GBSA omits explicit conformational entropy; bulky Echitamine raw vdW inflation validates LE_GBSA; alchemical ABFE & wet-lab IC50/SPR remain Trial 4.",
       "guards_triggered": [
         "G20",
         "G29"

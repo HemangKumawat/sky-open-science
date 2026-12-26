@@ -1,0 +1,16 @@
+{
+  "schema": "osf-preregistration-template/v1",
+  "trial_id": "SKY-TRIAL-1",
+  "title": "Severity-Stratified 2x2 Randomized Controlled Trial of Multi-Rate Sudarshan Kriya Yoga vs 0.10 Hz Resonant Slow Breathing",
+  "design": "Parallel 2-arm active-controlled RCT stratified at baseline by rumination/symptom barrier depth (Mild Stress vs Locked TRD/PTSD)",
+  "planned_enrollment_N": 353,
+  "minimum_enrollment_N_80pct": 283,
+  "expected_attrition_pct": 15,
+  "power_basis": "2,000 Monte Carlo simulations of Treatment x Baseline-Severity interaction (88.7% power at N=353; 79.4% at N=283)",
+  "primary_hypothesis": "Baseline symptom severity moderates protocol efficacy: 0.10 Hz paced breathing matches or outperforms SKY in mild stress, whereas full multi-rate SKY significantly outperforms 0.10 Hz in deeply locked TRD/PTSD (interaction p < 0.05).",
+  "primary_outcomes": ["HAM-D / PHQ-9 change at Week 8", "PCL-5 / RRS rumination attractor escape rate"],
+  "safety_and_confound_guards": ["G14_DEADSPACE_VENTILATION_BOUNDARY", "G15_BAROREFLEX_RSA_RESONANCE_GUARD", "G16_PCURVE_AND_POWER_AUDIT_GUARD", "G27_CORAL_SEALED_GRADER_AND_RESONANCE_GUARD"],
+  "analysis_code": "code/biophysics/simulate_sky_dynamics.py",
+  "lean4_specifications": ["proof/BiophysicsDeadspace.lean", "proof/NeuralFieldVortexCoupling.lean"],
+  "license": "CC-BY-4.0"
+}

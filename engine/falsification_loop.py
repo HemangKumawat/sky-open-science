@@ -374,6 +374,76 @@ V2_FRONTIER_CONTRACTS: list[HypothesisContract] = [
         sealed_holdout="OpenNeuro ds006466 (USC HeartBEAM, USA) completely unseen during v1.0-v2.0 development",
         grade_scope="Public multi-lab resting/paced-breathing scalp EEG; continuous simultaneous capnography + high-density EEG during SKY remains wet-lab Trial 3.",
     ),
+    HypothesisContract(
+        hypothesis_id="F8_THERMODYNAMIC_FREE_ENERGY_MD",
+        title="Multi-Replica Explicit TIP3P PME MD + OpenMM MM-GBSA Thermodynamic Binding Free Energy (Mpro & TLR2)",
+        domain="Thermodynamic Structural Biophysics",
+        sampling_unit="2 independent explicit-TIP3P + 0.15 M NaCl NPT replicas (2x1.0 ns = 2.0 ns/complex, 80+ snapshots) + MM-GBSA OBC2 free energy",
+        primary_claim=(
+            "Evaluating thermodynamic MM-GBSA binding free energy (dG_bind = <E_complex - E_receptor - E_ligand>) and "
+            "free-energy ligand efficiency (LE_GBSA = -dG_bind / N_heavy) across multi-replica explicit TIP3P MD trajectories "
+            "separates FDA inhibitor Nirmatrelvir and selective flavonoid Apigenin (Mpro 7VH8 & host TLR2 2Z7X) from "
+            "non-selective negative control Echitamine, resolving Frontier F6's kinetic-trapping limit (Guard G29)."
+        ),
+        null_hypothesis=(
+            "Apigenin shows unfavorable or indistinguishable MM-GBSA free energy / ligand efficiency compared to negative "
+            "control Echitamine across independent explicit-solvent replicas (Welch p >= 0.05 or dG_bind > -10 kcal/mol)."
+        ),
+        sharpest_disconfirmer=(
+            "Compare multi-replica MM-GBSA dG_bind, LE_GBSA, and polar/nonpolar decomposition of Apigenin (Mpro & TLR2) "
+            "directly against FDA positive control Nirmatrelvir and negative control Echitamine under identical forcefield & salt."
+        ),
+        success_threshold="Nirmatrelvir & Apigenin achieve dG_bind < -15 kcal/mol with Apigenin LE_GBSA strictly exceeding Echitamine across replicas",
+        falsification_threshold="Apigenin dG_bind > -10 kcal/mol in both Mpro and TLR2 OR Echitamine outperforms Apigenin on both dG_bind and LE_GBSA",
+        sealed_holdout="Independent random velocity seeds (42, 137) evaluated blind with single-trajectory MM-GBSA without post-hoc dielectric tuning",
+        grade_scope="End-point MM-GBSA (AMBER14 + OpenFF Sage 2.2.0 + OBC2, no explicit conformational entropy); alchemical ABFE & wet-lab SPR/IC50 remain Trial 4.",
+    ),
+    HypothesisContract(
+        hypothesis_id="F9_SINGLE_CELL_IMMUNE_EQTL_MR",
+        title="Cell-Type-Resolved Single-Cell & Purified-Lineage Immune eQTL MR Across All 10 SKY Blood Hubs",
+        domain="Single-Cell Functional Human Genetics",
+        sampling_unit="Open Targets v4 sceqtl (OneK1K N=982, 14 immune lineages) + purified leukocyte eQTLs (DICE/Blueprint/Fairfax/Schmiedel) across 10 SKY hubs",
+        primary_claim=(
+            "Decomposing bulk whole-blood cis-eQTLs into specific human immune lineages (CD14+ monocytes, neutrophils, "
+            "CD4+/CD8+ T cells, NK cells, B cells) reveals lineage-specific causal MR + colocalized (PP.H4 >= 0.75) "
+            "disease pathways across SKY hubs, distinguishing innate myeloid vs adaptive lymphoid genetic causality."
+        ),
+        null_hypothesis=(
+            "Cell-type-resolved sceqtl / purified-leukocyte eQTLs yield zero Steiger-passed colocalized (PP.H4 >= 0.75) "
+            "disease links across the 10 SKY blood hubs or fail to separate myeloid vs lymphoid mechanisms."
+        ),
+        sharpest_disconfirmer=(
+            "Enforce Guard G28 (F >= 10, Steiger R2_exp > R2_out, PP.H4 >= 0.75 vs PP.H3 LD rejection) strictly per "
+            "immune lineage and report honest cell-type nulls (including TLR2 myeloid vs lymphoid coverage)."
+        ),
+        success_threshold=">=5 SKY hubs show lineage-resolved Steiger-passed colocalized causal traits (PP.H4 >= 0.75) mapping cleanly to myeloid vs lymphoid compartments",
+        falsification_threshold="Fewer than 2 SKY hubs carry lineage-resolved colocalized (PP.H4 >= 0.75) causal traits under Guard G28",
+        sealed_holdout="Cell-type-specific biosample credible sets (sceqtl & purified leukocyte studies) excluded from bulk Whole Blood summary counts",
+        grade_scope="Fine-mapped human immune cis-eQTL/sceqtl MR (Open Targets v4); prospective single-cell SKY PBMC RNA-seq remains Trial 2.",
+    ),
+    HypothesisContract(
+        hypothesis_id="F10_SLEEP_RESP_CARTAN_DEC_EEG",
+        title="4th-Lab Human Polysomnography (OpenNeuro ds005555 BOAS): Sleep-Stage Cartan-DEC Waves & Breath Coupling",
+        domain="Clinical Sleep & Autonomic Neurophysics",
+        sampling_unit="OpenNeuro ds005555 (BOAS, Zaragoza Spain, CC0): N>=16 full nights (~120 h) 6-ch scalp EEG + thoracic/abdominal belts + chin EMG + expert staging",
+        primary_claim=(
+            "Across full-night human polysomnography (4th independent lab & Micromed clinical PSG hardware), Cartan-DEC "
+            "cortical traveling-wave coherence and vortex suppression track physiological sleep depth (N3 Slow-Wave Sleep "
+            "vs Wake/REM, controlling for chin EMG Guard G11) and couple within-night with respiratory rhythm."
+        ),
+        null_hypothesis=(
+            "Cartan-DEC wave coherence and vortex suppression show zero difference between N3 Slow-Wave Sleep and Wake/REM "
+            "(paired p >= 0.05) once chin EMG is controlled, or respiratory rate shows zero within-night association."
+        ),
+        sharpest_disconfirmer=(
+            "Test within-subject paired N3 vs Wake and N3 vs REM across all N nights on both real and channel-shuffled "
+            "spatial nulls while partialing simultaneous chin EMG (PSG_EMG) and checking respiratory-belt coherence."
+        ),
+        success_threshold="N3 Slow-Wave Sleep differs from Wake/REM in delta/alpha Cartan-DEC topology at paired p < 1e-3 surviving chin-EMG control across >=16 nights",
+        falsification_threshold="N3 vs Wake/REM Cartan-DEC differences vanish (p >= 0.05) after chin-EMG adjustment or fail spatial-shuffle null",
+        sealed_holdout="OpenNeuro ds005555 (Bitbrain BOAS, Spain, CC0) completely unseen across v1.0-v2.1 development",
+        grade_scope="6-channel clinical 10-20 PSG montage (4 oriented scalp triangles); high-density 64-ch overnight post-SKY polysomnography remains prospective clinical study.",
+    ),
 ]
 
 

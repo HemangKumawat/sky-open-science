@@ -95,16 +95,33 @@ def build_valid_triangulation(eeg_labels, good_ch):
 
 
 def wrap_angle(dphi):
+    """Principal value in [-pi, pi): +pi and -pi both map to -pi (see wrap_edge)."""
     return (dphi + np.pi) % (2.0 * np.pi) - np.pi
+
+
+def wrap_edge(dphi, src, dst):
+    """Antisymmetric wrapped 1-form on the directed edge src -> dst.
+
+    On the branch cut the sign follows vertex order (+pi from lower to higher index), so
+    w(src, dst) == -w(dst, src) always and shared edges cancel (Lean: wrapOriented_antisymm).
+    """
+    w = np.asarray(wrap_angle(dphi), dtype=float)
+    on_cut = w == -np.pi
+    if np.any(on_cut):
+        sign = np.where(np.asarray(src) < np.asarray(dst), 1.0, -1.0)
+        if w.ndim > sign.ndim:
+            sign = sign.reshape(sign.shape + (1,) * (w.ndim - sign.ndim))
+        w = np.where(on_cut, sign * np.pi, w)
+    return float(w) if w.ndim == 0 else w
 
 
 def dec_metrics_for_phase(phi, simplices, grad_ops):
     """Vectorized Cartan-DEC computation over phase array phi of shape (n_ch, n_time)."""
     i0, i1, i2 = simplices[:, 0], simplices[:, 1], simplices[:, 2]
     # Discrete U(1) connection 1-forms along oriented triangle edges
-    w01 = wrap_angle(phi[i1] - phi[i0])  # (n_tri, T)
-    w12 = wrap_angle(phi[i2] - phi[i1])
-    w20 = wrap_angle(phi[i0] - phi[i2])
+    w01 = wrap_edge(phi[i1] - phi[i0], i0, i1)  # (n_tri, T)
+    w12 = wrap_edge(phi[i2] - phi[i1], i1, i2)
+    w20 = wrap_edge(phi[i0] - phi[i2], i2, i0)
     # Discrete curvature / topological vorticity 2-form Omega_f in {-1, 0, +1}
     omega_2form = np.round((w01 + w12 + w20) / (2.0 * np.pi))
     vortex_density = float(np.mean(np.abs(omega_2form) > 0.5))

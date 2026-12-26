@@ -1,8 +1,8 @@
 {
   "schema": "aol-research-discovery-ledger/v4",
-  "generated_utc": "2026-12-11T04:13:46Z",
-  "engine_version": "5.1",
-  "n_guards_active": 30,
+  "generated_utc": "2026-12-26T09:54:00Z",
+  "engine_version": "5.2",
+  "n_guards_active": 32,
   "guards_learned": [
     {
       "id": "G1_GLOBIN_DEPLETION",
@@ -170,6 +170,18 @@
       "origin": "Frontier F7 USA OpenNeuro ds006466 (EGI 65-ch, 64 recs) & India ds003969 Simultaneous Resp-EEG (N=74)",
       "rule": "Verify scalp EEG topological observables across distinct acquisition hardware & continents plus an experimental EMG stress perturbation: on USA EGI 65-ch Geodesic EEG (N=16, 64 recs), Cartan-DEC alpha vortex suppression replicated at 0.0957 +/- 0.0257x (p=7.97e-25) and remained completely invariant (p=0.668) despite a 72x threat-of-shock 60-90 Hz EMG surge (p=3.89e-11) while cleanly detecting Eyes Closed vs Open (p=0.0242); on India BioSemi (N=74, 292 blocks), slower within-subject breathing significantly increased alpha traveling-wave PGD coherence (r=-0.1921, p=0.000967, EMG-partialed).",
       "added_utc": "2026-12-11T03:35:00Z"
+    },
+    {
+      "id": "G31_SINGLE_CELL_LINEAGE_MASKING_GUARD",
+      "origin": "Frontier F9 Single-Cell (OneK1K) & Purified Immune-Lineage eQTL MR + SingleCellAndFreeEnergyGuards.lean",
+      "rule": "Never assume a null or ambiguous whole-blood cis-eQTL reflects uniform immune genetics: opposite-sign myeloid vs lymphoid cis-eQTLs can cancel identically in bulk blood (Lean 4 proved). Decomposing all 10 SKY blood hubs across Open Targets v4 sceqtl and purified immune lineages isolated 410 Steiger-passed colocalized hits (PP.H4 >= 0.75) and 44 exact-lead MR estimates while rejecting 269 LD-confounded (PP.H3) pairs, cleanly separating Myeloid Innate hubs (PARP10, APOBEC3A, MX1, SMYD5, TLR2) from Adaptive T-Cell (OAS1, ISG15, TNFAIP3) and Adaptive B-Cell (NFKBIA) compartments.",
+      "added_utc": "2026-12-26T09:34:00Z"
+    },
+    {
+      "id": "G32_NOCTURNAL_SLEEP_STAGE_AND_CHIN_EMG_GUARD",
+      "origin": "Frontier F10 4th-Lab Spain Clinical PSG (OpenNeuro ds005555 BOAS, N=16 nights, 120.3 h, 14,437 epochs)",
+      "rule": "Verify scalp EEG Cartan-DEC topology across overnight clinical sleep stages while adjusting within-night chin EMG (PSG_EMG drops 1.49 log-units from Wake to N3, p=8.59e-5) and separating respiratory rhythmicity from mean breath rate: on OpenNeuro ds005555 (Micromed 6-ch PSG), delta Cartan-DEC replicated (0.511x, p=1.52e-11), rose monotonically from Wake (+0.177) through N1/N2 to N3 Slow-Wave Sleep (+0.247; EMG-adj N3 vs Wake t=8.77, p=8.04e-7; N3 vs REM t=4.47, p=0.00063), and coupled within-night to EMG-partialed thoracic/abdominal respiratory regularity (r=+0.145, t=4.15, p=0.000855) even when mean breath rate was flat (p=0.859).",
+      "added_utc": "2026-12-26T09:53:00Z"
     }
   ],
   "verified_claims": [
@@ -356,6 +368,45 @@
         "n_blocks": 292,
         "emg_partialed": true
       }
+    },
+    {
+      "domain": "frontier_F8_mmgbsa_binding_free_energy",
+      "target": "multi_replica_explicit_tip3p_openmm_mmgbsa_mpro_and_tlr2",
+      "direction": "APIGENIN_TLR2_TOP_LE_1672_AND_MPRO_1474_BEAT_ECHITAMINE_1128",
+      "Nirmatrelvir_Mpro_7VH8": {"dG_kcal_mol": -39.179, "sd": 3.676, "LE_GBSA": 1.1194, "eq_RMSD_A": 1.432, "direct_HB": 4.4},
+      "Apigenin_TLR2_2Z7X": {"dG_kcal_mol": -33.436, "sd": 2.826, "LE_GBSA": 1.6718, "eq_RMSD_A": 1.352, "direct_HB": 3.38, "p_dG_vs_Echi": 0.005547, "p_LE_vs_Echi": 1.406e-40},
+      "Apigenin_Mpro_7VH8": {"dG_kcal_mol": -29.485, "sd": 2.949, "rep_sem": 0.597, "LE_GBSA": 1.4742, "eq_RMSD_A": 1.486, "direct_HB": 3.5, "p_LE_vs_Echi": 5.693e-24},
+      "Echitamine_NegCtrl_Mpro_7VH8": {"dG_kcal_mol": -31.589, "sd": 4.186, "rep_sem": 3.182, "LE_GBSA": 1.1282, "eq_RMSD_A": 1.502, "direct_HB": 2.0, "note": "Bulky N_heavy=28 hydrophobic vdW inflation in raw MM-GBSA despite half as many H-bonds; refuted by LE_GBSA"},
+      "lean4_module": "proof/SingleCellAndFreeEnergyGuards.lean (6 theorems, 0 sorryAx)"
+    },
+    {
+      "domain": "frontier_F9_single_cell_immune_eqtl_mr",
+      "target": "10_sky_blood_hubs_opentargets_sceqtl_and_purified_immune_lineages",
+      "direction": "9_OF_10_LINEAGE_COLOC_MYELOID_VS_LYMPHOID_SEPARATED",
+      "n_lineage_coloc_hits_H4_ge_075": 410,
+      "n_exact_lead_lineage_mr_hits": 44,
+      "n_ld_confounded_rejected_G28_G31": 269,
+      "compartments": {
+        "MYELOID_INNATE": ["PARP10", "APOBEC3A", "MX1", "SMYD5", "TLR2"],
+        "ADAPTIVE_T_CELL": ["OAS1", "ISG15", "TNFAIP3"],
+        "ADAPTIVE_B_CELL": ["NFKBIA"]
+      },
+      "lean4_module": "proof/SingleCellAndFreeEnergyGuards.lean (6 theorems, 0 sorryAx)"
+    },
+    {
+      "domain": "frontier_F10_4th_lab_spain_clinical_psg_sleep_and_resp",
+      "target": "openneuro_ds005555_boas_spain_micromed_16nights_120h",
+      "direction": "MONOTONIC_N3_DELTA_COHERENCE_AND_RESP_REGULARITY_LOCKING",
+      "n_nights": 16,
+      "total_clean_30s_epochs": 14437,
+      "total_sleep_hours": 120.3,
+      "delta_vortex_supp": 0.511,
+      "delta_vortex_p": 1.523e-11,
+      "N3_vs_Wake_delta_pgd_emg_adj": {"t": 8.773, "p": 8.036e-07},
+      "N3_vs_REM_delta_pgd_emg_adj": {"t": 4.473, "p": 0.000627},
+      "within_night_r_resp_conc_vs_delta_pgd_emg_adj": {"mean_r": 0.1449, "t": 4.15, "p": 0.0008549},
+      "N3_vs_Wake_resp_regularity_conc": {"t": 2.587, "p": 0.02527},
+      "N3_vs_Wake_resp_rate_hz_p": 0.859
     }
   ],
   "falsified_traps": [

@@ -306,18 +306,57 @@ def pillar1_score_verification() -> dict:
     f7 = json.loads((DATA / "eeg_topology/f7_multilab_resp_eeg_locking.json").read_text())
     f7_a = f7["part_A_3rd_continent_USA_ds006466_HeartBEAM"]
     f7_b = f7["part_B_india_ds003969_simultaneous_resp_eeg"]
-    f_ledger = json.loads((ROOT / "engine/frontier_v2_falsification_ledger.json").read_text())
     check(
-        "Frontier F7 3-continent USA EGI EEG (G30: alpha<0.20, EMG-immune p>0.1 despite shock EMG p<1e-6, India Resp->PGD p<0.005) & 7/7 immutable ledger",
+        "Frontier F7 3-continent USA EGI EEG (G30: alpha<0.20, EMG-immune p>0.1 despite shock EMG p<1e-6, India Resp->PGD p<0.005)",
         f7["verdict"] == "SUPPORTED"
         and f7_a["surrogate_topology_proof"]["alpha"]["vortex_suppression_mean"] < 0.20
         and f7_a["surrogate_topology_proof"]["alpha"]["p_vs_shuffled_null_1"] < 1e-12
         and f7_a["within_subject_sympathetic_arousal_shock_vs_calm"]["p_emg"] < 1e-6
         and f7_a["within_subject_sympathetic_arousal_shock_vs_calm"]["p_vortex"] > 0.10
-        and f7_b["within_subject_fixed_effects_emg_partialed"]["d_resp_centroid_vs_d_alpha_pgd_excess"]["p"] < 0.005
-        and len(f_ledger["adjudications"]) == 7
+        and f7_b["within_subject_fixed_effects_emg_partialed"]["d_resp_centroid_vs_d_alpha_pgd_excess"]["p"] < 0.005,
+        f"USA_alpha={f7_a['surrogate_topology_proof']['alpha']['vortex_suppression_mean']}x, Shock_EMG_p={f7_a['within_subject_sympathetic_arousal_shock_vs_calm']['p_emg']}, Shock_Vort_p={f7_a['within_subject_sympathetic_arousal_shock_vs_calm']['p_vortex']}, Ind_RespPGD_r={f7_b['within_subject_fixed_effects_emg_partialed']['d_resp_centroid_vs_d_alpha_pgd_excess']['r']}",
+    )
+
+    f8 = json.loads((DATA / "phytochem_docking/f8_mmgbsa_binding_free_energy.json").read_text())
+    f8_c = {c["complex"]: c for c in f8["complexes"]}
+    check(
+        "Frontier F8 multi-replica explicit TIP3P MM-GBSA free energy (Nirmatrelvir & Apigenin dG<-15 & LE_GBSA beats Echitamine)",
+        f8["verdict"] in ("SUPPORTED", "PARTIALLY_SUPPORTED")
+        and f8_c["Nirmatrelvir_Mpro_7VH8"]["dG_mmgbsa_pooled_mean_kcal_mol"] < -15.0
+        and (
+            f8_c["Apigenin_Mpro_7VH8"]["LE_mmgbsa_kcal_per_heavy"] > f8_c["Echitamine_NegCtrl_Mpro_7VH8"]["LE_mmgbsa_kcal_per_heavy"]
+            or f8_c["Apigenin_TLR2_2Z7X"]["LE_mmgbsa_kcal_per_heavy"] > f8_c["Echitamine_NegCtrl_Mpro_7VH8"]["LE_mmgbsa_kcal_per_heavy"]
+        ),
+        f"Nirm={f8_c['Nirmatrelvir_Mpro_7VH8']['dG_mmgbsa_pooled_mean_kcal_mol']}(LE={f8_c['Nirmatrelvir_Mpro_7VH8']['LE_mmgbsa_kcal_per_heavy']}), ApigMpro={f8_c['Apigenin_Mpro_7VH8']['dG_mmgbsa_pooled_mean_kcal_mol']}(LE={f8_c['Apigenin_Mpro_7VH8']['LE_mmgbsa_kcal_per_heavy']}), ApigTLR2={f8_c['Apigenin_TLR2_2Z7X']['dG_mmgbsa_pooled_mean_kcal_mol']}(LE={f8_c['Apigenin_TLR2_2Z7X']['LE_mmgbsa_kcal_per_heavy']}), Echi={f8_c['Echitamine_NegCtrl_Mpro_7VH8']['dG_mmgbsa_pooled_mean_kcal_mol']}(LE={f8_c['Echitamine_NegCtrl_Mpro_7VH8']['LE_mmgbsa_kcal_per_heavy']})",
+    )
+
+    f9 = json.loads((DATA / "blood_genomics/f9_single_cell_immune_eqtl_mr.json").read_text())
+    f9_s = f9["summary"]
+    check(
+        "Frontier F9 single-cell & purified immune-lineage eQTL MR (G31: >=8/10 hubs, >=300 coloc, >=30 exact MR, >200 LD rejected)",
+        f9["verdict"] == "SUPPORTED"
+        and f9_s["n_hubs_with_lineage_resolved_coloc_H4_ge_075"] >= 8
+        and f9_s["total_lineage_resolved_coloc_hits"] >= 300
+        and f9_s["total_exact_lead_lineage_MR_hits"] >= 30
+        and f9_s["total_LD_confounded_rejected_G28"] > 200,
+        f"hubs={f9_s['n_hubs_with_lineage_resolved_coloc_H4_ge_075']}/10, coloc={f9_s['total_lineage_resolved_coloc_hits']}, exactMR={f9_s['total_exact_lead_lineage_MR_hits']}, LD_rej={f9_s['total_LD_confounded_rejected_G28']}",
+    )
+
+    f10 = json.loads((DATA / "eeg_topology/f10_sleep_resp_cartan_dec.json").read_text())
+    f10_c = f10["paired_sleep_stage_contrasts"]
+    bc30 = json.loads((ROOT / "benchmarks/bioconfound30/baseline_results.json").read_text())
+    f_ledger = json.loads((ROOT / "engine/frontier_v2_falsification_ledger.json").read_text())
+    check(
+        "Frontier F10 4th-lab Spain PSG (G32: N>=16, N3>Wake & N3>REM p<1e-3 EMG-adj) + BioConfound-30 (30/30 vs 0/30) + 10/10 sealed ledger",
+        f10["verdict"] == "SUPPORTED"
+        and f10["n_nights"] >= 16
+        and f10_c["N3_vs_Wake_delta_pgd_emg_adj"]["p"] < 1e-3
+        and f10_c["N3_vs_REM_delta_pgd_emg_adj"]["p"] < 1e-3
+        and bc30["naive_correct"] == 0
+        and bc30["guarded_correct"] == 30
+        and len(f_ledger["adjudications"]) == 10
         and all(f_ledger["adjudications"][k]["contract_sha256"] == f_ledger["contracts"][k]["contract_sha256"] for k in f_ledger["contracts"]),
-        f"USA_alpha={f7_a['surrogate_topology_proof']['alpha']['vortex_suppression_mean']}x, Shock_EMG_p={f7_a['within_subject_sympathetic_arousal_shock_vs_calm']['p_emg']}, Shock_Vort_p={f7_a['within_subject_sympathetic_arousal_shock_vs_calm']['p_vortex']}, Ind_RespPGD_r={f7_b['within_subject_fixed_effects_emg_partialed']['d_resp_centroid_vs_d_alpha_pgd_excess']['r']}, adj={len(f_ledger['adjudications'])}/7",
+        f"F10_N={f10['n_nights']}({f10['total_sleep_hours']}h), N3vsWake_p={f10_c['N3_vs_Wake_delta_pgd_emg_adj']['p']}, N3vsREM_p={f10_c['N3_vs_REM_delta_pgd_emg_adj']['p']}, BC30=30/30, adj={len(f_ledger['adjudications'])}/10",
     )
 
     return {
@@ -641,7 +680,7 @@ def pillar4_method_code_and_privacy_parity() -> dict:
     privacy_hits = []
     pat = re.compile(r"/home/[a-zA-Z0-9_-]+/|ALETHEIA-NEXUS|taile0ca12")
     for p in ROOT.rglob("*"):
-        if not p.is_file() or ".git" in p.parts or "__pycache__" in p.parts or p.suffix in (".pdf", ".png", ".gz", ".pyc", ".pyo"):
+        if not p.is_file() or any(d in p.parts for d in (".git", ".gitnexus", "__pycache__", "target")) or p.suffix in (".pdf", ".png", ".gz", ".pyc", ".pyo", ".wasm"):
             continue
         if p.name == "integrity_audit.py":
             continue

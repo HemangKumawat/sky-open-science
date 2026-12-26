@@ -28,13 +28,17 @@ BASE = str(pathlib.Path(__file__).resolve().parents[2] / "data" / "blood_genomic
 CROSS_DIR = os.path.join(BASE, "data", "cross_cohort")
 RES_DIR = os.path.join(BASE, "results")
 sys.path.insert(0, BASE)
-import analyze_gse348248_pilot as gse348
-
-ensg_map = json.load(open(gse348.MAP_CACHE))
+try:
+    import analyze_gse348248_pilot as gse348  # lives in data/blood_genomics, not shipped
+except ModuleNotFoundError as exc:  # the estimators below stay importable; main() reports this
+    gse348 = None
+    GSE348_IMPORT_ERROR = exc
 
 
 def t_to_hedges_g_paired(t, n_pairs):
-    """Exact paired standardized effect size g = t / sqrt(n) * J(df) and variance v = 1/n + g^2/(2n)."""
+    """Paired standardized effect g = t / sqrt(n) * J(df), variance v = 1/n + g^2/(2n)."""
+    if n_pairs < 3:
+        raise ValueError(f"n_pairs={n_pairs}: the small-sample correction J(df) needs n >= 3")
     df = n_pairs - 1
     j = 1.0 - 3.0 / (4.0 * df - 1.0)
     g = (t / np.sqrt(n_pairs)) * j
@@ -42,9 +46,28 @@ def t_to_hedges_g_paired(t, n_pairs):
     return g, v
 
 
-def reml_or_dl_meta(G, V):
-    """Vectorized DerSimonian-Laird random-effects meta-analysis across genes x cohorts (k cohorts)."""
-    # G, V: shape (n_genes, k)
+def reml_tau2(G, V, tau2_init, tol=1e-10, max_iter=500):
+    """REML between-cohort variance by fixed-point iteration; returns (tau2, converged mask).
+
+    Stationarity of the restricted likelihood: sum w^2 (y - mu)^2 = sum w - sum w^2 / sum w,
+    with w = 1 / (v + tau2), solved as tau2 = sum w^2 ((y - mu)^2 - v) / sum w^2 + 1 / sum w.
+    """
+    tau2 = np.asarray(tau2_init, dtype=float).copy()
+    step = np.full(tau2.shape, np.inf)
+    for _ in range(max_iter):
+        W = 1.0 / (V + tau2[:, None])
+        sw = W.sum(axis=1)
+        mu = (W * G).sum(axis=1) / sw
+        new = np.maximum(0.0, (W ** 2 * ((G - mu[:, None]) ** 2 - V)).sum(axis=1) / (W ** 2).sum(axis=1) + 1.0 / sw)
+        step = np.abs(new - tau2)
+        tau2 = new
+        if step.max() < tol:
+            break
+    return tau2, step < tol
+
+
+def reml_or_dl_meta(G, V, method="reml"):
+    """Vectorized random-effects meta-analysis across genes x cohorts; tau2 by REML or DL."""
     W_fe = 1.0 / V
     sum_w = np.sum(W_fe, axis=1)
     mu_fe = np.sum(W_fe * G, axis=1) / sum_w
@@ -52,13 +75,19 @@ def reml_or_dl_meta(G, V):
     k = G.shape[1]
     C = sum_w - np.sum(W_fe ** 2, axis=1) / sum_w
     tau2 = np.maximum(0.0, (Q - (k - 1)) / np.maximum(C, 1e-12))
+    if method == "reml":
+        tau2, converged = reml_tau2(G, V, tau2)
+        if not converged.all():
+            raise RuntimeError(f"REML did not converge for {int((~converged).sum())} genes")
+    elif method != "dl":
+        raise ValueError(f"unknown method {method!r}")
     W_re = 1.0 / (V + tau2[:, None])
     sum_wre = np.sum(W_re, axis=1)
     mu_re = np.sum(W_re * G, axis=1) / sum_wre
     se_re = np.sqrt(1.0 / sum_wre)
     z_re = mu_re / se_re
     p_re = 2.0 * stats.norm.sf(np.abs(z_re))
-    I2 = np.where(Q > 0, np.maximum(0.0, (Q - (k - 1)) / Q) * 100.0, 0.0)
+    I2 = 100.0 * np.maximum(0.0, np.divide(Q - (k - 1), Q, out=np.zeros_like(Q), where=Q > 0))
     return mu_re, se_re, z_re, p_re, tau2, I2
 
 
@@ -146,6 +175,8 @@ def load_array_paired_t(mat_gz, annot_gz, mode):
 
 
 def main():
+    if gse348 is None:
+        raise SystemExit(f"analysis inputs missing: {GSE348_IMPORT_ERROR}")
     print("Loading all 6 cohorts for gene-level REML meta-analysis...", flush=True)
     # 1. GSE174083 T3_avg (n=95 pairs) + T2-T1 NEGCTRL
     g174_df = pd.read_csv(os.path.join(RES_DIR, "gse174083_full388_T3avg.csv.gz"), index_col=0)

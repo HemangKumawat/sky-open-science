@@ -41,14 +41,14 @@
   },
   "@type": "sc:Dataset",
   "conformsTo": "http://mlcommons.org/croissant/1.0",
-  "name": "SKY Open Science Multi-Omics, Cis-eQTL MR, 2ns TIP3P MD, 3-Continent EEG & 50 Lean 4 Proofs (v2.1.0)",
-  "headline": "Confound-Audited Multi-Omics, Cis-eQTL MR, Biophysics, 3-Continent EEG/HRV & Explicit-Solvent Structural Pharmacology of SKY and Ayurvedic Formulations",
-  "description": "Machine-readable, confound-audited scientific benchmark and living publication bundle spanning six-cohort blood transcriptomics & N=711 6-lineage NNLS deconvolution (11,045-gene REML + blind SSIAR audit), live Open Targets/GTEx/gnomAD human genetics & two-sample cis-eQTL Mendelian Randomization + colocalization (Guard G28), Cartan-DEC protein curvature and 3-continent cross-hardware EEG traveling-wave topology & EMG-immunity audit (India BioSemi N=98 + France BioSemi N=24 + USA OpenNeuro ds006466 EGI 65-ch N=16/64 recs + simultaneous Resp-EEG locking, Guard G30), coupled sea-level & Leh 3,500 m 8-protocol SKY ODE/SDE & breath-to-cortex 2D Kuramoto PDE, PhysioNet ECG HRV (N=58), Guard-G24 unified 10-modality SSIAR meta-epidemiology, NAOQ19/Kabasura DB-RCT meta-analysis, ChEMBL pharmacovigilance, CellGemma-e4b 6-cell replication, AutoDock Vina + 2.0 ns explicit-water TIP3P PME NPT OpenMM GPU MD & covalent Costunolide-KEAP1 Cys151 adduct (Guard G29), 50 kernel-checked Lean 4 formal proofs across 7 modules (0 sorryAx), and 30 empirically learned anti-confound guards (G1-G30).",
+  "name": "SKY Open Science Multi-Omics, Single-Cell Immune MR, Explicit TIP3P MM-GBSA, 4-Lab EEG/PSG, Rust/WASM, BioConfound-30 & 105 Lean 4 Proofs (v2.2.0)",
+  "headline": "Confound-Audited Multi-Omics, Single-Cell Immune MR, Biophysics, 4-Lab EEG/PSG, Explicit TIP3P MM-GBSA, Rust/WASM & 105 Lean 4 Proofs",
+  "description": "Machine-readable, confound-audited scientific benchmark, browser-local Rust/WASM analyzer, BioConfound-30 benchmark, and 4-preprint living bundle spanning six-cohort blood transcriptomics & N=711 6-lineage NNLS deconvolution (11,045-gene REML + blind SSIAR audit), live Open Targets/GTEx/gnomAD human genetics, two-sample bulk & single-cell/purified immune-lineage cis-eQTL Mendelian Randomization + colocalization (Guards G28, G31: 410 coloc hits, 269 LD confounds rejected), Cartan-DEC protein curvature and 4-lab cross-hardware EEG & overnight clinical PSG traveling-wave topology & EMG-immunity audit (India BioSemi N=98 + France BioSemi N=24 + USA OpenNeuro ds006466 EGI 65-ch + Spain OpenNeuro ds005555 BOAS Micromed PSG, Guards G30, G32), coupled sea-level & Leh 3,500 m 8-protocol SKY ODE/SDE & breath-to-cortex 2D Kuramoto PDE, PhysioNet ECG HRV (N=58), Guard-G24 unified 10-modality SSIAR meta-epidemiology, NAOQ19/Kabasura DB-RCT meta-analysis, ChEMBL pharmacovigilance, CellGemma-e4b 6-cell replication, AutoDock Vina + 2.0 ns explicit-water TIP3P PME NPT OpenMM GPU MD + covalent Costunolide-KEAP1 Cys151 adduct + multi-replica MM-GBSA binding free energy (Guard G29), 105 kernel-checked Lean 4 formal proofs across 8 modules (0 sorryAx), and 32 empirically learned anti-confound guards (G1-G32).",
   "url": "https://hemang.science/sky-open-science/",
   "sameAs": "https://github.com/HemangKumawat/sky-open-science",
-  "version": "2.1.0",
-  "datePublished": "2026-12-11",
-  "dateModified": "2026-12-11",
+  "version": "2.2.0",
+  "datePublished": "2026-12-26",
+  "dateModified": "2026-12-26",
   "license": "https://creativecommons.org/licenses/by/4.0/",
   "isLiveDataset": true,
   "creator": [
@@ -75,7 +75,7 @@
     "meta-epidemiology",
     "open science"
   ],
-  "citeAs": "Kumawat, H. (2026). SKY Open Science: Confound-Audited Multi-Omics, Cis-eQTL MR, Biophysics, 3-Continent EEG/HRV, Explicit TIP3P MD & 50 Lean 4 Proofs (v2.1.0). https://github.com/HemangKumawat/sky-open-science",
+  "citeAs": "Kumawat, H. (2026). SKY Open Science: Confound-Audited Multi-Omics, Single-Cell Immune MR, Explicit TIP3P MM-GBSA, 4-Lab EEG/PSG, Rust/WASM & 105 Lean 4 Proofs (v2.2.0). Zenodo. https://doi.org/10.5281/zenodo.25654335",
   "distribution": [
     {
       "@type": "cr:FileObject",
@@ -97,7 +97,7 @@
       "@type": "cr:FileObject",
       "@id": "claims-ledger-json",
       "name": "claims.json",
-      "description": "Structured scientific claims, falsified traps, safety flags, and 30 anti-confound guards (G1-G30).",
+      "description": "Structured scientific claims, falsified traps, safety flags, and 32 anti-confound guards (G1-G32).",
       "contentUrl": "https://raw.githubusercontent.com/HemangKumawat/sky-open-science/main/engine/claims.json",
       "encodingFormat": "application/json"
     },
@@ -139,6 +139,38 @@
       "name": "integrity_audit_report.json",
       "description": "Automated 4/4 scientific integrity audit output (score verification, guard suite, citation verification, link and privacy parity).",
       "contentUrl": "https://raw.githubusercontent.com/HemangKumawat/sky-open-science/main/engine/integrity_audit_report.json",
+      "encodingFormat": "application/json"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "bioconfound30-jsonl",
+      "name": "tasks.jsonl",
+      "description": "BioConfound-30 executable adversarial AI-for-science confound benchmark (30 tasks BC-01..BC-30; Naive 0/30 vs Guarded 30/30).",
+      "contentUrl": "https://raw.githubusercontent.com/HemangKumawat/sky-open-science/main/benchmarks/bioconfound30/tasks.jsonl",
+      "encodingFormat": "application/jsonl"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "f9-single-cell-mr-json",
+      "name": "f9_single_cell_immune_eqtl_mr.json",
+      "description": "Frontier F9 single-cell (OneK1K) and purified immune-lineage cis-eQTL MR & Bayesian colocalization across all 10 SKY blood hubs.",
+      "contentUrl": "https://raw.githubusercontent.com/HemangKumawat/sky-open-science/main/data/blood_genomics/f9_single_cell_immune_eqtl_mr.json",
+      "encodingFormat": "application/json"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "f8-mmgbsa-json",
+      "name": "f8_mmgbsa_binding_free_energy.json",
+      "description": "Frontier F8 multi-replica explicit TIP3P PME NPT MD and OpenMM GBSA-OBC2 MM-GBSA thermodynamic binding free energy.",
+      "contentUrl": "https://raw.githubusercontent.com/HemangKumawat/sky-open-science/main/data/phytochem_docking/f8_mmgbsa_binding_free_energy.json",
+      "encodingFormat": "application/json"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "f10-sleep-psg-json",
+      "name": "f10_sleep_resp_cartan_dec.json",
+      "description": "Frontier F10 4th-lab clinical overnight polysomnography (OpenNeuro ds005555 BOAS) Cartan-DEC sleep-stage topology and respiratory coupling.",
+      "contentUrl": "https://raw.githubusercontent.com/HemangKumawat/sky-open-science/main/data/eeg_topology/f10_sleep_resp_cartan_dec.json",
       "encodingFormat": "application/json"
     }
   ],

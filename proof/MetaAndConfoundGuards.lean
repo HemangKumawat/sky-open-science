@@ -184,4 +184,133 @@ theorem simonsohn_half_curve_iff (p alpha : Rat) (halpha : 0 < alpha) :
     rw [heq] at hpos
     grind
 
+
+/-! ## Part 5: Domain Guards and Residual Bias (Pillar 10 rows 43–45) -/
+
+/-- Theorem 9: for `α > 0`, `p < α ↔ pp(p) < 1`. -/
+theorem simonsohn_pp_lt_one_iff (p alpha : Rat) (halpha : 0 < alpha) :
+    p < alpha ↔ simonsohnPP p alpha < 1 := by
+  unfold simonsohnPP
+  have ha0 : alpha ≠ 0 := by grind
+  have h1 := Rat.mul_inv_cancel alpha ha0
+  have h2 := Rat.inv_mul_cancel alpha ha0
+  constructor
+  · intro h
+    have hpos : 0 < (alpha - p) * alpha⁻¹ :=
+      Rat.mul_pos (by grind) (Rat.inv_pos.mpr halpha)
+    have heq : (alpha - p) * alpha⁻¹ = 1 - p * alpha⁻¹ := by grind
+    rw [heq] at hpos
+    rw [Rat.div_def]
+    grind
+  · intro h
+    have hpos : 0 < (1 - p / alpha) * alpha :=
+      Rat.mul_pos (by grind) halpha
+    have heq : (1 - p / alpha) * alpha = alpha - p := by
+      rw [Rat.div_def]
+      grind
+    rw [heq] at hpos
+    grind
+
+/-- Theorem 10 (domain guard): on `0 ≤ p < α` the pp-value lies in `[0, 1)`. -/
+theorem simonsohn_pp_unit_interval (p alpha : Rat) (hp0 : 0 ≤ p) (hpa : p < alpha) :
+    0 ≤ simonsohnPP p alpha ∧ simonsohnPP p alpha < 1 := by
+  have halpha : 0 < alpha := by grind
+  refine ⟨?_, (simonsohn_pp_lt_one_iff p alpha halpha).mp hpa⟩
+  unfold simonsohnPP
+  rw [Rat.div_def]
+  have hinv : 0 < alpha⁻¹ := Rat.inv_pos.mpr halpha
+  have h := Rat.mul_le_mul_of_nonneg_right hp0 (by grind : (0 : Rat) ≤ alpha⁻¹)
+  grind
+
+/-- Theorem 11: outside the domain the pp-value is at least 1, so it is not a probability. -/
+theorem simonsohn_pp_ge_one_outside_domain (p alpha : Rat) (halpha : 0 < alpha)
+    (h : alpha ≤ p) : 1 ≤ simonsohnPP p alpha := by
+  have hiff := simonsohn_pp_lt_one_iff p alpha halpha
+  have hnot : ¬ (simonsohnPP p alpha < 1) := by
+    intro hlt
+    have hp := hiff.mpr hlt
+    grind
+  first | grind | exact Rat.not_lt.mp hnot
+
+/-- Guarded pp-value: defined only on the significant domain `0 ≤ p < α`. -/
+def simonsohnPPGuarded (p alpha : Rat) : Option Rat :=
+  if 0 ≤ p ∧ p < alpha then some (simonsohnPP p alpha) else none
+
+/-- Theorem 12: every value the guarded function returns lies in `[0, 1)`. -/
+theorem simonsohnPPGuarded_some_unit_interval (p alpha pp : Rat)
+    (h : simonsohnPPGuarded p alpha = some pp) : 0 ≤ pp ∧ pp < 1 := by
+  unfold simonsohnPPGuarded at h
+  by_cases hc : 0 ≤ p ∧ p < alpha
+  · rw [ite_eq_left hc] at h
+    have hpp : simonsohnPP p alpha = pp := Option.some.inj h
+    rw [← hpp]
+    exact simonsohn_pp_unit_interval p alpha hc.1 hc.2
+  · rw [ite_eq_right hc] at h
+    first | cases h | simp at h
+
+/-- CPM after imperfect depletion: a fraction `rho` of the globin reads `g` survives. -/
+def residualCpm (c T g rho : Rat) : Rat :=
+  cpm c (T + rho * g)
+
+/-- Theorem 13: perfect depletion (`rho = 0`) recovers the true CPM. -/
+theorem residual_depletion_perfect (c T g : Rat) : residualCpm c T g 0 = cpm c T := by
+  unfold residualCpm
+  have h : T + 0 * g = T := by grind
+  rw [h]
+
+/-- Theorem 14: no depletion (`rho = 1`) is the naive CPM. -/
+theorem residual_depletion_none (c T g : Rat) : residualCpm c T g 1 = cpm c (T + g) := by
+  unfold residualCpm
+  have h : T + 1 * g = T + g := by grind
+  rw [h]
+
+/-- Theorem 15 (exact residual bias): the shortfall against the true CPM is the true CPM times
+the surviving globin share `rho g / (T + rho g)`. -/
+theorem residual_depletion_bias_exact (c T g rho : Rat)
+    (hT : 0 < T) (hg : 0 ≤ g) (hrho : 0 ≤ rho) :
+    cpm c T - residualCpm c T g rho = cpm c T * ((rho * g) / (T + rho * g)) := by
+  unfold residualCpm cpm
+  have hrg : (0 : Rat) * g ≤ rho * g := Rat.mul_le_mul_of_nonneg_right hrho hg
+  have hL : 0 < T + rho * g := by grind
+  have hT0 : T ≠ 0 := by grind
+  have hL0 : T + rho * g ≠ 0 := by grind
+  have h1 := Rat.mul_inv_cancel T hT0
+  have h2 := Rat.mul_inv_cancel (T + rho * g) hL0
+  simp only [Rat.div_def]
+  grind
+
+/-- Theorem 16: any surviving fraction `rho > 0` leaves a strictly positive false drop. -/
+theorem residual_depletion_false_drop (c T g0 g1 rho : Rat)
+    (hc : 0 < c) (hT : 0 < T) (hg0 : 0 ≤ g0) (hgt : g0 < g1) (hrho : 0 < rho) :
+    residualCpm c T g1 rho < residualCpm c T g0 rho := by
+  unfold residualCpm
+  have h0 : (0 : Rat) * g0 ≤ rho * g0 := Rat.mul_le_mul_of_nonneg_right (by grind) hg0
+  have hpos : 0 < rho * (g1 - g0) := Rat.mul_pos hrho (by grind)
+  exact globin_confound_false_drop c T (rho * g0) (rho * g1) hc hT (by grind) (by grind)
+
+/-- Theorem 17: decoy subtraction cancels stickiness only when pocket and decoy share it; with
+different coefficients the residual is exactly `(b_d − b_p) N`. -/
+theorem decoy_selectivity_residual_bias (dGp dGd bp bd n : Rat) :
+    decoySelectivity (biasedScore dGp bp n) (biasedScore dGd bd n) =
+      decoySelectivity dGp dGd + (bd - bp) * n := by
+  unfold decoySelectivity biasedScore
+  grind
+
+/-- Zo-1 transport with the pseudo-count `eps` the code adds to both baselines. -/
+def zo1TransportEps (deltaA muA muB eps : Rat) : Rat :=
+  zo1Transport deltaA (muA + eps) (muB + eps)
+
+/-- Theorem 18: identity transport survives the pseudo-count. -/
+theorem zo1_eps_identity_transport (deltaA mu eps : Rat) (h : 0 < mu + eps) :
+    zo1TransportEps deltaA mu mu eps = deltaA := by
+  unfold zo1TransportEps
+  exact zo1_identity_transport deltaA (mu + eps) h
+
+/-- Theorem 19: transitivity survives the pseudo-count. -/
+theorem zo1_eps_transport_transitive (deltaA muA muB muC eps : Rat) (hB : 0 < muB + eps) :
+    zo1TransportEps (zo1TransportEps deltaA muA muB eps) muB muC eps =
+      zo1TransportEps deltaA muA muC eps := by
+  unfold zo1TransportEps
+  exact zo1_transport_transitive deltaA (muA + eps) (muB + eps) (muC + eps) hB
+
 end MetaAndConfoundGuards

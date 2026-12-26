@@ -29,14 +29,14 @@ jobs:
       - name: Install scientific dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install -r requirements.txt
+          pip install -r requirements.txt pytest
 
       - name: Install Lean 4.36.0-rc2 (elan, zero Mathlib)
         run: |
           curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0-rc2
           echo "$HOME/.elan/bin" >> $GITHUB_PATH
 
-      - name: Kernel-verify Lean 4 formal proofs (50 theorems, 7 modules, 0 sorryAx)
+      - name: Kernel-verify Lean 4 formal proofs (105 theorems, 8 modules, 0 sorryAx)
         run: |
           lean --version
           for f in proof/*.lean; do
@@ -44,8 +44,14 @@ jobs:
             lean "$f"
           done
 
-      - name: Run 16/16 adversarial confound & physics guard unit tests
+      - name: Run 19/19 adversarial confound & physics guard unit tests
         run: python engine/test_discovery_guards.py
+
+      - name: Run Lean-parity Python physics & REML regression tests
+        run: pytest -q tests/test_sky_regressions.py
+
+      - name: Grade BioConfound-30 adversarial AI-scientist benchmark (30/30 vs 0/30)
+        run: python benchmarks/bioconfound30/grade_agent.py
 
       - name: Syntax-check interactive portal JavaScript (docs/*.js)
         run: |

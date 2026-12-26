@@ -463,8 +463,126 @@ def build_fig3_duallab_eeg_metaepi():
     plt.close(fig)
 
 
+def build_fig4_frontier_f1_to_f10():
+    f9 = json.loads((DATA / "blood_genomics/f9_single_cell_immune_eqtl_mr.json").read_text())
+    f8_path = DATA / "phytochem_docking/f8_mmgbsa_binding_free_energy.json"
+    f8 = json.loads(f8_path.read_text()) if f8_path.exists() else None
+    f6 = json.loads((DATA / "phytochem_docking/f6_explicit_tip3p_and_covalent_md.json").read_text())
+    f10 = json.loads((DATA / "eeg_topology/f10_sleep_resp_cartan_dec.json").read_text())
+
+    fig, axes = plt.subplots(1, 3, figsize=(14.4, 4.6))
+    plt.subplots_adjust(wspace=0.40, left=0.07, right=0.98, top=0.85, bottom=0.17)
+
+    # --- Panel (a): Frontier F9 Single-Cell & Purified-Lineage Immune eQTL MR ---
+    ax = axes[0]
+    panel_label(ax, "a")
+    gs = [g for g in f9["per_gene_lineage_mr"] if g["n_lineage_coloc_traits"] > 0]
+    gs = sorted(gs, key=lambda x: x["n_lineage_coloc_traits"])
+    comp_colors = {
+        "MYELOID_INNATE": TEAL,
+        "ADAPTIVE_T_CELL": COBALT,
+        "ADAPTIVE_B_CELL": PURPLE,
+        "INNATE_LYMPHOID_NK": AMBER,
+    }
+    ya = np.arange(len(gs))
+    vals = [g["n_lineage_coloc_traits"] for g in gs]
+    cols = [comp_colors.get(g["dominant_compartment"], SLATE) for g in gs]
+    ax.barh(ya, vals, height=0.62, color=cols, alpha=0.9, zorder=3)
+    for yi, g in enumerate(gs):
+        ax.text(g["n_lineage_coloc_traits"] + 3.5, yi, f"{g['n_lineage_coloc_traits']} ({g['n_exact_lead_mr']} MR)", va="center", fontsize=6.8, color=INK)
+    ax.set_yticks(ya)
+    ax.set_yticklabels([g["gene"] for g in gs], fontsize=8, fontweight="bold")
+    ax.set_xlim(0, max(vals) * 1.32)
+    ax.set_xlabel("Lineage Coloc Hits (PP.H4 ≥ 0.75, Steiger PASS)")
+    ax.set_title("F9: Single-Cell Immune eQTL MR (G31)")
+    ax.grid(axis="x", color=GRID, lw=0.6, zorder=0)
+    despine(ax)
+    ax.legend(
+        handles=[
+            mpatches.Patch(color=TEAL, label="Myeloid Innate"),
+            mpatches.Patch(color=COBALT, label="Adaptive T Cell"),
+            mpatches.Patch(color=PURPLE, label="Adaptive B Cell"),
+        ],
+        loc="lower right", fontsize=6.5,
+    )
+
+    # --- Panel (b): Frontier F8 Multi-Replica Explicit TIP3P MM-GBSA (or F6 fallback) ---
+    ax = axes[1]
+    panel_label(ax, "b")
+    if f8 is not None:
+        cpx = list(reversed(f8["complexes"]))
+        yb = np.arange(len(cpx))
+        dgs = [-c["dG_mmgbsa_pooled_mean_kcal_mol"] for c in cpx]
+        sds = [c["dG_mmgbsa_pooled_sd_kcal_mol"] for c in cpx]
+        bcols = [
+            PURPLE if "positive" in c["role"] else (CRIMSON if "negative" in c["role"] else (COBALT if "TLR2" in c["complex"] else TEAL))
+            for c in cpx
+        ]
+        ax.barh(yb, dgs, xerr=sds, height=0.58, color=bcols, alpha=0.9, capsize=3, error_kw={"elinewidth": 0.9, "ecolor": INK}, zorder=3)
+        for yi, c in enumerate(cpx):
+            ax.text(-c["dG_mmgbsa_pooled_mean_kcal_mol"] + c["dG_mmgbsa_pooled_sd_kcal_mol"] + 0.8, yi, f"LE={c['LE_mmgbsa_kcal_per_heavy']:.2f}", va="center", fontsize=7.0, fontweight="bold", color=INK)
+        ax.set_yticks(yb)
+        ax.set_yticklabels([c["complex"].replace("_", "\n") for c in cpx], fontsize=7.2, fontweight="bold")
+        ax.set_xlim(0, max(d + s for d, s in zip(dgs, sds)) * 1.28)
+        ax.set_xlabel("−ΔG_bind MM-GBSA (kcal/mol, Higher = Stronger)")
+        ax.set_title("F8: Explicit TIP3P MM-GBSA Free Energy")
+    else:
+        cpx = list(reversed(f6["complexes"]))
+        yb = np.arange(len(cpx))
+        rmsd = [c["equilibrated_mean_RMSD_A"] for c in cpx]
+        ax.barh(yb, rmsd, height=0.58, color=[PURPLE, CRIMSON, COBALT, TEAL], alpha=0.9, zorder=3)
+        ax.set_yticks(yb)
+        ax.set_yticklabels([c["complex"].replace("_", "\n") for c in cpx], fontsize=7.2, fontweight="bold")
+        ax.set_xlabel("Equilibrated Ligand RMSD (Å)")
+        ax.set_title("F6: 2.0 ns Explicit TIP3P MD Stability")
+    ax.grid(axis="x", color=GRID, lw=0.6, zorder=0)
+    despine(ax)
+
+    # --- Panel (c): Frontier F10 4th-Lab Sleep PSG Cartan-DEC Trajectory ---
+    ax = axes[2]
+    panel_label(ax, "c")
+    stages = ["Wake", "N1", "N2", "N3", "REM"]
+    traj = f10["sleep_stage_trajectory_emg_adjusted"]
+    pgd_vals = [traj[s]["delta_pgd_emg_adj"] for s in stages]
+    vs_vals = [traj[s]["delta_vsupp_emg_adj"] for s in stages]
+    xc = np.arange(len(stages))
+    bars = ax.bar(xc, pgd_vals, width=0.56, color=[SLATE, SLATE, COBALT, TEAL, PURPLE], alpha=0.88, zorder=3)
+    for xi, v in enumerate(pgd_vals):
+        ax.text(xi, v + 0.006, f"+{v:.3f}", ha="center", fontsize=7.0, fontweight="bold", color=INK)
+    ax.set_xticks(xc)
+    ax.set_xticklabels(stages, fontsize=8, fontweight="bold")
+    ax.set_ylabel("EMG-Adjusted Delta PGD Excess")
+    ax.set_ylim(0.14, 0.32)
+    ax.set_title(f"F10: 4th-Lab Sleep PSG (N={f10['n_nights']}, {f10['total_sleep_hours']}h)")
+    ax.grid(axis="y", color=GRID, lw=0.6, zorder=0)
+    despine(ax)
+    ctr = f10["paired_sleep_stage_contrasts"]
+    resp = f10["within_night_respiratory_coupling_emg_partialed"]
+    ax.text(
+        0.04, 0.96,
+        f"OpenNeuro ds005555 (Spain, CC0)\n"
+        f"• N3 > Wake: t={ctr['N3_vs_Wake_delta_pgd_emg_adj']['t']}, p={ctr['N3_vs_Wake_delta_pgd_emg_adj']['p']:.2e}\n"
+        f"• N3 > REM:  t={ctr['N3_vs_REM_delta_pgd_emg_adj']['t']}, p={ctr['N3_vs_REM_delta_pgd_emg_adj']['p']:.2e}\n"
+        f"• Resp reg → δPGD: r={resp['r_resp_conc_vs_delta_pgd_emg_adj']['mean_r']:+.3f} (p={resp['r_resp_conc_vs_delta_pgd_emg_adj']['p']:.3f})",
+        transform=ax.transAxes, ha="left", va="top", fontsize=6.4,
+        bbox=dict(boxstyle="round,pad=0.30", facecolor=BG_SOFT, edgecolor="#CBD5E1", lw=0.8),
+    )
+
+    fig.suptitle(
+        "Figure 4. Frontier F8–F10 Synthesis: Single-Cell Immune eQTL MR, Explicit TIP3P MM-GBSA & 4th-Lab Sleep PSG Topology",
+        fontsize=10.5, fontweight="bold", y=0.97,
+    )
+    fig.savefig(OUT / "fig4_frontier_f1_to_f10.png", dpi=300)
+    fig.savefig(OUT / "fig4_frontier_f1_to_f10.pdf")
+    docs_assets = ROOT / "docs" / "assets"
+    if docs_assets.exists():
+        fig.savefig(docs_assets / "fig4_frontier_f1_to_f10.png", dpi=300)
+    plt.close(fig)
+
+
 if __name__ == "__main__":
     build_fig1_blood_genomics_pharma()
     build_fig2_biophysics_hrv()
     build_fig3_duallab_eeg_metaepi()
-    print("Generated all 3 publication figures in", OUT)
+    build_fig4_frontier_f1_to_f10()
+    print("Generated all 4 publication figures in", OUT)

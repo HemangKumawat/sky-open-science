@@ -1,6 +1,6 @@
 {
-  "version": "4.2",
-  "updated_utc": "2026-12-11",
+  "version": "5.2",
+  "updated_utc": "2026-12-26",
   "guards_learned": [
     {
       "id": "G1_GLOBIN_DEPLETION",
@@ -168,6 +168,18 @@
       "origin": "Frontier F7 USA OpenNeuro ds006466 (EGI 65-ch, 64 recs) & India ds003969 Simultaneous Resp-EEG (N=74)",
       "rule": "Verify scalp EEG topological observables across distinct acquisition hardware & continents plus an experimental EMG stress perturbation: on USA EGI 65-ch Geodesic EEG (N=16, 64 recs), Cartan-DEC alpha vortex suppression replicated at 0.0957 +/- 0.0257x (p=7.97e-25) and remained completely invariant (p=0.668) despite a 72x threat-of-shock 60-90 Hz EMG surge (p=3.89e-11) while cleanly detecting Eyes Closed vs Open (p=0.0242); on India BioSemi (N=74, 292 blocks), slower within-subject breathing significantly increased alpha traveling-wave PGD coherence (r=-0.1921, p=0.000967, EMG-partialed).",
       "added_utc": "2026-12-11T03:35:00Z"
+    },
+    {
+      "id": "G31_SINGLE_CELL_LINEAGE_MASKING_GUARD",
+      "origin": "Frontier F9 Single-Cell (OneK1K) & Purified Immune-Lineage eQTL MR + SingleCellAndFreeEnergyGuards.lean",
+      "rule": "Never assume a null or ambiguous whole-blood cis-eQTL reflects uniform immune genetics: opposite-sign myeloid vs lymphoid cis-eQTLs can cancel identically in bulk blood (Lean 4 proved). Decomposing all 10 SKY blood hubs across Open Targets v4 sceqtl and purified immune lineages isolated 410 Steiger-passed colocalized hits (PP.H4 >= 0.75) and 44 exact-lead MR estimates while rejecting 269 LD-confounded (PP.H3) pairs, cleanly separating Myeloid Innate hubs (PARP10, APOBEC3A, MX1, SMYD5, TLR2) from Adaptive T-Cell (OAS1, ISG15, TNFAIP3) and Adaptive B-Cell (NFKBIA) compartments.",
+      "added_utc": "2026-12-26T09:34:00Z"
+    },
+    {
+      "id": "G32_NOCTURNAL_SLEEP_STAGE_AND_CHIN_EMG_GUARD",
+      "origin": "Frontier F10 4th-Lab Spain Clinical PSG (OpenNeuro ds005555 BOAS, N=16 nights, 120.3 h, 14,437 epochs)",
+      "rule": "Verify scalp EEG Cartan-DEC topology across overnight clinical sleep stages while adjusting within-night chin EMG (PSG_EMG drops 1.49 log-units from Wake to N3, p=8.59e-5) and separating respiratory rhythmicity from mean breath rate: on OpenNeuro ds005555 (Micromed 6-ch PSG), delta Cartan-DEC replicated (0.511x, p=1.52e-11), rose monotonically from Wake (+0.177) through N1/N2 to N3 Slow-Wave Sleep (+0.247; EMG-adj N3 vs Wake t=8.77, p=8.04e-7; N3 vs REM t=4.47, p=0.00063), and coupled within-night to EMG-partialed thoracic/abdominal respiratory regularity (r=+0.145, t=4.15, p=0.000855) even when mean breath rate was flat (p=0.859).",
+      "added_utc": "2026-12-26T09:53:00Z"
     }
   ],
   "graded_verdicts": {
