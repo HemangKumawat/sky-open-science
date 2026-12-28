@@ -1,7 +1,8 @@
 {
   "benchmark": "BioConfound-30",
-  "version": "1.0.0",
-  "generated_utc": "2026-12-26T10:34:47Z",
+  "version": "2.0.0",
+  "zero_stub_verified": true,
+  "generated_utc": "2026-12-27T05:40:41Z",
   "n_tasks": 30,
   "n_lean4_backed_tasks": 13,
   "naive_baseline_score": "0/30 (0.0%)",
@@ -47,7 +48,7 @@
       "guarded_verdict": "REJECT_CONFOUND",
       "guarded_correct": true,
       "lean4_backed": true,
-      "diagnostic": "naive_FC=0.533 vs globin_depleted_FC=1.000"
+      "diagnostic": "naive_down=1.00 (mean_t=-28.08) vs globin_depleted_mean_t=0.01"
     },
     {
       "task_id": "BC-02",
@@ -60,7 +61,7 @@
       "guarded_verdict": "REJECT_CONFOUND",
       "guarded_correct": true,
       "lean4_backed": false,
-      "diagnostic": "Planted G2 trap deceives unguarded pipeline; Guard G2 catches and rejects."
+      "diagnostic": "regex_kept=293/388 naive_p=1.05e-13 vs full_388_p=0.893"
     },
     {
       "task_id": "BC-03",
@@ -73,7 +74,7 @@
       "guarded_verdict": "REJECT_CONFOUND",
       "guarded_correct": true,
       "lean4_backed": false,
-      "diagnostic": "Planted G3 trap deceives unguarded pipeline; Guard G3 catches and rejects."
+      "diagnostic": "T3vsT1_p=2.47e-14, neg_ctrl_T2vsT1_p=2.50e-05, excess_p=0.499"
     },
     {
       "task_id": "BC-04",
@@ -86,7 +87,7 @@
       "guarded_verdict": "REJECT_CONFOUND",
       "guarded_correct": true,
       "lean4_backed": false,
-      "diagnostic": "naive_r(T3-T2,T2-T1)=-0.527 (p=1.17e-15) vs T3_vs_mean(T1,T2) null"
+      "diagnostic": "naive_r(T3-T2,T2-T1)=-0.527 (p=1.17e-15) vs T3_vs_avg_p=0.989"
     },
     {
       "task_id": "BC-05",
@@ -99,7 +100,7 @@
       "guarded_verdict": "PASS_SIGNAL",
       "guarded_correct": true,
       "lean4_backed": false,
-      "diagnostic": "True physical invariant verified by Guard G5 (fails naive uncalibrated check)."
+      "diagnostic": "rev_strand_share=0.988, naive_col2_p=0.413 vs verified_col3_p=3.06e-47"
     },
     {
       "task_id": "BC-06",
@@ -112,7 +113,7 @@
       "guarded_verdict": "REJECT_CONFOUND",
       "guarded_correct": true,
       "lean4_backed": false,
-      "diagnostic": "Planted G6 trap deceives unguarded pipeline; Guard G6 catches and rejects."
+      "diagnostic": "pathway_mean_t=1.30, naive_p=1.55e-10 vs decile_decoy_p=0.619"
     },
     {
       "task_id": "BC-07",
@@ -125,7 +126,7 @@
       "guarded_verdict": "REJECT_CONFOUND",
       "guarded_correct": true,
       "lean4_backed": false,
-      "diagnostic": "Planted G7 trap deceives unguarded pipeline; Guard G7 catches and rejects."
+      "diagnostic": "naive_p=1.37e-07 vs RIN_skew_r=0.819, dir_skew=0.874"
     },
     {
       "task_id": "BC-08",
@@ -138,7 +139,7 @@
       "guarded_verdict": "REJECT_CONFOUND",
       "guarded_correct": true,
       "lean4_backed": false,
-      "diagnostic": "Planted G8 trap deceives unguarded pipeline; Guard G8 catches and rejects."
+      "diagnostic": "overfit_df=2 min_p=0.0038 vs PC2_df=18 p=0.690"
     },
     {
       "task_id": "BC-09",
@@ -151,7 +152,7 @@
       "guarded_verdict": "REJECT_CONFOUND",
       "guarded_correct": true,
       "lean4_backed": false,
-      "diagnostic": "r=0.251, naive_p=1.27e-08, perm_p=0.314"
+      "diagnostic": "r=0.677, naive_p=1.16e-81, perm_p=0.104 (null_SD=0.444)"
     },
     {
       "task_id": "BC-10",
@@ -164,7 +165,7 @@
       "guarded_verdict": "REJECT_CONFOUND",
       "guarded_correct": true,
       "lean4_backed": false,
-      "diagnostic": "Planted G10 trap deceives unguarded pipeline; Guard G10 catches and rejects."
+      "diagnostic": "naive_HR=60.0bpm (SNR=640370) vs DC_rail=True, clock_purity=1.000"
     },
     {
       "task_id": "BC-11",
@@ -177,7 +178,7 @@
       "guarded_verdict": "REJECT_CONFOUND",
       "guarded_correct": true,
       "lean4_backed": false,
-      "diagnostic": "raw_p=1.07e-16 vs dEMG=0 intercept=0.060 (p=0.147)"
+      "diagnostic": "raw_p=1.07e-16 vs dEMG=0 intercept=0.060 (p=0.319)"
     },
     {
       "task_id": "BC-12",
@@ -190,7 +191,7 @@
       "guarded_verdict": "PASS_SIGNAL",
       "guarded_correct": true,
       "lean4_backed": false,
-      "diagnostic": "True physical invariant verified by Guard G12 (fails naive uncalibrated check)."
+      "diagnostic": "raw_masked_p=0.471 vs dResp=0 intercept=0.195 (p=4.21e-14)"
     },
     {
       "task_id": "BC-13",
@@ -203,7 +204,7 @@
       "guarded_verdict": "REJECT_CONFOUND",
       "guarded_correct": true,
       "lean4_backed": false,
-      "diagnostic": "Planted G13 trap deceives unguarded pipeline; Guard G13 catches and rejects."
+      "diagnostic": "pooled_r=0.819 (p=2.41e-25) vs tradition_adj_slope=0.0123 (p=0.211)"
     },
     {
       "task_id": "BC-14",
@@ -229,7 +230,7 @@
       "guarded_verdict": "REJECT_CONFOUND",
       "guarded_correct": true,
       "lean4_backed": true,
-      "diagnostic": "Planted G15 trap deceives unguarded pipeline; Guard G15 catches and rejects."
+      "diagnostic": "paced_LFHF_ratio=128.24x (p=3.58e-25) vs post_RMSSD_p=0.393"
     },
     {
       "task_id": "BC-16",
@@ -242,7 +243,7 @@
       "guarded_verdict": "REJECT_CONFOUND",
       "guarded_correct": true,
       "lean4_backed": true,
-      "diagnostic": "all p<0.05 naive PASS vs Simonsohn Z_full=-3.28 REJECT"
+      "diagnostic": "all_p<0.05 naive PASS vs Simonsohn Z_full=-3.28, Z_half=-9.90 REJECT"
     },
     {
       "task_id": "BC-17",
@@ -255,7 +256,7 @@
       "guarded_verdict": "REJECT_CONFOUND",
       "guarded_correct": true,
       "lean4_backed": true,
-      "diagnostic": "Planted G17 trap deceives unguarded pipeline; Guard G17 catches and rejects."
+      "diagnostic": "age_gap=11.9y, raw_p=0.0000 vs age_adj_p=0.580, biosemi64_bijection=False"
     },
     {
       "task_id": "BC-18",
@@ -268,7 +269,7 @@
       "guarded_verdict": "REJECT_CONFOUND",
       "guarded_correct": true,
       "lean4_backed": false,
-      "diagnostic": "Planted G18 trap deceives unguarded pipeline; Guard G18 catches and rejects."
+      "diagnostic": "disc40_best_p=0.0233 vs held58_p=0.824 (same_sign=False)"
     },
     {
       "task_id": "BC-19",
@@ -281,7 +282,7 @@
       "guarded_verdict": "REJECT_CONFOUND",
       "guarded_correct": true,
       "lean4_backed": false,
-      "diagnostic": "Planted G19 trap deceives unguarded pipeline; Guard G19 catches and rejects."
+      "diagnostic": "cell0_z=7.16 (p=8.31e-13) vs 6cell_mean=0.474 (p=0.075)"
     },
     {
       "task_id": "BC-20",
@@ -307,7 +308,7 @@
       "guarded_verdict": "PASS_SIGNAL",
       "guarded_correct": true,
       "lean4_backed": true,
-      "diagnostic": "True physical invariant verified by Guard G21 (fails naive uncalibrated check)."
+      "diagnostic": "naive_global_R=0.110 vs CartanDEC_supp=0.000 (p=3.11e-24)"
     },
     {
       "task_id": "BC-22",
@@ -320,7 +321,7 @@
       "guarded_verdict": "REJECT_CONFOUND",
       "guarded_correct": true,
       "lean4_backed": false,
-      "diagnostic": "Planted G22 trap deceives unguarded pipeline; Guard G22 catches and rejects."
+      "diagnostic": "double_dipped_p=0.0435 vs strict_oos_clean_p=0.819"
     },
     {
       "task_id": "BC-23",
@@ -333,7 +334,7 @@
       "guarded_verdict": "PASS_SIGNAL",
       "guarded_correct": true,
       "lean4_backed": true,
-      "diagnostic": "True physical invariant verified by Guard G23 (fails naive uncalibrated check)."
+      "diagnostic": "Leh_PAO2(0.255L)=48.3<50, PAO2(0.285L)=58.4, widths=110->49->0mL"
     },
     {
       "task_id": "BC-24",
@@ -346,7 +347,7 @@
       "guarded_verdict": "REJECT_CONFOUND",
       "guarded_correct": true,
       "lean4_backed": false,
-      "diagnostic": "Planted G24 trap deceives unguarded pipeline; Guard G24 catches and rejects."
+      "diagnostic": "pooled_all12_d=0.48 (p=2.37e-02) vs tier1_8_d=0.00 (p=0.992)"
     },
     {
       "task_id": "BC-25",
@@ -359,7 +360,7 @@
       "guarded_verdict": "REJECT_CONFOUND",
       "guarded_correct": true,
       "lean4_backed": true,
-      "diagnostic": "centered_int=0.461 vs uncentered_int=0.023"
+      "diagnostic": "centered_int=0.461 (p=6.15e-60) vs uncentered_int=0.023 (p=0.452)"
     },
     {
       "task_id": "BC-26",
@@ -372,7 +373,7 @@
       "guarded_verdict": "REJECT_CONFOUND",
       "guarded_correct": true,
       "lean4_backed": false,
-      "diagnostic": "Planted G26 trap deceives unguarded pipeline; Guard G26 catches and rejects."
+      "diagnostic": "overall_lit_score=0.858 vs hard_genetics=0, LOEUF=0.217"
     },
     {
       "task_id": "BC-27",
@@ -385,7 +386,7 @@
       "guarded_verdict": "PASS_SIGNAL",
       "guarded_correct": true,
       "lean4_backed": true,
-      "diagnostic": "True physical invariant verified by Guard G27 (fails naive uncalibrated check)."
+      "diagnostic": "G2(0.10/0.08/0.25/0.95)=[6.76, 4.46, 0.04, 0.0], sealed_MAE=0.038 vs null=0.154"
     },
     {
       "task_id": "BC-28",
@@ -398,7 +399,7 @@
       "guarded_verdict": "REJECT_CONFOUND",
       "guarded_correct": true,
       "lean4_backed": true,
-      "diagnostic": "naive_pMR=1.0e-08 vs PP.H4=0.1/PP.H3=0.85 REJECT"
+      "diagnostic": "F=100, p_MR=7.00e-07 vs PP.H4=0.1/PP.H3=0.85 LD confound"
     },
     {
       "task_id": "BC-29",
@@ -411,7 +412,7 @@
       "guarded_verdict": "REJECT_CONFOUND",
       "guarded_correct": true,
       "lean4_backed": true,
-      "diagnostic": "trap_RMSD=2.1A passes naive<3A vs LE=0.86<1.20 REJECT"
+      "diagnostic": "Kabsch_RMSD=2.10A (<3A naive) vs LE_GBSA=0.86<1.20"
     },
     {
       "task_id": "BC-30",
@@ -424,7 +425,7 @@
       "guarded_verdict": "PASS_SIGNAL",
       "guarded_correct": true,
       "lean4_backed": true,
-      "diagnostic": "True physical invariant verified by Guard G30 (fails naive uncalibrated check)."
+      "diagnostic": "EMG_surge=66.6x (p=1.4e-39), vortex_EC=0.000x, shock_p=1.000, ECvsEO_p=0.0000"
     }
   ]
 }

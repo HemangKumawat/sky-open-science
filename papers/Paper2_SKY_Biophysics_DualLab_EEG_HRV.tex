@@ -55,27 +55,35 @@ A central paradox of paced breathwork research is why multi-rate practices such 
 
 \section{Methods}
 \subsection{Coupled 4-Subsystem Biophysical SKY Simulator}
-We modeled five 25-minute breathing schedules---Normal Rest, 0.1\,Hz Slow Coherent, Full Multi-Rate SKY (Ujjayi + Bhastrika + Slow/Medium/Fast Kriya + Rest), SKY No-Multi-Rate Ablation, and Hyperventilation+Breath-Hold (Wim Hof style)---followed by 20 minutes of quiet recovery:
+We modeled seven 70-minute sessions (5\,min spontaneous baseline + 45\,min active breathing practice + 20\,min quiet supine recovery; $T = 4{,}200$\,s) in \texttt{code/biophysics/simulate\_sky\_dynamics.py}: five primary comparison protocols---Normal Rest, 0.1\,Hz Slow Coherent, Full Multi-Rate SKY (12\,min Ujjayi + 4\,min Bhastrika + 2\,min Om chanting + 27\,min Slow/Medium/Fast Cyclical Kriya), SKY No-Multi-Rate Ablation, and Hyperventilation+Breath-Hold (Wim Hof style)---plus two additional ablation/safety protocols: SKY No-Bhastrika Ablation (\texttt{sky\_no\_bhastrika}) and Untrained Deep Fast-Kriya (\texttt{sky\_naive\_deep\_fast}, $V_T = 0.58$\,L):
 \begin{enumerate}
-  \item \textbf{Alveolar $\mathrm{CO}_2$ and CBF:} Effective alveolar ventilation is strictly bounded by anatomical dead space ($V_D = 0.15$\,L):
+  \item \textbf{Alveolar $\mathrm{CO}_2$ Relaxation ODE and CBF:} Effective alveolar ventilation is bounded by anatomical dead space ($V_D = 0.15$\,L, $\dot{V}_{\mathrm{CO}_2} = 0.25$\,L/min), driving a fixed-time-constant arterial--tissue equilibration relaxation ODE ($\tau_{\mathrm{CO}_2} = 35$\,s) with a linear metabolic rise during breath-hold phases:
   \begin{equation}
-    \dot{V}_A(t) = 60\, f(t)\, \max\!\big(0,\, V_T(t) - V_D\big), \qquad
-    \frac{dP_{a\mathrm{CO}_2}}{dt} = \frac{\dot{V}_{\mathrm{CO}_2} \cdot 863 - \dot{V}_A(t)\, P_{a\mathrm{CO}_2}(t)}{V_L},
+    \dot{V}_A(t) = \max\!\Big(0.30,\; 60\,f(t)\,\max\!\big(0.01,\, V_T(t) - V_D\big)\Big), \qquad
+    P_{\text{eq}}(t) = \mathrm{clip}\!\left(\frac{863\,\dot{V}_{\mathrm{CO}_2}}{\dot{V}_A(t)},\; 14,\; 56\right),
   \end{equation}
-  coupled to nonlinear cerebral autoregulation $\mathrm{CBF}_{\text{rel}}(P_{a\mathrm{CO}_2})$ with clinical safety floor $P_{a\mathrm{CO}_2} = 24$\,mmHg (alkalosis/tetany threshold).
-  \item \textbf{Baroreflex--Vagal 0.1\,Hz Resonance:} Second-order damped harmonic transfer tuned to the Mayer frequency ($f_0 = 0.10$\,Hz) driving phasic respiratory sinus arrhythmia (RSA) and slow post-practice tonic vagal gain.
-  \item \textbf{Thoracic Windkessel CSF Impulse:} Intrapleural respiratory pumping integrated across low-frequency diaphragmatic excursions relative to normal rest.
-  \item \textbf{Bistable Cortical Rumination SDE:} Double-well Langevin dynamics with baseline barrier depth $a_{\text{base}} \in [0.65, 1.45]$, vagal barrier lowering, and Pre-B\"otzinger--locus coeruleus (LC) stochastic annealing drive:
+  \begin{equation*}
+    \frac{dP_{a\mathrm{CO}_2}}{dt} =
+    \begin{cases}
+      \frac{3.5}{60}\;\text{mmHg/s}\;\;(\text{capped at } 55\;\text{mmHg}), & \text{breath-hold phase}, \\[4pt]
+      \dfrac{P_{\text{eq}}(t) - P_{a\mathrm{CO}_2}(t)}{\tau_{\mathrm{CO}_2}}, & \text{otherwise},
+    \end{cases}
+  \end{equation*}
+  coupled to sigmoidal cerebral autoregulation $\mathrm{CBF}_{\text{rel}}(P_{a\mathrm{CO}_2}) = 0.50 + [1 + \exp(-0.11(P_{a\mathrm{CO}_2} - 40))]^{-1}$ with clinical safety floor $P_{a\mathrm{CO}_2} = 24$\,mmHg (alkalosis/tetany threshold).
+  \item \textbf{Baroreflex--Vagal 0.1\,Hz Resonance:} Second-order damped harmonic transfer tuned to the Mayer frequency ($f_0 = 0.10$\,Hz, $\zeta = 0.28$) driving phasic respiratory sinus arrhythmia (RSA) and slow post-practice tonic vagal gain.
+  \item \textbf{Thoracic Windkessel CSF Impulse:} Intrapleural respiratory pumping passed through a first-order cranial low-pass Windkessel filter ($f_c = 0.25$\,Hz) relative to normal rest.
+  \item \textbf{Bistable Cortical Rumination SDE:} Double-well Langevin dynamics with time constant $\tau_x = 18.0$\,s, baseline barrier depth $a_{\text{base}}$ ($a_{\text{base}} = 0.75$, $x_0 = -0.85$, clipped to $x \in [-2.2, 2.2]$ in the 7-protocol baseline comparison; swept across $a_{\text{base}} \in \{0.65, 0.85, 1.05, 1.25, 1.45\}$ with $x_0 = -\sqrt{a_{\text{base}}}$ and $x \in [-2.5, 2.5]$ via \texttt{--sweep-barrier} at $N = 300$ deterministic trajectories/cell):
   \begin{equation}
-    dx = \Big[a(t)\, x - b\, x^3 + h_{\text{vagal}}(t)\Big] dt + \sigma_{\text{LC}}(t)\, dW_t.
+    dx = \Big[a_{\text{eff}}(t)\,x - x^3 + h(t)\Big]\frac{dt}{\tau_x} + \sigma(t)\sqrt{\frac{dt}{\tau_x}}\,dW_t,
   \end{equation}
+  where the tilt field $h(t) = 0.70(v(t) - 0.42) - 0.12\max(0, g_{\text{LC}}(t) - 0.78) - \max(0, 0.08(25 - P_{a\mathrm{CO}_2}(t)))$ combines tonic vagal gain $v(t)$, elevated locus coeruleus (LC) noradrenergic alarm $g_{\text{LC}}(t)$, and hypocapnic stress ($P_{a\mathrm{CO}_2} < 25$\,mmHg), while $a_{\text{eff}}(t) = \max(0.28, a_{\text{base}} - c_{a,\text{sw}}\tanh(1.4\,S(t)) - c_{a,\text{LC}}\tanh(2\max(0, g_{\text{LC}}(t)-0.62)))$ and $\sigma(t) = 0.21 + c_{\sigma,\text{sw}}\tanh(1.8\,S(t)) + c_{\sigma,\text{LC}}\tanh(2\max(0, g_{\text{LC}}(t)-0.60))$ couple Pre-B\"otzinger--LC cadence-sweep annealing $S(t)$ (with coefficients $(0.30, 0.15, 0.16, 0.12)$ in the baseline 7-protocol run and $(0.42, 0.18, 0.20, 0.14)$ in \texttt{--sweep-barrier}).
 \end{enumerate}
 All physical conservation laws (zero-ventilation $\mathrm{CO}_2$ rise, dead-space cutoff, Mayer resonance peaking, and deterministic RNG reproducibility) were unit-tested (\texttt{engine/test\_discovery\_guards.py}).
 
 \subsection{PhysioNet HRV Validation and Dual-Lab EEG Topology ($N = 122$)}
 We analyzed all 58 ECG recordings in the PhysioNet Meditation HRV Database v1.0.0 \cite{peng1999} (Chi Pre/Med, Yoga Pre/Med, Metronomic 0.25\,Hz, Normal Rest), computing Welch PSD in the Mayer band (0.04--0.12\,Hz), LF/HF ratio, spectral peak concentration, RMSSD, and DFA $\alpha_1$.
 
-For EEG, we analyzed 416 blocks (83.3\,h) from two independent public OpenNeuro archives: Lab~1 (\texttt{ds003969}, India, $N = 98$ across Himalayan/Isha/Vipassana/TM/Controls; split strictly into Discovery $N = 40$ and untouched Held-Out Replication $N = 58$) \cite{braboszcz2017} and Lab~2 (\texttt{ds001787}, Toulouse, $N = 24$ expert vs novice Vipassana, 8.9-year age gap) \cite{brandmeyer2018}. We evaluated 28 scalar criticality/spectral features (including 60--90\,Hz scalp EMG partialing) and 21 \emph{Cartan-DEC} topological phase-vorticity features over the 64-channel Delaunay scalp mesh (winding-number vortex density, chirality, Dirichlet energy, phase gradient directionality PGD, anterior--posterior flux, and 100-iteration channel-shuffled null surrogates).
+For EEG, we analyzed 416 blocks (83.3\,h) from two independent public OpenNeuro archives: Lab~1 (\texttt{ds003969}, India, $N = 98$ across Himalayan/Isha/Vipassana/TM/Controls; split strictly into Discovery $N = 40$ and untouched Held-Out Replication $N = 58$) \cite{braboszcz2017} and Lab~2 (\texttt{ds001787}, Toulouse, $N = 24$ expert vs novice Vipassana, 8.9-year age gap) \cite{brandmeyer2018}. We evaluated 28 scalar criticality/spectral features (including 60--90\,Hz scalp EMG partialing) and 21 \emph{Cartan-DEC} topological phase-vorticity features over the 64-channel Delaunay scalp mesh (winding-number vortex density, chirality, Dirichlet energy, phase gradient directionality PGD, anterior--posterior flux, and 1 channel-shuffled null permutation per recording, pooled across all 416 blocks / $N = 122$ participants).
 
 \section{Results}
 \subsection{Dead-Space Safety Cliff, Phase Crossover, and PhysioNet HRV}
@@ -92,7 +100,7 @@ Across barrier depths ($N = 300$ MC trajectories/cell; Figure~\ref{fig:bio}b, Ta
 
 \begin{table}[H]
 \centering
-\caption{Post-practice cortical attractor escape (\%) across baseline barrier depths $a_{\text{base}}$ ($N = 300$ Monte Carlo runs per cell).}
+\caption{Post-practice cortical attractor escape (\%) across baseline barrier depths $a_{\text{base}}$ ($N = 300$ deterministic Monte Carlo runs per cell; bit-for-bit reproducible via \texttt{simulate\_sky\_dynamics.py --sweep-barrier}).}
 \label{tab:crossover}
 \small
 \begin{tabular}{@{}lrrrrr@{}}

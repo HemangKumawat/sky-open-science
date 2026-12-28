@@ -280,6 +280,7 @@ def test_g28_mr_weak_instrument_steiger_and_coloc():
     assert g28["passed"] is True, f"Guard G28 synthetic MR check failed: {g28}"
     by_case = {c["case"]: c for c in g28["cases"]}
     assert by_case["weak_F4"]["classified_causal"] is False
+    assert by_case["weak_F8_sig_wald"]["classified_causal"] is False
     assert by_case["steiger_reverse"]["classified_causal"] is False
     assert by_case["ld_confound_H3"]["classified_causal"] is False
     assert by_case["clean_causal_H4"]["classified_causal"] is True
@@ -453,6 +454,72 @@ def test_g32_sleep_psg_edf_6ch_cartan_dec_and_chin_emg():
     assert r_true > 0.40 and p_true < 1e-6, f"Guard G32 erased true N3 signal: r={r_true}, p={p_true}"
 
 
+def test_g33_forensic_grim_statcheck_and_modality_stratification():
+    """Guard G33 (Track T1): GRIM/GRIMMER exact math, document-level one-tailed statcheck,
+    modality separation (SKY vs herbal COVID-19 pills), and RoB-2 D1/D3 discrimination."""
+    sys.path.insert(0, str(ROOT / "code" / "meta_epidemiology"))
+    import run_t1_fulltext_forensic_audit as t1
+
+    t1.run_self_tests()
+
+
+def test_g34_gcomp1_ode_convergence_and_multiverse():
+    """Guard G34 (Track T4 / All_Science G-COMP1): Verifies SKY cardiopulmonary ODE convergence
+    across dt refinements and exact preservation of Lean 4 V_crit separation."""
+    sys.path.insert(0, str(ROOT / "code" / "biophysics"))
+    import simulate_sky_dynamics as bio
+
+    # Verify steady-state PaCO2 converges cleanly as dt halves (0.2 -> 0.1 -> 0.05 s)
+    vals = []
+    for dt in (0.20, 0.10, 0.05):
+        res = bio._simulate_physiology("sky_full", bhastrika_breaths=20, fast_kriya_vt=0.255, dt=dt)
+        vals.append(float(np.min(res["paco2"])))
+    assert abs(vals[2] - vals[1]) <= abs(vals[1] - vals[0]) + 0.05, f"ODE failed dt refinement convergence: {vals}"
+    assert all(25.0 < v < 42.0 for v in vals), f"Unexpected fast-Kriya normocapnic floor: {vals}"
+
+
+def test_g35_multilab_6lab_fm_clean_and_subject_perm():
+    """Guard G35 (Track T5 / Frontiers F11 & F12): Verifies subject-level permutation rejects
+    inter-gene correlation artifacts that fool naive gene-label permutation."""
+    rng = np.random.default_rng(20261228)
+    # Pure null (ZERO true group effect), but 20 module genes share a strong latent subject factor
+    # with a benign 0.45 SD random baseline difference between the 2 small arms (n=12 vs n=12).
+    n_subj, n_genes = 24, 100
+    grp = np.array([0] * 12 + [1] * 12, dtype=float)
+    z_subj = rng.normal(0.0, 1.0, size=n_subj)
+    # Standardize within each arm then offset by a realistic random-noise 0.45 SD (p_subj > 0.25)
+    z_subj[grp == 0] = (z_subj[grp == 0] - z_subj[grp == 0].mean()) / z_subj[grp == 0].std()
+    z_subj[grp == 1] = (z_subj[grp == 1] - z_subj[grp == 1].mean()) / z_subj[grp == 1].std() + 0.45
+    X = rng.normal(0.0, 0.5, size=(n_subj, n_genes))
+    X[:, :20] += 1.5 * z_subj[:, None]
+    # Naive gene-label permutation across 100 genes treats 20 correlated genes as 20 independent draws -> false p < 0.01!
+    gene_t = np.array([
+        (X[grp == 1, j].mean() - X[grp == 0, j].mean())
+        / np.sqrt(X[grp == 1, j].var(ddof=1) / 12.0 + X[grp == 0, j].var(ddof=1) / 12.0)
+        for j in range(n_genes)
+    ])
+    obs_gene_mean = abs(gene_t[:20].mean())
+    p_gene_naive = float(np.mean([abs(rng.choice(gene_t, size=20, replace=False).mean()) >= obs_gene_mean for _ in range(500)]))
+    # Valid subject-level permutation preserves inter-gene covariance -> honest null p > 0.15!
+    mod_score = X[:, :20].mean(axis=1)
+    obs_diff = abs(mod_score[grp == 1].mean() - mod_score[grp == 0].mean())
+    null_diffs = [abs(mod_score[rng.permutation(grp) == 1].mean() - mod_score[rng.permutation(grp) == 0].mean()) for _ in range(500)]
+    p_subj = float(np.mean(np.array(null_diffs) >= obs_diff))
+    assert p_gene_naive < 0.01, f"Expected naive gene-label perm to suffer correlation inflation, got p_gene={p_gene_naive}"
+    assert p_subj > 0.15, f"Subject-level permutation failed to calibrate correlated module null: p_subj={p_subj}"
+
+
+def test_g36_bioconfound100_zero_stub_and_zero_text_leakage():
+    """Guard G36 (Track T2): BioConfound-100 must execute 100/100 zero-stub analyzers and defeat
+    both dummy solvers and zero-data text-leakage adversaries (BalAcc < 0.65, |MCC| < 0.30)."""
+    sys.path.insert(0, str(ROOT / "benchmarks" / "bioconfound100"))
+    import grade_agent as bc100
+
+    assert len(bc100.TASK_ANALYZERS) == 100, f"Expected 100 explicit zero-stub analyzers, got {len(bc100.TASK_ANALYZERS)}"
+    audit = bc100.run_anti_triviality_audit()
+    assert audit["anti_triviality_passed"] is True and audit["spoiler_regex_hits"] == 0, f"BioConfound-100 anti-triviality / zero-text-leakage audit failed: {audit}"
+
+
 if __name__ == "__main__":
     for fn in [
         test_g1_globin_depletion_prevents_false_downregulation,
@@ -474,7 +541,11 @@ if __name__ == "__main__":
         test_g29_f8_mmgbsa_shift_and_le_dominance,
         test_g31_single_cell_lineage_masking_and_compartment,
         test_g32_sleep_psg_edf_6ch_cartan_dec_and_chin_emg,
+        test_g33_forensic_grim_statcheck_and_modality_stratification,
+        test_g34_gcomp1_ode_convergence_and_multiverse,
+        test_g35_multilab_6lab_fm_clean_and_subject_perm,
+        test_g36_bioconfound100_zero_stub_and_zero_text_leakage,
     ]:
         fn()
         print(f"PASS: {fn.__name__}")
-    print("ALL 19 ADVERSARIAL PLANTED-CONFOUND & PHYSICS INVARIANT TESTS PASSED!")
+    print("ALL 23 ADVERSARIAL PLANTED-CONFOUND & PHYSICS INVARIANT TESTS PASSED!")

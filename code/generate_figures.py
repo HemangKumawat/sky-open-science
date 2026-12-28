@@ -580,9 +580,128 @@ def build_fig4_frontier_f1_to_f10():
     plt.close(fig)
 
 
+def build_fig5_v3_forensic_multiverse_6lab():
+    t1 = json.loads((DATA / "meta_epidemiology/t1_fulltext_forensic_audit.json").read_text())
+    bc100 = json.loads((ROOT / "benchmarks/bioconfound100/leaderboard_results.json").read_text())
+    t5 = json.loads((DATA / "replication/t5_multilab_replication.json").read_text())
+
+    fig, axes = plt.subplots(1, 3, figsize=(14.8, 4.8))
+    plt.subplots_adjust(wspace=0.44, left=0.125, right=0.98, top=0.84, bottom=0.17)
+
+    # --- Panel (a): T1 Modality- & Comparator-Stratified Forest Plot ---
+    ax = axes[0]
+    panel_label(ax, "a")
+    mm = t1["multi_estimator_meta_analysis"]
+    mod = mm["stratified_by_modality"]
+    entries = [
+        ("Waitlist / TAU\n(All AoL, k=9)", mm["stratified_by_comparator"]["waitlist_or_tau"]["estimators"]["HKSJ"], AMBER),
+        ("Overall Pooled\n(All RCTs, k=15)", mm["overall_all_independent_rcts"]["estimators"]["HKSJ"], COBALT),
+        ("Active Control\n(Incl. Herbal, k=6)", mm["stratified_by_comparator"]["active_control"]["estimators"]["HKSJ"], TEAL_LT),
+        ("Active Control\n(Pure SKY/Cont., k=4)", mod["sky_and_contemplative_only"]["active_control"]["estimators"]["HKSJ"], TEAL),
+    ]
+    ya = np.arange(len(entries))[::-1]
+    ax.axvline(0.0, color=SLATE, lw=1.0, ls="--", zorder=1)
+    for yi, (lbl, est, col) in zip(ya, entries):
+        g = est["g"]
+        lo, hi = est["ci95"]
+        ax.errorbar(g, yi, xerr=[[g - lo], [hi - g]], fmt="o", color=col, ecolor=INK,
+                    elinewidth=1.4, capsize=3.5, markersize=6.5, zorder=4)
+        ax.text(hi + 0.04, yi, f"g={g:+.2f}", va="center", fontsize=7.2, fontweight="bold", color=col)
+    ax.set_yticks(ya)
+    ax.set_yticklabels([e[0] for e in entries], fontsize=7.4, fontweight="bold")
+    ax.set_xlim(-0.55, 1.32)
+    ax.set_xlabel("Hedges' g (REML + Conservative HKSJ 95% CI)")
+    ax.set_title("T1: Modality & Comparator Shrinkage")
+    ax.grid(axis="x", color=GRID, lw=0.6, zorder=0)
+    despine(ax)
+    sc = t1["statcheck_forensic_audit"]
+    gg = t1["grim_grimmer_forensic_audit"]
+    ae = t1["adverse_event_reporting_audit"]
+    ax.text(
+        0.02, 0.72,
+        f"231 clean · 72 OA XMLs · 50 RCTs\n"
+        f"GRIM: {gg['n_grim_passed']}/{gg['n_grim_cells_tested']} pass (0 strict fail)\n"
+        f"Statcheck: {sc['inconsistency_rate_pct']}% incons · AE miss: {ae['missing_adverse_event_rate_pct']}%",
+        transform=ax.transAxes, ha="left", va="center", fontsize=6.3,
+        bbox=dict(boxstyle="round,pad=0.28", facecolor=BG_SOFT, edgecolor="#CBD5E1", lw=0.8),
+    )
+
+    # --- Panel (b): T2 BioConfound-100 Leaderboard (Zero-Stub + Zero-Text-Leakage) ---
+    ax = axes[1]
+    panel_label(ax, "b")
+    lb = bc100["leaderboard"]
+    short_map = {
+        "Guarded_SkyAllSci_Solver": "Guarded (Sky+AllSci)",
+        "Partial_Checklist_Agent": "Partial Checklist",
+        "Generic_ML_CV_Heuristic": "Generic ML/CV",
+        "Bonferroni_BH_Only": "Bonferroni/BH Only",
+        "Naive_Standard_Stats": "Naive Std Stats",
+        "Always_Reject_Dummy": "Always-Reject Dummy",
+        "Always_Pass_Dummy": "Always-Pass Dummy",
+    }
+    ordered = [r for r in lb if r["solver"] in short_map]
+    yb = np.arange(len(ordered))[::-1]
+    mccs = [r["overall"]["mcc"] for r in ordered]
+    bcols = [TEAL if r["solver"] == "Guarded_SkyAllSci_Solver" else (SLATE if "Dummy" in r["solver"] else CRIMSON) for r in ordered]
+    ax.axvline(0.0, color=INK, lw=0.9, ls="--", zorder=1)
+    ax.barh(yb, mccs, height=0.58, color=bcols, alpha=0.88, zorder=3)
+    for yi, m in zip(yb, mccs):
+        xpos = m + 0.04 if m >= 0 else m - 0.04
+        ha = "left" if m >= 0 else "right"
+        ax.text(xpos, yi, f"{m:+.2f}", va="center", ha=ha, fontsize=7.0, fontweight="bold", color=INK)
+    ax.set_yticks(yb)
+    ax.set_yticklabels([short_map[r["solver"]] for r in ordered], fontsize=7.3, fontweight="bold")
+    ax.set_xlim(-0.85, 1.28)
+    ax.set_xlabel("Matthews Correlation Coefficient (MCC)")
+    ax.set_title("T2: BioConfound-100 (72 Traps / 28 Signals)")
+    ax.grid(axis="x", color=GRID, lw=0.6, zorder=0)
+    despine(ax)
+    ax.text(
+        0.97, 0.04,
+        "Zero-Stub: 100/100 real sims\n"
+        "TF-IDF text-only adversary:\n"
+        "BalAcc = 0.416 · MCC = −0.165",
+        transform=ax.transAxes, ha="right", va="bottom", fontsize=6.4,
+        bbox=dict(boxstyle="round,pad=0.28", facecolor=BG_SOFT, edgecolor="#CBD5E1", lw=0.8),
+    )
+
+    # --- Panel (c): T5 6-Lab / 6-Country / 4-Hardware N=204 Scalp EEG Replication ---
+    ax = axes[2]
+    panel_label(ax, "c")
+    labs = t5["frontier_F11_unseen_eeg_labs"]["cumulative_6lab_summary"]["labs"]
+    yc = np.arange(len(labs))[::-1]
+    vs = [l["alpha_vortex_supp"] for l in labs]
+    lbls = [f"{l['country']} ({l['dataset']})\nN={l['n_subjects']} · {l['hardware'].split()[0]}" for l in labs]
+    ccols = [COBALT if l["dataset"] in ("ds005385", "ds003775") else (PURPLE if l["dataset"] == "ds005555" else TEAL) for l in labs]
+    ax.axvline(1.0, color=CRIMSON, lw=1.0, ls="--", label="Shuffled Null (1.0×)", zorder=1)
+    ax.barh(yc, vs, height=0.58, color=ccols, alpha=0.88, zorder=3)
+    for yi, v in zip(yc, vs):
+        ax.text(v + 0.025, yi, f"{v:.3f}×", va="center", fontsize=7.0, fontweight="bold", color=INK)
+    ax.set_yticks(yc)
+    ax.set_yticklabels(lbls, fontsize=7.0, fontweight="bold")
+    ax.set_xlim(0.0, 1.15)
+    ax.set_xlabel("Cartan-DEC Alpha Vortex Supp. vs Shuffled Null")
+    ax.set_title("T5/F11: 6-Lab, 6-Country Replication (N=204)")
+    ax.grid(axis="x", color=GRID, lw=0.6, zorder=0)
+    despine(ax)
+    ax.legend(loc="lower right", fontsize=6.6)
+
+    fig.suptitle(
+        "Figure 5 (v3.0.0). Full-Text Forensic Meta-Epidemiology, BioConfound-100 Zero-Leakage Leaderboard & 6-Lab FM-Clean EEG Replication",
+        fontsize=10.3, fontweight="bold", y=0.97,
+    )
+    fig.savefig(OUT / "fig5_v3_forensic_multiverse_6lab.png", dpi=300)
+    fig.savefig(OUT / "fig5_v3_forensic_multiverse_6lab.pdf")
+    docs_assets = ROOT / "docs" / "assets"
+    if docs_assets.exists():
+        fig.savefig(docs_assets / "fig5_v3_forensic_multiverse_6lab.png", dpi=300)
+    plt.close(fig)
+
+
 if __name__ == "__main__":
     build_fig1_blood_genomics_pharma()
     build_fig2_biophysics_hrv()
     build_fig3_duallab_eeg_metaepi()
     build_fig4_frontier_f1_to_f10()
-    print("Generated all 4 publication figures in", OUT)
+    build_fig5_v3_forensic_multiverse_6lab()
+    print("Generated all 5 publication figures in", OUT)

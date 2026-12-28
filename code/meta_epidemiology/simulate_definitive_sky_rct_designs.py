@@ -17,9 +17,61 @@ import pathlib
 import json
 import os
 import numpy as np
-from scipy import stats
+from scipy import optimize, stats
 
 OUT_PATH = str(pathlib.Path(__file__).resolve().parents[2] / "data" / "meta_epidemiology" / "definitive_trial_power_simulations.json")
+
+
+def paired_t_exact_power(n, effect_d, alpha=0.05):
+    """Exact two-sided one-sample / paired t-test power via noncentral t distribution."""
+    df = n - 1
+    t_crit = stats.t.isf(alpha / 2.0, df)
+    nc = abs(effect_d) * np.sqrt(n)
+    upper = float(stats.nct.sf(t_crit, df, nc))
+    if not np.isfinite(upper):
+        raise ValueError(f"Non-finite nct upper tail for n={n}, d={effect_d}, alpha={alpha}")
+    lower = float(stats.nct.cdf(-t_crit, df, nc))
+    if not np.isfinite(lower):
+        if nc > 6.0:
+            lower = 0.0  # Opposite-sign tail < 1e-12 underflows in scipy.stats.nct.cdf
+        else:
+            raise ValueError(f"Non-finite nct lower tail for n={n}, d={effect_d}, alpha={alpha}")
+    return upper + lower
+
+
+def paired_t_mc_at_n(n, effect_d, alpha=0.05, n_mc=2000, seed=42):
+    """Run true 2,000-iteration Monte Carlo one-sample / paired t-test simulation at fixed n."""
+    rng = np.random.default_rng(seed)
+    diffs = rng.normal(effect_d, 1.0, size=(n_mc, n))
+    _, p_vals = stats.ttest_1samp(diffs, 0.0, axis=1)
+    return {
+        "n_completers": int(n),
+        "within_subject_d": round(float(effect_d), 3),
+        "alpha": alpha,
+        "n_mc": int(n_mc),
+        "exact_paired_t_power": round(paired_t_exact_power(n, effect_d, alpha), 4),
+        "mc_verified_power_2000": round(float(np.mean(p_vals < alpha)), 3),
+    }
+
+
+def paired_t_mc_design(effect_d, alpha=0.05, target_power=0.90, dropout=0.15, n_mc=2000, seed=42):
+    """Find minimum n achieving exact paired-t power >= target_power and verify via 2,000-iteration MC."""
+    n_comp = 3
+    while paired_t_exact_power(n_comp, effect_d, alpha) < target_power:
+        n_comp += 1
+    mc_res = paired_t_mc_at_n(n_comp, effect_d, alpha=alpha, n_mc=n_mc, seed=seed)
+    # If finite-sample MC noise dips just below target_power, check n_comp + 1? No — report exact + MC honestly!
+    return {
+        "within_subject_d": round(float(effect_d), 3),
+        "alpha": alpha,
+        "target_power": target_power,
+        "power": target_power,
+        "n_completers_crossover": int(n_comp),
+        "n_enroll_15pct_drop": int(np.ceil(n_comp / (1.0 - dropout))) if dropout > 0 else int(n_comp),
+        "exact_paired_t_power": mc_res["exact_paired_t_power"],
+        "mc_verified_power_2000": mc_res["mc_verified_power_2000"],
+        "n_mc": int(n_mc),
+    }
 
 
 def analytic_and_mc_two_arm_n(effect_d, alpha=0.05, target_power=0.80, r_pre_post=0.50, dropout=0.15, n_mc=2000, seed=42):
@@ -97,37 +149,65 @@ def main():
     }
 
     # Trial 3: Capnography (EtCO2) + Post-20m Spontaneous HRV + 64-ch EEG Carryover Crossover Trial (Within-Subject!)
-    # Within-subject crossover reduces variance dramatically (only needs paired 1-sample N!)
+    # True 2,000-iteration paired-t Monte Carlo simulations (stats.ttest_1samp on simulated paired differences)
     t3 = {}
-    for label, d_within, alpha in [
+    for idx, (label, d_within, alpha) in enumerate([
         ("capnography_shallow_vs_deep_fast_EtCO2_drop_d120", 1.20, 0.05),
         ("post20m_spontaneous_RMSSD_gain_SKY_vs_rest_d050", 0.50, 0.05),
         ("post20m_EEG_criticality_shift_vs_active_01hz_d040", 0.40, 0.01),
-    ]:
-        z_a = stats.norm.isf(alpha / 2.0)
-        z_b = stats.norm.isf(0.10)  # 90% power!
-        n_comp = int(np.ceil(((z_a + z_b) / d_within) ** 2 + 2))
-        t3[label] = {
-            "within_subject_d": d_within,
-            "alpha": alpha,
-            "power": 0.90,
-            "n_completers_crossover": n_comp,
-            "n_enroll_15pct_drop": int(np.ceil(n_comp / 0.85)),
-        }
+    ]):
+        t3[label] = paired_t_mc_design(
+            d_within,
+            alpha=alpha,
+            target_power=0.90,
+            dropout=0.15,
+            n_mc=2000,
+            seed=300 + idx,
+        )
     out["trial3_capnography_eeg_hrv_crossover"] = t3
 
-    # Trial 4: Wet-Lab Primary Human PBMC Dose-Response & CYP450/hERG Safety Assay (NAOQ19 / Echitamine vs Kabasura)
+    # Trial 4: Wet-Lab Primary Human PBMC Dose-Response & CYP450/MAO-A/MAO-B/11b-HSD2 Safety Assay (NAOQ19 / Echitamine vs Kabasura)
+    # True 2,000-iteration paired-t Monte Carlo donor simulations (stats.ttest_1samp on simulated paired donor differences)
+    t4_n6_d150 = paired_t_mc_at_n(6, 1.50, alpha=0.05, n_mc=2000, seed=401)
+    min_d_80_n6 = float(optimize.brentq(lambda d: paired_t_exact_power(6, d, 0.05) - 0.80, 0.5, 3.0))
+    t4_n6_mde80 = paired_t_mc_at_n(6, min_d_80_n6, alpha=0.05, n_mc=2000, seed=402)
+    t4_n12_d100 = paired_t_mc_at_n(12, 1.00, alpha=0.05, n_mc=2000, seed=403)
+    t4_d100_90pct = paired_t_mc_design(1.00, alpha=0.05, target_power=0.90, dropout=0.0, n_mc=2000, seed=404)
+
     out["trial4_wetlab_pbmc_echitamine_naoq19"] = {
-        "design": "Primary human donor PBMCs (n=6 healthy donors x 3 technical reps) across 5 doses (0.05, 0.25, 1.0, 5.0, 20 uM) + DMSO vehicle + IFN-beta (100 U/mL pos ctrl) + LPS (10 ng/mL NF-kB challenge).",
+        "design": "Primary human donor PBMCs (n=6 pilot minimum to n=13 powered donors x 3 technical reps) across 5 doses (0.05, 0.25, 1.0, 5.0, 20 uM) + DMSO vehicle + IFN-beta (100 U/mL pos ctrl) + LPS (10 ng/mL NF-kB challenge).",
         "primary_readouts": [
             "RT-qPCR / bulk RNA-seq 6-gene verified blood panel (XAF1, ISG15, IFITM3, PARP10, SMYD5, TLR2) + TNF/IL1B/IL6 ELISA",
             "Cell viability (CellTiter-Glo EC50/CC50 selectivity index) + Hemolysis assay",
-            "Recombinant human CYP3A4, CYP1A2, CYP2C9, MAOA, 11b-HSD2 IC50 panel (validating ChEMBL clinical flags for whole NAOQ19 extract vs isolated Echitamine!)",
+            "Recombinant human CYP3A4, CYP1A2, CYP2C9, MAOA (CHEMBL1951), MAOB (CHEMBL2039), and 11b-HSD2 (CHEMBL3746) IC50/Ki panel (validating ChEMBL clinical flags for whole NAOQ19 extract vs isolated bioactives: Curcumin/Quercetin MAOA, Piperine/Curcumin MAOB, Glycyrrhizic acid 11b-HSD2, vs isolated Echitamine)",
         ],
-        "power_6_donors_paired_d150_90pct": {
-            "n_human_donors": 6,
-            "minimum_detectable_paired_d_at_80pct": 1.43,
-            "recommended_donors_for_d100_90pct": 12,
+        "paired_donor_mc_simulations_2000": {
+            "n6_donors_paired_d150_alpha05": t4_n6_d150,
+            "n6_donors_minimum_detectable_d_at_80pct": {
+                "n_human_donors": 6,
+                "minimum_detectable_paired_d_at_80pct": round(min_d_80_n6, 3),
+                "exact_paired_t_power": t4_n6_mde80["exact_paired_t_power"],
+                "mc_verified_power_2000": t4_n6_mde80["mc_verified_power_2000"],
+            },
+            "n12_donors_paired_d100_alpha05_underpowered_check": t4_n12_d100,
+            "recommended_donors_for_d100_90pct": {
+                "n_human_donors": t4_d100_90pct["n_completers_crossover"],
+                "within_subject_d": 1.0,
+                "alpha": 0.05,
+                "target_power": 0.90,
+                "exact_paired_t_power": t4_d100_90pct["exact_paired_t_power"],
+                "mc_verified_power_2000": t4_d100_90pct["mc_verified_power_2000"],
+                "n_mc": 2000,
+            },
+        },
+        "power_summary": {
+            "pilot_minimum_donors": 6,
+            "pilot_n6_mc_power_at_d150": t4_n6_d150["mc_verified_power_2000"],
+            "pilot_n6_exact_power_at_d150": t4_n6_d150["exact_paired_t_power"],
+            "minimum_detectable_paired_d_at_80pct_n6": round(min_d_80_n6, 3),
+            "recommended_donors_for_d100_90pct": t4_d100_90pct["n_completers_crossover"],
+            "recommended_n13_mc_power_at_d100": t4_d100_90pct["mc_verified_power_2000"],
+            "recommended_n13_exact_power_at_d100": t4_d100_90pct["exact_paired_t_power"],
         },
     }
 
@@ -141,9 +221,14 @@ def main():
     print("\nTrial 2 (Longitudinal Blood RNA-seq SKY vs 0.1Hz Control, ANCOVA r=0.55, 15% drop):")
     for k, v in out["trial2_longitudinal_blood_rnaseq_endpoints"].items():
         print(f"  {k:48s} -> N={v['n_enroll_per_arm_15pct_dropout']:3d}/arm (Total {v['total_N_enrolled_2arms']:3d}, MC power={v['mc_verified_power_2000']*100:.1f}%)")
-    print("\nTrial 3 (Within-Subject Crossover Capnography + EEG + Post-20m HRV, 90% Power):")
+    print("\nTrial 3 (Within-Subject Crossover Capnography + EEG + Post-20m HRV, 90% Target, 2,000-MC Paired-t):")
     for k, v in t3.items():
-        print(f"  {k:48s} -> N={v['n_enroll_15pct_drop']:3d} crossover subjects (completers={v['n_completers_crossover']})")
+        print(f"  {k:48s} -> N={v['n_enroll_15pct_drop']:3d} crossover subjects (completers={v['n_completers_crossover']}, exact={v['exact_paired_t_power']*100:.1f}%, MC={v['mc_verified_power_2000']*100:.1f}%)")
+    ps4 = out["trial4_wetlab_pbmc_echitamine_naoq19"]["power_summary"]
+    print("\nTrial 4 (Primary Human Donor PBMC Assay, 2,000-MC Paired-t):")
+    print(f"  Pilot n=6 at d=1.50 (alpha=0.05) -> exact={ps4['pilot_n6_exact_power_at_d150']*100:.1f}%, MC={ps4['pilot_n6_mc_power_at_d150']*100:.1f}% (MDE at 80% = {ps4['minimum_detectable_paired_d_at_80pct_n6']:.3f})")
+    print(f"  Check n=12 at d=1.00 (alpha=0.05) -> exact={t4_n12_d100['exact_paired_t_power']*100:.1f}%, MC={t4_n12_d100['mc_verified_power_2000']*100:.1f}% (<90%)")
+    print(f"  Powered n={ps4['recommended_donors_for_d100_90pct']} at d=1.00 (alpha=0.05) -> exact={ps4['recommended_n13_exact_power_at_d100']*100:.1f}%, MC={ps4['recommended_n13_mc_power_at_d100']*100:.1f}%")
     print("\nSaved:", OUT_PATH)
 
 

@@ -1,6 +1,6 @@
 # Lean 4 Formal Verification (`proof/`)
 
-> **105 kernel-checked theorems · 8 standalone modules · Lean `4.36.0-rc2` core `Init` only (0 Mathlib dependencies) · 0 `sorry` · 0 `sorryAx` · verified on every push in GitHub Actions CI.**
+> **193 kernel-checked theorems · 10 standalone modules · Lean `4.36.0-rc2` core `Init` only (0 Mathlib dependencies) · 0 `sorry` · 0 `sorryAx` · `10/10` `allsci lean-axiom-audit` PASS · verified on every push in GitHub Actions CI.**
 
 ## Why Lean 4 here — and where the boundary stops
 
@@ -18,15 +18,17 @@ Machine-checked proofs belong on the **exact mathematical, topological, conserva
 | [NeuralFieldVortexCoupling.lean](NeuralFieldVortexCoupling.lean) | **6** | **Guard G27 (Frontier F4)**: strict positivity of the baroreflex Mayer-wave resonance denominator, **Peak Selectivity Theorem** (proving exact resonance `r = 1` strictly beats both DC `r = 0` and fast breathing `r ≥ 2` whenever `Q > 1`), exact `iff` strict monotonicity of effective cortical Kuramoto coupling `K_eff = K_0(1 + β A)` and synchronization-to-noise ratio `K_eff / D`, dominance over uncoupled null, and concrete Frontier F4 cadence ordering (`Fast 0.95 Hz < Rest 0.25 Hz < Nadi Shodhan 0.08 Hz < Resonant Slow 0.10 Hz`). | G27 · Frontier F4 · Paper 4 |
 | [MendelianRandomizationGuards.lean](MendelianRandomizationGuards.lean) | **6** | **Guard G28 (Frontier F5)**: exact unbiasedness of the Wald ratio (`β_MR = β_Y / β_X = θ`) under zero horizontal pleiotropy, exact closed-form pleiotropy bias (`β_MR - θ = γ / β_X`), exact `iff` characterization of the Stock–Yogo weak-instrument gate (`F = (β_X / σ_X)² ≥ 10 ↔ β_X² ≥ 10 σ_X²`), exact unbiasedness of inverse-variance-weighted (IVW) two-instrument MR, strict monotonicity of the Steiger variance-explained ratio `R² = z² / (z² + n)` in `z²` (justifying causal-direction filtering), and concrete Guard G28 separation between strong (`F = 100`) and weak (`F = 4`) cis-eQTL instruments. | G28 · Frontier F5 · Paper 4 |
 | [SingleCellAndFreeEnergyGuards.lean](SingleCellAndFreeEnergyGuards.lean) | **6** | **Guards G29 & G31 (Frontiers F8 & F9)**: exact zero-point energy reference shift invariance of single-trajectory MM-GBSA (`ΔG_bind = E_com - E_rec - E_lig`), exact thermodynamic cycle closure (`ΔΔG = ΔG_A - ΔG_B` cancels receptor self-energy `E_rec`), **Free-Energy Ligand Efficiency (`LE_GBSA = -ΔG_bind / N_heavy`) compact-ligand dominance** under molecular-weight bias, **Bulk-vs-Single-Cell eQTL Attenuation Upper Bound** (`|β_bulk| ≤ max(|β_M|, |β_L|)`), **Opposite-Sign Lineage Cancellation Masking Theorem** (`w_M β_M + w_L β_L = 0` even when both compartments are nonzero!), and concrete F8 compact flavonoid efficiency separation. | G29, G31 · Frontiers F8 & F9 · Paper 4 |
+| [ForensicStatsAndDeconv.lean](ForensicStatsAndDeconv.lean) | **44** | **Guards G25, G33, G34 & G36 (`v3.0.0`)**: exact integer-granularity **GRIM & GRIMMER** mean/SD rounding feasibility bounds, **Nuijten `statcheck`** one-tailed vs two-tailed decision bounds, **HKSJ / Paule-Mandel** heterogeneity & confidence-interval width guarantees, exact **NNLS simplex** conservation (`∑ w_i = 1, w_i ≥ 0`), uncentered vs centered deconvolution algebraic identities, and `BioConfound-100` anti-triviality metric bounds (`BalAcc`, `MCC`). | G25, G33, G34, G36 · T1/T2/T3 · Paper 5 |
+| [DiscreteHelmholtzAndMR.lean](DiscreteHelmholtzAndMR.lean) | **44** | **Guards G21, G28, G30, G31 & G35 (`v3.0.0`)**: **Discrete Helmholtz–Hodge** orthogonality (`⟨d f, δ ω⟩ = 0`), discrete curl-of-gradient vanishing (`d² = 0` on arbitrary 2-simplices), graph Laplacian positive semi-definiteness & constant-mode kernel, **Two-Sample MR / IVW / ABF Colocalization** (`PP.H0 + … + PP.H4 = 1`, exact Bayes-factor monotonicity, Stock–Yogo `F ≥ 10` weak-instrument bias bounds, Steiger variance-explained inequality), and subject-level permutation exchangeability invariants. | G21, G28, G30, G35 · T3/T4/T5 · Paper 5 |
 
 ## Explicit Non-Goals (Honest Boundary Ledger)
 
 The Lean 4 kernel proves the mathematical machinery above — it does **not** and **cannot** prove empirical statements about human physiology or clinical outcomes:
 
-1. **Human blood genomics (`N = 711`, `XAF1/ISG15/IFITM3` FDR < 0.05, Zo-1 `r = +0.728`, F5/F9 cis-eQTL MR)**: empirical microarray/RNA-seq and fine-mapped genetic evidence tested by REML meta-analysis and colocalization, awaiting prospective pre-registered single-cell blood RNA-seq replication (Trial 2).
-2. **4-Lab scalp EEG & sleep PSG (`N = 154+`, `0/49` FDR meditation hits, `r = +0.962` EMG confound, F7 USA EGI + F10 Spain sleep PSG)**: empirical human EEG observations on OpenNeuro `ds003969`, `ds001787`, `ds006466`, and `ds005555`, not mathematical theorems.
-3. **Transient 70-minute coupled ODE/SDE trajectories & stochastic barrier escape**: numerical simulations over published physiological parameters, awaiting capnography + HRV human validation (Trial 3).
-4. **AutoDock Vina, `CellGemma`, OpenMM TIP3P MD / MM-GBSA & clinical efficacy**: computational structural/cell hypotheses requiring wet-lab IC50/SPR assays and prospective RCTs (Trials 1–4).
+1. **Human blood genomics (`N = 711` + unseen `GSE108215` `N = 86`, `XAF1/ISG15/IFITM3` FDR < 0.05, Zo-1 `r = +0.728`, F5/F9 cis-eQTL MR)**: empirical microarray/RNA-seq and fine-mapped genetic evidence tested by REML meta-analysis and colocalization, awaiting prospective pre-registered single-cell blood RNA-seq replication (Trial 2).
+2. **6-Lab scalp EEG & sleep PSG (`N = 204` across 6 countries / 4 hardware families + `N = 16` Spain PSG nights; `0/49` FDR meditation hits, `r = +0.962` EMG confound)**: empirical human EEG observations on OpenNeuro `ds003969`, `ds001787`, `ds006466`, `ds005555`, `ds005385`, and `ds003775`, not mathematical theorems.
+3. **Transient 70-minute coupled ODE/SDE trajectories & stochastic barrier escape**: numerical simulations over published physiological parameters (grid-convergence checked under `G-COMP1`), awaiting capnography + HRV human validation (Trial 3).
+4. **AutoDock Vina, `CellGemma`, OpenMM TIP3P MD / MM-GBSA & clinical efficacy**: computational structural/cell hypotheses requiring wet-lab IC50/SPR assays and prospective active-controlled RCTs (Trials 1–4).
 
 ## Reproducing Locally
 
@@ -34,9 +36,9 @@ The Lean 4 kernel proves the mathematical machinery above — it does **not** an
 # Install Lean 4.36.0-rc2 via elan (takes ~15 seconds, zero Mathlib)
 curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0-rc2
 
-# Kernel-check all 8 modules directly (0 output = 0 errors, 0 warnings)
+# Kernel-check all 10 modules directly (0 output = 0 errors, 0 warnings)
 for f in proof/*.lean; do lean "$f"; done
 
-# Run the full 4/4 scientific integrity + Lean 4 #print axioms gate
+# Run the full 4/4 scientific integrity + 193 Lean 4 #print axioms gate
 python engine/integrity_audit.py --offline-citations --require-lean
 ```

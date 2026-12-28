@@ -31,7 +31,7 @@ import numpy as np
 from sklearn.impute import SimpleImputer
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import balanced_accuracy_score, roc_auc_score
-from sklearn.model_selection import LeaveOneGroupOut, StratifiedKFold
+from sklearn.model_selection import LeaveOneGroupOut, StratifiedGroupKFold, StratifiedKFold
 from sklearn.neural_network import MLPClassifier
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
@@ -134,9 +134,32 @@ def eval_loso_task(rows: list[dict], cols: list[str], y: np.ndarray, groups: np.
     return out
 
 
-def eval_cv_between_subject(rows: list[dict], cols: list[str], y: np.ndarray) -> dict:
+def eval_cv_between_subject(rows: list[dict], cols: list[str], y: np.ndarray, groups: np.ndarray) -> dict:
+    """Subject-disjoint cross-validation for between-subject classification.
+
+    Uses StratifiedGroupKFold whenever any participant contributes multiple blocks (e.g., ds003969
+    196 meditation blocks across 98 participants) and asserts zero participant overlap between
+    train and test folds on every split.
+    """
     X = np.array([[float(r.get(c)) if r.get(c) is not None else np.nan for c in cols] for r in rows], dtype=float)
-    skf = StratifiedKFold(n_splits=min(6, int(min(np.sum(y == 0), np.sum(y == 1)))), shuffle=True, random_state=20261210)
+    n_unique_groups = len(set(groups.tolist()))
+    if n_unique_groups < len(groups):
+        min_cls_groups = int(min(len(set(groups[y == 0].tolist())), len(set(groups[y == 1].tolist()))))
+        splitter = StratifiedGroupKFold(n_splits=min(6, min_cls_groups), shuffle=True, random_state=20261210)
+        splits = list(splitter.split(X, y, groups))
+    else:
+        splitter = StratifiedKFold(
+            n_splits=min(6, int(min(np.sum(y == 0), np.sum(y == 1)))),
+            shuffle=True,
+            random_state=20261210,
+        )
+        splits = list(splitter.split(X, y))
+
+    for tr, te in splits:
+        overlap = set(groups[tr].tolist()) & set(groups[te].tolist())
+        if overlap:
+            raise AssertionError(f"Subject leakage detected across CV folds: {sorted(overlap)[:5]}")
+
     out = {}
     for mname, clf in [
         ("logistic_L2", LogisticRegression(C=0.5, max_iter=1000, class_weight="balanced", random_state=20261210)),
@@ -144,7 +167,7 @@ def eval_cv_between_subject(rows: list[dict], cols: list[str], y: np.ndarray) ->
     ]:
         preds = np.zeros(len(y), dtype=int)
         probs = np.zeros(len(y), dtype=float)
-        for tr, te in skf.split(X, y):
+        for tr, te in splits:
             pipe = Pipeline([
                 ("imp", SimpleImputer(strategy="median")),
                 ("sc", StandardScaler()),
@@ -192,24 +215,32 @@ def main() -> None:
         task_a_med_only[fname] = eval_loso_task(med_rows, cols, y_med, g_med)
         task_a_ctr_only[fname] = eval_loso_task(ctr_rows, cols, y_ctr, g_ctr)
 
-    # Task B: Between-subject Expert vs Novice on ds001787 (N=24) WITH explicit Age-only baseline (Guard G18 age-confound check!)
+    # Task B: Between-subject Expert vs Novice on ds001787 (N=24, 1 row/subject) WITH explicit Age-only baseline
     y24 = np.array([1 if str(r["group"]).lower().startswith("exp") else 0 for r in rows24], dtype=int)
+    g24_sub = np.array([r["participant_id"] for r in rows24])
     task_b_toulouse = {}
     for fname, cols in FEAT_SETS.items():
-        task_b_toulouse[fname] = eval_cv_between_subject(rows24, cols, y24)
-    task_b_toulouse["0_age_only_confound_baseline"] = eval_cv_between_subject(rows24, ["age"], y24)
+        task_b_toulouse[fname] = eval_cv_between_subject(rows24, cols, y24, g24_sub)
+    task_b_toulouse["0_age_only_confound_baseline"] = eval_cv_between_subject(rows24, ["age"], y24, g24_sub)
 
-    # Task B2: Between-subject Experienced Meditators vs Controls during meditation block on ds003969 (N=98)
+    # Task B2: Between-subject Experienced Meditators vs Controls during meditation blocks on ds003969 (N=98, 196 blocks)
+    # Strictly grouped by participant_id via StratifiedGroupKFold so the 2 blocks/subject never leak across folds!
     med_block_98 = [r for r in rows98 if "med" in r["task"].lower()]
     y98_grp = np.array([1 if r["group"].lower() != "ctr" else 0 for r in med_block_98], dtype=int)
+    g98_sub = np.array([r["participant_id"] for r in med_block_98])
     task_b_india = {}
     for fname, cols in FEAT_SETS.items():
-        task_b_india[fname] = eval_cv_between_subject(med_block_98, cols, y98_grp)
-    task_b_india["0_age_only_confound_baseline"] = eval_cv_between_subject(med_block_98, ["age"], y98_grp)
+        task_b_india[fname] = eval_cv_between_subject(med_block_98, cols, y98_grp, g98_sub)
+    task_b_india["0_age_only_confound_baseline"] = eval_cv_between_subject(med_block_98, ["age"], y98_grp, g98_sub)
 
     out = {
         "generated_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "benchmark_target": "Auditing Pillai et al. 2026 (bioRxiv 10.64898/2026.03.09.710276) LOSO-CV STFT MLP EEG classification under Guard G11/G18 EMG & age ablations",
+        "cv_protocol": {
+            "task_A": "LeaveOneGroupOut(groups=participant_id)",
+            "task_B_india": "StratifiedGroupKFold(n_splits=6, groups=participant_id, zero_subject_overlap_asserted=True)",
+            "task_B_toulouse": "StratifiedKFold(n_splits=6, 1_row_per_subject, zero_subject_overlap_asserted=True)",
+        },
         "datasets": {
             "lab1_ds003969_India": {"n_blocks": len(rows98), "n_subjects": len(set(g_subj_all)), "n_meditators": len(set(g_med)), "n_controls": len(set(g_ctr))},
             "lab2_ds001787_Toulouse": {"n_subjects": len(rows24), "n_experts": int(np.sum(y24 == 1)), "n_novices": int(np.sum(y24 == 0))},

@@ -1,0 +1,520 @@
+{
+  "bundle_id": "T4_ALLSCI_LIVE_AUDIT_BUNDLE",
+  "generated_utc": "2026-12-26T19:14:51Z",
+  "allsci_available": true,
+  "empirical_multiverse_priors_24218_cards": {
+    "source": "All_Science empirical PMC OA multiverse-prior corpus (24,218 cards total)",
+    "provenance_mode": "live_allsci_cli",
+    "domains": {
+      "eeg-meg-source-imaging": {
+        "total_cards": 14854,
+        "methods_locus": {
+          "MAIN": 12410,
+          "SUPPLEMENT": 284,
+          "MISSING": 2160
+        },
+        "license_class": {
+          "CC_BY": 11572,
+          "CC_BY_NC": 2892,
+          "UNKNOWN": 336,
+          "CC0": 54
+        },
+        "key_slot_reporting_rates": {
+          "acquisition_modality": 0.7745,
+          "analysis_software": 0.501,
+          "statistical_inference": 0.4532,
+          "artifact_rejection": 0.3252,
+          "sampling_rate": 0.2951,
+          "inverse_solver": 0.2506,
+          "bandpass_filter": 0.2071,
+          "head_model": 0.2016
+        },
+        "top_divergent_branches": {
+          "artifact_rejection": [
+            "ICA (25.12%)",
+            "Average Reference (6.03%)",
+            "SSP (2.03%)",
+            "Not reported (67.48%)"
+          ],
+          "analysis_software": [
+            "MATLAB (30.53%)",
+            "EEGLAB (13.62%)",
+            "FieldTrip (10.10%)",
+            "Not reported (49.90%)"
+          ],
+          "statistical_inference": [
+            "ANOVA / RM-ANOVA (18.09%)",
+            "Bonferroni / FWER (13.90%)",
+            "FDR Correction (10.32%)",
+            "Not reported (54.68%)"
+          ]
+        },
+        "drives_t4_multiverse": "M4 (4-lab cross-hardware LOLO, raw vs EMG vs Resp adjustment, parametric vs nonparametric)"
+      },
+      "scrna-seq-transcriptomics": {
+        "total_cards": 750,
+        "methods_locus": {
+          "MAIN": 733,
+          "MISSING": 11,
+          "SUPPLEMENT": 6
+        },
+        "license_class": {
+          "CC_BY": 490,
+          "CC0": 2,
+          "CC_BY_NC": 254,
+          "UNKNOWN": 4
+        },
+        "key_slot_reporting_rates": {
+          "analysis_software": 0.9213,
+          "normalization_batch_correction": 0.804,
+          "clustering_algorithm": 0.7707,
+          "differential_expression_test": 0.74,
+          "sequencing_platform": 0.692,
+          "alignment_quantification": 0.4653
+        },
+        "top_divergent_branches": {
+          "normalization_batch_correction": [
+            "Harmony (22.40%)",
+            "SCTransform (10.27%)",
+            "LogNormalize (4.80%)",
+            "Not reported (19.60%)"
+          ],
+          "differential_expression_test": [
+            "Wilcoxon (36.00%)",
+            "DESeq2 (7.20%)",
+            "limma (3.73%)",
+            "Not reported (26.00%)"
+          ]
+        },
+        "drives_t4_multiverse": "M1 & M2 (raw vs NNLS leukocyte deconvolution, REML/DL/PM/HKSJ, LOCO, PP.H4 x F x Steiger)"
+      },
+      "clinical-randomized-trials": {
+        "total_cards": 750,
+        "methods_locus": {
+          "MAIN": 749,
+          "MISSING": 1
+        },
+        "license_class": {
+          "CC_BY": 397,
+          "CC_BY_NC": 343,
+          "UNKNOWN": 8,
+          "CC_BY_SA": 2
+        },
+        "key_slot_reporting_rates": {
+          "randomization_allocation": 0.9307,
+          "primary_endpoint_estimator": 0.8613,
+          "blinding_masking": 0.7667,
+          "sample_size_power": 0.7587,
+          "statistical_software": 0.6773,
+          "missing_data_handling": 0.4267
+        },
+        "top_divergent_branches": {
+          "blinding_masking": [
+            "open-label (10.00%)",
+            "double-blind (7.47%)",
+            "single-blind (4.93%)",
+            "Not reported (23.33%)"
+          ],
+          "missing_data_handling": [
+            "multiple imputation (9.73%)",
+            "complete-case (5.07%)",
+            "complete case (2.00%)",
+            "Not reported (57.33%)"
+          ]
+        },
+        "drives_t4_multiverse": "M5 (Tier-1 vs Tier-3 predatory exclusion, REML vs HKSJ, leave-one-trial-out, P-curve specs)"
+      },
+      "simulation-numerical-convergence": {
+        "source_ref": "All_Science/eval/gate_g16_rust_benchmark.json (Stage-0 scan of 3,000 OA papers)",
+        "omission_rate_pct": 98.9,
+        "omission_fraction": "968/979",
+        "drives_t4_multiverse": "G-COMP1 (SKY cardiopulmonary ODE 4-dt Richardson convergence + F4 Kuramoto PDE dt & mesh refinement)"
+      }
+    }
+  },
+  "lean_axiom_audit": {
+    "all_passed": true,
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "n_files_audited": 10,
+    "n_files_clean_pass": 10,
+    "n_files_failed": 0,
+    "total_checked_thm_info_clean": 1005,
+    "clean_files": [
+      {
+        "file": "proof/BiophysicsDeadspace.lean",
+        "passed": true,
+        "mode": "standalone_kernel_collectAxioms",
+        "checked_thm_info": 100
+      },
+      {
+        "file": "proof/CartanDecTopology.lean",
+        "passed": true,
+        "mode": "standalone_kernel_collectAxioms",
+        "checked_thm_info": 114
+      },
+      {
+        "file": "proof/DeconvolutionConfoundGuard.lean",
+        "passed": true,
+        "mode": "standalone_kernel_collectAxioms",
+        "checked_thm_info": 15
+      },
+      {
+        "file": "proof/DiscreteHelmholtzAndMR.lean",
+        "passed": true,
+        "mode": "standalone_kernel_collectAxioms",
+        "checked_thm_info": 248
+      },
+      {
+        "file": "proof/ForensicStatsAndDeconv.lean",
+        "passed": true,
+        "mode": "standalone_kernel_collectAxioms",
+        "checked_thm_info": 282
+      },
+      {
+        "file": "proof/HighAltitudeGasExchange.lean",
+        "passed": true,
+        "mode": "standalone_kernel_collectAxioms",
+        "checked_thm_info": 91
+      },
+      {
+        "file": "proof/MendelianRandomizationGuards.lean",
+        "passed": true,
+        "mode": "standalone_kernel_collectAxioms",
+        "checked_thm_info": 28
+      },
+      {
+        "file": "proof/MetaAndConfoundGuards.lean",
+        "passed": true,
+        "mode": "standalone_kernel_collectAxioms",
+        "checked_thm_info": 68
+      },
+      {
+        "file": "proof/NeuralFieldVortexCoupling.lean",
+        "passed": true,
+        "mode": "standalone_kernel_collectAxioms",
+        "checked_thm_info": 40
+      },
+      {
+        "file": "proof/SingleCellAndFreeEnergyGuards.lean",
+        "passed": true,
+        "mode": "standalone_kernel_collectAxioms",
+        "checked_thm_info": 19
+      }
+    ],
+    "failed_files_honest_flag": []
+  },
+  "audit_ml_code_repo": {
+    "mode": "zero_oracle_repo_v5_rrsi_slicer",
+    "repo_py_files_indexed": 47,
+    "ast_facts_count": 186,
+    "facts_by_rule": {
+      "AST-ML-15": 67,
+      "AST-ML-10": 6,
+      "AST-ML-11": 12,
+      "AST-ML-09": 93,
+      "AST-ML-05": 5,
+      "AST-ML-16": 2,
+      "AST-ML-12": 1
+    },
+    "parse_errors": [],
+    "zero_llm_alerts": []
+  },
+  "audit_ml_code_t4_script": {
+    "file": "code/audit/run_t4_multiverse_redteam.py",
+    "facts_count": 17,
+    "facts_by_rule": {
+      "AST-ML-10": 2,
+      "AST-ML-11": 1,
+      "AST-ML-15": 4,
+      "AST-ML-09": 4,
+      "AST-ML-05": 5,
+      "AST-ML-16": 1
+    },
+    "parse_errors": [],
+    "zero_llm_alerts": []
+  },
+  "fm_contamination_audit": {
+    "model_id": "meta-ubm",
+    "n_datasets_audited": 14,
+    "verdict_counts": {
+      "CONTAMINATED_PRETRAIN": 3,
+      "CROSS_MODAL_SUBJECT_LEAK": 2,
+      "CLEAN_ZERO_SHOT": 9
+    },
+    "clean_zero_shot_datasets": [
+      "ds004000",
+      "Localize-MI",
+      "ASZED-153",
+      "RepOD-SZ-19ch",
+      "HCP-EP",
+      "ds003969",
+      "ds001787",
+      "ds006110",
+      "ds003768"
+    ],
+    "contaminated_datasets": [
+      "ds004837",
+      "Albrecht2019Increased",
+      "ds003823"
+    ],
+    "cross_modal_leak_datasets": [
+      "ds003947",
+      "ds003944"
+    ],
+    "sky_relevant_datasets": [
+      {
+        "dataset_id": "ds003969",
+        "modality": "eeg",
+        "verdict": "CLEAN_ZERO_SHOT",
+        "zero_shot_fm_allowed": true
+      },
+      {
+        "dataset_id": "ds001787",
+        "modality": "eeg",
+        "verdict": "CLEAN_ZERO_SHOT",
+        "zero_shot_fm_allowed": true
+      },
+      {
+        "dataset_id": "ds006110",
+        "modality": "eeg+fmri+anat",
+        "verdict": "CLEAN_ZERO_SHOT",
+        "zero_shot_fm_allowed": true
+      },
+      {
+        "dataset_id": "ds003823",
+        "modality": "fmri+physio+plasma",
+        "verdict": "CONTAMINATED_PRETRAIN",
+        "zero_shot_fm_allowed": false
+      },
+      {
+        "dataset_id": "ds003768",
+        "modality": "eeg+fmri+anat",
+        "verdict": "CLEAN_ZERO_SHOT",
+        "zero_shot_fm_allowed": true
+      }
+    ]
+  },
+  "review_audit_papers_1_to_4": {
+    "Paper1_scrna_minseqe": {
+      "paper_file": "papers/Paper1_Blood_Genomics_Structural_Pharmacology.tex",
+      "template_id": "scrna-seq-transcriptomics",
+      "checklist_ref": "MINSEQE / STAR Methods",
+      "checklist_completeness": {
+        "required_reported": 1,
+        "required_total": 6,
+        "completeness_pct": 16.7,
+        "observed_slots": [
+          "differential_expression_test",
+          "resolution_validation"
+        ],
+        "not_reported_slots": [
+          "alignment_quantification",
+          "analysis_software",
+          "clustering_algorithm",
+          "normalization_batch_correction",
+          "sequencing_platform"
+        ],
+        "si_deferred_slots": []
+      },
+      "statcheck": {
+        "n_checked": 0,
+        "n_inconsistent": 0,
+        "n_decision_errors": 0,
+        "findings": []
+      },
+      "empirical_guard_warnings": [
+        {
+          "guard_id": "G-AOL-G25",
+          "origin_stream": "AOL_Research",
+          "severity": "high",
+          "title": "Bulk blood transcriptomics without leukocyte cell-composition deconvolution (Guard G25)",
+          "matched_cue": "peripheral blood",
+          "message": "Bulk blood differential expression without cell-composition deconvolution (NNLS/CIBERSORTx/CBC covariates) is severely confounded by acute neutrophil/monocyte demargination shifts (sky-open-science N=711 proof: Guard G25 removes 98.7% of planted false positives).",
+          "evidence_ref": "sky-open-science v1.3.0 / AOL_Research Frontier F1"
+        },
+        {
+          "guard_id": "G-RW07",
+          "origin_stream": "RetractionWatch_PubPeer_2024_2026",
+          "severity": "high",
+          "title": "Cell line is on the ICLAC or Cellosaurus problematic list, or lacks STR authentication",
+          "matched_cue": "A549",
+          "message": "Research Integrity and Peer Review 2025, DOI 10.1186/s41073-025-00170-2, CC BY-NC-ND: ICLAC register version 13, 26 April 2024, lists nearly 600 misidentified or contaminated lines. Communications Biology 2026, DOI 10.1038/s42003-026-10482-8, CC BY-NC-ND: 11,087 lines from 6,947 Chinese institutions, 2016-2025, STR-profiled. Most frequent contaminants named in the abstract: HeLa, T24, K-562, HEK293T, A-549. Do not copy either paper or the weighted STR algorithm. Cellosaurus release 57 (October 2026) reports 169,026 lines and is CC BY 4.0.",
+          "evidence_ref": "10.1186/s41073-025-00170-2; 10.1038/s42003-026-10482-8"
+        }
+      ],
+      "extracted_spans_count": 24
+    },
+    "Paper2_eeg_cobidas": {
+      "paper_file": "papers/Paper2_SKY_Biophysics_DualLab_EEG_HRV.tex",
+      "template_id": "eeg-meg-source-imaging",
+      "checklist_ref": "COBIDAS-MEEG (Pernet et al. 2020)",
+      "checklist_completeness": {
+        "required_reported": 2,
+        "required_total": 8,
+        "completeness_pct": 25.0,
+        "observed_slots": [
+          "acquisition_modality",
+          "statistical_inference"
+        ],
+        "not_reported_slots": [
+          "analysis_software",
+          "artifact_rejection",
+          "bandpass_filter",
+          "head_model",
+          "inverse_solver",
+          "sampling_rate"
+        ],
+        "si_deferred_slots": []
+      },
+      "statcheck": {
+        "n_checked": 0,
+        "n_inconsistent": 0,
+        "n_decision_errors": 0,
+        "findings": []
+      },
+      "empirical_guard_warnings": [
+        {
+          "guard_id": "G-AOL-HRV",
+          "origin_stream": "AOL_Research",
+          "severity": "high",
+          "title": "Respiratory LF/HF HRV resonance confound",
+          "matched_cue": "LF/HF",
+          "message": "Interpreting HRV LF/HF ratio as pure sympathovagal balance fails whenever breathing slows below 0.15 Hz (9 breaths/min), shifting vagal RSA straight into the LF band (validated on PhysioNet N=58).",
+          "evidence_ref": "AOL_Research/studies/hrv-physionet-validation"
+        }
+      ],
+      "extracted_spans_count": 5
+    },
+    "Paper3_rct_consort": {
+      "paper_file": "papers/Paper3_SKY_MetaEpidemiology_Safety_Trial_Protocols.tex",
+      "template_id": "clinical-randomized-trials",
+      "checklist_ref": "CONSORT 2025 / ClinicalTrials.gov",
+      "checklist_completeness": {
+        "required_reported": 4,
+        "required_total": 6,
+        "completeness_pct": 66.7,
+        "observed_slots": [
+          "blinding_masking",
+          "primary_endpoint_estimator",
+          "randomization_allocation",
+          "sample_size_power"
+        ],
+        "not_reported_slots": [
+          "missing_data_handling",
+          "statistical_software"
+        ],
+        "si_deferred_slots": []
+      },
+      "statcheck": {
+        "n_checked": 0,
+        "n_inconsistent": 0,
+        "n_decision_errors": 0,
+        "findings": []
+      },
+      "empirical_guard_warnings": [],
+      "extracted_spans_count": 24
+    },
+    "Paper4_eeg_cobidas": {
+      "paper_file": "papers/Paper4_Frontier_Causal_Atomistic_3Continent_Lean4.tex",
+      "template_id": "eeg-meg-source-imaging",
+      "checklist_ref": "COBIDAS-MEEG (Pernet et al. 2020)",
+      "checklist_completeness": {
+        "required_reported": 2,
+        "required_total": 8,
+        "completeness_pct": 25.0,
+        "observed_slots": [
+          "acquisition_modality",
+          "analysis_software"
+        ],
+        "not_reported_slots": [
+          "artifact_rejection",
+          "bandpass_filter",
+          "head_model",
+          "inverse_solver",
+          "sampling_rate",
+          "statistical_inference"
+        ],
+        "si_deferred_slots": []
+      },
+      "statcheck": {
+        "n_checked": 0,
+        "n_inconsistent": 0,
+        "n_decision_errors": 0,
+        "findings": []
+      },
+      "empirical_guard_warnings": [
+        {
+          "guard_id": "G-COMP1",
+          "origin_stream": "All_Science",
+          "severity": "high",
+          "title": "PDE/FEM/CFD/MD simulation without mesh-refinement or timestep/CFL convergence check",
+          "matched_cue": "molecular dynamics",
+          "message": "Heavy numerical simulation (FEM/FVM/FDM/MD/DFT) reported without explicit mesh/grid refinement, timestep/CFL stability, or basis/k-point convergence verification. All_Science Rust Stage-0 scan of 3,000 OA papers found 98.9% (968/979) of simulation papers omit numerical convergence checks.",
+          "evidence_ref": "All_Science/eval/gate_g16_rust_benchmark.json"
+        },
+        {
+          "guard_id": "G-RW01",
+          "origin_stream": "RetractionWatch_2024_2026",
+          "severity": "high",
+          "title": "Reported number disagrees with a linked Sensor-2 deposit",
+          "matched_cue": "GSE348248} replication ($p=0.0342$), codifying Guard~\\texttt{G22}. In clinical GI disease (\\texttt{GSE66824}), NF-$\\kappa$B/TLR ($p=0.0050$), gut--brain mucosal ($p=",
+          "message": "A quantitative claim sits next to a public accession. Clear this only when the reported value matches the external record. The regex will over-fire. GEO, EMDB, EMPIAR, and ClinicalTrials.gov comparisons are the decision. JKMS 2025: data concerns were 31.47% of 16,041 medical retractions, 1975-2024.",
+          "evidence_ref": "10.3346/jkms.2025.40.e300"
+        }
+      ],
+      "extracted_spans_count": 7
+    },
+    "Paper4_scrna_minseqe": {
+      "paper_file": "papers/Paper4_Frontier_Causal_Atomistic_3Continent_Lean4.tex",
+      "template_id": "scrna-seq-transcriptomics",
+      "checklist_ref": "MINSEQE / STAR Methods",
+      "checklist_completeness": {
+        "required_reported": 2,
+        "required_total": 6,
+        "completeness_pct": 33.3,
+        "observed_slots": [
+          "differential_expression_test",
+          "normalization_batch_correction"
+        ],
+        "not_reported_slots": [
+          "alignment_quantification",
+          "analysis_software",
+          "clustering_algorithm",
+          "sequencing_platform"
+        ],
+        "si_deferred_slots": []
+      },
+      "statcheck": {
+        "n_checked": 0,
+        "n_inconsistent": 0,
+        "n_decision_errors": 0,
+        "findings": []
+      },
+      "empirical_guard_warnings": [
+        {
+          "guard_id": "G-COMP1",
+          "origin_stream": "All_Science",
+          "severity": "high",
+          "title": "PDE/FEM/CFD/MD simulation without mesh-refinement or timestep/CFL convergence check",
+          "matched_cue": "molecular dynamics",
+          "message": "Heavy numerical simulation (FEM/FVM/FDM/MD/DFT) reported without explicit mesh/grid refinement, timestep/CFL stability, or basis/k-point convergence verification. All_Science Rust Stage-0 scan of 3,000 OA papers found 98.9% (968/979) of simulation papers omit numerical convergence checks.",
+          "evidence_ref": "All_Science/eval/gate_g16_rust_benchmark.json"
+        },
+        {
+          "guard_id": "G-RW01",
+          "origin_stream": "RetractionWatch_2024_2026",
+          "severity": "high",
+          "title": "Reported number disagrees with a linked Sensor-2 deposit",
+          "matched_cue": "GSE348248} replication ($p=0.0342$), codifying Guard~\\texttt{G22}. In clinical GI disease (\\texttt{GSE66824}), NF-$\\kappa$B/TLR ($p=0.0050$), gut--brain mucosal ($p=",
+          "message": "A quantitative claim sits next to a public accession. Clear this only when the reported value matches the external record. The regex will over-fire. GEO, EMDB, EMPIAR, and ClinicalTrials.gov comparisons are the decision. JKMS 2025: data concerns were 31.47% of 16,041 medical retractions, 1975-2024.",
+          "evidence_ref": "10.3346/jkms.2025.40.e300"
+        }
+      ],
+      "extracted_spans_count": 18
+    }
+  }
+}

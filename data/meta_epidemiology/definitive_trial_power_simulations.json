@@ -96,36 +96,85 @@
     "capnography_shallow_vs_deep_fast_EtCO2_drop_d120": {
       "within_subject_d": 1.2,
       "alpha": 0.05,
+      "target_power": 0.9,
       "power": 0.9,
       "n_completers_crossover": 10,
-      "n_enroll_15pct_drop": 12
+      "n_enroll_15pct_drop": 12,
+      "exact_paired_t_power": 0.9203,
+      "mc_verified_power_2000": 0.923,
+      "n_mc": 2000
     },
     "post20m_spontaneous_RMSSD_gain_SKY_vs_rest_d050": {
       "within_subject_d": 0.5,
       "alpha": 0.05,
+      "target_power": 0.9,
       "power": 0.9,
-      "n_completers_crossover": 45,
-      "n_enroll_15pct_drop": 53
+      "n_completers_crossover": 44,
+      "n_enroll_15pct_drop": 52,
+      "exact_paired_t_power": 0.9,
+      "mc_verified_power_2000": 0.895,
+      "n_mc": 2000
     },
     "post20m_EEG_criticality_shift_vs_active_01hz_d040": {
       "within_subject_d": 0.4,
       "alpha": 0.01,
+      "target_power": 0.9,
       "power": 0.9,
-      "n_completers_crossover": 95,
-      "n_enroll_15pct_drop": 112
+      "n_completers_crossover": 97,
+      "n_enroll_15pct_drop": 115,
+      "exact_paired_t_power": 0.9024,
+      "mc_verified_power_2000": 0.898,
+      "n_mc": 2000
     }
   },
   "trial4_wetlab_pbmc_echitamine_naoq19": {
-    "design": "Primary human donor PBMCs (n=6 healthy donors x 3 technical reps) across 5 doses (0.05, 0.25, 1.0, 5.0, 20 uM) + DMSO vehicle + IFN-beta (100 U/mL pos ctrl) + LPS (10 ng/mL NF-kB challenge).",
+    "design": "Primary human donor PBMCs (n=6 pilot minimum to n=13 powered donors x 3 technical reps) across 5 doses (0.05, 0.25, 1.0, 5.0, 20 uM) + DMSO vehicle + IFN-beta (100 U/mL pos ctrl) + LPS (10 ng/mL NF-kB challenge).",
     "primary_readouts": [
       "RT-qPCR / bulk RNA-seq 6-gene verified blood panel (XAF1, ISG15, IFITM3, PARP10, SMYD5, TLR2) + TNF/IL1B/IL6 ELISA",
       "Cell viability (CellTiter-Glo EC50/CC50 selectivity index) + Hemolysis assay",
-      "Recombinant human CYP3A4, CYP1A2, CYP2C9, MAOA, 11b-HSD2 IC50 panel (validating ChEMBL clinical flags for whole NAOQ19 extract vs isolated Echitamine!)"
+      "Recombinant human CYP3A4, CYP1A2, CYP2C9, MAOA (CHEMBL1951), MAOB (CHEMBL2039), and 11b-HSD2 (CHEMBL3746) IC50/Ki panel (validating ChEMBL clinical flags for whole NAOQ19 extract vs isolated bioactives: Curcumin/Quercetin MAOA, Piperine/Curcumin MAOB, Glycyrrhizic acid 11b-HSD2, vs isolated Echitamine)"
     ],
-    "power_6_donors_paired_d150_90pct": {
-      "n_human_donors": 6,
-      "minimum_detectable_paired_d_at_80pct": 1.43,
-      "recommended_donors_for_d100_90pct": 12
+    "paired_donor_mc_simulations_2000": {
+      "n6_donors_paired_d150_alpha05": {
+        "n_completers": 6,
+        "within_subject_d": 1.5,
+        "alpha": 0.05,
+        "n_mc": 2000,
+        "exact_paired_t_power": 0.8325,
+        "mc_verified_power_2000": 0.834
+      },
+      "n6_donors_minimum_detectable_d_at_80pct": {
+        "n_human_donors": 6,
+        "minimum_detectable_paired_d_at_80pct": 1.435,
+        "exact_paired_t_power": 0.8,
+        "mc_verified_power_2000": 0.814
+      },
+      "n12_donors_paired_d100_alpha05_underpowered_check": {
+        "n_completers": 12,
+        "within_subject_d": 1.0,
+        "alpha": 0.05,
+        "n_mc": 2000,
+        "exact_paired_t_power": 0.8829,
+        "mc_verified_power_2000": 0.886
+      },
+      "recommended_donors_for_d100_90pct": {
+        "n_human_donors": 13,
+        "within_subject_d": 1.0,
+        "alpha": 0.05,
+        "target_power": 0.9,
+        "exact_paired_t_power": 0.9107,
+        "mc_verified_power_2000": 0.914,
+        "n_mc": 2000
+      }
+    },
+    "power_summary": {
+      "pilot_minimum_donors": 6,
+      "pilot_n6_mc_power_at_d150": 0.834,
+      "pilot_n6_exact_power_at_d150": 0.8325,
+      "minimum_detectable_paired_d_at_80pct_n6": 1.435,
+      "recommended_donors_for_d100_90pct": 13,
+      "recommended_n13_mc_power_at_d100": 0.914,
+      "recommended_n13_exact_power_at_d100": 0.9107
     }
   }
 }

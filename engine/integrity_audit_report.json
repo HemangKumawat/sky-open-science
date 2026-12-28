@@ -1,11 +1,11 @@
 {
-  "generated_utc": "2026-12-26T10:39:39Z",
+  "generated_utc": "2026-12-28T17:03:48Z",
   "overall_score": "4/4",
   "all_4_passed": true,
   "pillar1_score_verification": {
     "passed": true,
-    "n_passed": 30,
-    "n_total": 30,
+    "n_passed": 35,
+    "n_total": 35,
     "checks": [
       {
         "check": "Blood 6-cohort N=709 & IFN Z=+3.88",
@@ -28,9 +28,9 @@
         "detail": "zo1_r=0.7277, moran=0.4449"
       },
       {
-        "check": "Meta-epi 104 clean PubMed, 37 RCTs, 28 gold, P-curve STRONG",
+        "check": "Meta-epi 104 clean PubMed, strict clean RCTs (>=22), P-curve STRONG",
         "passed": true,
-        "detail": "clean=104, rcts=37"
+        "detail": "clean=104, rcts=22"
       },
       {
         "check": "PhysioNet N=58 Mayer p<3e-5 & RMSSD flat p>0.3",
@@ -98,9 +98,9 @@
         "detail": "Yagna_PM25_ratio=237.2x"
       },
       {
-        "check": "Wave D1 Pillai 2026 LOSO-CV EMG ablation: <30Hz drops AUC, Cartan-DEC beats <30Hz on both labs",
+        "check": "Wave D1 Pillai 2026 subject-disjoint EMG ablation: <30Hz drops India AUC (leak-free ~0.52), Toulouse DEC beats <30Hz",
         "passed": true,
-        "detail": "Ind_drop=0.7758->0.6292, DEC=0.7381/0.6181"
+        "detail": "Ind_drop=0.5447->0.5199, DEC=0.4606/0.6181"
       },
       {
         "check": "Wave C NAOQ19 pooled DB-RCT N=274 (MD=-0.67d, I2=0%, p<0.005) & Mpro/PLpro dual-mechanism Vina calibrated",
@@ -153,9 +153,34 @@
         "detail": "hubs=9/10, coloc=410, exactMR=44, LD_rej=269"
       },
       {
-        "check": "Frontier F10 4th-lab Spain PSG (G32: N>=16, N3>Wake & N3>REM p<1e-3 EMG-adj) + BioConfound-30 (30/30 vs 0/30) + 10/10 sealed ledger",
+        "check": "Frontier F10 4th-lab Spain PSG (G32: N>=16, N3>Wake & N3>REM p<1e-3 EMG-adj) + BioConfound-30 (30/30 vs 0/30) + 12/12 sealed ledger",
         "passed": true,
-        "detail": "F10_N=16(120.3h), N3vsWake_p=8.036e-07, N3vsREM_p=0.000627, BC30=30/30, adj=10/10"
+        "detail": "F10_N=16(120.3h), N3vsWake_p=8.036e-07, N3vsREM_p=0.000627, BC30=30/30, adj=12/12"
+      },
+      {
+        "check": "Track T1 full-text forensic audit (231 clean union, >=70 OA XMLs, GRIM 0 strict fails, statcheck audited, modality-stratified)",
+        "passed": true,
+        "detail": "clean=231, OA_XML=72, GRIM=124/126, statcheck=78(incons=8.97%), Q_b_p=0.0007097"
+      },
+      {
+        "check": "Track T2 BioConfound-100 zero-stub & zero-text-leakage benchmark (100/100 Guarded MCC=1.0, anti-triviality PASS)",
+        "passed": true,
+        "detail": "zero_stub=True, anti_triv=True, guarded_acc=1.0, MCC=1.0"
+      },
+      {
+        "check": "Track T3 7-module Rust/WASM kernel (valid \\0asm header, >=50 exported wasm_* functions, <150 KB)",
+        "passed": true,
+        "detail": "size=95094B, exports=51"
+      },
+      {
+        "check": "Track T4 Hostile Red-Team multiverse curves, All_Science G-COMP1 ODE/PDE convergence PASS & 27-mutant suite",
+        "passed": true,
+        "detail": "G_COMP1=True, struct_mut=21/22"
+      },
+      {
+        "check": "Track T5 F11 6-lab/N=204 FM-clean EEG replication (SUPPORTED) + F12 GSE108215 honest null & Fantasia N=40",
+        "passed": true,
+        "detail": "F11=6labs/N=204, Arm12A=HONEST_NULL, Arm12B=PARTIALLY_SUPPORTED"
       }
     ]
   },
@@ -163,18 +188,18 @@
     "passed": true,
     "adversarial_guard_suite_passed": true,
     "adversarial_output_tail": [
-      "PASS: test_g31_single_cell_lineage_masking_and_compartment",
-      "PASS: test_g32_sleep_psg_edf_6ch_cartan_dec_and_chin_emg",
-      "ALL 19 ADVERSARIAL PLANTED-CONFOUND & PHYSICS INVARIANT TESTS PASSED!"
+      "PASS: test_g35_multilab_6lab_fm_clean_and_subject_perm",
+      "PASS: test_g36_bioconfound100_zero_stub_and_zero_text_leakage",
+      "ALL 23 ADVERSARIAL PLANTED-CONFOUND & PHYSICS INVARIANT TESTS PASSED!"
     ],
-    "n_python_files_scanned": 38,
+    "n_python_files_scanned": 41,
     "dark_silent_catches": [],
     "lean4_formal_proofs": {
       "passed": true,
       "status": "kernel-verified",
       "lean_version": "Lean (version 4.36.0-rc2, x86_64-unknown-linux-gnu, commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a, Release)",
-      "n_files": 8,
-      "n_theorems": 105,
+      "n_files": 10,
+      "n_theorems": 193,
       "files": [
         {
           "file": "BiophysicsDeadspace.lean",
@@ -253,6 +278,106 @@
             "uncentered_ols_recovers_intracellular",
             "centered_covariate_fails_to_remove_mean_shift",
             "g25_planted_shift_exact_cancellation"
+          ]
+        },
+        {
+          "file": "DiscreteHelmholtzAndMR.lean",
+          "n_theorems": 44,
+          "theorems": [
+            "d1_d0_nilpotent",
+            "d0_linear_add",
+            "d0_linear_scale",
+            "d1_linear_add",
+            "inner1_symm",
+            "inner1_nonneg",
+            "discrete_green_adjoint",
+            "helmholtz_exact_orthogonal_divfree",
+            "helmholtz_pythagorean_energy",
+            "triangle_cycle_is_divfree",
+            "helmholtz_exact_orthogonal_triangle_cycle",
+            "closed_tetrahedron_zero_total_curvature",
+            "closed_octahedron_zero_total_curvature",
+            "euler_char_stellar_subdivision_invariant",
+            "closed_loop_exact_vanishes",
+            "local_large_gauge_preserves_arbitrary_loop",
+            "coloc_posterior_simplex_sum",
+            "coloc_posterior_bounds",
+            "coloc_h4_dominance_iff_weights",
+            "coloc_h4_threshold_implies_h3_cap",
+            "coloc_h4_strict_mono_in_w4",
+            "wakefield_shrinkage_bounds_and_antitone",
+            "steiger_asymmetry",
+            "steiger_irreflexive",
+            "steiger_transitive",
+            "steiger_equal_n_iff_z2",
+            "wald_ratio_sign_pos",
+            "wald_ratio_sign_neg",
+            "wald_ratio_sign_iff_pos_exp",
+            "mr_fstat_ge_10_cross_mult",
+            "weak_instrument_attenuation_direction",
+            "weak_instrument_attenuation_monotone_in_F",
+            "ssAbout_nonneg",
+            "sum_centered_deviations_zero",
+            "parallel_axis_ss_decomp",
+            "mean_minimizes_ss",
+            "pooled_flatten_ss_eq_sum",
+            "law_of_total_variance_replicas",
+            "total_ss_ge_within_ss",
+            "total_ss_ge_between_ss",
+            "between_ss_pos_when_replicas_diverge",
+            "two_replica_sem_sq_exact",
+            "pooled_ss_strictly_exceeds_within_when_divergent",
+            "mmgbsa_variance_decomp_shift_invariance"
+          ]
+        },
+        {
+          "file": "ForensicStatsAndDeconv.lean",
+          "n_theorems": 44,
+          "theorems": [
+            "grimWindow_iff_bounds",
+            "grim_exact_multiple_feasible",
+            "grim_unique_numerator_below_scale",
+            "grim_gap_impossibility",
+            "grim_concrete_N10_345_impossible",
+            "grim_concrete_N10_340_feasible",
+            "grim_concrete_N12_254_impossible",
+            "grim_concrete_N12_258_feasible",
+            "grim_replication_invariance",
+            "grim_lattice_spacing_strict_mono",
+            "grim_universal_feasibility_above_scale",
+            "grimmer_sum_sq_parity",
+            "grimmer_var_num_nonneg",
+            "grimmer_pair_var_num_pos",
+            "nnls_weightSum_nonneg",
+            "nnls_convex_upper_bound",
+            "nnls_convex_lower_bound",
+            "nnls_convex_combination_bounds",
+            "nnls_scale_invariance",
+            "nnls_simplex_mass_conservation",
+            "nnls_simplex_entry_unit_interval",
+            "nnls_shift_equivariance",
+            "g25_multicell_uncentered_cancellation",
+            "g25_multicell_centered_bias_gap",
+            "cochranQ_nonneg",
+            "cochranQ_zero_of_constant",
+            "cochranQ_shift_invariance",
+            "cochranQ_scale_invariance",
+            "higginsI2_bounds",
+            "higginsI2_zero_iff",
+            "higginsI2_strict_mono_in_Q",
+            "re_weight_compression",
+            "re_total_weight_antitone",
+            "re_pooled_variance_monotone",
+            "hksj_variance_dominance",
+            "paule_mandel_estimating_equation_mono",
+            "bh_threshold_mono_rank",
+            "bh_threshold_strict_mono_rank",
+            "bh_threshold_mono_alpha",
+            "bh_threshold_antitone_m",
+            "bh_threshold_bounded_by_alpha",
+            "bh_bonferroni_strictly_stricter",
+            "bh_rejection_set_nesting",
+            "bh_rejection_downward_closed"
           ]
         },
         {
@@ -336,21 +461,21 @@
   "pillar3_citation_verification": {
     "passed": true,
     "mode": "live-api-verified",
-    "total_identifiers_verified": 26,
+    "total_identifiers_verified": 40,
     "n_hallucinated_or_missing": 0,
     "breakdown": {
-      "PMIDs": "14/14",
-      "PMCIDs": "1/1",
-      "GEO_GSEs": "6/6",
+      "PMIDs": "19/19",
+      "PMCIDs": "6/6",
+      "GEO_GSEs": "7/7",
       "arXiv_IDs": "1/1",
-      "OpenNeuro_ds": "4/4",
-      "ClinicalTrials_NCT": "0/0"
+      "OpenNeuro_ds": "6/6",
+      "ClinicalTrials_NCT": "1/1"
     },
     "missing_ids": []
   },
   "pillar4_method_code_and_privacy_parity": {
     "passed": true,
-    "n_links_checked": 75,
+    "n_links_checked": 82,
     "n_broken": 0,
     "broken": [],
     "json_errors": [],

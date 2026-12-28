@@ -2,7 +2,82 @@
   "formulation": "NAOQ19",
   "source_pmid": "37976809",
   "source_pmcid": "PMC10684801",
+  "verified_safety_targets": {
+    "CHEMBL1951": {
+      "label": "MAOA",
+      "pref_name": "Amine oxidase [flavin-containing] A",
+      "target_type": "SINGLE PROTEIN",
+      "organism": "Homo sapiens"
+    },
+    "CHEMBL2039": {
+      "label": "MAOB",
+      "pref_name": "Amine oxidase [flavin-containing] B",
+      "target_type": "SINGLE PROTEIN",
+      "organism": "Homo sapiens"
+    },
+    "CHEMBL240": {
+      "label": "hERG (KCNH2)",
+      "pref_name": "Voltage-gated inwardly rectifying potassium channel KCNH2",
+      "target_type": "SINGLE PROTEIN",
+      "organism": "Homo sapiens"
+    },
+    "CHEMBL289": {
+      "label": "CYP2D6",
+      "pref_name": "Cytochrome P450 2D6",
+      "target_type": "SINGLE PROTEIN",
+      "organism": "Homo sapiens"
+    },
+    "CHEMBL4302": {
+      "label": "P-gp (ABCB1)",
+      "pref_name": "ATP-dependent translocase ABCB1",
+      "target_type": "SINGLE PROTEIN",
+      "organism": "Homo sapiens"
+    },
+    "CHEMBL3356": {
+      "label": "CYP1A2",
+      "pref_name": "Cytochrome P450 1A2",
+      "target_type": "SINGLE PROTEIN",
+      "organism": "Homo sapiens"
+    },
+    "CHEMBL3397": {
+      "label": "CYP2C9",
+      "pref_name": "Cytochrome P450 2C9",
+      "target_type": "SINGLE PROTEIN",
+      "organism": "Homo sapiens"
+    },
+    "CHEMBL3622": {
+      "label": "CYP2C19",
+      "pref_name": "Cytochrome P450 2C19",
+      "target_type": "SINGLE PROTEIN",
+      "organism": "Homo sapiens"
+    },
+    "CHEMBL340": {
+      "label": "CYP3A4",
+      "pref_name": "Cytochrome P450 3A4",
+      "target_type": "SINGLE PROTEIN",
+      "organism": "Homo sapiens"
+    },
+    "CHEMBL3746": {
+      "label": "11b-HSD2",
+      "pref_name": "11-beta-hydroxysteroid dehydrogenase type 2",
+      "target_type": "SINGLE PROTEIN",
+      "organism": "Homo sapiens"
+    },
+    "CHEMBL2069156": {
+      "label": "KEAP1",
+      "pref_name": "Kelch-like ECH-associated protein 1",
+      "target_type": "SINGLE PROTEIN",
+      "organism": "Homo sapiens"
+    },
+    "CHEMBL3038498": {
+      "label": "KEAP1/NRF2",
+      "pref_name": "Keap1/Nrf2",
+      "target_type": "PROTEIN-PROTEIN INTERACTION",
+      "organism": "Homo sapiens"
+    }
+  },
   "n_compounds": 16,
+  "total_lookup_errors": 0,
   "compounds": [
     {
       "compound": "Withaferin A",
@@ -19,56 +94,9 @@
       "hba": 6,
       "chembl_id": "CHEMBL517080",
       "safety_hits": {},
-      "top_human_targets": [
-        {
-          "target_id": "CHEMBL614004",
-          "target": "A2780",
-          "max_pchembl": 7.49,
-          "n": 1
-        },
-        {
-          "target_id": "CHEMBL4296399",
-          "target": "ARPE-19",
-          "max_pchembl": 7.43,
-          "n": 1
-        },
-        {
-          "target_id": "CHEMBL2094258",
-          "target": "Nuclear factor NF-kappa-B complex",
-          "max_pchembl": 7.33,
-          "n": 1
-        },
-        {
-          "target_id": "CHEMBL4296471",
-          "target": "MM1.S",
-          "max_pchembl": 7.28,
-          "n": 1
-        },
-        {
-          "target_id": "CHEMBL614181",
-          "target": "MRC5",
-          "max_pchembl": 6.7,
-          "n": 2
-        },
-        {
-          "target_id": "CHEMBL614882",
-          "target": "RPMI-8226",
-          "max_pchembl": 6.59,
-          "n": 1
-        },
-        {
-          "target_id": "CHEMBL3706568",
-          "target": "HEK-293T",
-          "max_pchembl": 6.52,
-          "n": 1
-        },
-        {
-          "target_id": "CHEMBL390",
-          "target": "PC-3",
-          "max_pchembl": 6.39,
-          "n": 2
-        }
-      ],
+      "safety_qhts_hits": {},
+      "top_human_targets": [],
+      "lookup_errors": [],
       "lipinski_violations": 0
     },
     {
@@ -86,7 +114,9 @@
       "hba": 14,
       "chembl_id": null,
       "safety_hits": {},
+      "safety_qhts_hits": {},
       "top_human_targets": [],
+      "lookup_errors": [],
       "lipinski_violations": 3
     },
     {
@@ -104,7 +134,9 @@
       "hba": 3,
       "chembl_id": "CHEMBL5402588",
       "safety_hits": {},
+      "safety_qhts_hits": {},
       "top_human_targets": [],
+      "lookup_errors": [],
       "lipinski_violations": 0
     },
     {
@@ -121,7 +153,19 @@
       "hbd": 8,
       "hba": 16,
       "chembl_id": "CHEMBL441687",
-      "safety_hits": {},
+      "safety_hits": {
+        "11b-HSD2": {
+          "target_chembl_id": "CHEMBL3746",
+          "target_pref_name": "11-beta-hydroxysteroid dehydrogenase type 2",
+          "min_uM": 0.0004,
+          "median_uM": 0.0009,
+          "max_pchembl": 9.4,
+          "n_assays": 4,
+          "type": "IC50",
+          "flag": "POTENT_<=1uM"
+        }
+      },
+      "safety_qhts_hits": {},
       "top_human_targets": [
         {
           "target_id": "CHEMBL3746",
@@ -136,6 +180,7 @@
           "n": 1
         }
       ],
+      "lookup_errors": [],
       "lipinski_violations": 3
     },
     {
@@ -153,6 +198,7 @@
       "hba": 4,
       "chembl_id": "CHEMBL252642",
       "safety_hits": {},
+      "safety_qhts_hits": {},
       "top_human_targets": [
         {
           "target_id": "CHEMBL242",
@@ -165,14 +211,9 @@
           "target": "Aromatase",
           "max_pchembl": 6.47,
           "n": 1
-        },
-        {
-          "target_id": "CHEMBL2095182",
-          "target": "Tubulin",
-          "max_pchembl": 6.47,
-          "n": 1
         }
       ],
+      "lookup_errors": [],
       "lipinski_violations": 0
     },
     {
@@ -191,52 +232,125 @@
       "chembl_id": "CHEMBL50",
       "safety_hits": {
         "CYP2C9": {
+          "target_chembl_id": "CHEMBL3397",
+          "target_pref_name": "Cytochrome P450 2C9",
           "min_uM": 10.2,
           "median_uM": 18.6,
+          "max_pchembl": 4.99,
           "n_assays": 2,
           "type": "IC50",
           "flag": "WEAK_>10uM"
         },
         "MAOA": {
+          "target_chembl_id": "CHEMBL1951",
+          "target_pref_name": "Amine oxidase [flavin-containing] A",
+          "min_uM": 1.52,
+          "median_uM": 2.8,
+          "max_pchembl": 5.82,
+          "n_assays": 6,
+          "type": "IC50",
+          "flag": "MODERATE_<=10uM"
+        },
+        "MAOB": {
+          "target_chembl_id": "CHEMBL2039",
+          "target_pref_name": "Amine oxidase [flavin-containing] B",
           "min_uM": 38.66,
           "median_uM": 90.0,
+          "max_pchembl": 4.41,
           "n_assays": 3,
           "type": "IC50",
           "flag": "WEAK_>10uM"
         },
         "CYP1A2": {
+          "target_chembl_id": "CHEMBL3356",
+          "target_pref_name": "Cytochrome P450 1A2",
           "min_uM": 1.55,
           "median_uM": 12.049,
+          "max_pchembl": 5.81,
           "n_assays": 4,
           "type": "IC50",
           "flag": "MODERATE_<=10uM"
         },
         "P-gp (ABCB1)": {
+          "target_chembl_id": "CHEMBL4302",
+          "target_pref_name": "ATP-dependent translocase ABCB1",
           "min_uM": 52.5,
           "median_uM": 52.5,
+          "max_pchembl": 4.28,
           "n_assays": 1,
           "type": "IC50",
           "flag": "WEAK_>10uM"
         },
         "CYP2D6": {
+          "target_chembl_id": "CHEMBL289",
+          "target_pref_name": "Cytochrome P450 2D6",
           "min_uM": 18.8,
           "median_uM": 20.0,
+          "max_pchembl": 4.73,
           "n_assays": 3,
           "type": "IC50",
           "flag": "WEAK_>10uM"
         },
         "CYP2C19": {
+          "target_chembl_id": "CHEMBL3622",
+          "target_pref_name": "Cytochrome P450 2C19",
           "min_uM": 10.5,
           "median_uM": 10.5,
+          "max_pchembl": 4.98,
           "n_assays": 1,
           "type": "IC50",
           "flag": "WEAK_>10uM"
         },
         "CYP3A4": {
+          "target_chembl_id": "CHEMBL340",
+          "target_pref_name": "Cytochrome P450 3A4",
           "min_uM": 2.11,
           "median_uM": 20.0,
+          "max_pchembl": 5.68,
           "n_assays": 3,
           "type": "IC50",
+          "flag": "MODERATE_<=10uM"
+        }
+      },
+      "safety_qhts_hits": {
+        "CYP3A4": {
+          "target_chembl_id": "CHEMBL340",
+          "target_pref_name": "Cytochrome P450 3A4",
+          "min_uM": 6.31,
+          "median_uM": 6.31,
+          "max_pchembl": 5.2,
+          "n_assays": 3,
+          "type": "Potency",
+          "flag": "MODERATE_<=10uM"
+        },
+        "CYP2C9": {
+          "target_chembl_id": "CHEMBL3397",
+          "target_pref_name": "Cytochrome P450 2C9",
+          "min_uM": 7.943,
+          "median_uM": 7.943,
+          "max_pchembl": 5.1,
+          "n_assays": 3,
+          "type": "Potency",
+          "flag": "MODERATE_<=10uM"
+        },
+        "CYP1A2": {
+          "target_chembl_id": "CHEMBL3356",
+          "target_pref_name": "Cytochrome P450 1A2",
+          "min_uM": 0.316,
+          "median_uM": 0.316,
+          "max_pchembl": 6.5,
+          "n_assays": 1,
+          "type": "AC50",
+          "flag": "POTENT_<=1uM"
+        },
+        "MAOA": {
+          "target_chembl_id": "CHEMBL1951",
+          "target_pref_name": "Amine oxidase [flavin-containing] A",
+          "min_uM": 5.6,
+          "median_uM": 5.6,
+          "max_pchembl": 5.25,
+          "n_assays": 1,
+          "type": "AC50",
           "flag": "MODERATE_<=10uM"
         }
       },
@@ -290,6 +404,7 @@
           "n": 3
         }
       ],
+      "lookup_errors": [],
       "lipinski_violations": 0
     },
     {
@@ -307,6 +422,7 @@
       "hba": 2,
       "chembl_id": "CHEMBL2163791",
       "safety_hits": {},
+      "safety_qhts_hits": {},
       "top_human_targets": [
         {
           "target_id": "CHEMBL1914",
@@ -315,6 +431,7 @@
           "n": 1
         }
       ],
+      "lookup_errors": [],
       "lipinski_violations": 0
     },
     {
@@ -333,20 +450,37 @@
       "chembl_id": "CHEMBL43185",
       "safety_hits": {
         "P-gp (ABCB1)": {
+          "target_chembl_id": "CHEMBL4302",
+          "target_pref_name": "ATP-dependent translocase ABCB1",
           "min_uM": 15.5,
           "median_uM": 44.8,
+          "max_pchembl": 4.81,
           "n_assays": 2,
           "type": "IC50",
           "flag": "WEAK_>10uM"
         },
-        "MAOA": {
+        "MAOB": {
+          "target_chembl_id": "CHEMBL2039",
+          "target_pref_name": "Amine oxidase [flavin-containing] B",
           "min_uM": 0.483,
           "median_uM": 0.766,
+          "max_pchembl": 6.32,
           "n_assays": 2,
           "type": "IC50",
           "flag": "POTENT_<=1uM"
+        },
+        "MAOA": {
+          "target_chembl_id": "CHEMBL1951",
+          "target_pref_name": "Amine oxidase [flavin-containing] A",
+          "min_uM": 58.98,
+          "median_uM": 58.98,
+          "max_pchembl": 4.23,
+          "n_assays": 1,
+          "type": "IC50",
+          "flag": "WEAK_>10uM"
         }
       },
+      "safety_qhts_hits": {},
       "top_human_targets": [
         {
           "target_id": "CHEMBL2039",
@@ -359,18 +493,6 @@
           "target": "Dihydroorotate dehydrogenase (quinone), mitochondrial",
           "max_pchembl": 6.15,
           "n": 2
-        },
-        {
-          "target_id": "CHEMBL399",
-          "target": "HeLa",
-          "max_pchembl": 6.02,
-          "n": 1
-        },
-        {
-          "target_id": "CHEMBL387",
-          "target": "MCF7",
-          "max_pchembl": 6.0,
-          "n": 1
         },
         {
           "target_id": "CHEMBL1865",
@@ -397,6 +519,7 @@
           "n": 1
         }
       ],
+      "lookup_errors": [],
       "lipinski_violations": 0
     },
     {
@@ -414,6 +537,18 @@
       "hba": 5,
       "chembl_id": "CHEMBL465843",
       "safety_hits": {},
+      "safety_qhts_hits": {
+        "CYP3A4": {
+          "target_chembl_id": "CHEMBL340",
+          "target_pref_name": "Cytochrome P450 3A4",
+          "min_uM": 0.05,
+          "median_uM": 0.05,
+          "max_pchembl": 7.3,
+          "n_assays": 2,
+          "type": "Potency",
+          "flag": "POTENT_<=1uM"
+        }
+      },
       "top_human_targets": [
         {
           "target_id": "CHEMBL340",
@@ -422,48 +557,25 @@
           "n": 2
         },
         {
-          "target_id": "CHEMBL613835",
-          "target": "MV4-11",
-          "max_pchembl": 6.54,
+          "target_id": "CHEMBL1927",
+          "target": "Thioredoxin reductase 1, cytoplasmic",
+          "max_pchembl": 5.75,
           "n": 1
         },
         {
-          "target_id": "CHEMBL2366177",
-          "target": "CMK",
-          "max_pchembl": 6.38,
+          "target_id": "CHEMBL2362980",
+          "target": "Paired box protein Pax-8",
+          "max_pchembl": 5.57,
           "n": 1
         },
         {
-          "target_id": "CHEMBL383",
-          "target": "HL-60",
-          "max_pchembl": 6.28,
-          "n": 2
-        },
-        {
-          "target_id": "CHEMBL384",
-          "target": "HT-29",
-          "max_pchembl": 6.27,
-          "n": 1
-        },
-        {
-          "target_id": "CHEMBL612794",
-          "target": "U-937",
-          "max_pchembl": 6.12,
-          "n": 2
-        },
-        {
-          "target_id": "CHEMBL1075463",
-          "target": "HGC-27",
-          "max_pchembl": 6.12,
-          "n": 1
-        },
-        {
-          "target_id": "CHEMBL3706572",
-          "target": "MOLM-13",
-          "max_pchembl": 6.03,
+          "target_id": "CHEMBL4096",
+          "target": "Cellular tumor antigen p53",
+          "max_pchembl": 5.5,
           "n": 1
         }
       ],
+      "lookup_errors": [],
       "lipinski_violations": 0
     },
     {
@@ -481,7 +593,9 @@
       "hba": 6,
       "chembl_id": "CHEMBL1253999",
       "safety_hits": {},
+      "safety_qhts_hits": {},
       "top_human_targets": [],
+      "lookup_errors": [],
       "lipinski_violations": 0
     },
     {
@@ -499,20 +613,16 @@
       "hba": 5,
       "chembl_id": "CHEMBL186141",
       "safety_hits": {},
+      "safety_qhts_hits": {},
       "top_human_targets": [
         {
           "target_id": "CHEMBL2083",
           "target": "Fatty acid-binding protein, adipocyte",
           "max_pchembl": 6.05,
           "n": 1
-        },
-        {
-          "target_id": "CHEMBL383",
-          "target": "HL-60",
-          "max_pchembl": 5.62,
-          "n": 1
         }
       ],
+      "lookup_errors": [],
       "lipinski_violations": 0
     },
     {
@@ -530,7 +640,9 @@
       "hba": 5,
       "chembl_id": null,
       "safety_hits": {},
+      "safety_qhts_hits": {},
       "top_human_targets": [],
+      "lookup_errors": [],
       "lipinski_violations": 0
     },
     {
@@ -549,48 +661,87 @@
       "chembl_id": "CHEMBL140",
       "safety_hits": {
         "CYP2C9": {
+          "target_chembl_id": "CHEMBL3397",
+          "target_pref_name": "Cytochrome P450 2C9",
           "min_uM": 4.3,
           "median_uM": 4.3,
+          "max_pchembl": 5.37,
           "n_assays": 1,
           "type": "IC50",
           "flag": "MODERATE_<=10uM"
         },
         "CYP3A4": {
+          "target_chembl_id": "CHEMBL340",
+          "target_pref_name": "Cytochrome P450 3A4",
           "min_uM": 16.3,
           "median_uM": 16.3,
+          "max_pchembl": 4.79,
           "n_assays": 1,
           "type": "IC50",
           "flag": "WEAK_>10uM"
         },
         "CYP1A2": {
+          "target_chembl_id": "CHEMBL3356",
+          "target_pref_name": "Cytochrome P450 1A2",
           "min_uM": 40.0,
           "median_uM": 40.0,
+          "max_pchembl": 4.4,
           "n_assays": 1,
           "type": "IC50",
           "flag": "WEAK_>10uM"
         },
         "CYP2D6": {
+          "target_chembl_id": "CHEMBL289",
+          "target_pref_name": "Cytochrome P450 2D6",
           "min_uM": 50.3,
           "median_uM": 50.3,
+          "max_pchembl": 4.3,
           "n_assays": 1,
           "type": "IC50",
           "flag": "WEAK_>10uM"
         },
+        "11b-HSD2": {
+          "target_chembl_id": "CHEMBL3746",
+          "target_pref_name": "11-beta-hydroxysteroid dehydrogenase type 2",
+          "min_uM": 14.56,
+          "median_uM": 15.128,
+          "max_pchembl": 4.84,
+          "n_assays": 2,
+          "type": "IC50",
+          "flag": "WEAK_>10uM"
+        },
         "P-gp (ABCB1)": {
+          "target_chembl_id": "CHEMBL4302",
+          "target_pref_name": "ATP-dependent translocase ABCB1",
           "min_uM": 1.0,
           "median_uM": 31.5,
+          "max_pchembl": 4.21,
           "n_assays": 2,
           "type": "IC50",
           "flag": "POTENT_<=1uM"
         },
         "MAOA": {
+          "target_chembl_id": "CHEMBL1951",
+          "target_pref_name": "Amine oxidase [flavin-containing] A",
+          "min_uM": 0.71,
+          "median_uM": 2.74,
+          "max_pchembl": 6.15,
+          "n_assays": 4,
+          "type": "Ki",
+          "flag": "POTENT_<=1uM"
+        },
+        "MAOB": {
+          "target_chembl_id": "CHEMBL2039",
+          "target_pref_name": "Amine oxidase [flavin-containing] B",
           "min_uM": 2.56,
           "median_uM": 2.58,
+          "max_pchembl": 5.59,
           "n_assays": 4,
           "type": "IC50",
           "flag": "MODERATE_<=10uM"
         }
       },
+      "safety_qhts_hits": {},
       "top_human_targets": [
         {
           "target_id": "CHEMBL2487",
@@ -611,21 +762,9 @@
           "n": 1
         },
         {
-          "target_id": "CHEMBL2111421",
-          "target": "Transcription factor AP1",
-          "max_pchembl": 8.16,
-          "n": 1
-        },
-        {
           "target_id": "CHEMBL4081",
           "target": "Tissue factor",
           "max_pchembl": 7.88,
-          "n": 1
-        },
-        {
-          "target_id": "CHEMBL387",
-          "target": "MCF7",
-          "max_pchembl": 7.06,
           "n": 1
         },
         {
@@ -639,8 +778,21 @@
           "target": "Dual specificity tyrosine-phosphorylation-regulated kinase 1B",
           "max_pchembl": 6.83,
           "n": 1
+        },
+        {
+          "target_id": "CHEMBL5658",
+          "target": "Prostaglandin E synthase",
+          "max_pchembl": 6.7,
+          "n": 2
+        },
+        {
+          "target_id": "CHEMBL6152",
+          "target": "Alpha-synuclein",
+          "max_pchembl": 6.66,
+          "n": 3
         }
       ],
+      "lookup_errors": [],
       "lipinski_violations": 0
     },
     {
@@ -659,11 +811,36 @@
       "chembl_id": "CHEMBL295124",
       "safety_hits": {
         "hERG (KCNH2)": {
+          "target_chembl_id": "CHEMBL240",
+          "target_pref_name": "Voltage-gated inwardly rectifying potassium channel KCNH2",
           "min_uM": 66.069,
           "median_uM": 66.069,
+          "max_pchembl": 4.18,
           "n_assays": 1,
           "type": "IC50",
           "flag": "WEAK_>10uM"
+        }
+      },
+      "safety_qhts_hits": {
+        "CYP2D6": {
+          "target_chembl_id": "CHEMBL289",
+          "target_pref_name": "Cytochrome P450 2D6",
+          "min_uM": 2.512,
+          "median_uM": 2.512,
+          "max_pchembl": 5.6,
+          "n_assays": 2,
+          "type": "AC50",
+          "flag": "MODERATE_<=10uM"
+        },
+        "CYP1A2": {
+          "target_chembl_id": "CHEMBL3356",
+          "target_pref_name": "Cytochrome P450 1A2",
+          "min_uM": 5.012,
+          "median_uM": 5.012,
+          "max_pchembl": 5.3,
+          "n_assays": 1,
+          "type": "AC50",
+          "flag": "MODERATE_<=10uM"
         }
       },
       "top_human_targets": [
@@ -678,12 +855,6 @@
           "target": "Cytochrome P450 1B1",
           "max_pchembl": 7.36,
           "n": 4
-        },
-        {
-          "target_id": "CHEMBL3832741",
-          "target": "dsDNA",
-          "max_pchembl": 7.0,
-          "n": 7
         },
         {
           "target_id": "CHEMBL220",
@@ -710,12 +881,19 @@
           "n": 1
         },
         {
-          "target_id": "CHEMBL3832742",
-          "target": "Quadruplex DNA",
-          "max_pchembl": 5.78,
-          "n": 4
+          "target_id": "CHEMBL4261",
+          "target": "Hypoxia-inducible factor 1-alpha",
+          "max_pchembl": 5.6,
+          "n": 2
+        },
+        {
+          "target_id": "CHEMBL289",
+          "target": "Cytochrome P450 2D6",
+          "max_pchembl": 5.6,
+          "n": 2
         }
       ],
+      "lookup_errors": [],
       "lipinski_violations": 0
     },
     {
@@ -733,6 +911,7 @@
       "hba": 3,
       "chembl_id": "CHEMBL169",
       "safety_hits": {},
+      "safety_qhts_hits": {},
       "top_human_targets": [
         {
           "target_id": "CHEMBL1741186",
@@ -783,6 +962,7 @@
           "n": 4
         }
       ],
+      "lookup_errors": [],
       "lipinski_violations": 1
     },
     {
@@ -800,14 +980,20 @@
       "hba": 2,
       "chembl_id": "CHEMBL42710",
       "safety_hits": {},
-      "top_human_targets": [
-        {
-          "target_id": "CHEMBL390",
-          "target": "PC-3",
-          "max_pchembl": 6.0,
-          "n": 1
+      "safety_qhts_hits": {
+        "CYP3A4": {
+          "target_chembl_id": "CHEMBL340",
+          "target_pref_name": "Cytochrome P450 3A4",
+          "min_uM": 3.981,
+          "median_uM": 3.981,
+          "max_pchembl": 5.4,
+          "n_assays": 2,
+          "type": "Potency",
+          "flag": "MODERATE_<=10uM"
         }
-      ],
+      },
+      "top_human_targets": [],
+      "lookup_errors": [],
       "lipinski_violations": 0
     }
   ]

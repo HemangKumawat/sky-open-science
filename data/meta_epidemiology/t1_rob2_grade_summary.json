@@ -1,0 +1,2303 @@
+{
+  "schema": "sky-t1-rob2-grade-summary/v3.0.0",
+  "generated_utc": "2026-12-28T16:41:13Z",
+  "methodology_ref": "Cochrane RoB-2 (Sterne et al., 2019 BMJ) & GRADE (Guyatt et al., 2008 BMJ)",
+  "rob2_corpus_summary": {
+    "all_completed_rcts": {
+      "n_trials": 50,
+      "D1_randomization": {
+        "Some concerns": 46,
+        "Low": 4
+      },
+      "D2_deviations": {
+        "Some concerns": 22,
+        "High": 27,
+        "Low": 1
+      },
+      "D3_missing_data": {
+        "Low": 3,
+        "Some concerns": 47
+      },
+      "D4_outcome_measurement": {
+        "Low": 9,
+        "High": 28,
+        "Some concerns": 13
+      },
+      "D5_selective_reporting": {
+        "Low": 16,
+        "Some concerns": 32,
+        "High": 2
+      },
+      "overall_rob2": {
+        "Some concerns": 7,
+        "High": 43
+      }
+    },
+    "fulltext_oa_rcts": {
+      "n_trials": 29,
+      "D1_randomization": {
+        "Some concerns": 25,
+        "Low": 4
+      },
+      "D2_deviations": {
+        "High": 14,
+        "Some concerns": 14,
+        "Low": 1
+      },
+      "D3_missing_data": {
+        "Some concerns": 27,
+        "Low": 2
+      },
+      "D4_outcome_measurement": {
+        "High": 15,
+        "Some concerns": 6,
+        "Low": 8
+      },
+      "D5_selective_reporting": {
+        "Some concerns": 13,
+        "Low": 14,
+        "High": 2
+      },
+      "overall_rob2": {
+        "High": 23,
+        "Some concerns": 6
+      }
+    },
+    "abstract_only_rcts": {
+      "n_trials": 21,
+      "D1_randomization": {
+        "Some concerns": 21
+      },
+      "D2_deviations": {
+        "Some concerns": 8,
+        "High": 13
+      },
+      "D3_missing_data": {
+        "Low": 1,
+        "Some concerns": 20
+      },
+      "D4_outcome_measurement": {
+        "Low": 1,
+        "High": 13,
+        "Some concerns": 7
+      },
+      "D5_selective_reporting": {
+        "Low": 2,
+        "Some concerns": 19
+      },
+      "overall_rob2": {
+        "Some concerns": 1,
+        "High": 20
+      }
+    },
+    "active_control_rcts": {
+      "n_trials": 17,
+      "D1_randomization": {
+        "Some concerns": 15,
+        "Low": 2
+      },
+      "D2_deviations": {
+        "Some concerns": 16,
+        "Low": 1
+      },
+      "D3_missing_data": {
+        "Some concerns": 17
+      },
+      "D4_outcome_measurement": {
+        "Some concerns": 13,
+        "Low": 4
+      },
+      "D5_selective_reporting": {
+        "Low": 10,
+        "Some concerns": 7
+      },
+      "overall_rob2": {
+        "High": 13,
+        "Some concerns": 4
+      }
+    },
+    "waitlist_or_tau_rcts": {
+      "n_trials": 33,
+      "D1_randomization": {
+        "Some concerns": 31,
+        "Low": 2
+      },
+      "D2_deviations": {
+        "Some concerns": 6,
+        "High": 27
+      },
+      "D3_missing_data": {
+        "Low": 3,
+        "Some concerns": 30
+      },
+      "D4_outcome_measurement": {
+        "Low": 5,
+        "High": 28
+      },
+      "D5_selective_reporting": {
+        "Low": 6,
+        "Some concerns": 25,
+        "High": 2
+      },
+      "overall_rob2": {
+        "Some concerns": 3,
+        "High": 30
+      }
+    }
+  },
+  "grade_summary_by_domain": {
+    "Anxiety": {
+      "outcome_domain": "Anxiety",
+      "k_rcts_pooled": 4,
+      "total_N": 239,
+      "k_active_control": 1,
+      "k_waitlist_or_tau": 3,
+      "pooled_g_reml": 0.8789,
+      "ci95_hksj": [
+        0.3642,
+        1.3936
+      ],
+      "I2_pct": 9.11,
+      "rob2_high_pct": 100.0,
+      "grade_starting_level": "HIGH",
+      "downgrades": {
+        "risk_of_bias": {
+          "steps": -2,
+          "reason": "100.0% of pooled RCTs rated High RoB-2 (0 Low RoB-2; 2/4 registered)."
+        },
+        "inconsistency": {
+          "steps": 0,
+          "reason": "Low/moderate heterogeneity or single-study domain."
+        },
+        "indirectness": {
+          "steps": 0,
+          "reason": "Direct SKY breathing trial population (4/4 SKY)."
+        },
+        "imprecision": {
+          "steps": -1,
+          "reason": "total N=239 < 400 OIS; wide HKSJ 95% CI width=1.03 ([0.3642, 1.3936])."
+        },
+        "publication_bias": {
+          "steps": -1,
+          "reason": "Small-study / waitlist asymmetry signal (Egger p=0.1493, trim-and-fill |\u0394g|=0.171, active_k=1)."
+        }
+      },
+      "final_grade_certainty": "VERY_LOW",
+      "clinical_summary": "Anxiety: k=4 independent RCTs (N=239; 1 active-control, 3 waitlist/TAU), REML g=0.8789, HKSJ 95% CI=[0.3642, 1.3936], I^2=9.11%, GRADE=VERY_LOW."
+    },
+    "Depression": {
+      "outcome_domain": "Depression",
+      "k_rcts_pooled": 6,
+      "total_N": 354,
+      "k_active_control": 4,
+      "k_waitlist_or_tau": 2,
+      "pooled_g_reml": 0.4249,
+      "ci95_hksj": [
+        -0.1533,
+        1.0031
+      ],
+      "I2_pct": 62.41,
+      "rob2_high_pct": 83.3,
+      "grade_starting_level": "HIGH",
+      "downgrades": {
+        "risk_of_bias": {
+          "steps": -2,
+          "reason": "83.3% of pooled RCTs rated High RoB-2 (0 Low RoB-2; 4/6 registered)."
+        },
+        "inconsistency": {
+          "steps": -1,
+          "reason": "Substantial heterogeneity (I^2 = 62.41%)."
+        },
+        "indirectness": {
+          "steps": -1,
+          "reason": "Mixed modalities pooled (5 SKY, 1 other contemplative, 0 herbal_ayurveda_siddha)."
+        },
+        "imprecision": {
+          "steps": -1,
+          "reason": "total N=354 < 400 OIS; HKSJ 95% CI crosses null ([-0.1533, 1.0031]); wide HKSJ 95% CI width=1.16 ([-0.1533, 1.0031])."
+        },
+        "publication_bias": {
+          "steps": 0,
+          "reason": "No strong Egger/trim-and-fill asymmetry detected (or k too small to judge)."
+        }
+      },
+      "final_grade_certainty": "VERY_LOW",
+      "clinical_summary": "Depression: k=6 independent RCTs (N=354; 4 active-control, 2 waitlist/TAU), REML g=0.4249, HKSJ 95% CI=[-0.1533, 1.0031], I^2=62.41%, GRADE=VERY_LOW."
+    },
+    "PTSD": {
+      "outcome_domain": "PTSD",
+      "k_rcts_pooled": 2,
+      "total_N": 106,
+      "k_active_control": 1,
+      "k_waitlist_or_tau": 1,
+      "pooled_g_reml": 0.4259,
+      "ci95_hksj": [
+        -7.37,
+        8.2219
+      ],
+      "I2_pct": 82.45,
+      "rob2_high_pct": 100.0,
+      "grade_starting_level": "HIGH",
+      "downgrades": {
+        "risk_of_bias": {
+          "steps": -2,
+          "reason": "100.0% of pooled RCTs rated High RoB-2 (0 Low RoB-2; 1/2 registered)."
+        },
+        "inconsistency": {
+          "steps": -2,
+          "reason": "Very high heterogeneity (I^2 = 82.45%)."
+        },
+        "indirectness": {
+          "steps": 0,
+          "reason": "Direct SKY breathing trial population (2/2 SKY)."
+        },
+        "imprecision": {
+          "steps": -2,
+          "reason": "Small sample (k=2, total N=106) with null-crossing HKSJ 95% CI ([-7.37, 8.2219])."
+        },
+        "publication_bias": {
+          "steps": 0,
+          "reason": "No strong Egger/trim-and-fill asymmetry detected (or k too small to judge)."
+        }
+      },
+      "final_grade_certainty": "VERY_LOW",
+      "clinical_summary": "PTSD: k=2 independent RCTs (N=106; 1 active-control, 1 waitlist/TAU), REML g=0.4259, HKSJ 95% CI=[-7.37, 8.2219], I^2=82.45%, GRADE=VERY_LOW."
+    },
+    "Stress_Cortisol": {
+      "outcome_domain": "Stress_Cortisol",
+      "k_rcts_pooled": 5,
+      "total_N": 436,
+      "k_active_control": 2,
+      "k_waitlist_or_tau": 3,
+      "pooled_g_reml": 1.0791,
+      "ci95_hksj": [
+        -0.3844,
+        2.5426
+      ],
+      "I2_pct": 91.17,
+      "rob2_high_pct": 80.0,
+      "grade_starting_level": "HIGH",
+      "downgrades": {
+        "risk_of_bias": {
+          "steps": -2,
+          "reason": "80.0% of pooled RCTs rated High RoB-2 (0 Low RoB-2; 3/5 registered)."
+        },
+        "inconsistency": {
+          "steps": -2,
+          "reason": "Very high heterogeneity (I^2 = 91.17%)."
+        },
+        "indirectness": {
+          "steps": -1,
+          "reason": "Mixed modalities pooled (3 SKY, 2 other contemplative, 0 herbal_ayurveda_siddha)."
+        },
+        "imprecision": {
+          "steps": -1,
+          "reason": "HKSJ 95% CI crosses null ([-0.3844, 2.5426]); wide HKSJ 95% CI width=2.93 ([-0.3844, 2.5426])."
+        },
+        "publication_bias": {
+          "steps": -1,
+          "reason": "Small-study / waitlist asymmetry signal (Egger p=0.03299, trim-and-fill |\u0394g|=0.0, active_k=2)."
+        }
+      },
+      "final_grade_certainty": "VERY_LOW",
+      "clinical_summary": "Stress_Cortisol: k=5 independent RCTs (N=436; 2 active-control, 3 waitlist/TAU), REML g=1.0791, HKSJ 95% CI=[-0.3844, 2.5426], I^2=91.17%, GRADE=VERY_LOW."
+    },
+    "HRV_Autonomic": {
+      "outcome_domain": "HRV_Autonomic",
+      "k_rcts_pooled": 3,
+      "total_N": 186,
+      "k_active_control": 1,
+      "k_waitlist_or_tau": 2,
+      "pooled_g_reml": 0.6112,
+      "ci95_hksj": [
+        -0.2332,
+        1.4556
+      ],
+      "I2_pct": 40.57,
+      "rob2_high_pct": 33.3,
+      "grade_starting_level": "HIGH",
+      "downgrades": {
+        "risk_of_bias": {
+          "steps": -1,
+          "reason": "33.3% High RoB-2 and 0 Low RoB-2 (2/3 Some concerns; 2/3 registered)."
+        },
+        "inconsistency": {
+          "steps": 0,
+          "reason": "Low/moderate heterogeneity or single-study domain."
+        },
+        "indirectness": {
+          "steps": -1,
+          "reason": "Mixed modalities pooled (2 SKY, 1 other contemplative, 0 herbal_ayurveda_siddha)."
+        },
+        "imprecision": {
+          "steps": -1,
+          "reason": "total N=186 < 400 OIS; HKSJ 95% CI crosses null ([-0.2332, 1.4556]); wide HKSJ 95% CI width=1.69 ([-0.2332, 1.4556])."
+        },
+        "publication_bias": {
+          "steps": 0,
+          "reason": "No strong Egger/trim-and-fill asymmetry detected (or k too small to judge)."
+        }
+      },
+      "final_grade_certainty": "VERY_LOW",
+      "clinical_summary": "HRV_Autonomic: k=3 independent RCTs (N=186; 1 active-control, 2 waitlist/TAU), REML g=0.6112, HKSJ 95% CI=[-0.2332, 1.4556], I^2=40.57%, GRADE=VERY_LOW."
+    },
+    "Sleep_QoL": {
+      "outcome_domain": "Sleep_QoL",
+      "k_rcts_pooled": 7,
+      "total_N": 587,
+      "k_active_control": 3,
+      "k_waitlist_or_tau": 4,
+      "pooled_g_reml": 0.5661,
+      "ci95_hksj": [
+        0.0724,
+        1.0598
+      ],
+      "I2_pct": 79.16,
+      "rob2_high_pct": 57.1,
+      "grade_starting_level": "HIGH",
+      "downgrades": {
+        "risk_of_bias": {
+          "steps": -1,
+          "reason": "57.1% High RoB-2 and 0 Low RoB-2 (3/7 Some concerns; 5/7 registered)."
+        },
+        "inconsistency": {
+          "steps": -2,
+          "reason": "Very high heterogeneity (I^2 = 79.16%)."
+        },
+        "indirectness": {
+          "steps": -1,
+          "reason": "Mixed modalities pooled (3 SKY, 4 other contemplative, 0 herbal_ayurveda_siddha)."
+        },
+        "imprecision": {
+          "steps": -1,
+          "reason": "wide HKSJ 95% CI width=0.99 ([0.0724, 1.0598])."
+        },
+        "publication_bias": {
+          "steps": 0,
+          "reason": "No strong Egger/trim-and-fill asymmetry detected (or k too small to judge)."
+        }
+      },
+      "final_grade_certainty": "VERY_LOW",
+      "clinical_summary": "Sleep_QoL: k=7 independent RCTs (N=587; 3 active-control, 4 waitlist/TAU), REML g=0.5661, HKSJ 95% CI=[0.0724, 1.0598], I^2=79.16%, GRADE=VERY_LOW."
+    },
+    "Cardiometabolic_BP": {
+      "outcome_domain": "Cardiometabolic_BP",
+      "k_rcts_pooled": 5,
+      "total_N": 395,
+      "k_active_control": 0,
+      "k_waitlist_or_tau": 5,
+      "pooled_g_reml": 0.4282,
+      "ci95_hksj": [
+        0.0689,
+        0.7875
+      ],
+      "I2_pct": 33.58,
+      "rob2_high_pct": 40.0,
+      "grade_starting_level": "HIGH",
+      "downgrades": {
+        "risk_of_bias": {
+          "steps": -1,
+          "reason": "40.0% High RoB-2 and 0 Low RoB-2 (3/5 Some concerns; 3/5 registered)."
+        },
+        "inconsistency": {
+          "steps": 0,
+          "reason": "Low/moderate heterogeneity or single-study domain."
+        },
+        "indirectness": {
+          "steps": -1,
+          "reason": "Mixed modalities pooled (1 SKY, 4 other contemplative, 0 herbal_ayurveda_siddha)."
+        },
+        "imprecision": {
+          "steps": -1,
+          "reason": "total N=395 < 400 OIS."
+        },
+        "publication_bias": {
+          "steps": -1,
+          "reason": "Small-study / waitlist asymmetry signal (Egger p=0.3248, trim-and-fill |\u0394g|=0.055, active_k=0)."
+        }
+      },
+      "final_grade_certainty": "VERY_LOW",
+      "clinical_summary": "Cardiometabolic_BP: k=5 independent RCTs (N=395; 0 active-control, 5 waitlist/TAU), REML g=0.4282, HKSJ 95% CI=[0.0689, 0.7875], I^2=33.58%, GRADE=VERY_LOW."
+    },
+    "Immunity_Inflammation": {
+      "outcome_domain": "Immunity_Inflammation",
+      "k_rcts_pooled": 2,
+      "total_N": 250,
+      "k_active_control": 2,
+      "k_waitlist_or_tau": 0,
+      "pooled_g_reml": 0.3927,
+      "ci95_hksj": [
+        -1.2306,
+        2.016
+      ],
+      "I2_pct": 0.0,
+      "rob2_high_pct": 0.0,
+      "grade_starting_level": "HIGH",
+      "downgrades": {
+        "risk_of_bias": {
+          "steps": -1,
+          "reason": "0.0% High RoB-2, but 0/2 Low RoB-2 (2/2 Some concerns on D1/D2/D3 concealment, ITT, or attrition; 2/2 registered)."
+        },
+        "inconsistency": {
+          "steps": 0,
+          "reason": "Low/moderate heterogeneity or single-study domain."
+        },
+        "indirectness": {
+          "steps": -1,
+          "reason": "Non-SKY oral herbal/Siddha formulation trials only (0/2 SKY breathing trials; 2/2 herbal_ayurveda_siddha); indirect for breathwork generalization."
+        },
+        "imprecision": {
+          "steps": -1,
+          "reason": "total N=250 < 400 OIS; HKSJ 95% CI crosses null ([-1.2306, 2.016]); wide HKSJ 95% CI width=3.25 ([-1.2306, 2.016])."
+        },
+        "publication_bias": {
+          "steps": 0,
+          "reason": "No strong Egger/trim-and-fill asymmetry detected (or k too small to judge)."
+        }
+      },
+      "final_grade_certainty": "VERY_LOW",
+      "clinical_summary": "Immunity_Inflammation: k=2 independent RCTs (N=250; 2 active-control, 0 waitlist/TAU), REML g=0.3927, HKSJ 95% CI=[-1.2306, 2.016], I^2=0.0%, GRADE=VERY_LOW."
+    },
+    "Addiction_Alcohol": {
+      "outcome_domain": "Addiction_Alcohol",
+      "k_rcts_pooled": 1,
+      "total_N": 80,
+      "k_active_control": 0,
+      "k_waitlist_or_tau": 1,
+      "pooled_g_reml": 1.2961,
+      "ci95_hksj": [
+        0.8139,
+        1.7783
+      ],
+      "I2_pct": null,
+      "rob2_high_pct": 100.0,
+      "grade_starting_level": "HIGH",
+      "downgrades": {
+        "risk_of_bias": {
+          "steps": -2,
+          "reason": "100.0% of pooled RCTs rated High RoB-2 (0 Low RoB-2; 0/1 registered)."
+        },
+        "inconsistency": {
+          "steps": 0,
+          "reason": "Low/moderate heterogeneity or single-study domain."
+        },
+        "indirectness": {
+          "steps": 0,
+          "reason": "Direct SKY breathing trial population (1/1 SKY)."
+        },
+        "imprecision": {
+          "steps": -2,
+          "reason": "Single-study evidence only (k=1, total N=80, 95% CI=[0.8139, 1.7783])."
+        },
+        "publication_bias": {
+          "steps": 0,
+          "reason": "No strong Egger/trim-and-fill asymmetry detected (or k too small to judge)."
+        }
+      },
+      "final_grade_certainty": "VERY_LOW",
+      "clinical_summary": "Addiction_Alcohol: k=1 independent RCTs (N=80; 0 active-control, 1 waitlist/TAU), REML g=1.2961, HKSJ 95% CI=[0.8139, 1.7783], I^2=None%, GRADE=VERY_LOW."
+    }
+  },
+  "rob2_per_trial": [
+    {
+      "study_id": "PMID:42874820",
+      "cohort_id": "COHORT:CTRI/2023/08/056540",
+      "pmid": "42874820",
+      "pmcid": null,
+      "doi": "10.1016/j.ctim.2026.103447",
+      "year": 2026,
+      "title": "Effects of a 12-week yogic breathing intervention on metabolic syndrome severity and cardiovascular risk factors: A randomized controlled trial.",
+      "source_layer": "abstract_only",
+      "control_type": "waitlist_or_tau",
+      "trial_registration": "CTRI/2023/08/056540",
+      "domains": {
+        "D1_randomization": {
+          "judgment": "Some concerns",
+          "evidence": "Randomized design stated without explicit sequence/concealment quote in retrieved text."
+        },
+        "D2_deviations": {
+          "judgment": "Some concerns",
+          "evidence": "Participants/instructors unblinded or per-protocol analysis (waitlist_or_tau)."
+        },
+        "D3_missing_data": {
+          "judgment": "Low",
+          "evidence": "Observed attrition 11.1% with ITT: per-protocol (PP) and intention-to-treat (ITT; last observation carried forward) analyses. RESULTS: 64 participants completed follow-up (SKY"
+        },
+        "D4_outcome_measurement": {
+          "judgment": "Low",
+          "evidence": "Blinded assessor / objective physiological or lab endpoint: Objective biomarker/physiological assay"
+        },
+        "D5_selective_reporting": {
+          "judgment": "Low",
+          "evidence": "Trial registration documented (CTRI/2023/08/056540) with no statcheck/GRIM gross error."
+        }
+      },
+      "overall_rob2": "Some concerns",
+      "intervention_modality": "sky_breathing"
+    },
+    {
+      "study_id": "PMID:42573190",
+      "cohort_id": "COHORT:PMID:42573190",
+      "pmid": "42573190",
+      "pmcid": "PMC13455454",
+      "doi": "10.1111/jora.70228",
+      "year": 2026,
+      "title": "Social emotional learning and autonomic regulation enhance social connectedness in female adolescents with extensive exposure to adverse childhood experiences.",
+      "source_layer": "fulltext_xml",
+      "control_type": "waitlist_or_tau",
+      "trial_registration": null,
+      "domains": {
+        "D1_randomization": {
+          "judgment": "Some concerns",
+          "evidence": "Randomized design stated without explicit sequence/concealment quote in retrieved text."
+        },
+        "D2_deviations": {
+          "judgment": "High",
+          "evidence": "Open-label waitlist/TAU design without verifiable ITT handling; performance/expectancy deviations likely."
+        },
+        "D3_missing_data": {
+          "judgment": "Some concerns",
+          "evidence": "Quantitative observed attrition rate not explicitly verifiable in retrieved text."
+        },
+        "D4_outcome_measurement": {
+          "judgment": "High",
+          "evidence": "Unblinded participant-reported subjective outcome in open-label waitlist/TAU trial (Cochrane RoB-2 D4 High Risk)."
+        },
+        "D5_selective_reporting": {
+          "judgment": "Some concerns",
+          "evidence": "No prospective trial registry ID (NCT/CTRI/ISRCTN) verified in retrieved text."
+        }
+      },
+      "overall_rob2": "High",
+      "intervention_modality": "sky_breathing"
+    },
+    {
+      "study_id": "PMID:41439447",
+      "cohort_id": "COHORT:NCT02366403_VA_PALO_ALTO_PTSD",
+      "pmid": "41439447",
+      "pmcid": "PMC13044380",
+      "doi": "10.1002/jts.70033",
+      "year": 2026,
+      "title": "Cognition improvement in U.S. veterans undergoing treatment for posttraumatic stress disorder: Secondary analyses from a randomized controlled trial.",
+      "source_layer": "fulltext_xml",
+      "control_type": "active_control",
+      "trial_registration": "NCT02366403",
+      "domains": {
+        "D1_randomization": {
+          "judgment": "Some concerns",
+          "evidence": "Randomized design stated without explicit sequence/concealment quote in retrieved text."
+        },
+        "D2_deviations": {
+          "judgment": "Some concerns",
+          "evidence": "Participants/instructors unblinded or per-protocol analysis (active_control)."
+        },
+        "D3_missing_data": {
+          "judgment": "Some concerns",
+          "evidence": "Quantitative observed attrition rate not explicitly verifiable in retrieved text."
+        },
+        "D4_outcome_measurement": {
+          "judgment": "Some concerns",
+          "evidence": "Participant-reported outcome in active-control RCT (expectancy partially balanced, participant unblinded)."
+        },
+        "D5_selective_reporting": {
+          "judgment": "Low",
+          "evidence": "Trial registration documented (NCT02366403) with no statcheck/GRIM gross error."
+        }
+      },
+      "overall_rob2": "High",
+      "intervention_modality": "sky_breathing"
+    },
+    {
+      "study_id": "PMID:41625815",
+      "cohort_id": "COHORT:PMID:41625815",
+      "pmid": "41625815",
+      "pmcid": "PMC12853005",
+      "doi": "10.7759/cureus.100378",
+      "year": 2025,
+      "title": "The Effect of Yoga and Gastro-Hepatic Pack on Type 2 Diabetes Mellitus: A Four-Arm Randomized Controlled Study.",
+      "source_layer": "fulltext_xml",
+      "control_type": "waitlist_or_tau",
+      "trial_registration": null,
+      "domains": {
+        "D1_randomization": {
+          "judgment": "Some concerns",
+          "evidence": "Sequence generation noted, allocation concealment unclear: re randomly allocated into four groups, with 30 subjects in each group, as explained in Figure 1. A computer-generated random sequence was used for the randomiz"
+        },
+        "D2_deviations": {
+          "judgment": "High",
+          "evidence": "Open-label waitlist/TAU design without verifiable ITT handling; performance/expectancy deviations likely."
+        },
+        "D3_missing_data": {
+          "judgment": "Low",
+          "evidence": "Observed attrition 0.0% with low missingness: ecorded, with 90% of participants attending regularly, while some attended inconsistently, but none dropped out. All yoga sessions were cond"
+        },
+        "D4_outcome_measurement": {
+          "judgment": "Low",
+          "evidence": "Blinded assessor / objective physiological or lab endpoint: Objective biomarker/physiological assay"
+        },
+        "D5_selective_reporting": {
+          "judgment": "High",
+          "evidence": "Forensic discrepancy detected (statcheck_decision_err=True, grim_grimmer_strict_err=False)."
+        }
+      },
+      "overall_rob2": "High",
+      "intervention_modality": "other_contemplative"
+    },
+    {
+      "study_id": "PMID:38605512",
+      "cohort_id": "COHORT:PMID:38605512",
+      "pmid": "38605512",
+      "pmcid": null,
+      "doi": "10.1002/jad.12317",
+      "year": 2024,
+      "title": "Breathing life into social emotional learning programs: A Bio-Psycho-Social approach to risk reduction and positive youth development.",
+      "source_layer": "abstract_only",
+      "control_type": "waitlist_or_tau",
+      "trial_registration": null,
+      "domains": {
+        "D1_randomization": {
+          "judgment": "Some concerns",
+          "evidence": "Randomized design stated without explicit sequence/concealment quote in retrieved text."
+        },
+        "D2_deviations": {
+          "judgment": "High",
+          "evidence": "Open-label waitlist/TAU design without verifiable ITT handling; performance/expectancy deviations likely."
+        },
+        "D3_missing_data": {
+          "judgment": "Some concerns",
+          "evidence": "Quantitative observed attrition rate not explicitly verifiable in retrieved text."
+        },
+        "D4_outcome_measurement": {
+          "judgment": "High",
+          "evidence": "Unblinded participant-reported subjective outcome in open-label waitlist/TAU trial (Cochrane RoB-2 D4 High Risk)."
+        },
+        "D5_selective_reporting": {
+          "judgment": "Some concerns",
+          "evidence": "No prospective trial registry ID (NCT/CTRI/ISRCTN) verified in retrieved text."
+        }
+      },
+      "overall_rob2": "High",
+      "intervention_modality": "sky_breathing"
+    },
+    {
+      "study_id": "PMID:38505368",
+      "cohort_id": "COHORT:PMID:38505368",
+      "pmid": "38505368",
+      "pmcid": "PMC10949861",
+      "doi": "10.3389/fpsyg.2024.1327119",
+      "year": 2024,
+      "title": "Examining the impact of a restorative breath-based intervention \"Sudarshan Kriya Yoga\" at work: a field experiment.",
+      "source_layer": "fulltext_xml",
+      "control_type": "waitlist_or_tau",
+      "trial_registration": null,
+      "domains": {
+        "D1_randomization": {
+          "judgment": "Some concerns",
+          "evidence": "Sequence generation noted, allocation concealment unclear: participants based on the criteria mentioned earlier were randomly divided into two groups using a random number generator, with 33 employees assigned to the SK"
+        },
+        "D2_deviations": {
+          "judgment": "High",
+          "evidence": "Open-label waitlist/TAU design without verifiable ITT handling; performance/expectancy deviations likely."
+        },
+        "D3_missing_data": {
+          "judgment": "Some concerns",
+          "evidence": "Quantitative observed attrition rate not explicitly verifiable in retrieved text."
+        },
+        "D4_outcome_measurement": {
+          "judgment": "High",
+          "evidence": "Unblinded participant-reported subjective outcome in open-label waitlist/TAU trial (Cochrane RoB-2 D4 High Risk)."
+        },
+        "D5_selective_reporting": {
+          "judgment": "Some concerns",
+          "evidence": "No prospective trial registry ID (NCT/CTRI/ISRCTN) verified in retrieved text."
+        }
+      },
+      "overall_rob2": "High",
+      "intervention_modality": "sky_breathing"
+    },
+    {
+      "study_id": "PMID:38389985",
+      "cohort_id": "COHORT:NCT02366403_VA_PALO_ALTO_PTSD",
+      "pmid": "38389985",
+      "pmcid": "PMC10881770",
+      "doi": "10.3389/fpsyt.2024.1331569",
+      "year": 2024,
+      "title": "Emotion regulation and heart rate variability may identify the optimal posttraumatic stress disorder treatment: analyses from a randomized controlled trial.",
+      "source_layer": "fulltext_xml",
+      "control_type": "active_control",
+      "trial_registration": "NCT02366403",
+      "domains": {
+        "D1_randomization": {
+          "judgment": "Some concerns",
+          "evidence": "Randomized design stated without explicit sequence/concealment quote in retrieved text."
+        },
+        "D2_deviations": {
+          "judgment": "Some concerns",
+          "evidence": "Active-control RCT with verified ITT/imputation handling: Post-Traumatic Stress Disorder\u201d (ClinicalTrials.gov NCT02366403; 39, 41). Here, we report secondary intent-to-treat (ITT; N = 85) analyses on the DERS"
+        },
+        "D3_missing_data": {
+          "judgment": "Some concerns",
+          "evidence": "Attrition/retention discussed with ITT framework: ment (10) and anywhere from 0% to 50% are classified as non-responders (11). Furthermore, treatment dropout can be as high as 50% (11) or 60"
+        },
+        "D4_outcome_measurement": {
+          "judgment": "Some concerns",
+          "evidence": "Participant-reported outcome in active-control RCT (expectancy partially balanced, participant unblinded)."
+        },
+        "D5_selective_reporting": {
+          "judgment": "Low",
+          "evidence": "Trial registration documented (NCT02366403) with no statcheck/GRIM gross error."
+        }
+      },
+      "overall_rob2": "High",
+      "intervention_modality": "sky_breathing"
+    },
+    {
+      "study_id": "PMID:38294813",
+      "cohort_id": "COHORT:NCT05956470",
+      "pmid": "38294813",
+      "pmcid": "PMC10831575",
+      "doi": "10.1001/jamanetworkopen.2023.53978",
+      "year": 2024,
+      "title": "Sudarshan Kriya Yoga Breathing and a Meditation Program for Burnout Among Physicians: A Randomized Clinical Trial.",
+      "source_layer": "fulltext_xml",
+      "control_type": "active_control",
+      "trial_registration": "NCT05956470",
+      "domains": {
+        "D1_randomization": {
+          "judgment": "Some concerns",
+          "evidence": "Randomized design stated without explicit sequence/concealment quote in retrieved text."
+        },
+        "D2_deviations": {
+          "judgment": "Some concerns",
+          "evidence": "Participants/instructors unblinded or per-protocol analysis (active_control)."
+        },
+        "D3_missing_data": {
+          "judgment": "Some concerns",
+          "evidence": "Quantitative observed attrition rate not explicitly verifiable in retrieved text."
+        },
+        "D4_outcome_measurement": {
+          "judgment": "Some concerns",
+          "evidence": "Participant-reported outcome in active-control RCT (expectancy partially balanced, participant unblinded)."
+        },
+        "D5_selective_reporting": {
+          "judgment": "Low",
+          "evidence": "Trial registration documented (NCT05956470) with no statcheck/GRIM gross error."
+        }
+      },
+      "overall_rob2": "High",
+      "intervention_modality": "sky_breathing"
+    },
+    {
+      "study_id": "PMID:40224604",
+      "cohort_id": "COHORT:NCT02366403_VA_PALO_ALTO_PTSD",
+      "pmid": "40224604",
+      "pmcid": "PMC11922038",
+      "doi": "10.1155/2023/7001667",
+      "year": 2023,
+      "title": "US Veterans Show Improvements in Subjective but Not Objective Sleep following Treatment for Posttraumatic Stress Disorder: Secondary Analyses from a Randomised Controlled Trial.",
+      "source_layer": "fulltext_xml",
+      "control_type": "active_control",
+      "trial_registration": "NCT02366403",
+      "domains": {
+        "D1_randomization": {
+          "judgment": "Some concerns",
+          "evidence": "Randomized design stated without explicit sequence/concealment quote in retrieved text."
+        },
+        "D2_deviations": {
+          "judgment": "Some concerns",
+          "evidence": "Active-control RCT with verified ITT/imputation handling: nt (cognitive processing therapy (CPT)) for clinically significant PTSD symptoms among US veterans (intent-to-treat N = 85; per protocol N = 59). Slee"
+        },
+        "D3_missing_data": {
+          "judgment": "Some concerns",
+          "evidence": "Attrition/retention discussed with ITT framework: jective sleep among individuals with emotional or mental health disorders like PTSD. Given the high drop-out rates associated with trauma-fo"
+        },
+        "D4_outcome_measurement": {
+          "judgment": "Some concerns",
+          "evidence": "Participant-reported outcome in active-control RCT (expectancy partially balanced, participant unblinded)."
+        },
+        "D5_selective_reporting": {
+          "judgment": "Low",
+          "evidence": "Trial registration documented (NCT02366403) with no statcheck/GRIM gross error."
+        }
+      },
+      "overall_rob2": "High",
+      "intervention_modality": "sky_breathing"
+    },
+    {
+      "study_id": "PMID:36008059",
+      "cohort_id": "COHORT:NCT02366403_VA_PALO_ALTO_PTSD",
+      "pmid": "36008059",
+      "pmcid": "PMC9422818",
+      "doi": "10.1136/bmjopen-2021-056609",
+      "year": 2022,
+      "title": "Randomised clinical non-inferiority trial of breathing-based meditation and cognitive processing therapy for symptoms of post-traumatic stress disorder in military veterans.",
+      "source_layer": "fulltext_xml",
+      "control_type": "active_control",
+      "trial_registration": "NCT02366403",
+      "domains": {
+        "D1_randomization": {
+          "judgment": "Some concerns",
+          "evidence": "Randomized design stated without explicit sequence/concealment quote in retrieved text."
+        },
+        "D2_deviations": {
+          "judgment": "Some concerns",
+          "evidence": "Active-control RCT with verified ITT/imputation handling: ) and Positive and Negative Affect Scale (PANAS). RESULTS: Mean PCL-C at baseline was 56.5 (\u00b112.6). Intent-to-treat analyses showed that PCL-C scores "
+        },
+        "D3_missing_data": {
+          "judgment": "Some concerns",
+          "evidence": "Attrition/retention discussed with ITT framework: , 61% white, mean age 56.9) with symptoms of PTSD participated between October 2015 and March 2020: 59 participants completed the study. INT"
+        },
+        "D4_outcome_measurement": {
+          "judgment": "Some concerns",
+          "evidence": "Participant-reported outcome in active-control RCT (expectancy partially balanced, participant unblinded)."
+        },
+        "D5_selective_reporting": {
+          "judgment": "Low",
+          "evidence": "Trial registration documented (NCT02366403) with no statcheck/GRIM gross error."
+        }
+      },
+      "overall_rob2": "High",
+      "intervention_modality": "sky_breathing"
+    },
+    {
+      "study_id": "PMID:35770246",
+      "cohort_id": "COHORT:NCT02366403_VA_PALO_ALTO_PTSD",
+      "pmid": "35770246",
+      "pmcid": "PMC9234823",
+      "doi": "10.1177/2164957X221108376",
+      "year": 2022,
+      "title": "Valued living among veterans in breath-based meditation treatment or cognitive processing therapy for posttraumatic stress disorder: Exploratory outcome of a randomized controlled trial.",
+      "source_layer": "fulltext_xml",
+      "control_type": "active_control",
+      "trial_registration": null,
+      "domains": {
+        "D1_randomization": {
+          "judgment": "Some concerns",
+          "evidence": "Randomized design stated without explicit sequence/concealment quote in retrieved text."
+        },
+        "D2_deviations": {
+          "judgment": "Some concerns",
+          "evidence": "Active-control RCT with verified ITT/imputation handling: Statistical methods were defined prior to analyzing data and are reported as defined. We conducted per-protocol analyses, including only participants "
+        },
+        "D3_missing_data": {
+          "judgment": "Some concerns",
+          "evidence": "Attrition/retention discussed with ITT framework: ng (VQ-O) were exploratory outcome measures. Assessors were blind to treatment assignment. RESULTS: 59 participants completed treatment (29 "
+        },
+        "D4_outcome_measurement": {
+          "judgment": "Low",
+          "evidence": "Blinded assessor / objective physiological or lab endpoint: trial protocol has been described in detail previously. 22 Briefly, participants volunteered for a single-blind randomized clinical trial of two paral"
+        },
+        "D5_selective_reporting": {
+          "judgment": "Some concerns",
+          "evidence": "No prospective trial registry ID (NCT/CTRI/ISRCTN) verified in retrieved text."
+        }
+      },
+      "overall_rob2": "High",
+      "intervention_modality": "sky_breathing"
+    },
+    {
+      "study_id": "PMID:35444365",
+      "cohort_id": "COHORT:PMID:35444365",
+      "pmid": "35444365",
+      "pmcid": "PMC9015081",
+      "doi": "10.4103/ijoy.ijoy_171_21",
+      "year": 2022,
+      "title": "Effective Stress Management through Meditation: An Electroencephalograph-Based Study.",
+      "source_layer": "fulltext_xml",
+      "control_type": "waitlist_or_tau",
+      "trial_registration": null,
+      "domains": {
+        "D1_randomization": {
+          "judgment": "Some concerns",
+          "evidence": "Randomized design stated without explicit sequence/concealment quote in retrieved text."
+        },
+        "D2_deviations": {
+          "judgment": "High",
+          "evidence": "Open-label waitlist/TAU design without verifiable ITT handling; performance/expectancy deviations likely."
+        },
+        "D3_missing_data": {
+          "judgment": "Some concerns",
+          "evidence": "Quantitative observed attrition rate not explicitly verifiable in retrieved text."
+        },
+        "D4_outcome_measurement": {
+          "judgment": "High",
+          "evidence": "Unblinded participant-reported subjective outcome in open-label waitlist/TAU trial (Cochrane RoB-2 D4 High Risk)."
+        },
+        "D5_selective_reporting": {
+          "judgment": "High",
+          "evidence": "Forensic discrepancy detected (statcheck_decision_err=True, grim_grimmer_strict_err=False)."
+        }
+      },
+      "overall_rob2": "High",
+      "intervention_modality": "sky_breathing"
+    },
+    {
+      "study_id": "PMID:35428258",
+      "cohort_id": "COHORT:NCT02366403_VA_PALO_ALTO_PTSD",
+      "pmid": "35428258",
+      "pmcid": "PMC9012004",
+      "doi": "10.1186/s12888-022-03886-3",
+      "year": 2022,
+      "title": "Emotion dysregulation and heart rate variability improve in US veterans undergoing treatment for posttraumatic stress disorder: Secondary exploratory analyses from a randomised controlled trial.",
+      "source_layer": "fulltext_xml",
+      "control_type": "active_control",
+      "trial_registration": "NCT02366403",
+      "domains": {
+        "D1_randomization": {
+          "judgment": "Some concerns",
+          "evidence": "Randomized design stated without explicit sequence/concealment quote in retrieved text."
+        },
+        "D2_deviations": {
+          "judgment": "Some concerns",
+          "evidence": "Active-control RCT with verified ITT/imputation handling: ) across symptoms of PTSD, depression, or negative affect. Here, in secondary exploratory analyses (intent-to-treat N = 85; per protocol N = 59), we e"
+        },
+        "D3_missing_data": {
+          "judgment": "Some concerns",
+          "evidence": "Quantitative observed attrition rate not explicitly verifiable in retrieved text."
+        },
+        "D4_outcome_measurement": {
+          "judgment": "Low",
+          "evidence": "Blinded assessor / objective physiological or lab endpoint: Objective biomarker/physiological assay"
+        },
+        "D5_selective_reporting": {
+          "judgment": "Low",
+          "evidence": "Trial registration documented (NCT02366403) with no statcheck/GRIM gross error."
+        }
+      },
+      "overall_rob2": "Some concerns",
+      "intervention_modality": "sky_breathing"
+    },
+    {
+      "study_id": "PMID:32667254",
+      "cohort_id": "COHORT:PMID:32667254",
+      "pmid": "32667254",
+      "pmcid": null,
+      "doi": "10.1080/07448481.2020.1781867",
+      "year": 2022,
+      "title": "Improvements in well-being and cardiac metrics of stress following a yogic breathing workshop: Randomized controlled trial with active comparison.",
+      "source_layer": "abstract_only",
+      "control_type": "active_control",
+      "trial_registration": null,
+      "domains": {
+        "D1_randomization": {
+          "judgment": "Some concerns",
+          "evidence": "Randomized design stated without explicit sequence/concealment quote in retrieved text."
+        },
+        "D2_deviations": {
+          "judgment": "Some concerns",
+          "evidence": "Participants/instructors unblinded or per-protocol analysis (active_control)."
+        },
+        "D3_missing_data": {
+          "judgment": "Some concerns",
+          "evidence": "Quantitative observed attrition rate not explicitly verifiable in retrieved text."
+        },
+        "D4_outcome_measurement": {
+          "judgment": "Some concerns",
+          "evidence": "Participant-reported outcome in active-control RCT (expectancy partially balanced, participant unblinded)."
+        },
+        "D5_selective_reporting": {
+          "judgment": "Some concerns",
+          "evidence": "No prospective trial registry ID (NCT/CTRI/ISRCTN) verified in retrieved text."
+        }
+      },
+      "overall_rob2": "High",
+      "intervention_modality": "sky_breathing"
+    },
+    {
+      "study_id": "PMID:35017822",
+      "cohort_id": "COHORT:PMID:35017822",
+      "pmid": "35017822",
+      "pmcid": "PMC8709521",
+      "doi": "10.4103/ipj.ipj_117_21",
+      "year": 2021,
+      "title": "Impact of breathing and relaxation training (Sudarshan Kriya) on cases of alcohol dependence syndrome.",
+      "source_layer": "fulltext_xml",
+      "control_type": "waitlist_or_tau",
+      "trial_registration": null,
+      "domains": {
+        "D1_randomization": {
+          "judgment": "Some concerns",
+          "evidence": "Randomized design stated without explicit sequence/concealment quote in retrieved text."
+        },
+        "D2_deviations": {
+          "judgment": "High",
+          "evidence": "Open-label waitlist/TAU design without verifiable ITT handling; performance/expectancy deviations likely."
+        },
+        "D3_missing_data": {
+          "judgment": "Some concerns",
+          "evidence": "Quantitative observed attrition rate not explicitly verifiable in retrieved text."
+        },
+        "D4_outcome_measurement": {
+          "judgment": "High",
+          "evidence": "Unblinded participant-reported subjective outcome in open-label waitlist/TAU trial (Cochrane RoB-2 D4 High Risk)."
+        },
+        "D5_selective_reporting": {
+          "judgment": "Some concerns",
+          "evidence": "No prospective trial registry ID (NCT/CTRI/ISRCTN) verified in retrieved text."
+        }
+      },
+      "overall_rob2": "High",
+      "intervention_modality": "sky_breathing"
+    },
+    {
+      "study_id": "PMID:34254406",
+      "cohort_id": "COHORT:PMID:34254406",
+      "pmid": "34254406",
+      "pmcid": null,
+      "doi": "10.1111/jog.14939",
+      "year": 2021,
+      "title": "Impact of yoga intervention on menopausal symptoms-specific quality of life and changes in hormonal level among menopausal women.",
+      "source_layer": "abstract_only",
+      "control_type": "active_control",
+      "trial_registration": null,
+      "domains": {
+        "D1_randomization": {
+          "judgment": "Some concerns",
+          "evidence": "Randomized design stated without explicit sequence/concealment quote in retrieved text."
+        },
+        "D2_deviations": {
+          "judgment": "Some concerns",
+          "evidence": "Participants/instructors unblinded or per-protocol analysis (active_control)."
+        },
+        "D3_missing_data": {
+          "judgment": "Some concerns",
+          "evidence": "Quantitative observed attrition rate not explicitly verifiable in retrieved text."
+        },
+        "D4_outcome_measurement": {
+          "judgment": "Some concerns",
+          "evidence": "Participant-reported outcome in active-control RCT (expectancy partially balanced, participant unblinded)."
+        },
+        "D5_selective_reporting": {
+          "judgment": "Some concerns",
+          "evidence": "No prospective trial registry ID (NCT/CTRI/ISRCTN) verified in retrieved text."
+        }
+      },
+      "overall_rob2": "High",
+      "intervention_modality": "sky_breathing"
+    },
+    {
+      "study_id": "PMID:32881710",
+      "cohort_id": "COHORT:PMID:32881710",
+      "pmid": "32881710",
+      "pmcid": null,
+      "doi": "10.1515/jcim-2020-0172",
+      "year": 2020,
+      "title": "Effect of Sudarshan Kriya Yoga (SKY) on daytime and situational sleep propensity in novice practitioners: a prospective cohort study.",
+      "source_layer": "abstract_only",
+      "control_type": "active_control",
+      "trial_registration": null,
+      "domains": {
+        "D1_randomization": {
+          "judgment": "Some concerns",
+          "evidence": "Randomized design stated without explicit sequence/concealment quote in retrieved text."
+        },
+        "D2_deviations": {
+          "judgment": "Some concerns",
+          "evidence": "Participants/instructors unblinded or per-protocol analysis (active_control)."
+        },
+        "D3_missing_data": {
+          "judgment": "Some concerns",
+          "evidence": "Quantitative observed attrition rate not explicitly verifiable in retrieved text."
+        },
+        "D4_outcome_measurement": {
+          "judgment": "Some concerns",
+          "evidence": "Participant-reported outcome in active-control RCT (expectancy partially balanced, participant unblinded)."
+        },
+        "D5_selective_reporting": {
+          "judgment": "Some concerns",
+          "evidence": "No prospective trial registry ID (NCT/CTRI/ISRCTN) verified in retrieved text."
+        }
+      },
+      "overall_rob2": "High",
+      "intervention_modality": "sky_breathing"
+    },
+    {
+      "study_id": "PMID:32760296",
+      "cohort_id": "COHORT:NCT03229577",
+      "pmid": "32760296",
+      "pmcid": "PMC7373803",
+      "doi": "10.3389/fpsyt.2020.00590",
+      "year": 2020,
+      "title": "Promoting Mental Health and Psychological Thriving in University Students: A Randomized Controlled Trial of Three Well-Being Interventions.",
+      "source_layer": "fulltext_xml",
+      "control_type": "waitlist_or_tau",
+      "trial_registration": "NCT03229577",
+      "domains": {
+        "D1_randomization": {
+          "judgment": "Some concerns",
+          "evidence": "Randomized design stated without explicit sequence/concealment quote in retrieved text."
+        },
+        "D2_deviations": {
+          "judgment": "High",
+          "evidence": "Open-label waitlist/TAU design without verifiable ITT handling; performance/expectancy deviations likely."
+        },
+        "D3_missing_data": {
+          "judgment": "Some concerns",
+          "evidence": "Quantitative observed attrition rate not explicitly verifiable in retrieved text."
+        },
+        "D4_outcome_measurement": {
+          "judgment": "High",
+          "evidence": "Unblinded participant-reported subjective outcome in open-label waitlist/TAU trial (Cochrane RoB-2 D4 High Risk)."
+        },
+        "D5_selective_reporting": {
+          "judgment": "Low",
+          "evidence": "Trial registration documented (NCT03229577) with no statcheck/GRIM gross error."
+        }
+      },
+      "overall_rob2": "High",
+      "intervention_modality": "sky_breathing"
+    },
+    {
+      "study_id": "PMID:31181300",
+      "cohort_id": "COHORT:PMID:31181300",
+      "pmid": "31181300",
+      "pmcid": null,
+      "doi": "10.1016/j.neulet.2019.134300",
+      "year": 2019,
+      "title": "EEG signal based classification before and after combined Yoga and Sudarshan Kriya.",
+      "source_layer": "abstract_only",
+      "control_type": "waitlist_or_tau",
+      "trial_registration": null,
+      "domains": {
+        "D1_randomization": {
+          "judgment": "Some concerns",
+          "evidence": "Randomized design stated without explicit sequence/concealment quote in retrieved text."
+        },
+        "D2_deviations": {
+          "judgment": "High",
+          "evidence": "Open-label waitlist/TAU design without verifiable ITT handling; performance/expectancy deviations likely."
+        },
+        "D3_missing_data": {
+          "judgment": "Some concerns",
+          "evidence": "Quantitative observed attrition rate not explicitly verifiable in retrieved text."
+        },
+        "D4_outcome_measurement": {
+          "judgment": "High",
+          "evidence": "Unblinded participant-reported subjective outcome in open-label waitlist/TAU trial (Cochrane RoB-2 D4 High Risk)."
+        },
+        "D5_selective_reporting": {
+          "judgment": "Some concerns",
+          "evidence": "No prospective trial registry ID (NCT/CTRI/ISRCTN) verified in retrieved text."
+        }
+      },
+      "overall_rob2": "High",
+      "intervention_modality": "sky_breathing"
+    },
+    {
+      "study_id": "PMID:27898207",
+      "cohort_id": "COHORT:NCT02616549",
+      "pmid": "27898207",
+      "pmcid": "PMC5272872",
+      "doi": "10.4088/JCP.16m10819",
+      "year": 2017,
+      "title": "A Breathing-Based Meditation Intervention for Patients With Major Depressive Disorder Following Inadequate Response to Antidepressants: A Randomized Pilot Study.",
+      "source_layer": "fulltext_xml",
+      "control_type": "waitlist_or_tau",
+      "trial_registration": "NCT02616549",
+      "domains": {
+        "D1_randomization": {
+          "judgment": "Some concerns",
+          "evidence": "Randomized design stated without explicit sequence/concealment quote in retrieved text."
+        },
+        "D2_deviations": {
+          "judgment": "Some concerns",
+          "evidence": "Participants/instructors unblinded or per-protocol analysis (waitlist_or_tau)."
+        },
+        "D3_missing_data": {
+          "judgment": "Low",
+          "evidence": "Observed attrition 12.0% with ITT: "
+        },
+        "D4_outcome_measurement": {
+          "judgment": "High",
+          "evidence": "Unblinded participant-reported subjective outcome in open-label waitlist/TAU trial (Cochrane RoB-2 D4 High Risk)."
+        },
+        "D5_selective_reporting": {
+          "judgment": "Low",
+          "evidence": "Trial registration documented (NCT02616549) with no statcheck/GRIM gross error."
+        }
+      },
+      "overall_rob2": "High",
+      "intervention_modality": "sky_breathing"
+    },
+    {
+      "study_id": "PMID:27747823",
+      "cohort_id": "COHORT:PMID:27747823",
+      "pmid": "27747823",
+      "pmcid": "PMC5319952",
+      "doi": "10.1007/s40708-016-0055-1",
+      "year": 2017,
+      "title": "Workload regulation by Sudarshan Kriya: an EEG and ECG perspective.",
+      "source_layer": "fulltext_xml",
+      "control_type": "waitlist_or_tau",
+      "trial_registration": null,
+      "domains": {
+        "D1_randomization": {
+          "judgment": "Some concerns",
+          "evidence": "Randomized design stated without explicit sequence/concealment quote in retrieved text."
+        },
+        "D2_deviations": {
+          "judgment": "High",
+          "evidence": "Open-label waitlist/TAU design without verifiable ITT handling; performance/expectancy deviations likely."
+        },
+        "D3_missing_data": {
+          "judgment": "Some concerns",
+          "evidence": "Quantitative observed attrition rate not explicitly verifiable in retrieved text."
+        },
+        "D4_outcome_measurement": {
+          "judgment": "High",
+          "evidence": "Unblinded participant-reported subjective outcome in open-label waitlist/TAU trial (Cochrane RoB-2 D4 High Risk)."
+        },
+        "D5_selective_reporting": {
+          "judgment": "Some concerns",
+          "evidence": "No prospective trial registry ID (NCT/CTRI/ISRCTN) verified in retrieved text."
+        }
+      },
+      "overall_rob2": "High",
+      "intervention_modality": "sky_breathing"
+    },
+    {
+      "study_id": "PMID:26170596",
+      "cohort_id": "COHORT:PMID:26170596",
+      "pmid": "26170596",
+      "pmcid": "PMC4479894",
+      "doi": "10.4103/0973-6131.154075",
+      "year": 2015,
+      "title": "Effectiveness of yogic breathing intervention on quality of life of opioid dependent users.",
+      "source_layer": "fulltext_xml",
+      "control_type": "waitlist_or_tau",
+      "trial_registration": null,
+      "domains": {
+        "D1_randomization": {
+          "judgment": "Some concerns",
+          "evidence": "Randomized design stated without explicit sequence/concealment quote in retrieved text."
+        },
+        "D2_deviations": {
+          "judgment": "High",
+          "evidence": "Open-label waitlist/TAU design without verifiable ITT handling; performance/expectancy deviations likely."
+        },
+        "D3_missing_data": {
+          "judgment": "Some concerns",
+          "evidence": "Quantitative observed attrition rate not explicitly verifiable in retrieved text."
+        },
+        "D4_outcome_measurement": {
+          "judgment": "High",
+          "evidence": "Unblinded participant-reported subjective outcome in open-label waitlist/TAU trial (Cochrane RoB-2 D4 High Risk)."
+        },
+        "D5_selective_reporting": {
+          "judgment": "Some concerns",
+          "evidence": "No prospective trial registry ID (NCT/CTRI/ISRCTN) verified in retrieved text."
+        }
+      },
+      "overall_rob2": "High",
+      "intervention_modality": "sky_breathing"
+    },
+    {
+      "study_id": "PMID:25857500",
+      "cohort_id": "COHORT:CTRI/2014/01/004353",
+      "pmid": "25857500",
+      "pmcid": "PMC4405947",
+      "doi": "10.4103/0971-5916.154509",
+      "year": 2015,
+      "title": "Sudarshan Kriya yoga improves quality of life in healthy people living with HIV (PLHIV): results from an open label randomized clinical trial.",
+      "source_layer": "fulltext_xml",
+      "control_type": "waitlist_or_tau",
+      "trial_registration": "CTRI/2014/01/004353",
+      "domains": {
+        "D1_randomization": {
+          "judgment": "Some concerns",
+          "evidence": "Sequence generation noted, allocation concealment unclear: hart showing the study design and number of patients enrolled during December 2010-August 2011. The computer generated randomization sequence was used to alloca"
+        },
+        "D2_deviations": {
+          "judgment": "High",
+          "evidence": "Open-label waitlist/TAU design without verifiable ITT handling; performance/expectancy deviations likely."
+        },
+        "D3_missing_data": {
+          "judgment": "Some concerns",
+          "evidence": "Quantitative observed attrition rate not explicitly verifiable in retrieved text."
+        },
+        "D4_outcome_measurement": {
+          "judgment": "High",
+          "evidence": "Unblinded participant-reported subjective outcome in open-label waitlist/TAU trial (Cochrane RoB-2 D4 High Risk)."
+        },
+        "D5_selective_reporting": {
+          "judgment": "Low",
+          "evidence": "Trial registration documented (CTRI/2014/01/004353) with no statcheck/GRIM gross error."
+        }
+      },
+      "overall_rob2": "High",
+      "intervention_modality": "sky_breathing"
+    },
+    {
+      "study_id": "PMID:25906603",
+      "cohort_id": "COHORT:PMID:25906603",
+      "pmid": "25906603",
+      "pmcid": null,
+      "doi": null,
+      "year": 2014,
+      "title": "Effect of controlled breathing exercises on the psychological status and the cardiac autonomic tone: Sudarshan Kriya and Prana-Yoga.",
+      "source_layer": "abstract_only",
+      "control_type": "waitlist_or_tau",
+      "trial_registration": null,
+      "domains": {
+        "D1_randomization": {
+          "judgment": "Some concerns",
+          "evidence": "Randomized design stated without explicit sequence/concealment quote in retrieved text."
+        },
+        "D2_deviations": {
+          "judgment": "High",
+          "evidence": "Open-label waitlist/TAU design without verifiable ITT handling; performance/expectancy deviations likely."
+        },
+        "D3_missing_data": {
+          "judgment": "Some concerns",
+          "evidence": "Quantitative observed attrition rate not explicitly verifiable in retrieved text."
+        },
+        "D4_outcome_measurement": {
+          "judgment": "High",
+          "evidence": "Unblinded participant-reported subjective outcome in open-label waitlist/TAU trial (Cochrane RoB-2 D4 High Risk)."
+        },
+        "D5_selective_reporting": {
+          "judgment": "Some concerns",
+          "evidence": "No prospective trial registry ID (NCT/CTRI/ISRCTN) verified in retrieved text."
+        }
+      },
+      "overall_rob2": "High",
+      "intervention_modality": "sky_breathing"
+    },
+    {
+      "study_id": "PMID:25440560",
+      "cohort_id": "COHORT:PMID:25440560",
+      "pmid": "25440560",
+      "pmcid": null,
+      "doi": "10.1016/j.ajp.2014.06.010",
+      "year": 2014,
+      "title": "Effect of Sudarshan Kriya on male prisoners with non psychotic psychiatric disorders: a randomized control trial.",
+      "source_layer": "abstract_only",
+      "control_type": "waitlist_or_tau",
+      "trial_registration": null,
+      "domains": {
+        "D1_randomization": {
+          "judgment": "Some concerns",
+          "evidence": "Sequence generation noted, allocation concealment unclear: control group by simple random allocation in which random allocation sequence was generated using a random number table. Each individual study participant was i"
+        },
+        "D2_deviations": {
+          "judgment": "High",
+          "evidence": "Open-label waitlist/TAU design without verifiable ITT handling; performance/expectancy deviations likely."
+        },
+        "D3_missing_data": {
+          "judgment": "Some concerns",
+          "evidence": "Quantitative observed attrition rate not explicitly verifiable in retrieved text."
+        },
+        "D4_outcome_measurement": {
+          "judgment": "High",
+          "evidence": "Unblinded participant-reported subjective outcome in open-label waitlist/TAU trial (Cochrane RoB-2 D4 High Risk)."
+        },
+        "D5_selective_reporting": {
+          "judgment": "Some concerns",
+          "evidence": "No prospective trial registry ID (NCT/CTRI/ISRCTN) verified in retrieved text."
+        }
+      },
+      "overall_rob2": "High",
+      "intervention_modality": "sky_breathing"
+    },
+    {
+      "study_id": "PMID:25158633",
+      "cohort_id": "COHORT:PMID:25158633",
+      "pmid": "25158633",
+      "pmcid": "PMC4309518",
+      "doi": "10.1002/jts.21936",
+      "year": 2014,
+      "title": "Breathing-based meditation decreases posttraumatic stress disorder symptoms in U.S. military veterans: a randomized controlled longitudinal study.",
+      "source_layer": "fulltext_xml",
+      "control_type": "waitlist_or_tau",
+      "trial_registration": null,
+      "domains": {
+        "D1_randomization": {
+          "judgment": "Some concerns",
+          "evidence": "Sequence generation noted, allocation concealment unclear: ssess inclusion criteria as part of our standard intake procedure. A biostatistician determined the simple randomization procedure using a computer-generated ra"
+        },
+        "D2_deviations": {
+          "judgment": "Some concerns",
+          "evidence": "Participants/instructors unblinded or per-protocol analysis (waitlist_or_tau)."
+        },
+        "D3_missing_data": {
+          "judgment": "Some concerns",
+          "evidence": "Attrition/retention discussed with ITT framework: spite promising advances in evidence-based treatments for PTSD (Cukor, Olden, Lee, & Difede, 2010), dropout rates remain as high as 54.0% in"
+        },
+        "D4_outcome_measurement": {
+          "judgment": "High",
+          "evidence": "Unblinded participant-reported subjective outcome in open-label waitlist/TAU trial (Cochrane RoB-2 D4 High Risk)."
+        },
+        "D5_selective_reporting": {
+          "judgment": "Some concerns",
+          "evidence": "No prospective trial registry ID (NCT/CTRI/ISRCTN) verified in retrieved text."
+        }
+      },
+      "overall_rob2": "High",
+      "intervention_modality": "sky_breathing"
+    },
+    {
+      "study_id": "PMID:25143922",
+      "cohort_id": "COHORT:PMID:25143922",
+      "pmid": "25143922",
+      "pmcid": "PMC4138921",
+      "doi": "10.4103/2230-8210.137499",
+      "year": 2014,
+      "title": "Completion report: Effect of Comprehensive Yogic Breathing program on type 2 diabetes: A randomized control trial.",
+      "source_layer": "fulltext_xml",
+      "control_type": "waitlist_or_tau",
+      "trial_registration": null,
+      "domains": {
+        "D1_randomization": {
+          "judgment": "Some concerns",
+          "evidence": "Randomized design stated without explicit sequence/concealment quote in retrieved text."
+        },
+        "D2_deviations": {
+          "judgment": "Some concerns",
+          "evidence": "Participants/instructors unblinded or per-protocol analysis (waitlist_or_tau)."
+        },
+        "D3_missing_data": {
+          "judgment": "Some concerns",
+          "evidence": "Quantitative observed attrition rate not explicitly verifiable in retrieved text."
+        },
+        "D4_outcome_measurement": {
+          "judgment": "High",
+          "evidence": "Unblinded participant-reported subjective outcome in open-label waitlist/TAU trial (Cochrane RoB-2 D4 High Risk)."
+        },
+        "D5_selective_reporting": {
+          "judgment": "Some concerns",
+          "evidence": "No prospective trial registry ID (NCT/CTRI/ISRCTN) verified in retrieved text."
+        }
+      },
+      "overall_rob2": "High",
+      "intervention_modality": "sky_breathing"
+    },
+    {
+      "study_id": "PMID:24347909",
+      "cohort_id": "COHORT:PMID:24347909",
+      "pmid": "24347909",
+      "pmcid": "PMC3853397",
+      "doi": "10.4103/0973-1075.121537",
+      "year": 2013,
+      "title": "Randomized Controlled Trial in Advance Stage Breast Cancer Patients for the Effectiveness on Stress Marker and Pain through Sudarshan Kriya and Pranayam.",
+      "source_layer": "fulltext_xml",
+      "control_type": "waitlist_or_tau",
+      "trial_registration": null,
+      "domains": {
+        "D1_randomization": {
+          "judgment": "Some concerns",
+          "evidence": "Randomized design stated without explicit sequence/concealment quote in retrieved text."
+        },
+        "D2_deviations": {
+          "judgment": "High",
+          "evidence": "Open-label waitlist/TAU design without verifiable ITT handling; performance/expectancy deviations likely."
+        },
+        "D3_missing_data": {
+          "judgment": "Some concerns",
+          "evidence": "Quantitative observed attrition rate not explicitly verifiable in retrieved text."
+        },
+        "D4_outcome_measurement": {
+          "judgment": "High",
+          "evidence": "Unblinded participant-reported subjective outcome in open-label waitlist/TAU trial (Cochrane RoB-2 D4 High Risk)."
+        },
+        "D5_selective_reporting": {
+          "judgment": "Some concerns",
+          "evidence": "No prospective trial registry ID (NCT/CTRI/ISRCTN) verified in retrieved text."
+        }
+      },
+      "overall_rob2": "High",
+      "intervention_modality": "sky_breathing"
+    },
+    {
+      "study_id": "PMID:23869306",
+      "cohort_id": "COHORT:AIIMS_JYOTSNA_DIABETES",
+      "pmid": "23869306",
+      "pmcid": "PMC3712380",
+      "doi": "10.4103/2230-8210.111645",
+      "year": 2013,
+      "title": "Cardiac autonomic function in patients with diabetes improves with practice of comprehensive yogic breathing program.",
+      "source_layer": "fulltext_xml",
+      "control_type": "waitlist_or_tau",
+      "trial_registration": null,
+      "domains": {
+        "D1_randomization": {
+          "judgment": "Some concerns",
+          "evidence": "Sequence generation noted, allocation concealment unclear: d consent was taken from subjects who agreed to participate in the study. Randomization was done by computer-generated numbers using the n Query advisor program"
+        },
+        "D2_deviations": {
+          "judgment": "High",
+          "evidence": "Open-label waitlist/TAU design without verifiable ITT handling; performance/expectancy deviations likely."
+        },
+        "D3_missing_data": {
+          "judgment": "Some concerns",
+          "evidence": "Quantitative observed attrition rate not explicitly verifiable in retrieved text."
+        },
+        "D4_outcome_measurement": {
+          "judgment": "High",
+          "evidence": "Unblinded participant-reported subjective outcome in open-label waitlist/TAU trial (Cochrane RoB-2 D4 High Risk)."
+        },
+        "D5_selective_reporting": {
+          "judgment": "Some concerns",
+          "evidence": "No prospective trial registry ID (NCT/CTRI/ISRCTN) verified in retrieved text."
+        }
+      },
+      "overall_rob2": "High",
+      "intervention_modality": "sky_breathing"
+    },
+    {
+      "study_id": "PMID:22629512",
+      "cohort_id": "COHORT:PMID:22629512",
+      "pmid": "22629512",
+      "pmcid": "PMC3354853",
+      "doi": "10.4103/2230-8210.95692",
+      "year": 2012,
+      "title": "Comprehensive yogic breathing program improves quality of life in patients with diabetes.",
+      "source_layer": "fulltext_xml",
+      "control_type": "waitlist_or_tau",
+      "trial_registration": null,
+      "domains": {
+        "D1_randomization": {
+          "judgment": "Some concerns",
+          "evidence": "Sequence generation noted, allocation concealment unclear: , they were randomized into two groups: group non-SKY and group SKY. Randomization was performed by computer-generated numbers using the n Query advisor program"
+        },
+        "D2_deviations": {
+          "judgment": "High",
+          "evidence": "Open-label waitlist/TAU design without verifiable ITT handling; performance/expectancy deviations likely."
+        },
+        "D3_missing_data": {
+          "judgment": "Some concerns",
+          "evidence": "Quantitative observed attrition rate not explicitly verifiable in retrieved text."
+        },
+        "D4_outcome_measurement": {
+          "judgment": "High",
+          "evidence": "Unblinded participant-reported subjective outcome in open-label waitlist/TAU trial (Cochrane RoB-2 D4 High Risk)."
+        },
+        "D5_selective_reporting": {
+          "judgment": "Some concerns",
+          "evidence": "No prospective trial registry ID (NCT/CTRI/ISRCTN) verified in retrieved text."
+        }
+      },
+      "overall_rob2": "High",
+      "intervention_modality": "sky_breathing"
+    },
+    {
+      "study_id": "PMID:22346062",
+      "cohort_id": "COHORT:PMID:22346062",
+      "pmid": "22346062",
+      "pmcid": "PMC3276928",
+      "doi": "10.4103/0973-6131.91702",
+      "year": 2012,
+      "title": "Role of sudarshan kriya and pranayam on lipid profile and blood cell parameters during exam stress: A randomized controlled trial.",
+      "source_layer": "fulltext_xml",
+      "control_type": "waitlist_or_tau",
+      "trial_registration": null,
+      "domains": {
+        "D1_randomization": {
+          "judgment": "Some concerns",
+          "evidence": "Randomized design stated without explicit sequence/concealment quote in retrieved text."
+        },
+        "D2_deviations": {
+          "judgment": "High",
+          "evidence": "Open-label waitlist/TAU design without verifiable ITT handling; performance/expectancy deviations likely."
+        },
+        "D3_missing_data": {
+          "judgment": "Some concerns",
+          "evidence": "Quantitative observed attrition rate not explicitly verifiable in retrieved text."
+        },
+        "D4_outcome_measurement": {
+          "judgment": "High",
+          "evidence": "Unblinded participant-reported subjective outcome in open-label waitlist/TAU trial (Cochrane RoB-2 D4 High Risk)."
+        },
+        "D5_selective_reporting": {
+          "judgment": "Some concerns",
+          "evidence": "No prospective trial registry ID (NCT/CTRI/ISRCTN) verified in retrieved text."
+        }
+      },
+      "overall_rob2": "High",
+      "intervention_modality": "sky_breathing"
+    },
+    {
+      "study_id": "PMID:10708840",
+      "cohort_id": "COHORT:PMID:10708840",
+      "pmid": "10708840",
+      "pmcid": null,
+      "doi": "10.1016/s0165-0327(99)00079-8",
+      "year": 2000,
+      "title": "Antidepressant efficacy of Sudarshan Kriya Yoga (SKY) in melancholia: a randomized comparison with electroconvulsive therapy (ECT) and imipramine.",
+      "source_layer": "abstract_only",
+      "control_type": "active_control",
+      "trial_registration": null,
+      "domains": {
+        "D1_randomization": {
+          "judgment": "Some concerns",
+          "evidence": "Randomized design stated without explicit sequence/concealment quote in retrieved text."
+        },
+        "D2_deviations": {
+          "judgment": "Some concerns",
+          "evidence": "Participants/instructors unblinded or per-protocol analysis (active_control)."
+        },
+        "D3_missing_data": {
+          "judgment": "Some concerns",
+          "evidence": "Quantitative observed attrition rate not explicitly verifiable in retrieved text."
+        },
+        "D4_outcome_measurement": {
+          "judgment": "Some concerns",
+          "evidence": "Participant-reported outcome in active-control RCT (expectancy partially balanced, participant unblinded)."
+        },
+        "D5_selective_reporting": {
+          "judgment": "Some concerns",
+          "evidence": "No prospective trial registry ID (NCT/CTRI/ISRCTN) verified in retrieved text."
+        }
+      },
+      "overall_rob2": "High",
+      "intervention_modality": "sky_breathing"
+    },
+    {
+      "study_id": "SSIAR:105",
+      "cohort_id": "COHORT:SSIAR:105",
+      "pmid": null,
+      "pmcid": null,
+      "doi": "10.1177/0258042X15578024?journalCode=mlsa",
+      "year": 2014,
+      "title": "Impact of a Sudarshan Kriya-Based Occupational Stress Management Intervention on Physiological and Psychological Outcomes",
+      "source_layer": "abstract_only",
+      "control_type": "waitlist_or_tau",
+      "trial_registration": null,
+      "domains": {
+        "D1_randomization": {
+          "judgment": "Some concerns",
+          "evidence": "Randomized design stated without explicit sequence/concealment quote in retrieved text."
+        },
+        "D2_deviations": {
+          "judgment": "High",
+          "evidence": "Open-label waitlist/TAU design without verifiable ITT handling; performance/expectancy deviations likely."
+        },
+        "D3_missing_data": {
+          "judgment": "Some concerns",
+          "evidence": "Quantitative observed attrition rate not explicitly verifiable in retrieved text."
+        },
+        "D4_outcome_measurement": {
+          "judgment": "High",
+          "evidence": "Unblinded participant-reported subjective outcome in open-label waitlist/TAU trial (Cochrane RoB-2 D4 High Risk)."
+        },
+        "D5_selective_reporting": {
+          "judgment": "Some concerns",
+          "evidence": "No prospective trial registry ID (NCT/CTRI/ISRCTN) verified in retrieved text."
+        }
+      },
+      "overall_rob2": "High",
+      "intervention_modality": "sky_breathing"
+    },
+    {
+      "study_id": "SSIAR:115",
+      "cohort_id": "COHORT:SSIAR:115",
+      "pmid": null,
+      "pmcid": null,
+      "doi": null,
+      "year": 2021,
+      "title": "Effect of Sudarshan Kriya Yoga on Cold Pressor Response in Healthy Young Adults",
+      "source_layer": "abstract_only",
+      "control_type": "waitlist_or_tau",
+      "trial_registration": null,
+      "domains": {
+        "D1_randomization": {
+          "judgment": "Some concerns",
+          "evidence": "Randomized design stated without explicit sequence/concealment quote in retrieved text."
+        },
+        "D2_deviations": {
+          "judgment": "High",
+          "evidence": "Open-label waitlist/TAU design without verifiable ITT handling; performance/expectancy deviations likely."
+        },
+        "D3_missing_data": {
+          "judgment": "Some concerns",
+          "evidence": "Quantitative observed attrition rate not explicitly verifiable in retrieved text."
+        },
+        "D4_outcome_measurement": {
+          "judgment": "High",
+          "evidence": "Unblinded participant-reported subjective outcome in open-label waitlist/TAU trial (Cochrane RoB-2 D4 High Risk)."
+        },
+        "D5_selective_reporting": {
+          "judgment": "Some concerns",
+          "evidence": "No prospective trial registry ID (NCT/CTRI/ISRCTN) verified in retrieved text."
+        }
+      },
+      "overall_rob2": "High",
+      "intervention_modality": "sky_breathing"
+    },
+    {
+      "study_id": "SSIAR:144",
+      "cohort_id": "COHORT:SSIAR:144",
+      "pmid": null,
+      "pmcid": null,
+      "doi": null,
+      "year": 2015,
+      "title": "Sudarshan Kriya for Male Patients With Psychoactive Substance Dependence: A Randomized Controlled Trial",
+      "source_layer": "abstract_only",
+      "control_type": "waitlist_or_tau",
+      "trial_registration": null,
+      "domains": {
+        "D1_randomization": {
+          "judgment": "Some concerns",
+          "evidence": "Sequence generation noted, allocation concealment unclear: blind parallel randomized controlled study with sample size of 111 patients which were allocated by simple randomization to two groups. Study subjects were invo"
+        },
+        "D2_deviations": {
+          "judgment": "High",
+          "evidence": "Open-label waitlist/TAU design without verifiable ITT handling; performance/expectancy deviations likely."
+        },
+        "D3_missing_data": {
+          "judgment": "Some concerns",
+          "evidence": "Quantitative observed attrition rate not explicitly verifiable in retrieved text."
+        },
+        "D4_outcome_measurement": {
+          "judgment": "High",
+          "evidence": "Unblinded participant-reported subjective outcome in open-label waitlist/TAU trial (Cochrane RoB-2 D4 High Risk)."
+        },
+        "D5_selective_reporting": {
+          "judgment": "Some concerns",
+          "evidence": "No prospective trial registry ID (NCT/CTRI/ISRCTN) verified in retrieved text."
+        }
+      },
+      "overall_rob2": "High",
+      "intervention_modality": "sky_breathing"
+    },
+    {
+      "study_id": "SSIAR:155",
+      "cohort_id": "COHORT:SSIAR:155",
+      "pmid": null,
+      "pmcid": null,
+      "doi": null,
+      "year": 2000,
+      "title": "A Comparative Study of Full and Partial Sudarshan Kriya Yoga (SKY) in Major Depressive Disorder",
+      "source_layer": "abstract_only",
+      "control_type": "active_control",
+      "trial_registration": null,
+      "domains": {
+        "D1_randomization": {
+          "judgment": "Some concerns",
+          "evidence": "Randomized design stated without explicit sequence/concealment quote in retrieved text."
+        },
+        "D2_deviations": {
+          "judgment": "Some concerns",
+          "evidence": "Participants/instructors unblinded or per-protocol analysis (active_control)."
+        },
+        "D3_missing_data": {
+          "judgment": "Some concerns",
+          "evidence": "Quantitative observed attrition rate not explicitly verifiable in retrieved text."
+        },
+        "D4_outcome_measurement": {
+          "judgment": "Some concerns",
+          "evidence": "Participant-reported outcome in active-control RCT (expectancy partially balanced, participant unblinded)."
+        },
+        "D5_selective_reporting": {
+          "judgment": "Some concerns",
+          "evidence": "No prospective trial registry ID (NCT/CTRI/ISRCTN) verified in retrieved text."
+        }
+      },
+      "overall_rob2": "High",
+      "intervention_modality": "sky_breathing"
+    },
+    {
+      "study_id": "PMID:16740317",
+      "cohort_id": "COHORT:PMID:16740317",
+      "pmid": "16740317",
+      "pmcid": null,
+      "doi": "10.1016/j.jad.2006.04.025",
+      "year": 2006,
+      "title": "Antidepressant Efficacy and Hormonal Effects of Sudarshan Kriya Yoga (SKY) in Alcohol-Dependent Individuals",
+      "source_layer": "abstract_only",
+      "control_type": "waitlist_or_tau",
+      "trial_registration": null,
+      "domains": {
+        "D1_randomization": {
+          "judgment": "Some concerns",
+          "evidence": "Randomized design stated without explicit sequence/concealment quote in retrieved text."
+        },
+        "D2_deviations": {
+          "judgment": "High",
+          "evidence": "Open-label waitlist/TAU design without verifiable ITT handling; performance/expectancy deviations likely."
+        },
+        "D3_missing_data": {
+          "judgment": "Some concerns",
+          "evidence": "Quantitative observed attrition rate not explicitly verifiable in retrieved text."
+        },
+        "D4_outcome_measurement": {
+          "judgment": "High",
+          "evidence": "Unblinded participant-reported subjective outcome in open-label waitlist/TAU trial (Cochrane RoB-2 D4 High Risk)."
+        },
+        "D5_selective_reporting": {
+          "judgment": "Some concerns",
+          "evidence": "No prospective trial registry ID (NCT/CTRI/ISRCTN) verified in retrieved text."
+        }
+      },
+      "overall_rob2": "High",
+      "intervention_modality": "sky_breathing"
+    },
+    {
+      "study_id": "PMID:16422138",
+      "cohort_id": "COHORT:PMID:16422138",
+      "pmid": "16422138",
+      "pmcid": null,
+      "doi": "10.4278/0890-1171-20.3.192",
+      "year": 2006,
+      "title": "Evaluating a Yogic Breathing and Meditation Intervention for Individuals Living With HIV/AIDS",
+      "source_layer": "abstract_only",
+      "control_type": "waitlist_or_tau",
+      "trial_registration": null,
+      "domains": {
+        "D1_randomization": {
+          "judgment": "Some concerns",
+          "evidence": "Randomized design stated without explicit sequence/concealment quote in retrieved text."
+        },
+        "D2_deviations": {
+          "judgment": "High",
+          "evidence": "Open-label waitlist/TAU design without verifiable ITT handling; performance/expectancy deviations likely."
+        },
+        "D3_missing_data": {
+          "judgment": "Some concerns",
+          "evidence": "Quantitative observed attrition rate not explicitly verifiable in retrieved text."
+        },
+        "D4_outcome_measurement": {
+          "judgment": "High",
+          "evidence": "Unblinded participant-reported subjective outcome in open-label waitlist/TAU trial (Cochrane RoB-2 D4 High Risk)."
+        },
+        "D5_selective_reporting": {
+          "judgment": "Some concerns",
+          "evidence": "No prospective trial registry ID (NCT/CTRI/ISRCTN) verified in retrieved text."
+        }
+      },
+      "overall_rob2": "High",
+      "intervention_modality": "sky_breathing"
+    },
+    {
+      "study_id": "SSIAR:238",
+      "cohort_id": "COHORT:SSIAR:238",
+      "pmid": null,
+      "pmcid": null,
+      "doi": null,
+      "year": 2025,
+      "title": "Effectiveness of Aerobic Exercise With Sudarshan Kriya Yoga on Pulmonary Function, Physical Fitness, and Quality of Life in Patients Recovering From Chronic Illness: An Intervention Study",
+      "source_layer": "abstract_only",
+      "control_type": "active_control",
+      "trial_registration": null,
+      "domains": {
+        "D1_randomization": {
+          "judgment": "Some concerns",
+          "evidence": "Randomized design stated without explicit sequence/concealment quote in retrieved text."
+        },
+        "D2_deviations": {
+          "judgment": "Some concerns",
+          "evidence": "Participants/instructors unblinded or per-protocol analysis (active_control)."
+        },
+        "D3_missing_data": {
+          "judgment": "Some concerns",
+          "evidence": "Quantitative observed attrition rate not explicitly verifiable in retrieved text."
+        },
+        "D4_outcome_measurement": {
+          "judgment": "Some concerns",
+          "evidence": "Participant-reported outcome in active-control RCT (expectancy partially balanced, participant unblinded)."
+        },
+        "D5_selective_reporting": {
+          "judgment": "Some concerns",
+          "evidence": "No prospective trial registry ID (NCT/CTRI/ISRCTN) verified in retrieved text."
+        }
+      },
+      "overall_rob2": "High",
+      "intervention_modality": "sky_breathing"
+    },
+    {
+      "study_id": "SSIAR:242",
+      "cohort_id": "COHORT:SSIAR:242",
+      "pmid": "41110211",
+      "pmcid": null,
+      "doi": "10.1016/j.psyneuen.2025.107646",
+      "year": 2025,
+      "title": "Yogic Management of Hypothyroidism in Females: A Randomized Controlled Trial",
+      "source_layer": "abstract_only",
+      "control_type": "waitlist_or_tau",
+      "trial_registration": null,
+      "domains": {
+        "D1_randomization": {
+          "judgment": "Some concerns",
+          "evidence": "Randomized design stated without explicit sequence/concealment quote in retrieved text."
+        },
+        "D2_deviations": {
+          "judgment": "High",
+          "evidence": "Open-label waitlist/TAU design without verifiable ITT handling; performance/expectancy deviations likely."
+        },
+        "D3_missing_data": {
+          "judgment": "Some concerns",
+          "evidence": "Quantitative observed attrition rate not explicitly verifiable in retrieved text."
+        },
+        "D4_outcome_measurement": {
+          "judgment": "High",
+          "evidence": "Unblinded participant-reported subjective outcome in open-label waitlist/TAU trial (Cochrane RoB-2 D4 High Risk)."
+        },
+        "D5_selective_reporting": {
+          "judgment": "Some concerns",
+          "evidence": "No prospective trial registry ID (NCT/CTRI/ISRCTN) verified in retrieved text."
+        }
+      },
+      "overall_rob2": "High",
+      "intervention_modality": "other_contemplative"
+    },
+    {
+      "study_id": "PMID:37536025",
+      "cohort_id": "COHORT:CTRI/2021/04/032952",
+      "pmid": "37536025",
+      "pmcid": "PMC10410514",
+      "doi": "10.1016/j.jaim.2023.100777",
+      "year": 2023,
+      "title": "Effectiveness of Kabasura Kudineer Tablets in the Management of Asymptomatic and Mild Cases of COVID-19: A Pilot Double-Blinded, Randomized Controlled Trial",
+      "source_layer": "fulltext_xml",
+      "control_type": "active_control",
+      "trial_registration": "CTRI/2021/04/032952",
+      "domains": {
+        "D1_randomization": {
+          "judgment": "Some concerns",
+          "evidence": "Sequence generation noted, allocation concealment unclear: ted into two arms i.e. KSK arm and control arm (Standard therapy + KSK placebo), with the help of a computer-generated randomization code by an independent pers"
+        },
+        "D2_deviations": {
+          "judgment": "Some concerns",
+          "evidence": "Participants/instructors unblinded or per-protocol analysis (active_control)."
+        },
+        "D3_missing_data": {
+          "judgment": "Some concerns",
+          "evidence": "Quantitative observed attrition rate not explicitly verifiable in retrieved text."
+        },
+        "D4_outcome_measurement": {
+          "judgment": "Low",
+          "evidence": "Blinded assessor / objective physiological or lab endpoint: and IgG, and compare it to the standard therapy available for treatment of COVID-19. METHODOLOGY: A double-blinded randomized controlled trial was con"
+        },
+        "D5_selective_reporting": {
+          "judgment": "Low",
+          "evidence": "Trial registration documented (CTRI/2021/04/032952) with no statcheck/GRIM gross error."
+        }
+      },
+      "overall_rob2": "Some concerns",
+      "intervention_modality": "herbal_ayurveda_siddha"
+    },
+    {
+      "study_id": "PMID:37976809",
+      "cohort_id": "COHORT:CTRI/2021/05/033790",
+      "pmid": "37976809",
+      "pmcid": "PMC10684801",
+      "doi": "10.1016/j.jaim.2023.100778",
+      "year": 2023,
+      "title": "Effectiveness of Ayurvedic Formulation, NAOQ19, Along With Standard Care in the Treatment of Mild-Moderate COVID-19 Patients: A Double-Blind, Randomized, Placebo-Controlled, Multicentric Trial",
+      "source_layer": "fulltext_xml",
+      "control_type": "active_control",
+      "trial_registration": "CTRI/2021/05/033790",
+      "domains": {
+        "D1_randomization": {
+          "judgment": "Low",
+          "evidence": "Sequence + concealment documented: d on the computer generated sequence of randomization. The allocation was sequentially numbered and sealed in opaque envelopes which were later allocated to the"
+        },
+        "D2_deviations": {
+          "judgment": "Low",
+          "evidence": "Double-blinded with ITT/mixed-model analysis: BACKGROUND: Medicines in indigenous systems such as Ayurveda have strong antimicrobial activity but double-blind randomized control trials are infrequ"
+        },
+        "D3_missing_data": {
+          "judgment": "Some concerns",
+          "evidence": "Quantitative observed attrition rate not explicitly verifiable in retrieved text."
+        },
+        "D4_outcome_measurement": {
+          "judgment": "Low",
+          "evidence": "Blinded assessor / objective physiological or lab endpoint: BACKGROUND: Medicines in indigenous systems such as Ayurveda have strong antimicrobial activity but double-blind randomized control trials are infrequ"
+        },
+        "D5_selective_reporting": {
+          "judgment": "Low",
+          "evidence": "Trial registration documented (CTRI/2021/05/033790) with no statcheck/GRIM gross error."
+        }
+      },
+      "overall_rob2": "Some concerns",
+      "intervention_modality": "herbal_ayurveda_siddha"
+    },
+    {
+      "study_id": "SSIAR:401",
+      "cohort_id": "COHORT:CTRI/2021/10/037423",
+      "pmid": null,
+      "pmcid": null,
+      "doi": null,
+      "year": 2023,
+      "title": "Efficacy of Polyherbal Formulation Along With Standard Care of Treatment in Early Recovery of COVID-19 Patients: A Randomised Placebo-Controlled Trial",
+      "source_layer": "abstract_only",
+      "control_type": "active_control",
+      "trial_registration": "CTRI/2021/10/037423",
+      "domains": {
+        "D1_randomization": {
+          "judgment": "Some concerns",
+          "evidence": "Randomized design stated without explicit sequence/concealment quote in retrieved text."
+        },
+        "D2_deviations": {
+          "judgment": "Some concerns",
+          "evidence": "Active-control RCT with verified ITT/imputation handling: CR tests on days 3, 5, 7, and 10, CRP inflammatory rate, and drug safety. Data analysis employed an intention-to-treat approach, with significance acc"
+        },
+        "D3_missing_data": {
+          "judgment": "Some concerns",
+          "evidence": "Quantitative observed attrition rate not explicitly verifiable in retrieved text."
+        },
+        "D4_outcome_measurement": {
+          "judgment": "Some concerns",
+          "evidence": "Participant-reported outcome in active-control RCT (expectancy partially balanced, participant unblinded)."
+        },
+        "D5_selective_reporting": {
+          "judgment": "Low",
+          "evidence": "Trial registration documented (CTRI/2021/10/037423) with no statcheck/GRIM gross error."
+        }
+      },
+      "overall_rob2": "High",
+      "intervention_modality": "herbal_ayurveda_siddha"
+    },
+    {
+      "study_id": "SSIAR:416",
+      "cohort_id": "COHORT:SSIAR:416",
+      "pmid": null,
+      "pmcid": null,
+      "doi": null,
+      "year": 2025,
+      "title": "Effect of a Yogic Breathing Technique on Immune Parameters among Healthcare Workers: A Randomized Controlled Pilot Study",
+      "source_layer": "abstract_only",
+      "control_type": "waitlist_or_tau",
+      "trial_registration": null,
+      "domains": {
+        "D1_randomization": {
+          "judgment": "Some concerns",
+          "evidence": "Randomized design stated without explicit sequence/concealment quote in retrieved text."
+        },
+        "D2_deviations": {
+          "judgment": "High",
+          "evidence": "Open-label waitlist/TAU design without verifiable ITT handling; performance/expectancy deviations likely."
+        },
+        "D3_missing_data": {
+          "judgment": "Some concerns",
+          "evidence": "Quantitative observed attrition rate not explicitly verifiable in retrieved text."
+        },
+        "D4_outcome_measurement": {
+          "judgment": "High",
+          "evidence": "Unblinded participant-reported subjective outcome in open-label waitlist/TAU trial (Cochrane RoB-2 D4 High Risk)."
+        },
+        "D5_selective_reporting": {
+          "judgment": "Some concerns",
+          "evidence": "No prospective trial registry ID (NCT/CTRI/ISRCTN) verified in retrieved text."
+        }
+      },
+      "overall_rob2": "High",
+      "intervention_modality": "sky_breathing"
+    },
+    {
+      "study_id": "PMID:38026380",
+      "cohort_id": "COHORT:CTRI/2020/11/029136",
+      "pmid": "38026380",
+      "pmcid": "PMC10646346",
+      "doi": "10.3389/fpubh.2023.1258330",
+      "year": 2023,
+      "title": "Efficacy of mHealth-Aided 12-Week Meditation and Breath Intervention on Change in Burnout and Professional Quality of Life Among Health Care Providers of a Tertiary Care Hospital in North India: A Randomized Waitlist-Controlled Trial",
+      "source_layer": "fulltext_xml",
+      "control_type": "waitlist_or_tau",
+      "trial_registration": "CTRI/2020/11/029136",
+      "domains": {
+        "D1_randomization": {
+          "judgment": "Low",
+          "evidence": "Sequence + concealment documented: 547 years were enrolled consecutively from March 2021 to November 2022. Randomization was done with opaque sealed envelopes numbered in a computer-generated seq"
+        },
+        "D2_deviations": {
+          "judgment": "Some concerns",
+          "evidence": "Participants/instructors unblinded or per-protocol analysis (waitlist_or_tau)."
+        },
+        "D3_missing_data": {
+          "judgment": "Some concerns",
+          "evidence": "Attrition/retention discussed with ITT framework: n to treat\u2019 analysis with a \u2018last observed value carried forward\u2019 approach was followed to minimize attrition bias. A sample size of 74 part"
+        },
+        "D4_outcome_measurement": {
+          "judgment": "Low",
+          "evidence": "Blinded assessor / objective physiological or lab endpoint: Objective biomarker/physiological assay"
+        },
+        "D5_selective_reporting": {
+          "judgment": "Low",
+          "evidence": "Trial registration documented (CTRI/2020/11/029136) with no statcheck/GRIM gross error."
+        }
+      },
+      "overall_rob2": "Some concerns",
+      "intervention_modality": "other_contemplative"
+    },
+    {
+      "study_id": "SSIAR:484",
+      "cohort_id": "COHORT:NCT04039568",
+      "pmid": "40534615",
+      "pmcid": "PMC12174915",
+      "doi": "10.2147/jpr.s515229",
+      "year": 2025,
+      "title": "A Multi-Site, Randomized, Parallel-Group, Controlled Trial of Virtually Delivered Sahaj Samadhi Meditation for the Management of Moderate Depressive Symptoms in Chronic Pain",
+      "source_layer": "fulltext_xml",
+      "control_type": "active_control",
+      "trial_registration": "NCT04039568",
+      "domains": {
+        "D1_randomization": {
+          "judgment": "Low",
+          "evidence": "Sequence + concealment documented: s. Strengths and Limitations Important strengths of this trial include the use of randomization and allocation concealment, as well as adjustment for confounder"
+        },
+        "D2_deviations": {
+          "judgment": "Some concerns",
+          "evidence": "Active-control RCT with verified ITT/imputation handling: PHQ-9 responders and non-responders and participant demographic characteristics. We conducted both intention-to-treat (ITT) and per protocol analyses."
+        },
+        "D3_missing_data": {
+          "judgment": "Some concerns",
+          "evidence": "Attrition/retention discussed with ITT framework: ted sample size was 64 participants in each arm. We increased the sample size by 25% to account for dropouts, which is reasonable given an a"
+        },
+        "D4_outcome_measurement": {
+          "judgment": "Some concerns",
+          "evidence": "Participant-reported outcome in active-control RCT (expectancy partially balanced, participant unblinded)."
+        },
+        "D5_selective_reporting": {
+          "judgment": "Low",
+          "evidence": "Trial registration documented (NCT04039568) with no statcheck/GRIM gross error."
+        }
+      },
+      "overall_rob2": "Some concerns",
+      "intervention_modality": "other_contemplative"
+    },
+    {
+      "study_id": "SSIAR:485",
+      "cohort_id": "COHORT:SSIAR:485",
+      "pmid": "40087929",
+      "pmcid": null,
+      "doi": "10.59556/japi.73.0859",
+      "year": 2025,
+      "title": "Role of Meditation as Adjuvant Therapy on Gastrointestinal Quality of Life Among Individuals With Functional Dyspepsia in an Outpatient Setting: A Randomized Pilot Trial",
+      "source_layer": "abstract_only",
+      "control_type": "waitlist_or_tau",
+      "trial_registration": null,
+      "domains": {
+        "D1_randomization": {
+          "judgment": "Some concerns",
+          "evidence": "Randomized design stated without explicit sequence/concealment quote in retrieved text."
+        },
+        "D2_deviations": {
+          "judgment": "High",
+          "evidence": "Open-label waitlist/TAU design without verifiable ITT handling; performance/expectancy deviations likely."
+        },
+        "D3_missing_data": {
+          "judgment": "Some concerns",
+          "evidence": "Quantitative observed attrition rate not explicitly verifiable in retrieved text."
+        },
+        "D4_outcome_measurement": {
+          "judgment": "High",
+          "evidence": "Unblinded participant-reported subjective outcome in open-label waitlist/TAU trial (Cochrane RoB-2 D4 High Risk)."
+        },
+        "D5_selective_reporting": {
+          "judgment": "Some concerns",
+          "evidence": "No prospective trial registry ID (NCT/CTRI/ISRCTN) verified in retrieved text."
+        }
+      },
+      "overall_rob2": "High",
+      "intervention_modality": "other_contemplative"
+    },
+    {
+      "study_id": "SSIAR:486",
+      "cohort_id": "COHORT:SSIAR:486",
+      "pmid": "40242728",
+      "pmcid": "PMC11996816",
+      "doi": "10.1177/09727531251318810",
+      "year": 2025,
+      "title": "An Exploratory Randomized Trial to Assess the Effect of Nadi Shodhan Pranayama as an Adjunct Versus Standard Non-Pharmacological Management in Hypertensive Patients",
+      "source_layer": "fulltext_xml",
+      "control_type": "waitlist_or_tau",
+      "trial_registration": null,
+      "domains": {
+        "D1_randomization": {
+          "judgment": "Some concerns",
+          "evidence": "Randomized design stated without explicit sequence/concealment quote in retrieved text."
+        },
+        "D2_deviations": {
+          "judgment": "High",
+          "evidence": "Open-label waitlist/TAU design without verifiable ITT handling; performance/expectancy deviations likely."
+        },
+        "D3_missing_data": {
+          "judgment": "Some concerns",
+          "evidence": "Quantitative observed attrition rate not explicitly verifiable in retrieved text."
+        },
+        "D4_outcome_measurement": {
+          "judgment": "Low",
+          "evidence": "Blinded assessor / objective physiological or lab endpoint: Objective biomarker/physiological assay"
+        },
+        "D5_selective_reporting": {
+          "judgment": "Some concerns",
+          "evidence": "No prospective trial registry ID (NCT/CTRI/ISRCTN) verified in retrieved text."
+        }
+      },
+      "overall_rob2": "High",
+      "intervention_modality": "other_contemplative"
+    },
+    {
+      "study_id": "SSIAR:767",
+      "cohort_id": "COHORT:CTRI/2021/03/031631",
+      "pmid": "40814414",
+      "pmcid": "PMC12343537",
+      "doi": "10.1177/09727531251359827",
+      "year": 2025,
+      "title": "Effect of Home-Based Mobile Guided Pranayama and Yog Nidra Meditation on Blood Pressure and Sleep Quality of Elderly Hypertensive Individuals: A Randomized Controlled Trial",
+      "source_layer": "fulltext_xml",
+      "control_type": "waitlist_or_tau",
+      "trial_registration": "CTRI/2021/03/031631",
+      "domains": {
+        "D1_randomization": {
+          "judgment": "Low",
+          "evidence": "Sequence + concealment documented: he random allocation sequence, ensuring an unpredictable allocation sequence. Sequentially numbered opaque sealed envelopes were used to conceal treatment alloc"
+        },
+        "D2_deviations": {
+          "judgment": "Some concerns",
+          "evidence": "Participants/instructors unblinded or per-protocol analysis (waitlist_or_tau)."
+        },
+        "D3_missing_data": {
+          "judgment": "Some concerns",
+          "evidence": "Attrition/retention discussed with ITT framework: lts One hundred and five participants were enroled in the study, out of which six participants were lost to follow-up (Figure 1). The study\u2019"
+        },
+        "D4_outcome_measurement": {
+          "judgment": "Low",
+          "evidence": "Blinded assessor / objective physiological or lab endpoint: Objective biomarker/physiological assay"
+        },
+        "D5_selective_reporting": {
+          "judgment": "Low",
+          "evidence": "Trial registration documented (CTRI/2021/03/031631) with no statcheck/GRIM gross error."
+        }
+      },
+      "overall_rob2": "Some concerns",
+      "intervention_modality": "other_contemplative"
+    },
+    {
+      "study_id": "SSIAR:772",
+      "cohort_id": "COHORT:SSIAR:772",
+      "pmid": null,
+      "pmcid": null,
+      "doi": "10.1002/ceas.70007",
+      "year": 2025,
+      "title": "Effect of Virtual Breathwork Program on Wellness of Counselors-in-Training",
+      "source_layer": "abstract_only",
+      "control_type": "waitlist_or_tau",
+      "trial_registration": null,
+      "domains": {
+        "D1_randomization": {
+          "judgment": "Some concerns",
+          "evidence": "Randomized design stated without explicit sequence/concealment quote in retrieved text."
+        },
+        "D2_deviations": {
+          "judgment": "High",
+          "evidence": "Open-label waitlist/TAU design without verifiable ITT handling; performance/expectancy deviations likely."
+        },
+        "D3_missing_data": {
+          "judgment": "Some concerns",
+          "evidence": "Quantitative observed attrition rate not explicitly verifiable in retrieved text."
+        },
+        "D4_outcome_measurement": {
+          "judgment": "High",
+          "evidence": "Unblinded participant-reported subjective outcome in open-label waitlist/TAU trial (Cochrane RoB-2 D4 High Risk)."
+        },
+        "D5_selective_reporting": {
+          "judgment": "Some concerns",
+          "evidence": "No prospective trial registry ID (NCT/CTRI/ISRCTN) verified in retrieved text."
+        }
+      },
+      "overall_rob2": "High",
+      "intervention_modality": "sky_breathing"
+    }
+  ]
+}

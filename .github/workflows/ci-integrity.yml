@@ -36,7 +36,7 @@ jobs:
           curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0-rc2
           echo "$HOME/.elan/bin" >> $GITHUB_PATH
 
-      - name: Kernel-verify Lean 4 formal proofs (105 theorems, 8 modules, 0 sorryAx)
+      - name: Kernel-verify Lean 4 formal proofs (193 theorems, 10 modules, 0 sorryAx)
         run: |
           lean --version
           for f in proof/*.lean; do
@@ -44,14 +44,17 @@ jobs:
             lean "$f"
           done
 
-      - name: Run 19/19 adversarial confound & physics guard unit tests
+      - name: Run 23/23 adversarial confound & physics guard unit tests
         run: python engine/test_discovery_guards.py
 
-      - name: Run Lean-parity Python physics & REML regression tests
-        run: pytest -q tests/test_sky_regressions.py
+      - name: Run Lean-parity Python physics, REML & v3.0.0 Rust/WASM regression tests
+        run: pytest -q tests/test_sky_regressions.py tests/test_v3_lean_rust_parity.py
 
-      - name: Grade BioConfound-30 adversarial AI-scientist benchmark (30/30 vs 0/30)
-        run: python benchmarks/bioconfound30/grade_agent.py
+      - name: Grade BioConfound-30 & BioConfound-100 zero-stub adversarial benchmarks
+        run: |
+          python benchmarks/bioconfound30/grade_agent.py
+          python benchmarks/bioconfound100/grade_agent.py --verify-zero-stubs --anti-triviality
+          python benchmarks/bioconfound100/run_agent_leaderboard.py --no-write
 
       - name: Syntax-check interactive portal JavaScript (docs/*.js)
         run: |

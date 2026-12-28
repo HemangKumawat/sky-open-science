@@ -1,6 +1,11 @@
 {
-  "generated_utc": "2026-12-10T12:24:37Z",
+  "generated_utc": "2026-12-26T19:24:35Z",
   "benchmark_target": "Auditing Pillai et al. 2026 (bioRxiv 10.64898/2026.03.09.710276) LOSO-CV STFT MLP EEG classification under Guard G11/G18 EMG & age ablations",
+  "cv_protocol": {
+    "task_A": "LeaveOneGroupOut(groups=participant_id)",
+    "task_B_india": "StratifiedGroupKFold(n_splits=6, groups=participant_id, zero_subject_overlap_asserted=True)",
+    "task_B_toulouse": "StratifiedKFold(n_splits=6, 1_row_per_subject, zero_subject_overlap_asserted=True)"
+  },
   "datasets": {
     "lab1_ds003969_India": {
       "n_blocks": 392,
@@ -173,62 +178,62 @@
   "task_B_between_subject_ds003969_India_N98": {
     "1_full_spectral_incl_gamma_emg": {
       "logistic_L2": {
-        "balanced_accuracy": 0.5676,
-        "roc_auc": 0.6054
+        "balanced_accuracy": 0.5143,
+        "roc_auc": 0.5348
       },
       "mlp_pillai_style": {
-        "balanced_accuracy": 0.7145,
-        "roc_auc": 0.7758
+        "balanced_accuracy": 0.4928,
+        "roc_auc": 0.5447
       }
     },
     "2_emg_ablated_cortical_sub30hz": {
       "logistic_L2": {
-        "balanced_accuracy": 0.5932,
-        "roc_auc": 0.5968
+        "balanced_accuracy": 0.5292,
+        "roc_auc": 0.5543
       },
       "mlp_pillai_style": {
-        "balanced_accuracy": 0.6034,
-        "roc_auc": 0.6292
+        "balanced_accuracy": 0.5332,
+        "roc_auc": 0.5199
       }
     },
     "3_highfreq_gamma_emg_only_30_90hz": {
       "logistic_L2": {
-        "balanced_accuracy": 0.6272,
-        "roc_auc": 0.6181
+        "balanced_accuracy": 0.6024,
+        "roc_auc": 0.5905
       },
       "mlp_pillai_style": {
-        "balanced_accuracy": 0.6276,
-        "roc_auc": 0.6639
+        "balanced_accuracy": 0.5991,
+        "roc_auc": 0.5815
       }
     },
     "4_cartan_dec_topology_only": {
       "logistic_L2": {
-        "balanced_accuracy": 0.5745,
-        "roc_auc": 0.6117
+        "balanced_accuracy": 0.4951,
+        "roc_auc": 0.4381
       },
       "mlp_pillai_style": {
-        "balanced_accuracy": 0.6443,
-        "roc_auc": 0.7381
+        "balanced_accuracy": 0.491,
+        "roc_auc": 0.4606
       }
     },
     "5_emg_free_cortical_plus_cartan_dec": {
       "logistic_L2": {
-        "balanced_accuracy": 0.5267,
-        "roc_auc": 0.5654
+        "balanced_accuracy": 0.4913,
+        "roc_auc": 0.4606
       },
       "mlp_pillai_style": {
-        "balanced_accuracy": 0.6369,
-        "roc_auc": 0.6792
+        "balanced_accuracy": 0.4978,
+        "roc_auc": 0.3876
       }
     },
     "0_age_only_confound_baseline": {
       "logistic_L2": {
-        "balanced_accuracy": 0.5093,
-        "roc_auc": 0.6165
+        "balanced_accuracy": 0.5217,
+        "roc_auc": 0.592
       },
       "mlp_pillai_style": {
-        "balanced_accuracy": 0.5111,
-        "roc_auc": 0.6858
+        "balanced_accuracy": 0.5272,
+        "roc_auc": 0.6512
       }
     }
   },

@@ -1,5 +1,5 @@
 {
-  "schema_version": "2.0.0",
+  "schema_version": "3.0.0",
   "architecture_sources": [
     "tomzhu0225/simjecture (Apache-2.0): immutable pre-registration & falsification-first adjudication",
     "Human-Agent-Society/CORAL (Apache-2.0): sealed held-out grader separation",
@@ -156,6 +156,36 @@
       "grade_scope": "6-channel clinical 10-20 PSG montage (4 oriented scalp triangles); high-density 64-ch overnight post-SKY polysomnography remains prospective clinical study.",
       "contract_sha256": "55e21c7d940479444eb6a8a28c7002f0811d13eafe49e8a1dd9382ceba17c3c0",
       "registered_utc": "2026-12-26T09:31:03Z"
+    },
+    "F11_UNSEEN_MULTILAB_EEG_EXPANSION": {
+      "hypothesis_id": "F11_UNSEEN_MULTILAB_EEG_EXPANSION",
+      "title": "5th- & 6th-Lab Out-of-Sample Human Scalp EEG Replication of Cartan-DEC Topology (ds005385 Germany BrainProducts N=25 + ds003775 Norway BioSemi N=25)",
+      "domain": "Multi-Lab Out-of-Sample Experimental Neurophysics",
+      "sampling_unit": "50 genuinely unseen human scalp EEG subjects (ds005385 Germany BrainProducts 64-ch N=25 paired EC+EO + ds003775 Norway BioSemi 64-ch N=25 + repeat ses-t2), verified CLEAN_ZERO_SHOT by All_Science fm-audit",
+      "primary_claim": "With ZERO hyperparameter retuning of the frozen Cartan-DEC spherical triangulation engine (cartan_dec_eeg_engine.py), real human theta/alpha/beta scalp phase fields in two genuinely unseen European labs (5th lab: Dortmund Germany BrainProducts BrainAmp DC 64-ch ds005385 N=25; 6th lab: Oslo Norway BioSemi 64-ch ds003775 N=25) exhibit robust topological phase-vortex suppression (<0.50x vs 200 spatial-shuffle surrogates, p < 1e-6) and positive traveling-wave PGD excess (>0.05, p < 1e-6), surviving 60-90 Hz myogenic EMG control (Guard G11) and Eyes-Closed vs Eyes-Open alpha positive control.",
+      "null_hypothesis": "Frozen Cartan-DEC vortex suppression and traveling-wave PGD excess fail to generalize to unseen BrainProducts (ds005385) or unseen Norway BioSemi (ds003775) EEG hardware (alpha vortex suppression >= 0.85 or p >= 0.05 vs 200 spatial-shuffle surrogates).",
+      "sharpest_disconfirmer": "Run frozen cartan_dec_eeg_engine.py blind against 200 spatial-shuffle channel permutations per recording, verify Eyes-Closed vs Eyes-Open 8-13 Hz alpha surge & topology shift in ds005385 controlling for 60-90 Hz EMG (Guard G11), and test cross-visit ses-t1 vs ses-t2 stability in ds003775.",
+      "success_threshold": "BOTH unseen labs (ds005385 N>=20 AND ds003775 N>=20) achieve alpha vortex suppression < 0.50x (p < 1e-6 vs 200 spatial-shuffle surrogates) AND alpha PGD excess > 0.05 (p < 1e-6) AND ds005385 EC vs EO positive control confirms alpha power surge (p < 0.01)",
+      "falsification_threshold": "Either unseen lab fails spatial-shuffle topology replication (alpha vortex suppression >= 0.85 or p >= 0.05 vs 200 spatial-shuffle surrogates)",
+      "sealed_holdout": "OpenNeuro ds005385 (Dortmund Vital Study, Germany, CC0) and ds003775 (SRM Oslo, Norway, CC0) completely unseen across SKY v1.0-v2.1 and verified CLEAN_ZERO_SHOT by All_Science fm-audit",
+      "grade_scope": "Resting-state high-density scalp EEG across 6 independent labs (N=204 cumulative across BioSemi, EGI, Micromed, and BrainProducts hardware); active paced-breathing SKY with capnography remains Trial 3.",
+      "contract_sha256": "952650ff06aa5c813d67c45e27578956cb45de2cfdce3712224ccbbd635151b5",
+      "registered_utc": "2026-12-26T18:46:29Z"
+    },
+    "F12_UNSEEN_BLOOD_AND_AUTONOMIC_REPLICATION": {
+      "hypothesis_id": "F12_UNSEEN_BLOOD_AND_AUTONOMIC_REPLICATION",
+      "title": "Unseen Human Blood Cohort #7 (GEO GSE108215 Mindfulness RCT N=86) & Unseen PhysioNet Autonomic/Respiration Cohort #2 (Fantasia N=40)",
+      "domain": "Out-of-Sample Systems Genomics & Cardiorespiratory Biophysics",
+      "sampling_unit": "Arm 12A: GSE108215 peripheral blood (N=86, 17 MAP + 18 HEP Pre/Post pairs, GPL570); Arm 12B: PhysioNet Fantasia N=40 (20 young + 20 elderly, 80h simultaneous 250 Hz ECG + Respiration)",
+      "primary_claim": "Arm 12A: Applying exact frozen Frontier F1 6-lineage NNLS immune deconvolution + Guard G25 uncentered SVD covariate adjustment to unseen Mindfulness Awareness Practice RCT blood cohort GSE108215 tests whether pre-registered SKY hubs/modules (Type-I IFN, NF-kB/TLR, PPARG brakes, PARP10, XAF1, ISG15, IFITM3, TLR2, NFKBIA, TNFAIP3) generalize to elderly MCI mindfulness vs active Health Education control. Arm 12B: Applying exact frozen PhysioNet Mayer-band (0.04-0.12 Hz), RMSSD, DFA alpha1, and respiratory regularity (`resp_conc`) algorithms to unseen PhysioNet Fantasia (N=40) tests out-of-sample generalization of respiratory-regularity / breathing-rate coupling to cardiac Mayer-band power vs tonic RMSSD dissociation and young-vs-elderly autonomic scaling.",
+      "null_hypothesis": "Arm 12A: Pre-registered SKY blood modules/hubs show zero cell-fraction-adjusted replication (all module perm_p >= 0.05) in GSE108215 MAP paired or MAP-vs-HEP DiD contrasts. Arm 12B: Within-subject respiratory frequency/regularity shows zero preferential coupling to 0.04-0.12 Hz Mayer-band power over RMSSD (p >= 0.05) and DFA alpha1 fails to separate young vs elderly.",
+      "sharpest_disconfirmer": "Arm 12A: Enforce Guard G25 planted +15% monocyte demargination check, compare MAP Pre/Post directly against active-control HEP Pre/Post (DiD), and report BOTH raw and cell-fraction-adjusted statistics. Arm 12B: Verify bit-exact WFDB checksums, reproduce Iyengar 1996 DFA alpha1 aging positive control, and contrast within-subject respiratory coupling to Mayer-band power vs tonic RMSSD across all N=40 subjects.",
+      "success_threshold": "BOTH Arm 12A (at least one pre-registered SKY module survives cell-adjusted perm_p < 0.05 in predicted direction with Guard G25 PASS) AND Arm 12B (within-subject respiration->Mayer/RMSSD autonomic dissociation p < 0.001 AND DFA alpha1 young-vs-elderly positive control p < 0.05)",
+      "falsification_threshold": "NEITHER unseen arm replicates any pre-registered biological/autonomic law (all Arm 12A cell-adjusted module perm_p >= 0.05 AND Arm 12B within-subject Mayer-vs-RMSSD autonomic coupling p >= 0.05)",
+      "sealed_holdout": "GEO GSE108215 (Singapore MAP vs HEP RCT, N=86, PMID:29900257) and PhysioNet Fantasia v1.0.0 (N=40, ODC-By 1.0, doi:10.13026/C2RG61) completely unseen during SKY v1.0-v2.1",
+      "grade_scope": "GSE108215 tests 9-month mindfulness in elderly MCI (60-90y) vs intensive retreat/SKY cohorts; Fantasia tests spontaneous supine resting breathing/ECG across healthy aging rather than active paced SKY.",
+      "contract_sha256": "ac17be5250e2ccf782c52f90ba6bb96d60e602218723db948c9e70fd17e594cb",
+      "registered_utc": "2026-12-26T18:46:29Z"
     }
   },
   "adjudications": {
@@ -671,6 +701,175 @@
       "guards_triggered": [
         "G20",
         "G29"
+      ]
+    },
+    "F11_UNSEEN_MULTILAB_EEG_EXPANSION": {
+      "hypothesis_id": "F11_UNSEEN_MULTILAB_EEG_EXPANSION",
+      "contract_sha256": "952650ff06aa5c813d67c45e27578956cb45de2cfdce3712224ccbbd635151b5",
+      "verdict": "SUPPORTED",
+      "adjudicated_utc": "2026-12-26T19:42:57Z",
+      "primary_metric": {
+        "cumulative_n_labs": 6,
+        "cumulative_n_subjects": 204,
+        "lab5_ds005385_N": 25,
+        "lab5_ds005385_EC_alpha_vortex_supp": 0.1132,
+        "lab5_ds005385_EC_alpha_p_vs_shuf": 6.479e-40,
+        "lab5_ds005385_EC_alpha_pgd_excess": 0.2207,
+        "lab6_ds003775_N": 25,
+        "lab6_ds003775_alpha_vortex_supp": 0.1252,
+        "lab6_ds003775_alpha_p_vs_shuf": 5.358e-33,
+        "lab6_ds003775_alpha_pgd_excess": 0.2167
+      },
+      "disconfirmer_result": {
+        "lab5_EC_vs_EO_alpha_power_p": 3.844e-05,
+        "lab5_EC_vs_EO_alpha_vortex_emg_adj_p": 0.04824,
+        "lab5_guard_G11_EC_vs_EO_emg_p": 0.001755,
+        "lab5_rail_saturated_flagged": [
+          "sub-009",
+          "sub-013",
+          "sub-016"
+        ],
+        "lab5_clean_subset_EC_vs_EO_alpha_vortex_emg_adj_p": 0.06826,
+        "lab6_test_retest_alpha_vortex_r": 0.6674,
+        "lab6_test_retest_n_pairs": 7
+      },
+      "sealed_holdout_result": {
+        "lab5_ds005385_BrainProducts_Germany_N25": 0.1132,
+        "lab6_ds003775_BioSemi_Norway_N25": 0.1252
+      },
+      "artifact_path": "data/replication/t5_multilab_replication.json",
+      "honest_scope_limit": "6-lab resting/contemplative/sleep scalp EEG validation (N=204 cumulative across BioSemi, EGI, Micromed, and BrainProducts); active paced-breathing SKY with capnography remains prospective Trial 3.",
+      "guards_triggered": [
+        "G11",
+        "G17",
+        "G21",
+        "G-FM-CLEAN"
+      ]
+    },
+    "F12_UNSEEN_BLOOD_AND_AUTONOMIC_REPLICATION": {
+      "hypothesis_id": "F12_UNSEEN_BLOOD_AND_AUTONOMIC_REPLICATION",
+      "contract_sha256": "ac17be5250e2ccf782c52f90ba6bb96d60e602218723db948c9e70fd17e594cb",
+      "verdict": "PARTIALLY_SUPPORTED",
+      "adjudicated_utc": "2026-12-26T19:42:57Z",
+      "primary_metric": {
+        "arm12A_GSE108215_verdict": "HONEST_NULL",
+        "arm12A_GSE108215_N_samples": 86,
+        "arm12A_GSE108215_MAP_pairs": 17,
+        "arm12A_GSE108215_HEP_pairs": 18,
+        "arm12A_type1_ifn_MAP_adj": {
+          "k": 18,
+          "mean_t": 0.0814,
+          "gene_perm_p_frozen_f1_parity": 0.75812,
+          "inter_gene_mean_r": 0.6339,
+          "inter_gene_median_r": 0.7124,
+          "camera_vif": 11.776,
+          "n_genes_indiv_p_lt_005": 0,
+          "min_indiv_gene_p": 0.2033,
+          "n_genes_positive": 8,
+          "n_genes_negative": 10,
+          "module_score_t": 0.1038,
+          "module_score_p": 0.9189,
+          "subject_perm_p": 0.92511
+        },
+        "arm12A_type1_ifn_DiD_adj": {
+          "k": 18,
+          "mean_t": 0.9025,
+          "gene_perm_p_frozen_f1_parity": 0.0004,
+          "inter_gene_mean_r": 0.6253,
+          "inter_gene_median_r": 0.6876,
+          "camera_vif": 11.631,
+          "n_genes_indiv_p_lt_005": 0,
+          "min_indiv_gene_p": 0.06816,
+          "n_genes_positive": 16,
+          "n_genes_negative": 2,
+          "module_score_t": 1.1196,
+          "module_score_p": 0.2718,
+          "subject_perm_p": 0.27587
+        },
+        "arm12A_nfkb_MAP_adj": {
+          "k": 12,
+          "mean_t": -0.2595,
+          "gene_perm_p_frozen_f1_parity": 0.41156,
+          "inter_gene_mean_r": 0.0776,
+          "inter_gene_median_r": 0.1325,
+          "camera_vif": 1.854,
+          "n_genes_indiv_p_lt_005": 0,
+          "min_indiv_gene_p": 0.1055,
+          "n_genes_positive": 4,
+          "n_genes_negative": 8,
+          "module_score_t": -0.9447,
+          "module_score_p": 0.362,
+          "subject_perm_p": 0.53905
+        },
+        "arm12A_nfkb_DiD_adj": {
+          "k": 12,
+          "mean_t": 0.5051,
+          "gene_perm_p_frozen_f1_parity": 0.10079,
+          "inter_gene_mean_r": 0.0562,
+          "inter_gene_median_r": 0.0329,
+          "camera_vif": 1.618,
+          "n_genes_indiv_p_lt_005": 1,
+          "min_indiv_gene_p": 0.02047,
+          "n_genes_positive": 9,
+          "n_genes_negative": 3,
+          "module_score_t": 0.4221,
+          "module_score_p": 0.676,
+          "subject_perm_p": 0.19428
+        },
+        "arm12B_Fantasia_verdict": "PARTIALLY_SUPPORTED",
+        "arm12B_Fantasia_N": 40,
+        "arm12B_Fantasia_total_5min_windows": 935,
+        "arm12B_resp_hz_Mayer_vs_RMSSD_dissoc": {
+          "n_subjects": 40,
+          "mean_r_mayer": -0.2937,
+          "mean_r_rmssd": -0.1225,
+          "delta_r_mayer_minus_rmssd": -0.1712,
+          "paired_t": -3.195,
+          "paired_p": 0.002767
+        },
+        "arm12B_resp_conc_vs_HRV_pconc": {
+          "n_subjects": 40,
+          "mean_r": 0.1187,
+          "sd_r": 0.3186,
+          "t_vs_0": 2.357,
+          "p_vs_0": 0.02356
+        }
+      },
+      "disconfirmer_result": {
+        "arm12A_guard_G25_passed": true,
+        "arm12A_replicated_modules_subject_valid": [],
+        "arm12A_vif_inflated_competitive_only_flags": [
+          {
+            "module": "type1_ifn_antiviral",
+            "contrast": "RCT_DiD_MAP_minus_HEP_cell_adj",
+            "mean_t": 0.9025,
+            "gene_perm_p_frozen_f1_parity": 0.0004,
+            "camera_vif": 11.631,
+            "inter_gene_mean_r": 0.6253,
+            "subject_perm_p": 0.27587,
+            "module_score_p": 0.2718,
+            "n_genes_indiv_p_lt_005": 0,
+            "n_genes_concordant": 16,
+            "k": 18
+          }
+        ],
+        "arm12B_wfdb_checksums_verified": "39/40",
+        "arm12B_39of40_verified_dissoc_p": 0.001562,
+        "arm12B_Iyengar1996_DFA_alpha1_aging_p": 0.1309,
+        "arm12B_Mayer_aging_p": 7.32e-05,
+        "arm12B_RMSSD_aging_p": 0.0001926
+      },
+      "sealed_holdout_result": {
+        "GSE108215_Cohort7_unseen_verdict": "HONEST_NULL",
+        "Fantasia_Cohort2_unseen_verdict": "PARTIALLY_SUPPORTED"
+      },
+      "artifact_path": "data/replication/t5_multilab_replication.json",
+      "honest_scope_limit": "GSE108215 evaluates 9-month mindfulness (MAP vs HEP) in elderly MCI patients (aged 60-90y), distinct from intensive 7-8d retreat or chronic SKY blood cohorts; Fantasia N=40 evaluates spontaneous resting cardiorespiratory coupling across healthy aging (21-34y vs 68-85y).",
+      "guards_triggered": [
+        "G12",
+        "G13",
+        "G22",
+        "G25"
       ]
     }
   }

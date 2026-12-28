@@ -1,8 +1,8 @@
 {
   "schema": "aol-research-discovery-ledger/v4",
-  "generated_utc": "2026-12-26T09:54:00Z",
-  "engine_version": "5.2",
-  "n_guards_active": 32,
+  "generated_utc": "2026-12-28T16:57:24Z",
+  "engine_version": "6.0",
+  "n_guards_active": 36,
   "guards_learned": [
     {
       "id": "G1_GLOBIN_DEPLETION",
@@ -182,6 +182,30 @@
       "origin": "Frontier F10 4th-Lab Spain Clinical PSG (OpenNeuro ds005555 BOAS, N=16 nights, 120.3 h, 14,437 epochs)",
       "rule": "Verify scalp EEG Cartan-DEC topology across overnight clinical sleep stages while adjusting within-night chin EMG (PSG_EMG drops 1.49 log-units from Wake to N3, p=8.59e-5) and separating respiratory rhythmicity from mean breath rate: on OpenNeuro ds005555 (Micromed 6-ch PSG), delta Cartan-DEC replicated (0.511x, p=1.52e-11), rose monotonically from Wake (+0.177) through N1/N2 to N3 Slow-Wave Sleep (+0.247; EMG-adj N3 vs Wake t=8.77, p=8.04e-7; N3 vs REM t=4.47, p=0.00063), and coupled within-night to EMG-partialed thoracic/abdominal respiratory regularity (r=+0.145, t=4.15, p=0.000855) even when mean breath rate was flat (p=0.859).",
       "added_utc": "2026-12-26T09:53:00Z"
+    },
+    {
+      "id": "G33_FULLTEXT_FORENSIC_MODALITY_AND_ROB2_GUARD",
+      "origin": "Track T1 Full-Text Forensic Audit (231 Clean Union, 72 OA XMLs, 50 Completed RCTs)",
+      "rule": "Never pool open-label waitlist/TAU trials or oral herbal formulations unstratified with breathwork active-control RCTs, and always audit full-text XML tables with GRIM/GRIMMER, Nuijten statcheck (with Methods-level one-tailed awareness), Cochrane RoB-2, and adverse-event completeness: across 231 clean studies (72 OA full-text XMLs), GRIM/GRIMMER passed 124/126 cells (0 strict failures), statcheck flagged 7/78 (8.97%, 4 both-tail gross decision errors), 78.0% of completed RCTs omitted adverse events (39/50), and modality-stratified active-control SKY/contemplative REML (k=4, g=+0.134, HKSJ 95% CI [-0.405, +0.673]) was +0.501 SD smaller than waitlist/TAU (g=+0.758, Q_b=11.46, p=0.00071).",
+      "added_utc": "2026-12-28T16:45:00Z"
+    },
+    {
+      "id": "G34_MULTIVERSE_GCOMP1_CONVERGENCE_AND_MUTATION_GUARD",
+      "origin": "Track T4 Hostile Red-Team, All_Science Multiverse Prior, G-COMP1 Convergence & 27-Mutant Suite",
+      "rule": "Stress-test every headline empirical claim across lab-defensible multiverse specifications (All_Science 24,218-card priors), prove ODE/PDE timestep and mesh-refinement convergence (closing All_Science G-COMP1), and run programmatic guard mutation testing: exposed weak-F test masking (M18, fixed with F=8.0 sig-Wald oracle) and separated >90%-robust findings from normalization-conditional claims and 8 honest nulls.",
+      "added_utc": "2026-12-28T16:45:00Z"
+    },
+    {
+      "id": "G35_FM_CLEAN_MULTILAB_OUT_OF_SAMPLE_REPLICATION_GUARD",
+      "origin": "Track T5 Frontiers F11 & F12 (6-Lab N=204 EEG, GSE108215 Blood, PhysioNet Fantasia N=40)",
+      "rule": "Pre-screen every unseen EEG cohort against All_Science fm-audit for zero pretraining contamination (15/15 screened), freeze all parameters prior to streaming, and enforce subject-level (never gene-label) permutation: scalp Cartan-DEC replicated across 6 labs/6 countries/4 hardware families (N=204; ds005385 0.113x p=6.5e-40, ds003775 0.125x p=5.4e-33), while unseen elderly-MCI blood RCT GSE108215 adjudicated HONEST_NULL under valid subject-level permutation after Guard G25.",
+      "added_utc": "2026-12-28T16:45:00Z"
+    },
+    {
+      "id": "G36_BIOCONFOUND100_ZERO_LEAKAGE_BENCHMARK_GUARD",
+      "origin": "Track T2 BioConfound-100 Zero-Stub Adversarial AI-for-Science Benchmark (8 Domains)",
+      "rule": "AI-for-Science confound benchmarks must eliminate hardcoded stubs (100/100 quantitative simulations), balance traps (72) against positive physical invariants (28), enforce symmetric baseline rules, and prove zero text leakage on blind prompt_claim strings (5-fold TF-IDF text-only adversary BalAcc=0.416, MCC=-0.165 vs Guarded Solver MCC=+1.000).",
+      "added_utc": "2026-12-28T16:45:00Z"
     }
   ],
   "verified_claims": [
@@ -373,10 +397,40 @@
       "domain": "frontier_F8_mmgbsa_binding_free_energy",
       "target": "multi_replica_explicit_tip3p_openmm_mmgbsa_mpro_and_tlr2",
       "direction": "APIGENIN_TLR2_TOP_LE_1672_AND_MPRO_1474_BEAT_ECHITAMINE_1128",
-      "Nirmatrelvir_Mpro_7VH8": {"dG_kcal_mol": -39.179, "sd": 3.676, "LE_GBSA": 1.1194, "eq_RMSD_A": 1.432, "direct_HB": 4.4},
-      "Apigenin_TLR2_2Z7X": {"dG_kcal_mol": -33.436, "sd": 2.826, "LE_GBSA": 1.6718, "eq_RMSD_A": 1.352, "direct_HB": 3.38, "p_dG_vs_Echi": 0.005547, "p_LE_vs_Echi": 1.406e-40},
-      "Apigenin_Mpro_7VH8": {"dG_kcal_mol": -29.485, "sd": 2.949, "rep_sem": 0.597, "LE_GBSA": 1.4742, "eq_RMSD_A": 1.486, "direct_HB": 3.5, "p_LE_vs_Echi": 5.693e-24},
-      "Echitamine_NegCtrl_Mpro_7VH8": {"dG_kcal_mol": -31.589, "sd": 4.186, "rep_sem": 3.182, "LE_GBSA": 1.1282, "eq_RMSD_A": 1.502, "direct_HB": 2.0, "note": "Bulky N_heavy=28 hydrophobic vdW inflation in raw MM-GBSA despite half as many H-bonds; refuted by LE_GBSA"},
+      "Nirmatrelvir_Mpro_7VH8": {
+        "dG_kcal_mol": -39.179,
+        "sd": 3.676,
+        "LE_GBSA": 1.1194,
+        "eq_RMSD_A": 1.432,
+        "direct_HB": 4.4
+      },
+      "Apigenin_TLR2_2Z7X": {
+        "dG_kcal_mol": -33.436,
+        "sd": 2.826,
+        "LE_GBSA": 1.6718,
+        "eq_RMSD_A": 1.352,
+        "direct_HB": 3.38,
+        "p_dG_vs_Echi": 0.005547,
+        "p_LE_vs_Echi": 1.406e-40
+      },
+      "Apigenin_Mpro_7VH8": {
+        "dG_kcal_mol": -29.485,
+        "sd": 2.949,
+        "rep_sem": 0.597,
+        "LE_GBSA": 1.4742,
+        "eq_RMSD_A": 1.486,
+        "direct_HB": 3.5,
+        "p_LE_vs_Echi": 5.693e-24
+      },
+      "Echitamine_NegCtrl_Mpro_7VH8": {
+        "dG_kcal_mol": -31.589,
+        "sd": 4.186,
+        "rep_sem": 3.182,
+        "LE_GBSA": 1.1282,
+        "eq_RMSD_A": 1.502,
+        "direct_HB": 2.0,
+        "note": "Bulky N_heavy=28 hydrophobic vdW inflation in raw MM-GBSA despite half as many H-bonds; refuted by LE_GBSA"
+      },
       "lean4_module": "proof/SingleCellAndFreeEnergyGuards.lean (6 theorems, 0 sorryAx)"
     },
     {
@@ -387,9 +441,21 @@
       "n_exact_lead_lineage_mr_hits": 44,
       "n_ld_confounded_rejected_G28_G31": 269,
       "compartments": {
-        "MYELOID_INNATE": ["PARP10", "APOBEC3A", "MX1", "SMYD5", "TLR2"],
-        "ADAPTIVE_T_CELL": ["OAS1", "ISG15", "TNFAIP3"],
-        "ADAPTIVE_B_CELL": ["NFKBIA"]
+        "MYELOID_INNATE": [
+          "PARP10",
+          "APOBEC3A",
+          "MX1",
+          "SMYD5",
+          "TLR2"
+        ],
+        "ADAPTIVE_T_CELL": [
+          "OAS1",
+          "ISG15",
+          "TNFAIP3"
+        ],
+        "ADAPTIVE_B_CELL": [
+          "NFKBIA"
+        ]
       },
       "lean4_module": "proof/SingleCellAndFreeEnergyGuards.lean (6 theorems, 0 sorryAx)"
     },
@@ -402,11 +468,96 @@
       "total_sleep_hours": 120.3,
       "delta_vortex_supp": 0.511,
       "delta_vortex_p": 1.523e-11,
-      "N3_vs_Wake_delta_pgd_emg_adj": {"t": 8.773, "p": 8.036e-07},
-      "N3_vs_REM_delta_pgd_emg_adj": {"t": 4.473, "p": 0.000627},
-      "within_night_r_resp_conc_vs_delta_pgd_emg_adj": {"mean_r": 0.1449, "t": 4.15, "p": 0.0008549},
-      "N3_vs_Wake_resp_regularity_conc": {"t": 2.587, "p": 0.02527},
+      "N3_vs_Wake_delta_pgd_emg_adj": {
+        "t": 8.773,
+        "p": 8.036e-07
+      },
+      "N3_vs_REM_delta_pgd_emg_adj": {
+        "t": 4.473,
+        "p": 0.000627
+      },
+      "within_night_r_resp_conc_vs_delta_pgd_emg_adj": {
+        "mean_r": 0.1449,
+        "t": 4.15,
+        "p": 0.0008549
+      },
+      "N3_vs_Wake_resp_regularity_conc": {
+        "t": 2.587,
+        "p": 0.02527
+      },
       "N3_vs_Wake_resp_rate_hz_p": 0.859
+    },
+    {
+      "domain": "track_T1_fulltext_forensic_audit_v3",
+      "target": "72_oa_fulltext_jats_xml_50_completed_rcts_grim_statcheck_rob2_grade",
+      "direction": "ZERO_STRICT_GRIM_FAILS_78PCT_AE_OMISSION_PURE_SKY_ACTIVE_NULL",
+      "clean_union": 231,
+      "oa_fulltext_xml_parsed": 72,
+      "tables_parsed": 212,
+      "completed_rcts": 50,
+      "grim_grimmer_pass": "124/126",
+      "grim_strict_fails": 0,
+      "statcheck_total": 78,
+      "statcheck_consistent": 71,
+      "statcheck_inconsistent": 7,
+      "consort_2025_mean_pct": 56.32,
+      "ae_omitted_pct": 78.0,
+      "rob2_overall_high": 43,
+      "waitlist_reml_g": 0.7578,
+      "all_active_reml_g": 0.2567,
+      "pure_sky_active_k": 4,
+      "pure_sky_active_reml_g": 0.1342,
+      "pure_sky_active_p_hksj": 0.4858
+    },
+    {
+      "domain": "track_T2_bioconfound100_v3",
+      "target": "100_zero_stub_tasks_8_domains_blind_anti_triviality",
+      "direction": "GUARDED_MCC_1.000_VS_NAIVE_NEG_0.564",
+      "n_tasks": 100,
+      "traps_vs_signals": "72/28",
+      "guarded_mcc": 1.0,
+      "partial_checklist_mcc": -0.0427,
+      "generic_cv_mcc": -0.28,
+      "bonf_bh_mcc": -0.37,
+      "naive_mcc": -0.5638,
+      "text_tfidf_bal_acc": 0.4157,
+      "anti_triviality_passed": true
+    },
+    {
+      "domain": "track_T3_lean4_193_and_7mod_wasm_v3",
+      "target": "193_core_init_lean4_theorems_and_95kb_zero_unsafe_wasm",
+      "direction": "ZERO_SORRY_10_OF_10_AXIOM_AUDIT_51_WASM_EXPORTS",
+      "lean_theorems": 193,
+      "lean_modules": 10,
+      "wasm_bytes": 95094,
+      "wasm_exports": 51,
+      "parity_max_err": "<1e-10 vs SciPy"
+    },
+    {
+      "domain": "track_T4_multiverse_gcomp1_and_26_mutants_v3",
+      "target": "hostile_reviewer2_multiverse_gcomp1_convergence_guard_mutation",
+      "direction": "GCOMP1_PASS_M18_WEAK_F_MASKING_EXPOSED_AND_PATCHED",
+      "structural_mutants": 22,
+      "boundary_mutants": 4,
+      "m18_patched": true
+    },
+    {
+      "domain": "frontier_F11_6lab_6country_4hardware_eeg_v3",
+      "target": "openneuro_ds005385_germany_brainamp_and_ds003775_norway_biosemi",
+      "direction": "SUPPORTED_6LAB_N204_FM_CLEAN",
+      "germany_vortex_ratio": 0.1132,
+      "germany_p": 6.479e-40,
+      "norway_vortex_ratio": 0.1252,
+      "norway_p": 5.358e-33,
+      "total_labs": 6,
+      "total_subjects": 204
+    },
+    {
+      "domain": "frontier_F12_unseen_blood_gse108215_and_physionet_fantasia_v3",
+      "target": "gse108215_mci_rct_N86_and_physionet_fantasia_N40",
+      "direction": "PARTIALLY_SUPPORTED_BLOOD_HONEST_NULL_FANTASIA_PARTIAL",
+      "blood_verdict": "HONEST_NULL",
+      "fantasia_verdict": "PARTIALLY_SUPPORTED"
     }
   ],
   "falsified_traps": [

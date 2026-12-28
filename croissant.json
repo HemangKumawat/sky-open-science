@@ -41,14 +41,14 @@
   },
   "@type": "sc:Dataset",
   "conformsTo": "http://mlcommons.org/croissant/1.0",
-  "name": "SKY Open Science Multi-Omics, Single-Cell Immune MR, Explicit TIP3P MM-GBSA, 4-Lab EEG/PSG, Rust/WASM, BioConfound-30 & 105 Lean 4 Proofs (v2.2.0)",
-  "headline": "Confound-Audited Multi-Omics, Single-Cell Immune MR, Biophysics, 4-Lab EEG/PSG, Explicit TIP3P MM-GBSA, Rust/WASM & 105 Lean 4 Proofs",
-  "description": "Machine-readable, confound-audited scientific benchmark, browser-local Rust/WASM analyzer, BioConfound-30 benchmark, and 4-preprint living bundle spanning six-cohort blood transcriptomics & N=711 6-lineage NNLS deconvolution (11,045-gene REML + blind SSIAR audit), live Open Targets/GTEx/gnomAD human genetics, two-sample bulk & single-cell/purified immune-lineage cis-eQTL Mendelian Randomization + colocalization (Guards G28, G31: 410 coloc hits, 269 LD confounds rejected), Cartan-DEC protein curvature and 4-lab cross-hardware EEG & overnight clinical PSG traveling-wave topology & EMG-immunity audit (India BioSemi N=98 + France BioSemi N=24 + USA OpenNeuro ds006466 EGI 65-ch + Spain OpenNeuro ds005555 BOAS Micromed PSG, Guards G30, G32), coupled sea-level & Leh 3,500 m 8-protocol SKY ODE/SDE & breath-to-cortex 2D Kuramoto PDE, PhysioNet ECG HRV (N=58), Guard-G24 unified 10-modality SSIAR meta-epidemiology, NAOQ19/Kabasura DB-RCT meta-analysis, ChEMBL pharmacovigilance, CellGemma-e4b 6-cell replication, AutoDock Vina + 2.0 ns explicit-water TIP3P PME NPT OpenMM GPU MD + covalent Costunolide-KEAP1 Cys151 adduct + multi-replica MM-GBSA binding free energy (Guard G29), 105 kernel-checked Lean 4 formal proofs across 8 modules (0 sorryAx), and 32 empirically learned anti-confound guards (G1-G32).",
+  "name": "SKY Open Science: Full-Text Forensic Meta-Epidemiology, Multiverse Red-Team, 6-Lab EEG/PSG, BioConfound-100, 7-Module Rust/WASM & 193 Lean 4 Proofs (v3.0.0)",
+  "headline": "Full-Text Forensic Meta-Epidemiology, Multiverse Red-Team, 6-Lab EEG/PSG (N=204), BioConfound-100, 7-Module Rust/WASM & 193 Lean 4 Proofs",
+  "description": "Machine-readable, confound-audited scientific benchmark, 7-module browser-local Rust/WASM workbench (95 KB, 51 exports), BioConfound-100 zero-stub zero-text-leakage benchmark, and 5-preprint living bundle spanning Track T1 live Europe PMC/NCBI full-text forensic audit of 231 clean studies (72 OA XMLs, GRIM/GRIMMER, statcheck, CONSORT 2025, RoB-2, modality-stratified HKSJ meta-analysis), Track T4 multiverse specification curves, All_Science G-COMP1 ODE/PDE convergence & 26-mutant guard suite, Track T5 6-lab/6-country/4-hardware FM-clean EEG replication (N=204) + unseen GSE108215 honest null + PhysioNet Fantasia (N=40), N=711 6-lineage NNLS deconvolution, bulk & single-cell/purified immune cis-eQTL MR + coloc, explicit-water TIP3P MD + MM-GBSA, 193 kernel-checked Lean 4 formal proofs across 10 modules (0 sorryAx, 10/10 allsci lean-axiom-audit), 12/12 SHA-256 sealed frontier contracts, and 36 empirically learned anti-confound guards (G1-G36).",
   "url": "https://hemang.science/sky-open-science/",
   "sameAs": "https://github.com/HemangKumawat/sky-open-science",
-  "version": "2.2.0",
-  "datePublished": "2026-12-26",
-  "dateModified": "2026-12-26",
+  "version": "3.0.0",
+  "datePublished": "2026-12-28",
+  "dateModified": "2026-12-28",
   "license": "https://creativecommons.org/licenses/by/4.0/",
   "isLiveDataset": true,
   "creator": [
@@ -75,7 +75,7 @@
     "meta-epidemiology",
     "open science"
   ],
-  "citeAs": "Kumawat, H. (2026). SKY Open Science: Confound-Audited Multi-Omics, Single-Cell Immune MR, Explicit TIP3P MM-GBSA, 4-Lab EEG/PSG, Rust/WASM & 105 Lean 4 Proofs (v2.2.0). Zenodo. https://doi.org/10.5281/zenodo.25654335",
+  "citeAs": "Kumawat, H. (2026). SKY Open Science: Full-Text Forensic Meta-Epidemiology, Multiverse Red-Team, 6-Lab EEG/PSG, BioConfound-100, 7-Module Rust/WASM & 193 Lean 4 Proofs (v3.0.0). Zenodo. https://doi.org/10.5281/zenodo.25654335",
   "distribution": [
     {
       "@type": "cr:FileObject",
@@ -97,7 +97,7 @@
       "@type": "cr:FileObject",
       "@id": "claims-ledger-json",
       "name": "claims.json",
-      "description": "Structured scientific claims, falsified traps, safety flags, and 32 anti-confound guards (G1-G32).",
+      "description": "Structured scientific claims, falsified traps, safety flags, and 36 anti-confound guards (G1-G36).",
       "contentUrl": "https://raw.githubusercontent.com/HemangKumawat/sky-open-science/main/engine/claims.json",
       "encodingFormat": "application/json"
     },
@@ -172,6 +172,38 @@
       "description": "Frontier F10 4th-lab clinical overnight polysomnography (OpenNeuro ds005555 BOAS) Cartan-DEC sleep-stage topology and respiratory coupling.",
       "contentUrl": "https://raw.githubusercontent.com/HemangKumawat/sky-open-science/main/data/eeg_topology/f10_sleep_resp_cartan_dec.json",
       "encodingFormat": "application/json"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "t1-fulltext-forensic-json",
+      "name": "t1_fulltext_forensic_audit.json",
+      "description": "Track T1 live Europe PMC/NCBI full-text forensic audit across 231 clean studies (72 OA XMLs, 50 completed RCTs, GRIM/GRIMMER, Nuijten statcheck, CONSORT 2025, Cochrane RoB-2, modality-stratified HKSJ meta-analysis).",
+      "contentUrl": "https://raw.githubusercontent.com/HemangKumawat/sky-open-science/main/data/meta_epidemiology/t1_fulltext_forensic_audit.json",
+      "encodingFormat": "application/json"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "t4-multiverse-json",
+      "name": "t4_multiverse_spec_curves.json",
+      "description": "Track T4 Hostile Reviewer #2 multiverse specification curves and All_Science G-COMP1 ODE/PDE grid-convergence audit.",
+      "contentUrl": "https://raw.githubusercontent.com/HemangKumawat/sky-open-science/main/data/audit/t4_multiverse_spec_curves.json",
+      "encodingFormat": "application/json"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "t5-multilab-replication-json",
+      "name": "t5_multilab_replication.json",
+      "description": "Track T5 FM-clean 6-lab/N=204 Cartan-DEC EEG replication (F11: Germany ds005385 + Norway ds003775) and out-of-sample blood/autonomic replication (F12: GSE108215 honest null + PhysioNet fantasia).",
+      "contentUrl": "https://raw.githubusercontent.com/HemangKumawat/sky-open-science/main/data/replication/t5_multilab_replication.json",
+      "encodingFormat": "application/json"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "bioconfound100-tasks-jsonl",
+      "name": "tasks.jsonl",
+      "description": "BioConfound-100 zero-stub zero-text-leakage adversarial AI-for-science benchmark (100 executable tasks across 8 domains: 72 traps, 28 signals).",
+      "contentUrl": "https://raw.githubusercontent.com/HemangKumawat/sky-open-science/main/benchmarks/bioconfound100/tasks.jsonl",
+      "encodingFormat": "application/jsonl"
     }
   ],
   "recordSet": [

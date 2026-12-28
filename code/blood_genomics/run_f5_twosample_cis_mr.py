@@ -223,6 +223,7 @@ def guard_g28_synthetic_mr_check() -> dict[str, Any]:
     """
     cases = [
         {"name": "weak_F4", "b_exp": 0.10, "se_exp": 0.05, "n_exp": 500, "b_out": 0.05, "se_out": 0.01, "n_out": 100000, "h4": 0.90, "h3": 0.05, "expect_pass": False},
+        {"name": "weak_F8_sig_wald", "b_exp": 0.141421356, "se_exp": 0.05, "n_exp": 500, "b_out": 0.15, "se_out": 0.01, "n_out": 100000, "h4": 0.90, "h3": 0.05, "expect_pass": False},
         {"name": "steiger_reverse", "b_exp": 0.16, "se_exp": 0.04, "n_exp": 50000, "b_out": 0.40, "se_out": 0.04, "n_out": 500, "h4": 0.90, "h3": 0.05, "expect_pass": False},
         {"name": "ld_confound_H3", "b_exp": 0.50, "se_exp": 0.05, "n_exp": 500, "b_out": 0.10, "se_out": 0.015, "n_out": 100000, "h4": 0.10, "h3": 0.85, "expect_pass": False},
         {"name": "clean_causal_H4", "b_exp": 0.50, "se_exp": 0.05, "n_exp": 500, "b_out": 0.10, "se_out": 0.015, "n_out": 100000, "h4": 0.92, "h3": 0.04, "expect_pass": True},

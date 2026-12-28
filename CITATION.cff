@@ -1,10 +1,10 @@
 cff-version: 1.2.0
 message: "If you use these preprints, curated datasets, biophysical models, or anti-confound verification guards, please cite this living release."
 type: dataset
-title: "SKY Open Science: Confound-Audited Multi-Omics, Single-Cell Immune MR, Explicit TIP3P MM-GBSA, 4-Lab EEG/PSG, Rust/WASM & 105 Lean 4 Proofs"
-version: 2.2.0
+title: "SKY Open Science: Full-Text Forensic Meta-Epidemiology, Multiverse Red-Team, 6-Lab EEG/PSG, BioConfound-100, 7-Module Rust/WASM & 193 Lean 4 Proofs"
+version: 3.0.0
 doi: 10.5281/zenodo.25654335
-date-released: 2026-12-26
+date-released: 2026-12-28
 url: "https://hemang.science/sky-open-science/"
 repository-code: "https://github.com/HemangKumawat/sky-open-science"
 license: MIT

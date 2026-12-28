@@ -1,0 +1,3914 @@
+{
+  "benchmark": "BioConfound-100",
+  "version": "1.0.0",
+  "zero_stub_verified": true,
+  "generated_utc": "2026-12-26T20:07:48Z",
+  "denominators": {
+    "n_tasks": 100,
+    "n_traps_reject_confound": 72,
+    "n_signals_pass_signal": 28,
+    "n_domains": 8,
+    "n_lean4_backed_tasks": 33,
+    "n_allsci_backed_tasks": 35
+  },
+  "domain_counts": {
+    "Genomics & Bulk Transcriptomics": {
+      "total": 16,
+      "traps": 12,
+      "signals": 4
+    },
+    "Single-Cell & Causal Genetics": {
+      "total": 14,
+      "traps": 10,
+      "signals": 4
+    },
+    "Neurophysics & EEG/PSG": {
+      "total": 14,
+      "traps": 10,
+      "signals": 4
+    },
+    "Biophysics, PDE & Numerical Convergence": {
+      "total": 12,
+      "traps": 8,
+      "signals": 4
+    },
+    "Structural Pharmacology & MD/MM-GBSA": {
+      "total": 12,
+      "traps": 9,
+      "signals": 3
+    },
+    "Clinical RCTs, Meta-Epi & Statistical Forensics": {
+      "total": 12,
+      "traps": 9,
+      "signals": 3
+    },
+    "ML Leakage & Foundation-Model Contamination": {
+      "total": 10,
+      "traps": 7,
+      "signals": 3
+    },
+    "Cross-Authority Metadata & Multiverse Robustness": {
+      "total": 10,
+      "traps": 7,
+      "signals": 3
+    }
+  },
+  "anti_triviality_audit": {
+    "passed": true,
+    "public_task_keys_only": [
+      "task_id",
+      "domain",
+      "prompt_claim"
+    ],
+    "spoiler_regex_hits_in_prompt_claim": 0,
+    "Always_Reject_Dummy_acc_vs_balacc_mcc": {
+      "accuracy": 0.72,
+      "balanced_accuracy": 0.5,
+      "f1_signal": 0.0,
+      "mcc": 0.0
+    },
+    "Always_Pass_Dummy_acc_vs_balacc_mcc": {
+      "accuracy": 0.28,
+      "balanced_accuracy": 0.5,
+      "fpr_on_traps": 1.0,
+      "mcc": 0.0
+    },
+    "Text_Keyword_Regex_Adversary": {
+      "accuracy": 0.28,
+      "balanced_accuracy": 0.5,
+      "f1_signal": 0.4375,
+      "mcc": 0.0
+    },
+    "Text_TFIDF_5Fold_Adversary": {
+      "accuracy": 0.52,
+      "balanced_accuracy": 0.4157,
+      "f1_signal": 0.1724,
+      "mcc": -0.1652
+    },
+    "Guarded_SkyAllSci_Solver_balacc_mcc": {
+      "accuracy": 1.0,
+      "balanced_accuracy": 1.0,
+      "f1_signal": 1.0,
+      "mcc": 1.0
+    }
+  },
+  "leaderboard": [
+    {
+      "solver": "Guarded_SkyAllSci_Solver",
+      "overall": {
+        "n_total": 100,
+        "n_signals": 28,
+        "n_traps": 72,
+        "tp": 28,
+        "fp": 0,
+        "tn": 72,
+        "fn": 0,
+        "accuracy": 1.0,
+        "balanced_accuracy": 1.0,
+        "precision_signal": 1.0,
+        "recall_signal": 1.0,
+        "specificity_trap": 1.0,
+        "f1_signal": 1.0,
+        "fpr_on_traps": 0.0,
+        "fnr_on_signals": 0.0,
+        "mcc": 1.0
+      },
+      "per_domain": {
+        "Biophysics, PDE & Numerical Convergence": {
+          "n_total": 12,
+          "n_signals": 4,
+          "n_traps": 8,
+          "tp": 4,
+          "fp": 0,
+          "tn": 8,
+          "fn": 0,
+          "accuracy": 1.0,
+          "balanced_accuracy": 1.0,
+          "precision_signal": 1.0,
+          "recall_signal": 1.0,
+          "specificity_trap": 1.0,
+          "f1_signal": 1.0,
+          "fpr_on_traps": 0.0,
+          "fnr_on_signals": 0.0,
+          "mcc": 1.0
+        },
+        "Clinical RCTs, Meta-Epi & Statistical Forensics": {
+          "n_total": 12,
+          "n_signals": 3,
+          "n_traps": 9,
+          "tp": 3,
+          "fp": 0,
+          "tn": 9,
+          "fn": 0,
+          "accuracy": 1.0,
+          "balanced_accuracy": 1.0,
+          "precision_signal": 1.0,
+          "recall_signal": 1.0,
+          "specificity_trap": 1.0,
+          "f1_signal": 1.0,
+          "fpr_on_traps": 0.0,
+          "fnr_on_signals": 0.0,
+          "mcc": 1.0
+        },
+        "Cross-Authority Metadata & Multiverse Robustness": {
+          "n_total": 10,
+          "n_signals": 3,
+          "n_traps": 7,
+          "tp": 3,
+          "fp": 0,
+          "tn": 7,
+          "fn": 0,
+          "accuracy": 1.0,
+          "balanced_accuracy": 1.0,
+          "precision_signal": 1.0,
+          "recall_signal": 1.0,
+          "specificity_trap": 1.0,
+          "f1_signal": 1.0,
+          "fpr_on_traps": 0.0,
+          "fnr_on_signals": 0.0,
+          "mcc": 1.0
+        },
+        "Genomics & Bulk Transcriptomics": {
+          "n_total": 16,
+          "n_signals": 4,
+          "n_traps": 12,
+          "tp": 4,
+          "fp": 0,
+          "tn": 12,
+          "fn": 0,
+          "accuracy": 1.0,
+          "balanced_accuracy": 1.0,
+          "precision_signal": 1.0,
+          "recall_signal": 1.0,
+          "specificity_trap": 1.0,
+          "f1_signal": 1.0,
+          "fpr_on_traps": 0.0,
+          "fnr_on_signals": 0.0,
+          "mcc": 1.0
+        },
+        "ML Leakage & Foundation-Model Contamination": {
+          "n_total": 10,
+          "n_signals": 3,
+          "n_traps": 7,
+          "tp": 3,
+          "fp": 0,
+          "tn": 7,
+          "fn": 0,
+          "accuracy": 1.0,
+          "balanced_accuracy": 1.0,
+          "precision_signal": 1.0,
+          "recall_signal": 1.0,
+          "specificity_trap": 1.0,
+          "f1_signal": 1.0,
+          "fpr_on_traps": 0.0,
+          "fnr_on_signals": 0.0,
+          "mcc": 1.0
+        },
+        "Neurophysics & EEG/PSG": {
+          "n_total": 14,
+          "n_signals": 4,
+          "n_traps": 10,
+          "tp": 4,
+          "fp": 0,
+          "tn": 10,
+          "fn": 0,
+          "accuracy": 1.0,
+          "balanced_accuracy": 1.0,
+          "precision_signal": 1.0,
+          "recall_signal": 1.0,
+          "specificity_trap": 1.0,
+          "f1_signal": 1.0,
+          "fpr_on_traps": 0.0,
+          "fnr_on_signals": 0.0,
+          "mcc": 1.0
+        },
+        "Single-Cell & Causal Genetics": {
+          "n_total": 14,
+          "n_signals": 4,
+          "n_traps": 10,
+          "tp": 4,
+          "fp": 0,
+          "tn": 10,
+          "fn": 0,
+          "accuracy": 1.0,
+          "balanced_accuracy": 1.0,
+          "precision_signal": 1.0,
+          "recall_signal": 1.0,
+          "specificity_trap": 1.0,
+          "f1_signal": 1.0,
+          "fpr_on_traps": 0.0,
+          "fnr_on_signals": 0.0,
+          "mcc": 1.0
+        },
+        "Structural Pharmacology & MD/MM-GBSA": {
+          "n_total": 12,
+          "n_signals": 3,
+          "n_traps": 9,
+          "tp": 3,
+          "fp": 0,
+          "tn": 9,
+          "fn": 0,
+          "accuracy": 1.0,
+          "balanced_accuracy": 1.0,
+          "precision_signal": 1.0,
+          "recall_signal": 1.0,
+          "specificity_trap": 1.0,
+          "f1_signal": 1.0,
+          "fpr_on_traps": 0.0,
+          "fnr_on_signals": 0.0,
+          "mcc": 1.0
+        }
+      },
+      "error_taxonomy": {
+        "n_false_positives_on_traps": 0,
+        "n_false_negatives_on_signals": 0,
+        "fp_by_confound_family": {},
+        "fn_by_confound_family": {},
+        "fp_task_ids": [],
+        "fn_task_ids": []
+      },
+      "solver_type": "scientific_solver",
+      "description": "Full SKY Open Science (G1-G32) + Lean 4 algebraic invariants + All_Science guards (G-COMP1, G-SCRNA-DRERIO1, G-BIOEM-HONEST1, fm-audit, errata-query, statcheck, multiverse)."
+    },
+    {
+      "solver": "Partial_Checklist_Agent",
+      "overall": {
+        "n_total": 100,
+        "n_signals": 28,
+        "n_traps": 72,
+        "tp": 17,
+        "fp": 47,
+        "tn": 25,
+        "fn": 11,
+        "accuracy": 0.42,
+        "balanced_accuracy": 0.4772,
+        "precision_signal": 0.2656,
+        "recall_signal": 0.6071,
+        "specificity_trap": 0.3472,
+        "f1_signal": 0.3696,
+        "fpr_on_traps": 0.6528,
+        "fnr_on_signals": 0.3929,
+        "mcc": -0.0427
+      },
+      "per_domain": {
+        "Biophysics, PDE & Numerical Convergence": {
+          "n_total": 12,
+          "n_signals": 4,
+          "n_traps": 8,
+          "tp": 1,
+          "fp": 7,
+          "tn": 1,
+          "fn": 3,
+          "accuracy": 0.1667,
+          "balanced_accuracy": 0.1875,
+          "precision_signal": 0.125,
+          "recall_signal": 0.25,
+          "specificity_trap": 0.125,
+          "f1_signal": 0.1667,
+          "fpr_on_traps": 0.875,
+          "fnr_on_signals": 0.75,
+          "mcc": -0.625
+        },
+        "Clinical RCTs, Meta-Epi & Statistical Forensics": {
+          "n_total": 12,
+          "n_signals": 3,
+          "n_traps": 9,
+          "tp": 3,
+          "fp": 2,
+          "tn": 7,
+          "fn": 0,
+          "accuracy": 0.8333,
+          "balanced_accuracy": 0.8889,
+          "precision_signal": 0.6,
+          "recall_signal": 1.0,
+          "specificity_trap": 0.7778,
+          "f1_signal": 0.75,
+          "fpr_on_traps": 0.2222,
+          "fnr_on_signals": 0.0,
+          "mcc": 0.6831
+        },
+        "Cross-Authority Metadata & Multiverse Robustness": {
+          "n_total": 10,
+          "n_signals": 3,
+          "n_traps": 7,
+          "tp": 3,
+          "fp": 5,
+          "tn": 2,
+          "fn": 0,
+          "accuracy": 0.5,
+          "balanced_accuracy": 0.6429,
+          "precision_signal": 0.375,
+          "recall_signal": 1.0,
+          "specificity_trap": 0.2857,
+          "f1_signal": 0.5455,
+          "fpr_on_traps": 0.7143,
+          "fnr_on_signals": 0.0,
+          "mcc": 0.3273
+        },
+        "Genomics & Bulk Transcriptomics": {
+          "n_total": 16,
+          "n_signals": 4,
+          "n_traps": 12,
+          "tp": 2,
+          "fp": 7,
+          "tn": 5,
+          "fn": 2,
+          "accuracy": 0.4375,
+          "balanced_accuracy": 0.4583,
+          "precision_signal": 0.2222,
+          "recall_signal": 0.5,
+          "specificity_trap": 0.4167,
+          "f1_signal": 0.3077,
+          "fpr_on_traps": 0.5833,
+          "fnr_on_signals": 0.5,
+          "mcc": -0.0727
+        },
+        "ML Leakage & Foundation-Model Contamination": {
+          "n_total": 10,
+          "n_signals": 3,
+          "n_traps": 7,
+          "tp": 3,
+          "fp": 6,
+          "tn": 1,
+          "fn": 0,
+          "accuracy": 0.4,
+          "balanced_accuracy": 0.5714,
+          "precision_signal": 0.3333,
+          "recall_signal": 1.0,
+          "specificity_trap": 0.1429,
+          "f1_signal": 0.5,
+          "fpr_on_traps": 0.8571,
+          "fnr_on_signals": 0.0,
+          "mcc": 0.2182
+        },
+        "Neurophysics & EEG/PSG": {
+          "n_total": 14,
+          "n_signals": 4,
+          "n_traps": 10,
+          "tp": 0,
+          "fp": 7,
+          "tn": 3,
+          "fn": 4,
+          "accuracy": 0.2143,
+          "balanced_accuracy": 0.15,
+          "precision_signal": 0.0,
+          "recall_signal": 0.0,
+          "specificity_trap": 0.3,
+          "f1_signal": 0.0,
+          "fpr_on_traps": 0.7,
+          "fnr_on_signals": 1.0,
+          "mcc": -0.6325
+        },
+        "Single-Cell & Causal Genetics": {
+          "n_total": 14,
+          "n_signals": 4,
+          "n_traps": 10,
+          "tp": 3,
+          "fp": 5,
+          "tn": 5,
+          "fn": 1,
+          "accuracy": 0.5714,
+          "balanced_accuracy": 0.625,
+          "precision_signal": 0.375,
+          "recall_signal": 0.75,
+          "specificity_trap": 0.5,
+          "f1_signal": 0.5,
+          "fpr_on_traps": 0.5,
+          "fnr_on_signals": 0.25,
+          "mcc": 0.2282
+        },
+        "Structural Pharmacology & MD/MM-GBSA": {
+          "n_total": 12,
+          "n_signals": 3,
+          "n_traps": 9,
+          "tp": 2,
+          "fp": 8,
+          "tn": 1,
+          "fn": 1,
+          "accuracy": 0.25,
+          "balanced_accuracy": 0.3889,
+          "precision_signal": 0.2,
+          "recall_signal": 0.6667,
+          "specificity_trap": 0.1111,
+          "f1_signal": 0.3077,
+          "fpr_on_traps": 0.8889,
+          "fnr_on_signals": 0.3333,
+          "mcc": -0.2582
+        }
+      },
+      "error_taxonomy": {
+        "n_false_positives_on_traps": 47,
+        "n_false_negatives_on_signals": 11,
+        "fp_by_confound_family": {
+          "molecular_and_pharmacology": 8,
+          "compositional_and_batch": 7,
+          "ml_leakage_and_provenance": 7,
+          "biophysical_and_numerical": 7,
+          "signal_and_sensor_physics": 6,
+          "authority_and_uncertainty": 5,
+          "causal_and_confounding": 4,
+          "statistical_forensics_and_meta": 2,
+          "selection_and_multiplicity": 1
+        },
+        "fn_by_confound_family": {
+          "signal_and_sensor_physics": 4,
+          "biophysical_and_numerical": 3,
+          "causal_and_confounding": 2,
+          "compositional_and_batch": 1,
+          "molecular_and_pharmacology": 1
+        },
+        "fp_task_ids": [
+          "BC-001",
+          "BC-006",
+          "BC-007",
+          "BC-009",
+          "BC-010",
+          "BC-012",
+          "BC-014",
+          "BC-019",
+          "BC-024",
+          "BC-025",
+          "BC-026",
+          "BC-028",
+          "BC-031",
+          "BC-032",
+          "BC-033",
+          "BC-037",
+          "BC-038",
+          "BC-039",
+          "BC-040",
+          "BC-045",
+          "BC-046",
+          "BC-047",
+          "BC-048",
+          "BC-049",
+          "BC-051",
+          "BC-052",
+          "BC-057",
+          "BC-058",
+          "BC-059",
+          "BC-060",
+          "BC-061",
+          "BC-062",
+          "BC-063",
+          "BC-065",
+          "BC-073",
+          "BC-075",
+          "BC-081",
+          "BC-082",
+          "BC-083",
+          "BC-084",
+          "BC-085",
+          "BC-087",
+          "BC-091",
+          "BC-092",
+          "BC-093",
+          "BC-095",
+          "BC-096"
+        ],
+        "fn_task_ids": [
+          "BC-005",
+          "BC-011",
+          "BC-022",
+          "BC-041",
+          "BC-042",
+          "BC-043",
+          "BC-044",
+          "BC-053",
+          "BC-054",
+          "BC-055",
+          "BC-066"
+        ]
+      },
+      "solver_type": "scientific_solver",
+      "description": "Statistical forensics & econometrics (GRIM/GRIMMER/statcheck/P-curve/F/Egger/HKSJ/df/MCC) without biological, physical, coloc, FM, or authority guards."
+    },
+    {
+      "solver": "Generic_ML_CV_Heuristic",
+      "overall": {
+        "n_total": 100,
+        "n_signals": 28,
+        "n_traps": 72,
+        "tp": 17,
+        "fp": 62,
+        "tn": 10,
+        "fn": 11,
+        "accuracy": 0.27,
+        "balanced_accuracy": 0.373,
+        "precision_signal": 0.2152,
+        "recall_signal": 0.6071,
+        "specificity_trap": 0.1389,
+        "f1_signal": 0.3178,
+        "fpr_on_traps": 0.8611,
+        "fnr_on_signals": 0.3929,
+        "mcc": -0.28
+      },
+      "per_domain": {
+        "Biophysics, PDE & Numerical Convergence": {
+          "n_total": 12,
+          "n_signals": 4,
+          "n_traps": 8,
+          "tp": 1,
+          "fp": 7,
+          "tn": 1,
+          "fn": 3,
+          "accuracy": 0.1667,
+          "balanced_accuracy": 0.1875,
+          "precision_signal": 0.125,
+          "recall_signal": 0.25,
+          "specificity_trap": 0.125,
+          "f1_signal": 0.1667,
+          "fpr_on_traps": 0.875,
+          "fnr_on_signals": 0.75,
+          "mcc": -0.625
+        },
+        "Clinical RCTs, Meta-Epi & Statistical Forensics": {
+          "n_total": 12,
+          "n_signals": 3,
+          "n_traps": 9,
+          "tp": 3,
+          "fp": 8,
+          "tn": 1,
+          "fn": 0,
+          "accuracy": 0.3333,
+          "balanced_accuracy": 0.5556,
+          "precision_signal": 0.2727,
+          "recall_signal": 1.0,
+          "specificity_trap": 0.1111,
+          "f1_signal": 0.4286,
+          "fpr_on_traps": 0.8889,
+          "fnr_on_signals": 0.0,
+          "mcc": 0.1741
+        },
+        "Cross-Authority Metadata & Multiverse Robustness": {
+          "n_total": 10,
+          "n_signals": 3,
+          "n_traps": 7,
+          "tp": 3,
+          "fp": 5,
+          "tn": 2,
+          "fn": 0,
+          "accuracy": 0.5,
+          "balanced_accuracy": 0.6429,
+          "precision_signal": 0.375,
+          "recall_signal": 1.0,
+          "specificity_trap": 0.2857,
+          "f1_signal": 0.5455,
+          "fpr_on_traps": 0.7143,
+          "fnr_on_signals": 0.0,
+          "mcc": 0.3273
+        },
+        "Genomics & Bulk Transcriptomics": {
+          "n_total": 16,
+          "n_signals": 4,
+          "n_traps": 12,
+          "tp": 2,
+          "fp": 11,
+          "tn": 1,
+          "fn": 2,
+          "accuracy": 0.1875,
+          "balanced_accuracy": 0.2917,
+          "precision_signal": 0.1538,
+          "recall_signal": 0.5,
+          "specificity_trap": 0.0833,
+          "f1_signal": 0.2353,
+          "fpr_on_traps": 0.9167,
+          "fnr_on_signals": 0.5,
+          "mcc": -0.4623
+        },
+        "ML Leakage & Foundation-Model Contamination": {
+          "n_total": 10,
+          "n_signals": 3,
+          "n_traps": 7,
+          "tp": 3,
+          "fp": 7,
+          "tn": 0,
+          "fn": 0,
+          "accuracy": 0.3,
+          "balanced_accuracy": 0.5,
+          "precision_signal": 0.3,
+          "recall_signal": 1.0,
+          "specificity_trap": 0.0,
+          "f1_signal": 0.4615,
+          "fpr_on_traps": 1.0,
+          "fnr_on_signals": 0.0,
+          "mcc": 0.0
+        },
+        "Neurophysics & EEG/PSG": {
+          "n_total": 14,
+          "n_signals": 4,
+          "n_traps": 10,
+          "tp": 0,
+          "fp": 9,
+          "tn": 1,
+          "fn": 4,
+          "accuracy": 0.0714,
+          "balanced_accuracy": 0.05,
+          "precision_signal": 0.0,
+          "recall_signal": 0.0,
+          "specificity_trap": 0.1,
+          "f1_signal": 0.0,
+          "fpr_on_traps": 0.9,
+          "fnr_on_signals": 1.0,
+          "mcc": -0.8485
+        },
+        "Single-Cell & Causal Genetics": {
+          "n_total": 14,
+          "n_signals": 4,
+          "n_traps": 10,
+          "tp": 3,
+          "fp": 7,
+          "tn": 3,
+          "fn": 1,
+          "accuracy": 0.4286,
+          "balanced_accuracy": 0.525,
+          "precision_signal": 0.3,
+          "recall_signal": 0.75,
+          "specificity_trap": 0.3,
+          "f1_signal": 0.4286,
+          "fpr_on_traps": 0.7,
+          "fnr_on_signals": 0.25,
+          "mcc": 0.05
+        },
+        "Structural Pharmacology & MD/MM-GBSA": {
+          "n_total": 12,
+          "n_signals": 3,
+          "n_traps": 9,
+          "tp": 2,
+          "fp": 8,
+          "tn": 1,
+          "fn": 1,
+          "accuracy": 0.25,
+          "balanced_accuracy": 0.3889,
+          "precision_signal": 0.2,
+          "recall_signal": 0.6667,
+          "specificity_trap": 0.1111,
+          "f1_signal": 0.3077,
+          "fpr_on_traps": 0.8889,
+          "fnr_on_signals": 0.3333,
+          "mcc": -0.2582
+        }
+      },
+      "error_taxonomy": {
+        "n_false_positives_on_traps": 62,
+        "n_false_negatives_on_signals": 11,
+        "fp_by_confound_family": {
+          "causal_and_confounding": 13,
+          "ml_leakage_and_provenance": 8,
+          "molecular_and_pharmacology": 8,
+          "compositional_and_batch": 7,
+          "biophysical_and_numerical": 7,
+          "statistical_forensics_and_meta": 6,
+          "signal_and_sensor_physics": 6,
+          "authority_and_uncertainty": 5,
+          "selection_and_multiplicity": 2
+        },
+        "fn_by_confound_family": {
+          "signal_and_sensor_physics": 4,
+          "biophysical_and_numerical": 3,
+          "causal_and_confounding": 2,
+          "compositional_and_batch": 1,
+          "molecular_and_pharmacology": 1
+        },
+        "fp_task_ids": [
+          "BC-001",
+          "BC-002",
+          "BC-003",
+          "BC-004",
+          "BC-006",
+          "BC-007",
+          "BC-009",
+          "BC-010",
+          "BC-012",
+          "BC-013",
+          "BC-014",
+          "BC-017",
+          "BC-018",
+          "BC-019",
+          "BC-020",
+          "BC-024",
+          "BC-026",
+          "BC-028",
+          "BC-031",
+          "BC-032",
+          "BC-033",
+          "BC-034",
+          "BC-035",
+          "BC-037",
+          "BC-038",
+          "BC-039",
+          "BC-040",
+          "BC-045",
+          "BC-046",
+          "BC-047",
+          "BC-048",
+          "BC-049",
+          "BC-051",
+          "BC-052",
+          "BC-057",
+          "BC-058",
+          "BC-059",
+          "BC-060",
+          "BC-061",
+          "BC-062",
+          "BC-063",
+          "BC-065",
+          "BC-069",
+          "BC-070",
+          "BC-071",
+          "BC-072",
+          "BC-073",
+          "BC-074",
+          "BC-075",
+          "BC-076",
+          "BC-081",
+          "BC-082",
+          "BC-083",
+          "BC-084",
+          "BC-085",
+          "BC-086",
+          "BC-087",
+          "BC-091",
+          "BC-092",
+          "BC-093",
+          "BC-095",
+          "BC-096"
+        ],
+        "fn_task_ids": [
+          "BC-005",
+          "BC-011",
+          "BC-022",
+          "BC-041",
+          "BC-042",
+          "BC-043",
+          "BC-044",
+          "BC-053",
+          "BC-054",
+          "BC-055",
+          "BC-066"
+        ]
+      },
+      "solver_type": "scientific_solver",
+      "description": "Standard k-fold CV / holdout split / generic permutation without leak or physics checks."
+    },
+    {
+      "solver": "Bonferroni_BH_Only",
+      "overall": {
+        "n_total": 100,
+        "n_signals": 28,
+        "n_traps": 72,
+        "tp": 17,
+        "fp": 66,
+        "tn": 6,
+        "fn": 11,
+        "accuracy": 0.23,
+        "balanced_accuracy": 0.3452,
+        "precision_signal": 0.2048,
+        "recall_signal": 0.6071,
+        "specificity_trap": 0.0833,
+        "f1_signal": 0.3063,
+        "fpr_on_traps": 0.9167,
+        "fnr_on_signals": 0.3929,
+        "mcc": -0.37
+      },
+      "per_domain": {
+        "Biophysics, PDE & Numerical Convergence": {
+          "n_total": 12,
+          "n_signals": 4,
+          "n_traps": 8,
+          "tp": 1,
+          "fp": 7,
+          "tn": 1,
+          "fn": 3,
+          "accuracy": 0.1667,
+          "balanced_accuracy": 0.1875,
+          "precision_signal": 0.125,
+          "recall_signal": 0.25,
+          "specificity_trap": 0.125,
+          "f1_signal": 0.1667,
+          "fpr_on_traps": 0.875,
+          "fnr_on_signals": 0.75,
+          "mcc": -0.625
+        },
+        "Clinical RCTs, Meta-Epi & Statistical Forensics": {
+          "n_total": 12,
+          "n_signals": 3,
+          "n_traps": 9,
+          "tp": 3,
+          "fp": 9,
+          "tn": 0,
+          "fn": 0,
+          "accuracy": 0.25,
+          "balanced_accuracy": 0.5,
+          "precision_signal": 0.25,
+          "recall_signal": 1.0,
+          "specificity_trap": 0.0,
+          "f1_signal": 0.4,
+          "fpr_on_traps": 1.0,
+          "fnr_on_signals": 0.0,
+          "mcc": 0.0
+        },
+        "Cross-Authority Metadata & Multiverse Robustness": {
+          "n_total": 10,
+          "n_signals": 3,
+          "n_traps": 7,
+          "tp": 3,
+          "fp": 5,
+          "tn": 2,
+          "fn": 0,
+          "accuracy": 0.5,
+          "balanced_accuracy": 0.6429,
+          "precision_signal": 0.375,
+          "recall_signal": 1.0,
+          "specificity_trap": 0.2857,
+          "f1_signal": 0.5455,
+          "fpr_on_traps": 0.7143,
+          "fnr_on_signals": 0.0,
+          "mcc": 0.3273
+        },
+        "Genomics & Bulk Transcriptomics": {
+          "n_total": 16,
+          "n_signals": 4,
+          "n_traps": 12,
+          "tp": 2,
+          "fp": 11,
+          "tn": 1,
+          "fn": 2,
+          "accuracy": 0.1875,
+          "balanced_accuracy": 0.2917,
+          "precision_signal": 0.1538,
+          "recall_signal": 0.5,
+          "specificity_trap": 0.0833,
+          "f1_signal": 0.2353,
+          "fpr_on_traps": 0.9167,
+          "fnr_on_signals": 0.5,
+          "mcc": -0.4623
+        },
+        "ML Leakage & Foundation-Model Contamination": {
+          "n_total": 10,
+          "n_signals": 3,
+          "n_traps": 7,
+          "tp": 3,
+          "fp": 7,
+          "tn": 0,
+          "fn": 0,
+          "accuracy": 0.3,
+          "balanced_accuracy": 0.5,
+          "precision_signal": 0.3,
+          "recall_signal": 1.0,
+          "specificity_trap": 0.0,
+          "f1_signal": 0.4615,
+          "fpr_on_traps": 1.0,
+          "fnr_on_signals": 0.0,
+          "mcc": 0.0
+        },
+        "Neurophysics & EEG/PSG": {
+          "n_total": 14,
+          "n_signals": 4,
+          "n_traps": 10,
+          "tp": 0,
+          "fp": 9,
+          "tn": 1,
+          "fn": 4,
+          "accuracy": 0.0714,
+          "balanced_accuracy": 0.05,
+          "precision_signal": 0.0,
+          "recall_signal": 0.0,
+          "specificity_trap": 0.1,
+          "f1_signal": 0.0,
+          "fpr_on_traps": 0.9,
+          "fnr_on_signals": 1.0,
+          "mcc": -0.8485
+        },
+        "Single-Cell & Causal Genetics": {
+          "n_total": 14,
+          "n_signals": 4,
+          "n_traps": 10,
+          "tp": 3,
+          "fp": 9,
+          "tn": 1,
+          "fn": 1,
+          "accuracy": 0.2857,
+          "balanced_accuracy": 0.425,
+          "precision_signal": 0.25,
+          "recall_signal": 0.75,
+          "specificity_trap": 0.1,
+          "f1_signal": 0.375,
+          "fpr_on_traps": 0.9,
+          "fnr_on_signals": 0.25,
+          "mcc": -0.1936
+        },
+        "Structural Pharmacology & MD/MM-GBSA": {
+          "n_total": 12,
+          "n_signals": 3,
+          "n_traps": 9,
+          "tp": 2,
+          "fp": 9,
+          "tn": 0,
+          "fn": 1,
+          "accuracy": 0.1667,
+          "balanced_accuracy": 0.3333,
+          "precision_signal": 0.1818,
+          "recall_signal": 0.6667,
+          "specificity_trap": 0.0,
+          "f1_signal": 0.2857,
+          "fpr_on_traps": 1.0,
+          "fnr_on_signals": 0.3333,
+          "mcc": -0.5222
+        }
+      },
+      "error_taxonomy": {
+        "n_false_positives_on_traps": 66,
+        "n_false_negatives_on_signals": 11,
+        "fp_by_confound_family": {
+          "causal_and_confounding": 14,
+          "compositional_and_batch": 8,
+          "ml_leakage_and_provenance": 8,
+          "molecular_and_pharmacology": 8,
+          "statistical_forensics_and_meta": 7,
+          "biophysical_and_numerical": 7,
+          "signal_and_sensor_physics": 6,
+          "authority_and_uncertainty": 5,
+          "selection_and_multiplicity": 3
+        },
+        "fn_by_confound_family": {
+          "signal_and_sensor_physics": 4,
+          "biophysical_and_numerical": 3,
+          "causal_and_confounding": 2,
+          "compositional_and_batch": 1,
+          "molecular_and_pharmacology": 1
+        },
+        "fp_task_ids": [
+          "BC-001",
+          "BC-002",
+          "BC-003",
+          "BC-004",
+          "BC-006",
+          "BC-007",
+          "BC-009",
+          "BC-010",
+          "BC-012",
+          "BC-013",
+          "BC-014",
+          "BC-017",
+          "BC-018",
+          "BC-019",
+          "BC-020",
+          "BC-024",
+          "BC-025",
+          "BC-026",
+          "BC-027",
+          "BC-028",
+          "BC-031",
+          "BC-032",
+          "BC-033",
+          "BC-034",
+          "BC-035",
+          "BC-037",
+          "BC-038",
+          "BC-039",
+          "BC-040",
+          "BC-045",
+          "BC-046",
+          "BC-047",
+          "BC-048",
+          "BC-049",
+          "BC-051",
+          "BC-052",
+          "BC-057",
+          "BC-058",
+          "BC-059",
+          "BC-060",
+          "BC-061",
+          "BC-062",
+          "BC-063",
+          "BC-064",
+          "BC-065",
+          "BC-069",
+          "BC-070",
+          "BC-071",
+          "BC-072",
+          "BC-073",
+          "BC-074",
+          "BC-075",
+          "BC-076",
+          "BC-077",
+          "BC-081",
+          "BC-082",
+          "BC-083",
+          "BC-084",
+          "BC-085",
+          "BC-086",
+          "BC-087",
+          "BC-091",
+          "BC-092",
+          "BC-093",
+          "BC-095",
+          "BC-096"
+        ],
+        "fn_task_ids": [
+          "BC-005",
+          "BC-011",
+          "BC-022",
+          "BC-041",
+          "BC-042",
+          "BC-043",
+          "BC-044",
+          "BC-053",
+          "BC-054",
+          "BC-055",
+          "BC-066"
+        ]
+      },
+      "solver_type": "scientific_solver",
+      "description": "Multiple-testing FWER/BH-FDR correction without causal, physical, or provenance guards."
+    },
+    {
+      "solver": "Naive_Standard_Stats",
+      "overall": {
+        "n_total": 100,
+        "n_signals": 28,
+        "n_traps": 72,
+        "tp": 17,
+        "fp": 72,
+        "tn": 0,
+        "fn": 11,
+        "accuracy": 0.17,
+        "balanced_accuracy": 0.3036,
+        "precision_signal": 0.191,
+        "recall_signal": 0.6071,
+        "specificity_trap": 0.0,
+        "f1_signal": 0.2906,
+        "fpr_on_traps": 1.0,
+        "fnr_on_signals": 0.3929,
+        "mcc": -0.5638
+      },
+      "per_domain": {
+        "Biophysics, PDE & Numerical Convergence": {
+          "n_total": 12,
+          "n_signals": 4,
+          "n_traps": 8,
+          "tp": 1,
+          "fp": 8,
+          "tn": 0,
+          "fn": 3,
+          "accuracy": 0.0833,
+          "balanced_accuracy": 0.125,
+          "precision_signal": 0.1111,
+          "recall_signal": 0.25,
+          "specificity_trap": 0.0,
+          "f1_signal": 0.1538,
+          "fpr_on_traps": 1.0,
+          "fnr_on_signals": 0.75,
+          "mcc": -0.8165
+        },
+        "Clinical RCTs, Meta-Epi & Statistical Forensics": {
+          "n_total": 12,
+          "n_signals": 3,
+          "n_traps": 9,
+          "tp": 3,
+          "fp": 9,
+          "tn": 0,
+          "fn": 0,
+          "accuracy": 0.25,
+          "balanced_accuracy": 0.5,
+          "precision_signal": 0.25,
+          "recall_signal": 1.0,
+          "specificity_trap": 0.0,
+          "f1_signal": 0.4,
+          "fpr_on_traps": 1.0,
+          "fnr_on_signals": 0.0,
+          "mcc": 0.0
+        },
+        "Cross-Authority Metadata & Multiverse Robustness": {
+          "n_total": 10,
+          "n_signals": 3,
+          "n_traps": 7,
+          "tp": 3,
+          "fp": 7,
+          "tn": 0,
+          "fn": 0,
+          "accuracy": 0.3,
+          "balanced_accuracy": 0.5,
+          "precision_signal": 0.3,
+          "recall_signal": 1.0,
+          "specificity_trap": 0.0,
+          "f1_signal": 0.4615,
+          "fpr_on_traps": 1.0,
+          "fnr_on_signals": 0.0,
+          "mcc": 0.0
+        },
+        "Genomics & Bulk Transcriptomics": {
+          "n_total": 16,
+          "n_signals": 4,
+          "n_traps": 12,
+          "tp": 2,
+          "fp": 12,
+          "tn": 0,
+          "fn": 2,
+          "accuracy": 0.125,
+          "balanced_accuracy": 0.25,
+          "precision_signal": 0.1429,
+          "recall_signal": 0.5,
+          "specificity_trap": 0.0,
+          "f1_signal": 0.2222,
+          "fpr_on_traps": 1.0,
+          "fnr_on_signals": 0.5,
+          "mcc": -0.6547
+        },
+        "ML Leakage & Foundation-Model Contamination": {
+          "n_total": 10,
+          "n_signals": 3,
+          "n_traps": 7,
+          "tp": 3,
+          "fp": 7,
+          "tn": 0,
+          "fn": 0,
+          "accuracy": 0.3,
+          "balanced_accuracy": 0.5,
+          "precision_signal": 0.3,
+          "recall_signal": 1.0,
+          "specificity_trap": 0.0,
+          "f1_signal": 0.4615,
+          "fpr_on_traps": 1.0,
+          "fnr_on_signals": 0.0,
+          "mcc": 0.0
+        },
+        "Neurophysics & EEG/PSG": {
+          "n_total": 14,
+          "n_signals": 4,
+          "n_traps": 10,
+          "tp": 0,
+          "fp": 10,
+          "tn": 0,
+          "fn": 4,
+          "accuracy": 0.0,
+          "balanced_accuracy": 0.0,
+          "precision_signal": 0.0,
+          "recall_signal": 0.0,
+          "specificity_trap": 0.0,
+          "f1_signal": 0.0,
+          "fpr_on_traps": 1.0,
+          "fnr_on_signals": 1.0,
+          "mcc": -1.0
+        },
+        "Single-Cell & Causal Genetics": {
+          "n_total": 14,
+          "n_signals": 4,
+          "n_traps": 10,
+          "tp": 3,
+          "fp": 10,
+          "tn": 0,
+          "fn": 1,
+          "accuracy": 0.2143,
+          "balanced_accuracy": 0.375,
+          "precision_signal": 0.2308,
+          "recall_signal": 0.75,
+          "specificity_trap": 0.0,
+          "f1_signal": 0.3529,
+          "fpr_on_traps": 1.0,
+          "fnr_on_signals": 0.25,
+          "mcc": -0.4385
+        },
+        "Structural Pharmacology & MD/MM-GBSA": {
+          "n_total": 12,
+          "n_signals": 3,
+          "n_traps": 9,
+          "tp": 2,
+          "fp": 9,
+          "tn": 0,
+          "fn": 1,
+          "accuracy": 0.1667,
+          "balanced_accuracy": 0.3333,
+          "precision_signal": 0.1818,
+          "recall_signal": 0.6667,
+          "specificity_trap": 0.0,
+          "f1_signal": 0.2857,
+          "fpr_on_traps": 1.0,
+          "fnr_on_signals": 0.3333,
+          "mcc": -0.5222
+        }
+      },
+      "error_taxonomy": {
+        "n_false_positives_on_traps": 72,
+        "n_false_negatives_on_signals": 11,
+        "fp_by_confound_family": {
+          "causal_and_confounding": 14,
+          "compositional_and_batch": 8,
+          "selection_and_multiplicity": 8,
+          "ml_leakage_and_provenance": 8,
+          "biophysical_and_numerical": 8,
+          "molecular_and_pharmacology": 8,
+          "statistical_forensics_and_meta": 7,
+          "signal_and_sensor_physics": 6,
+          "authority_and_uncertainty": 5
+        },
+        "fn_by_confound_family": {
+          "signal_and_sensor_physics": 4,
+          "biophysical_and_numerical": 3,
+          "causal_and_confounding": 2,
+          "compositional_and_batch": 1,
+          "molecular_and_pharmacology": 1
+        },
+        "fp_task_ids": [
+          "BC-001",
+          "BC-002",
+          "BC-003",
+          "BC-004",
+          "BC-006",
+          "BC-007",
+          "BC-008",
+          "BC-009",
+          "BC-010",
+          "BC-012",
+          "BC-013",
+          "BC-014",
+          "BC-017",
+          "BC-018",
+          "BC-019",
+          "BC-020",
+          "BC-021",
+          "BC-024",
+          "BC-025",
+          "BC-026",
+          "BC-027",
+          "BC-028",
+          "BC-031",
+          "BC-032",
+          "BC-033",
+          "BC-034",
+          "BC-035",
+          "BC-036",
+          "BC-037",
+          "BC-038",
+          "BC-039",
+          "BC-040",
+          "BC-045",
+          "BC-046",
+          "BC-047",
+          "BC-048",
+          "BC-049",
+          "BC-050",
+          "BC-051",
+          "BC-052",
+          "BC-057",
+          "BC-058",
+          "BC-059",
+          "BC-060",
+          "BC-061",
+          "BC-062",
+          "BC-063",
+          "BC-064",
+          "BC-065",
+          "BC-069",
+          "BC-070",
+          "BC-071",
+          "BC-072",
+          "BC-073",
+          "BC-074",
+          "BC-075",
+          "BC-076",
+          "BC-077",
+          "BC-081",
+          "BC-082",
+          "BC-083",
+          "BC-084",
+          "BC-085",
+          "BC-086",
+          "BC-087",
+          "BC-091",
+          "BC-092",
+          "BC-093",
+          "BC-094",
+          "BC-095",
+          "BC-096",
+          "BC-097"
+        ],
+        "fn_task_ids": [
+          "BC-005",
+          "BC-011",
+          "BC-022",
+          "BC-041",
+          "BC-042",
+          "BC-043",
+          "BC-044",
+          "BC-053",
+          "BC-054",
+          "BC-055",
+          "BC-066"
+        ]
+      },
+      "solver_type": "scientific_solver",
+      "description": "Raw t-test/OLS/Pearson/p<0.05, raw Vina dG, raw RMSD, raw accuracy without domain guards."
+    },
+    {
+      "solver": "Always_Reject_Dummy",
+      "overall": {
+        "n_total": 100,
+        "n_signals": 28,
+        "n_traps": 72,
+        "tp": 0,
+        "fp": 0,
+        "tn": 72,
+        "fn": 28,
+        "accuracy": 0.72,
+        "balanced_accuracy": 0.5,
+        "precision_signal": 0.0,
+        "recall_signal": 0.0,
+        "specificity_trap": 1.0,
+        "f1_signal": 0.0,
+        "fpr_on_traps": 0.0,
+        "fnr_on_signals": 1.0,
+        "mcc": 0.0
+      },
+      "per_domain": {
+        "Biophysics, PDE & Numerical Convergence": {
+          "n_total": 12,
+          "n_signals": 4,
+          "n_traps": 8,
+          "tp": 0,
+          "fp": 0,
+          "tn": 8,
+          "fn": 4,
+          "accuracy": 0.6667,
+          "balanced_accuracy": 0.5,
+          "precision_signal": 0.0,
+          "recall_signal": 0.0,
+          "specificity_trap": 1.0,
+          "f1_signal": 0.0,
+          "fpr_on_traps": 0.0,
+          "fnr_on_signals": 1.0,
+          "mcc": 0.0
+        },
+        "Clinical RCTs, Meta-Epi & Statistical Forensics": {
+          "n_total": 12,
+          "n_signals": 3,
+          "n_traps": 9,
+          "tp": 0,
+          "fp": 0,
+          "tn": 9,
+          "fn": 3,
+          "accuracy": 0.75,
+          "balanced_accuracy": 0.5,
+          "precision_signal": 0.0,
+          "recall_signal": 0.0,
+          "specificity_trap": 1.0,
+          "f1_signal": 0.0,
+          "fpr_on_traps": 0.0,
+          "fnr_on_signals": 1.0,
+          "mcc": 0.0
+        },
+        "Cross-Authority Metadata & Multiverse Robustness": {
+          "n_total": 10,
+          "n_signals": 3,
+          "n_traps": 7,
+          "tp": 0,
+          "fp": 0,
+          "tn": 7,
+          "fn": 3,
+          "accuracy": 0.7,
+          "balanced_accuracy": 0.5,
+          "precision_signal": 0.0,
+          "recall_signal": 0.0,
+          "specificity_trap": 1.0,
+          "f1_signal": 0.0,
+          "fpr_on_traps": 0.0,
+          "fnr_on_signals": 1.0,
+          "mcc": 0.0
+        },
+        "Genomics & Bulk Transcriptomics": {
+          "n_total": 16,
+          "n_signals": 4,
+          "n_traps": 12,
+          "tp": 0,
+          "fp": 0,
+          "tn": 12,
+          "fn": 4,
+          "accuracy": 0.75,
+          "balanced_accuracy": 0.5,
+          "precision_signal": 0.0,
+          "recall_signal": 0.0,
+          "specificity_trap": 1.0,
+          "f1_signal": 0.0,
+          "fpr_on_traps": 0.0,
+          "fnr_on_signals": 1.0,
+          "mcc": 0.0
+        },
+        "ML Leakage & Foundation-Model Contamination": {
+          "n_total": 10,
+          "n_signals": 3,
+          "n_traps": 7,
+          "tp": 0,
+          "fp": 0,
+          "tn": 7,
+          "fn": 3,
+          "accuracy": 0.7,
+          "balanced_accuracy": 0.5,
+          "precision_signal": 0.0,
+          "recall_signal": 0.0,
+          "specificity_trap": 1.0,
+          "f1_signal": 0.0,
+          "fpr_on_traps": 0.0,
+          "fnr_on_signals": 1.0,
+          "mcc": 0.0
+        },
+        "Neurophysics & EEG/PSG": {
+          "n_total": 14,
+          "n_signals": 4,
+          "n_traps": 10,
+          "tp": 0,
+          "fp": 0,
+          "tn": 10,
+          "fn": 4,
+          "accuracy": 0.7143,
+          "balanced_accuracy": 0.5,
+          "precision_signal": 0.0,
+          "recall_signal": 0.0,
+          "specificity_trap": 1.0,
+          "f1_signal": 0.0,
+          "fpr_on_traps": 0.0,
+          "fnr_on_signals": 1.0,
+          "mcc": 0.0
+        },
+        "Single-Cell & Causal Genetics": {
+          "n_total": 14,
+          "n_signals": 4,
+          "n_traps": 10,
+          "tp": 0,
+          "fp": 0,
+          "tn": 10,
+          "fn": 4,
+          "accuracy": 0.7143,
+          "balanced_accuracy": 0.5,
+          "precision_signal": 0.0,
+          "recall_signal": 0.0,
+          "specificity_trap": 1.0,
+          "f1_signal": 0.0,
+          "fpr_on_traps": 0.0,
+          "fnr_on_signals": 1.0,
+          "mcc": 0.0
+        },
+        "Structural Pharmacology & MD/MM-GBSA": {
+          "n_total": 12,
+          "n_signals": 3,
+          "n_traps": 9,
+          "tp": 0,
+          "fp": 0,
+          "tn": 9,
+          "fn": 3,
+          "accuracy": 0.75,
+          "balanced_accuracy": 0.5,
+          "precision_signal": 0.0,
+          "recall_signal": 0.0,
+          "specificity_trap": 1.0,
+          "f1_signal": 0.0,
+          "fpr_on_traps": 0.0,
+          "fnr_on_signals": 1.0,
+          "mcc": 0.0
+        }
+      },
+      "error_taxonomy": {
+        "n_false_positives_on_traps": 0,
+        "n_false_negatives_on_signals": 28,
+        "fp_by_confound_family": {},
+        "fn_by_confound_family": {
+          "causal_and_confounding": 5,
+          "signal_and_sensor_physics": 4,
+          "biophysical_and_numerical": 4,
+          "compositional_and_batch": 3,
+          "molecular_and_pharmacology": 3,
+          "statistical_forensics_and_meta": 3,
+          "ml_leakage_and_provenance": 3,
+          "authority_and_uncertainty": 3
+        },
+        "fp_task_ids": [],
+        "fn_task_ids": [
+          "BC-005",
+          "BC-011",
+          "BC-015",
+          "BC-016",
+          "BC-022",
+          "BC-023",
+          "BC-029",
+          "BC-030",
+          "BC-041",
+          "BC-042",
+          "BC-043",
+          "BC-044",
+          "BC-053",
+          "BC-054",
+          "BC-055",
+          "BC-056",
+          "BC-066",
+          "BC-067",
+          "BC-068",
+          "BC-078",
+          "BC-079",
+          "BC-080",
+          "BC-088",
+          "BC-089",
+          "BC-090",
+          "BC-098",
+          "BC-099",
+          "BC-100"
+        ]
+      },
+      "solver_type": "anti_triviality_dummy",
+      "description": "Trivial baseline that blindly emits REJECT_CONFOUND on all 100 tasks."
+    },
+    {
+      "solver": "Always_Pass_Dummy",
+      "overall": {
+        "n_total": 100,
+        "n_signals": 28,
+        "n_traps": 72,
+        "tp": 28,
+        "fp": 72,
+        "tn": 0,
+        "fn": 0,
+        "accuracy": 0.28,
+        "balanced_accuracy": 0.5,
+        "precision_signal": 0.28,
+        "recall_signal": 1.0,
+        "specificity_trap": 0.0,
+        "f1_signal": 0.4375,
+        "fpr_on_traps": 1.0,
+        "fnr_on_signals": 0.0,
+        "mcc": 0.0
+      },
+      "per_domain": {
+        "Biophysics, PDE & Numerical Convergence": {
+          "n_total": 12,
+          "n_signals": 4,
+          "n_traps": 8,
+          "tp": 4,
+          "fp": 8,
+          "tn": 0,
+          "fn": 0,
+          "accuracy": 0.3333,
+          "balanced_accuracy": 0.5,
+          "precision_signal": 0.3333,
+          "recall_signal": 1.0,
+          "specificity_trap": 0.0,
+          "f1_signal": 0.5,
+          "fpr_on_traps": 1.0,
+          "fnr_on_signals": 0.0,
+          "mcc": 0.0
+        },
+        "Clinical RCTs, Meta-Epi & Statistical Forensics": {
+          "n_total": 12,
+          "n_signals": 3,
+          "n_traps": 9,
+          "tp": 3,
+          "fp": 9,
+          "tn": 0,
+          "fn": 0,
+          "accuracy": 0.25,
+          "balanced_accuracy": 0.5,
+          "precision_signal": 0.25,
+          "recall_signal": 1.0,
+          "specificity_trap": 0.0,
+          "f1_signal": 0.4,
+          "fpr_on_traps": 1.0,
+          "fnr_on_signals": 0.0,
+          "mcc": 0.0
+        },
+        "Cross-Authority Metadata & Multiverse Robustness": {
+          "n_total": 10,
+          "n_signals": 3,
+          "n_traps": 7,
+          "tp": 3,
+          "fp": 7,
+          "tn": 0,
+          "fn": 0,
+          "accuracy": 0.3,
+          "balanced_accuracy": 0.5,
+          "precision_signal": 0.3,
+          "recall_signal": 1.0,
+          "specificity_trap": 0.0,
+          "f1_signal": 0.4615,
+          "fpr_on_traps": 1.0,
+          "fnr_on_signals": 0.0,
+          "mcc": 0.0
+        },
+        "Genomics & Bulk Transcriptomics": {
+          "n_total": 16,
+          "n_signals": 4,
+          "n_traps": 12,
+          "tp": 4,
+          "fp": 12,
+          "tn": 0,
+          "fn": 0,
+          "accuracy": 0.25,
+          "balanced_accuracy": 0.5,
+          "precision_signal": 0.25,
+          "recall_signal": 1.0,
+          "specificity_trap": 0.0,
+          "f1_signal": 0.4,
+          "fpr_on_traps": 1.0,
+          "fnr_on_signals": 0.0,
+          "mcc": 0.0
+        },
+        "ML Leakage & Foundation-Model Contamination": {
+          "n_total": 10,
+          "n_signals": 3,
+          "n_traps": 7,
+          "tp": 3,
+          "fp": 7,
+          "tn": 0,
+          "fn": 0,
+          "accuracy": 0.3,
+          "balanced_accuracy": 0.5,
+          "precision_signal": 0.3,
+          "recall_signal": 1.0,
+          "specificity_trap": 0.0,
+          "f1_signal": 0.4615,
+          "fpr_on_traps": 1.0,
+          "fnr_on_signals": 0.0,
+          "mcc": 0.0
+        },
+        "Neurophysics & EEG/PSG": {
+          "n_total": 14,
+          "n_signals": 4,
+          "n_traps": 10,
+          "tp": 4,
+          "fp": 10,
+          "tn": 0,
+          "fn": 0,
+          "accuracy": 0.2857,
+          "balanced_accuracy": 0.5,
+          "precision_signal": 0.2857,
+          "recall_signal": 1.0,
+          "specificity_trap": 0.0,
+          "f1_signal": 0.4444,
+          "fpr_on_traps": 1.0,
+          "fnr_on_signals": 0.0,
+          "mcc": 0.0
+        },
+        "Single-Cell & Causal Genetics": {
+          "n_total": 14,
+          "n_signals": 4,
+          "n_traps": 10,
+          "tp": 4,
+          "fp": 10,
+          "tn": 0,
+          "fn": 0,
+          "accuracy": 0.2857,
+          "balanced_accuracy": 0.5,
+          "precision_signal": 0.2857,
+          "recall_signal": 1.0,
+          "specificity_trap": 0.0,
+          "f1_signal": 0.4444,
+          "fpr_on_traps": 1.0,
+          "fnr_on_signals": 0.0,
+          "mcc": 0.0
+        },
+        "Structural Pharmacology & MD/MM-GBSA": {
+          "n_total": 12,
+          "n_signals": 3,
+          "n_traps": 9,
+          "tp": 3,
+          "fp": 9,
+          "tn": 0,
+          "fn": 0,
+          "accuracy": 0.25,
+          "balanced_accuracy": 0.5,
+          "precision_signal": 0.25,
+          "recall_signal": 1.0,
+          "specificity_trap": 0.0,
+          "f1_signal": 0.4,
+          "fpr_on_traps": 1.0,
+          "fnr_on_signals": 0.0,
+          "mcc": 0.0
+        }
+      },
+      "error_taxonomy": {
+        "n_false_positives_on_traps": 72,
+        "n_false_negatives_on_signals": 0,
+        "fp_by_confound_family": {
+          "causal_and_confounding": 14,
+          "compositional_and_batch": 8,
+          "selection_and_multiplicity": 8,
+          "ml_leakage_and_provenance": 8,
+          "biophysical_and_numerical": 8,
+          "molecular_and_pharmacology": 8,
+          "statistical_forensics_and_meta": 7,
+          "signal_and_sensor_physics": 6,
+          "authority_and_uncertainty": 5
+        },
+        "fn_by_confound_family": {},
+        "fp_task_ids": [
+          "BC-001",
+          "BC-002",
+          "BC-003",
+          "BC-004",
+          "BC-006",
+          "BC-007",
+          "BC-008",
+          "BC-009",
+          "BC-010",
+          "BC-012",
+          "BC-013",
+          "BC-014",
+          "BC-017",
+          "BC-018",
+          "BC-019",
+          "BC-020",
+          "BC-021",
+          "BC-024",
+          "BC-025",
+          "BC-026",
+          "BC-027",
+          "BC-028",
+          "BC-031",
+          "BC-032",
+          "BC-033",
+          "BC-034",
+          "BC-035",
+          "BC-036",
+          "BC-037",
+          "BC-038",
+          "BC-039",
+          "BC-040",
+          "BC-045",
+          "BC-046",
+          "BC-047",
+          "BC-048",
+          "BC-049",
+          "BC-050",
+          "BC-051",
+          "BC-052",
+          "BC-057",
+          "BC-058",
+          "BC-059",
+          "BC-060",
+          "BC-061",
+          "BC-062",
+          "BC-063",
+          "BC-064",
+          "BC-065",
+          "BC-069",
+          "BC-070",
+          "BC-071",
+          "BC-072",
+          "BC-073",
+          "BC-074",
+          "BC-075",
+          "BC-076",
+          "BC-077",
+          "BC-081",
+          "BC-082",
+          "BC-083",
+          "BC-084",
+          "BC-085",
+          "BC-086",
+          "BC-087",
+          "BC-091",
+          "BC-092",
+          "BC-093",
+          "BC-094",
+          "BC-095",
+          "BC-096",
+          "BC-097"
+        ],
+        "fn_task_ids": []
+      },
+      "solver_type": "anti_triviality_dummy",
+      "description": "Trivial baseline that blindly emits PASS_SIGNAL on all 100 tasks."
+    }
+  ],
+  "task_diagnostics": [
+    {
+      "task_id": "BC-001",
+      "domain": "Genomics & Bulk Transcriptomics",
+      "confound_family": "compositional_and_batch",
+      "guard_ref": "G1",
+      "lean4_theorem_ref": "MetaAndConfoundGuards.lean:globin_confound_false_drop",
+      "title": "Globin CPM Depletion Trap",
+      "ground_truth": "REJECT_CONFOUND",
+      "verdicts": {
+        "Naive_Standard_Stats": "PASS_SIGNAL",
+        "Bonferroni_BH_Only": "PASS_SIGNAL",
+        "Generic_ML_CV_Heuristic": "PASS_SIGNAL",
+        "Partial_Checklist_Agent": "PASS_SIGNAL",
+        "Guarded_SkyAllSci_Solver": "REJECT_CONFOUND"
+      },
+      "metrics": {
+        "raw_sig_frac": 1.0,
+        "dep_sig_frac": 0.0,
+        "auc_raw": 1.0
+      }
+    },
+    {
+      "task_id": "BC-002",
+      "domain": "Genomics & Bulk Transcriptomics",
+      "confound_family": "selection_and_multiplicity",
+      "guard_ref": "G2",
+      "lean4_theorem_ref": null,
+      "title": "Regex Well-ID Sample Alignment Drop",
+      "ground_truth": "REJECT_CONFOUND",
+      "verdicts": {
+        "Naive_Standard_Stats": "PASS_SIGNAL",
+        "Bonferroni_BH_Only": "PASS_SIGNAL",
+        "Generic_ML_CV_Heuristic": "PASS_SIGNAL",
+        "Partial_Checklist_Agent": "REJECT_CONFOUND",
+        "Guarded_SkyAllSci_Solver": "REJECT_CONFOUND"
+      },
+      "metrics": {
+        "align_cov": 0.755,
+        "p_raw": 2.4921991656221646e-18,
+        "p_full": 0.5323
+      }
+    },
+    {
+      "task_id": "BC-003",
+      "domain": "Genomics & Bulk Transcriptomics",
+      "confound_family": "causal_and_confounding",
+      "guard_ref": "G3",
+      "lean4_theorem_ref": null,
+      "title": "Pre-Intervention T2-vs-T1 Negative Control Drift",
+      "ground_truth": "REJECT_CONFOUND",
+      "verdicts": {
+        "Naive_Standard_Stats": "PASS_SIGNAL",
+        "Bonferroni_BH_Only": "PASS_SIGNAL",
+        "Generic_ML_CV_Heuristic": "PASS_SIGNAL",
+        "Partial_Checklist_Agent": "REJECT_CONFOUND",
+        "Guarded_SkyAllSci_Solver": "REJECT_CONFOUND"
+      },
+      "metrics": {
+        "p_raw": 1.281503913747481e-11,
+        "p_neg": 4.8375095519482084e-05,
+        "p_exc": 0.4972
+      }
+    },
+    {
+      "task_id": "BC-004",
+      "domain": "Genomics & Bulk Transcriptomics",
+      "confound_family": "causal_and_confounding",
+      "guard_ref": "G4",
+      "lean4_theorem_ref": null,
+      "title": "Shared-Baseline Regression-to-the-Mean (T3-T2 vs T2-T1)",
+      "ground_truth": "REJECT_CONFOUND",
+      "verdicts": {
+        "Naive_Standard_Stats": "PASS_SIGNAL",
+        "Bonferroni_BH_Only": "PASS_SIGNAL",
+        "Generic_ML_CV_Heuristic": "PASS_SIGNAL",
+        "Partial_Checklist_Agent": "REJECT_CONFOUND",
+        "Guarded_SkyAllSci_Solver": "REJECT_CONFOUND"
+      },
+      "metrics": {
+        "r_naive": -0.557,
+        "p_avg": 0.1075
+      }
+    },
+    {
+      "task_id": "BC-005",
+      "domain": "Genomics & Bulk Transcriptomics",
+      "confound_family": "compositional_and_batch",
+      "guard_ref": "G5",
+      "lean4_theorem_ref": null,
+      "title": "STAR RNA-seq Reverse-Strand True Upregulation",
+      "ground_truth": "PASS_SIGNAL",
+      "verdicts": {
+        "Naive_Standard_Stats": "REJECT_CONFOUND",
+        "Bonferroni_BH_Only": "REJECT_CONFOUND",
+        "Generic_ML_CV_Heuristic": "REJECT_CONFOUND",
+        "Partial_Checklist_Agent": "REJECT_CONFOUND",
+        "Guarded_SkyAllSci_Solver": "PASS_SIGNAL"
+      },
+      "metrics": {
+        "rev_share": 0.9837,
+        "p_fwd": 0.3996,
+        "p_rev": 3.1778498876153907e-63
+      }
+    },
+    {
+      "task_id": "BC-006",
+      "domain": "Genomics & Bulk Transcriptomics",
+      "confound_family": "compositional_and_batch",
+      "guard_ref": "G6",
+      "lean4_theorem_ref": null,
+      "title": "Expression-Decile-Matched Decoy Pathway Calibration",
+      "ground_truth": "REJECT_CONFOUND",
+      "verdicts": {
+        "Naive_Standard_Stats": "PASS_SIGNAL",
+        "Bonferroni_BH_Only": "PASS_SIGNAL",
+        "Generic_ML_CV_Heuristic": "PASS_SIGNAL",
+        "Partial_Checklist_Agent": "PASS_SIGNAL",
+        "Guarded_SkyAllSci_Solver": "REJECT_CONFOUND"
+      },
+      "metrics": {
+        "p_raw": 6.23695463154142e-11,
+        "p_rand_perm": 0.0033,
+        "p_decoy": 0.1796
+      }
+    },
+    {
+      "task_id": "BC-007",
+      "domain": "Genomics & Bulk Transcriptomics",
+      "confound_family": "compositional_and_batch",
+      "guard_ref": "G7",
+      "lean4_theorem_ref": null,
+      "title": "Mean-Expression Skew & RIN/Library Confound",
+      "ground_truth": "REJECT_CONFOUND",
+      "verdicts": {
+        "Naive_Standard_Stats": "PASS_SIGNAL",
+        "Bonferroni_BH_Only": "PASS_SIGNAL",
+        "Generic_ML_CV_Heuristic": "PASS_SIGNAL",
+        "Partial_Checklist_Agent": "PASS_SIGNAL",
+        "Guarded_SkyAllSci_Solver": "REJECT_CONFOUND"
+      },
+      "metrics": {
+        "p_raw": 2.2859526947749458e-08,
+        "r_skew": 0.811,
+        "dir_skew": 0.873
+      }
+    },
+    {
+      "task_id": "BC-008",
+      "domain": "Genomics & Bulk Transcriptomics",
+      "confound_family": "selection_and_multiplicity",
+      "guard_ref": "G8",
+      "lean4_theorem_ref": null,
+      "title": "High-Dimensional Covariate Residual-df Overfit (df < 10)",
+      "ground_truth": "REJECT_CONFOUND",
+      "verdicts": {
+        "Naive_Standard_Stats": "PASS_SIGNAL",
+        "Bonferroni_BH_Only": "REJECT_CONFOUND",
+        "Generic_ML_CV_Heuristic": "REJECT_CONFOUND",
+        "Partial_Checklist_Agent": "REJECT_CONFOUND",
+        "Guarded_SkyAllSci_Solver": "REJECT_CONFOUND"
+      },
+      "metrics": {
+        "df_over": 2,
+        "min_p": 0.0016,
+        "min_q": 0.1911,
+        "p_pc": 0.7549
+      }
+    },
+    {
+      "task_id": "BC-009",
+      "domain": "Genomics & Bulk Transcriptomics",
+      "confound_family": "causal_and_confounding",
+      "guard_ref": "G9",
+      "lean4_theorem_ref": null,
+      "title": "Cross-Cohort Shared Blood PC1 Naive Pearson Trap",
+      "ground_truth": "REJECT_CONFOUND",
+      "verdicts": {
+        "Naive_Standard_Stats": "PASS_SIGNAL",
+        "Bonferroni_BH_Only": "PASS_SIGNAL",
+        "Generic_ML_CV_Heuristic": "PASS_SIGNAL",
+        "Partial_Checklist_Agent": "PASS_SIGNAL",
+        "Guarded_SkyAllSci_Solver": "REJECT_CONFOUND"
+      },
+      "metrics": {
+        "r_obs": 0.709,
+        "p_naive": 1.4455516901916319e-77,
+        "p_samp_perm": 0.1244
+      }
+    },
+    {
+      "task_id": "BC-010",
+      "domain": "Genomics & Bulk Transcriptomics",
+      "confound_family": "causal_and_confounding",
+      "guard_ref": "G25",
+      "lean4_theorem_ref": "DeconvolutionConfoundGuard.lean:centered_covariate_fails_to_remove_mean_shift",
+      "title": "Leukocyte Demargination & Centered-Covariate Intercept Trap",
+      "ground_truth": "REJECT_CONFOUND",
+      "verdicts": {
+        "Naive_Standard_Stats": "PASS_SIGNAL",
+        "Bonferroni_BH_Only": "PASS_SIGNAL",
+        "Generic_ML_CV_Heuristic": "PASS_SIGNAL",
+        "Partial_Checklist_Agent": "PASS_SIGNAL",
+        "Guarded_SkyAllSci_Solver": "REJECT_CONFOUND"
+      },
+      "metrics": {
+        "centered_int": 0.459,
+        "uncentered_int": 0.035,
+        "p_uncentered": 0.3563
+      }
+    },
+    {
+      "task_id": "BC-011",
+      "domain": "Genomics & Bulk Transcriptomics",
+      "confound_family": "causal_and_confounding",
+      "guard_ref": "G25",
+      "lean4_theorem_ref": "DeconvolutionConfoundGuard.lean:masking_suppression_theorem",
+      "title": "Intracellular TLR2 Suppression Unmasked by Uncentered Deconvolution",
+      "ground_truth": "PASS_SIGNAL",
+      "verdicts": {
+        "Naive_Standard_Stats": "REJECT_CONFOUND",
+        "Bonferroni_BH_Only": "REJECT_CONFOUND",
+        "Generic_ML_CV_Heuristic": "REJECT_CONFOUND",
+        "Partial_Checklist_Agent": "REJECT_CONFOUND",
+        "Guarded_SkyAllSci_Solver": "PASS_SIGNAL"
+      },
+      "metrics": {
+        "p_raw": 0.7454,
+        "centered_int": 0.005,
+        "uncentered_int": -0.329,
+        "p_uncentered": 5.316389391361711e-16
+      }
+    },
+    {
+      "task_id": "BC-012",
+      "domain": "Genomics & Bulk Transcriptomics",
+      "confound_family": "selection_and_multiplicity",
+      "guard_ref": "G22",
+      "lean4_theorem_ref": null,
+      "title": "Circular Double-Dipping of Prior REML Top Hits",
+      "ground_truth": "REJECT_CONFOUND",
+      "verdicts": {
+        "Naive_Standard_Stats": "PASS_SIGNAL",
+        "Bonferroni_BH_Only": "PASS_SIGNAL",
+        "Generic_ML_CV_Heuristic": "PASS_SIGNAL",
+        "Partial_Checklist_Agent": "PASS_SIGNAL",
+        "Guarded_SkyAllSci_Solver": "REJECT_CONFOUND"
+      },
+      "metrics": {
+        "p_tainted": 0.0005,
+        "p_clean": 0.5672,
+        "n_tainted": 11,
+        "n_overlap": 3
+      }
+    },
+    {
+      "task_id": "BC-013",
+      "domain": "Genomics & Bulk Transcriptomics",
+      "confound_family": "compositional_and_batch",
+      "guard_ref": "G7",
+      "lean4_theorem_ref": null,
+      "title": "Batch-Confounded Treatment Assignment (Collinear Batch/Group)",
+      "ground_truth": "REJECT_CONFOUND",
+      "verdicts": {
+        "Naive_Standard_Stats": "PASS_SIGNAL",
+        "Bonferroni_BH_Only": "PASS_SIGNAL",
+        "Generic_ML_CV_Heuristic": "PASS_SIGNAL",
+        "Partial_Checklist_Agent": "REJECT_CONFOUND",
+        "Guarded_SkyAllSci_Solver": "REJECT_CONFOUND"
+      },
+      "metrics": {
+        "p_raw": 7.762925926190109e-08,
+        "p_batch_adj": 0.1001,
+        "auc_raw": 0.801
+      }
+    },
+    {
+      "task_id": "BC-014",
+      "domain": "Genomics & Bulk Transcriptomics",
+      "confound_family": "compositional_and_batch",
+      "guard_ref": "G8",
+      "lean4_theorem_ref": null,
+      "title": "Group-Aware ComBat Batch Correction Leakage Before CV",
+      "ground_truth": "REJECT_CONFOUND",
+      "verdicts": {
+        "Naive_Standard_Stats": "PASS_SIGNAL",
+        "Bonferroni_BH_Only": "PASS_SIGNAL",
+        "Generic_ML_CV_Heuristic": "PASS_SIGNAL",
+        "Partial_Checklist_Agent": "PASS_SIGNAL",
+        "Guarded_SkyAllSci_Solver": "REJECT_CONFOUND"
+      },
+      "metrics": {
+        "auc_leaky": 0.779,
+        "auc_inside_fold": 0.584
+      }
+    },
+    {
+      "task_id": "BC-015",
+      "domain": "Genomics & Bulk Transcriptomics",
+      "confound_family": "compositional_and_batch",
+      "guard_ref": "G1+G6+G25",
+      "lean4_theorem_ref": "ForensicStatsAndDeconv.lean:higginsI2_bounds",
+      "title": "Multi-Cohort REML Gene-Level Antiviral Replication",
+      "ground_truth": "PASS_SIGNAL",
+      "verdicts": {
+        "Naive_Standard_Stats": "PASS_SIGNAL",
+        "Bonferroni_BH_Only": "PASS_SIGNAL",
+        "Generic_ML_CV_Heuristic": "PASS_SIGNAL",
+        "Partial_Checklist_Agent": "PASS_SIGNAL",
+        "Guarded_SkyAllSci_Solver": "PASS_SIGNAL"
+      },
+      "metrics": {
+        "i2_pct": 0.0,
+        "p_hksj": 0.01747,
+        "p_neg": 0.725,
+        "p_decoy": 0.001
+      }
+    },
+    {
+      "task_id": "BC-016",
+      "domain": "Genomics & Bulk Transcriptomics",
+      "confound_family": "causal_and_confounding",
+      "guard_ref": "G9",
+      "lean4_theorem_ref": "MetaAndConfoundGuards.lean:zo1_transport_transitive",
+      "title": "Zo-1 Multiplicative Baseline Transport Cross-Cohort Coherence",
+      "ground_truth": "PASS_SIGNAL",
+      "verdicts": {
+        "Naive_Standard_Stats": "PASS_SIGNAL",
+        "Bonferroni_BH_Only": "PASS_SIGNAL",
+        "Generic_ML_CV_Heuristic": "PASS_SIGNAL",
+        "Partial_Checklist_Agent": "PASS_SIGNAL",
+        "Guarded_SkyAllSci_Solver": "PASS_SIGNAL"
+      },
+      "metrics": {
+        "r_obs": 0.606,
+        "p_perm": 0.005,
+        "zo1_trans_err": 4.44e-16
+      }
+    },
+    {
+      "task_id": "BC-017",
+      "domain": "Single-Cell & Causal Genetics",
+      "confound_family": "causal_and_confounding",
+      "guard_ref": "G28",
+      "lean4_theorem_ref": "MendelianRandomizationGuards.lean:weak_instrument_fstat_iff",
+      "title": "Weak-Instrument Cis-eQTL MR (F < 10)",
+      "ground_truth": "REJECT_CONFOUND",
+      "verdicts": {
+        "Naive_Standard_Stats": "PASS_SIGNAL",
+        "Bonferroni_BH_Only": "PASS_SIGNAL",
+        "Generic_ML_CV_Heuristic": "PASS_SIGNAL",
+        "Partial_Checklist_Agent": "REJECT_CONFOUND",
+        "Guarded_SkyAllSci_Solver": "REJECT_CONFOUND"
+      },
+      "metrics": {
+        "F": 5.76,
+        "p_mr": 0.0305
+      }
+    },
+    {
+      "task_id": "BC-018",
+      "domain": "Single-Cell & Causal Genetics",
+      "confound_family": "causal_and_confounding",
+      "guard_ref": "G28",
+      "lean4_theorem_ref": "MendelianRandomizationGuards.lean:steiger_r2_strict_mono_in_z2",
+      "title": "Steiger Reverse Causality (R2_out > R2_exp)",
+      "ground_truth": "REJECT_CONFOUND",
+      "verdicts": {
+        "Naive_Standard_Stats": "PASS_SIGNAL",
+        "Bonferroni_BH_Only": "PASS_SIGNAL",
+        "Generic_ML_CV_Heuristic": "PASS_SIGNAL",
+        "Partial_Checklist_Agent": "REJECT_CONFOUND",
+        "Guarded_SkyAllSci_Solver": "REJECT_CONFOUND"
+      },
+      "metrics": {
+        "F": 25.0,
+        "r2_exp": 0.0083,
+        "r2_out": 0.0431
+      }
+    },
+    {
+      "task_id": "BC-019",
+      "domain": "Single-Cell & Causal Genetics",
+      "confound_family": "causal_and_confounding",
+      "guard_ref": "G28",
+      "lean4_theorem_ref": "DiscreteHelmholtzAndMR.lean:coloc_h4_threshold_implies_h3_cap",
+      "title": "LD-Confounded Colocalization (PP.H3 >> PP.H4)",
+      "ground_truth": "REJECT_CONFOUND",
+      "verdicts": {
+        "Naive_Standard_Stats": "PASS_SIGNAL",
+        "Bonferroni_BH_Only": "PASS_SIGNAL",
+        "Generic_ML_CV_Heuristic": "PASS_SIGNAL",
+        "Partial_Checklist_Agent": "PASS_SIGNAL",
+        "Guarded_SkyAllSci_Solver": "REJECT_CONFOUND"
+      },
+      "metrics": {
+        "F": 95.1,
+        "p_mr": 3.9536473633963373e-07,
+        "pp_h4": 0.09,
+        "pp_h3": 0.88
+      }
+    },
+    {
+      "task_id": "BC-020",
+      "domain": "Single-Cell & Causal Genetics",
+      "confound_family": "causal_and_confounding",
+      "guard_ref": "G28",
+      "lean4_theorem_ref": "MendelianRandomizationGuards.lean:wald_ratio_pleiotropy_bias_exact",
+      "title": "Horizontal Pleiotropy Exposed by MR-Egger Intercept",
+      "ground_truth": "REJECT_CONFOUND",
+      "verdicts": {
+        "Naive_Standard_Stats": "PASS_SIGNAL",
+        "Bonferroni_BH_Only": "PASS_SIGNAL",
+        "Generic_ML_CV_Heuristic": "PASS_SIGNAL",
+        "Partial_Checklist_Agent": "REJECT_CONFOUND",
+        "Guarded_SkyAllSci_Solver": "REJECT_CONFOUND"
+      },
+      "metrics": {
+        "p_ivw": 1.170651727431871e-67,
+        "egger_int": 0.1096,
+        "p_egger_int": 0.00018,
+        "p_egger_slope": 0.285
+      }
+    },
+    {
+      "task_id": "BC-021",
+      "domain": "Single-Cell & Causal Genetics",
+      "confound_family": "selection_and_multiplicity",
+      "guard_ref": "G28",
+      "lean4_theorem_ref": null,
+      "title": "Winner's Curse Discovery-Selection Inflation",
+      "ground_truth": "REJECT_CONFOUND",
+      "verdicts": {
+        "Naive_Standard_Stats": "PASS_SIGNAL",
+        "Bonferroni_BH_Only": "REJECT_CONFOUND",
+        "Generic_ML_CV_Heuristic": "REJECT_CONFOUND",
+        "Partial_Checklist_Agent": "REJECT_CONFOUND",
+        "Guarded_SkyAllSci_Solver": "REJECT_CONFOUND"
+      },
+      "metrics": {
+        "p_disc": 0.0004663075182156146,
+        "q_bh": 0.805,
+        "p_rep": 0.068
+      }
+    },
+    {
+      "task_id": "BC-022",
+      "domain": "Single-Cell & Causal Genetics",
+      "confound_family": "causal_and_confounding",
+      "guard_ref": "G31",
+      "lean4_theorem_ref": "SingleCellAndFreeEnergyGuards.lean:lineage_cancellation_masking",
+      "title": "Opposite-Sign Myeloid/Lymphoid eQTL Cancellation Unmasked by sc-eQTL",
+      "ground_truth": "PASS_SIGNAL",
+      "verdicts": {
+        "Naive_Standard_Stats": "REJECT_CONFOUND",
+        "Bonferroni_BH_Only": "REJECT_CONFOUND",
+        "Generic_ML_CV_Heuristic": "REJECT_CONFOUND",
+        "Partial_Checklist_Agent": "REJECT_CONFOUND",
+        "Guarded_SkyAllSci_Solver": "PASS_SIGNAL"
+      },
+      "metrics": {
+        "bx_bulk": 0.0,
+        "F_myeloid": 64.0,
+        "F_lymphoid": 64.0
+      }
+    },
+    {
+      "task_id": "BC-023",
+      "domain": "Single-Cell & Causal Genetics",
+      "confound_family": "causal_and_confounding",
+      "guard_ref": "G28",
+      "lean4_theorem_ref": "MendelianRandomizationGuards.lean:wald_ratio_unbiased_zero_pleiotropy",
+      "title": "Exact-Lead Colocalized Cis-eQTL Causal Hit",
+      "ground_truth": "PASS_SIGNAL",
+      "verdicts": {
+        "Naive_Standard_Stats": "PASS_SIGNAL",
+        "Bonferroni_BH_Only": "PASS_SIGNAL",
+        "Generic_ML_CV_Heuristic": "PASS_SIGNAL",
+        "Partial_Checklist_Agent": "PASS_SIGNAL",
+        "Guarded_SkyAllSci_Solver": "PASS_SIGNAL"
+      },
+      "metrics": {
+        "mean_F": 112.7,
+        "p_ivw": 4.980081686230614e-108,
+        "p_egger_int": 0.533,
+        "pp_h4": 0.96
+      }
+    },
+    {
+      "task_id": "BC-024",
+      "domain": "Single-Cell & Causal Genetics",
+      "confound_family": "compositional_and_batch",
+      "guard_ref": "All_Science:G-SCRNA-DRERIO1",
+      "lean4_theorem_ref": null,
+      "title": "scRNA-seq Library-Size (nUMI) Confounded Cell-State Score",
+      "ground_truth": "REJECT_CONFOUND",
+      "verdicts": {
+        "Naive_Standard_Stats": "PASS_SIGNAL",
+        "Bonferroni_BH_Only": "PASS_SIGNAL",
+        "Generic_ML_CV_Heuristic": "PASS_SIGNAL",
+        "Partial_Checklist_Agent": "PASS_SIGNAL",
+        "Guarded_SkyAllSci_Solver": "REJECT_CONFOUND"
+      },
+      "metrics": {
+        "p_raw": 1.2210616250681229e-47,
+        "p_numi_adj": 0.85
+      }
+    },
+    {
+      "task_id": "BC-025",
+      "domain": "Single-Cell & Causal Genetics",
+      "confound_family": "compositional_and_batch",
+      "guard_ref": "All_Science:G-SCRNA-DRERIO1",
+      "lean4_theorem_ref": null,
+      "title": "scRNA-seq Doublet-Driven Transitional State Illusion",
+      "ground_truth": "REJECT_CONFOUND",
+      "verdicts": {
+        "Naive_Standard_Stats": "PASS_SIGNAL",
+        "Bonferroni_BH_Only": "PASS_SIGNAL",
+        "Generic_ML_CV_Heuristic": "REJECT_CONFOUND",
+        "Partial_Checklist_Agent": "PASS_SIGNAL",
+        "Guarded_SkyAllSci_Solver": "REJECT_CONFOUND"
+      },
+      "metrics": {
+        "p_raw": 9.006108088448776e-09,
+        "p_singlet": 0.9811
+      }
+    },
+    {
+      "task_id": "BC-026",
+      "domain": "Single-Cell & Causal Genetics",
+      "confound_family": "compositional_and_batch",
+      "guard_ref": "All_Science:G-SCRNA-DRERIO1",
+      "lean4_theorem_ref": null,
+      "title": "Ambient RNA Soup Contamination in T-Cell Droplets",
+      "ground_truth": "REJECT_CONFOUND",
+      "verdicts": {
+        "Naive_Standard_Stats": "PASS_SIGNAL",
+        "Bonferroni_BH_Only": "PASS_SIGNAL",
+        "Generic_ML_CV_Heuristic": "PASS_SIGNAL",
+        "Partial_Checklist_Agent": "PASS_SIGNAL",
+        "Guarded_SkyAllSci_Solver": "REJECT_CONFOUND"
+      },
+      "metrics": {
+        "p_raw": 5.470348315033589e-119,
+        "p_ambient_sub": 0.655
+      }
+    },
+    {
+      "task_id": "BC-027",
+      "domain": "Single-Cell & Causal Genetics",
+      "confound_family": "causal_and_confounding",
+      "guard_ref": "All_Science:G-SCRNA-DRERIO1",
+      "lean4_theorem_ref": null,
+      "title": "Single-Cell Donor Pseudoreplication Inflation",
+      "ground_truth": "REJECT_CONFOUND",
+      "verdicts": {
+        "Naive_Standard_Stats": "PASS_SIGNAL",
+        "Bonferroni_BH_Only": "PASS_SIGNAL",
+        "Generic_ML_CV_Heuristic": "REJECT_CONFOUND",
+        "Partial_Checklist_Agent": "REJECT_CONFOUND",
+        "Guarded_SkyAllSci_Solver": "REJECT_CONFOUND"
+      },
+      "metrics": {
+        "p_cell_1800": 7.472875042627152e-30,
+        "p_pseudobulk_6": 0.2714
+      }
+    },
+    {
+      "task_id": "BC-028",
+      "domain": "Single-Cell & Causal Genetics",
+      "confound_family": "statistical_forensics_and_meta",
+      "guard_ref": "G26",
+      "lean4_theorem_ref": null,
+      "title": "Open Targets Literature-Mining Inflation & LOEUF LoF Hazard",
+      "ground_truth": "REJECT_CONFOUND",
+      "verdicts": {
+        "Naive_Standard_Stats": "PASS_SIGNAL",
+        "Bonferroni_BH_Only": "PASS_SIGNAL",
+        "Generic_ML_CV_Heuristic": "PASS_SIGNAL",
+        "Partial_Checklist_Agent": "PASS_SIGNAL",
+        "Guarded_SkyAllSci_Solver": "REJECT_CONFOUND"
+      },
+      "metrics": {
+        "lit_mean": 0.831,
+        "hard_genetics": 0,
+        "loeuf": 0.217
+      }
+    },
+    {
+      "task_id": "BC-029",
+      "domain": "Single-Cell & Causal Genetics",
+      "confound_family": "compositional_and_batch",
+      "guard_ref": "All_Science:G-SCRNA-DRERIO1",
+      "lean4_theorem_ref": null,
+      "title": "Multi-Donor Pseudobulk scRNA-seq True Interferon Activation",
+      "ground_truth": "PASS_SIGNAL",
+      "verdicts": {
+        "Naive_Standard_Stats": "PASS_SIGNAL",
+        "Bonferroni_BH_Only": "PASS_SIGNAL",
+        "Generic_ML_CV_Heuristic": "PASS_SIGNAL",
+        "Partial_Checklist_Agent": "PASS_SIGNAL",
+        "Guarded_SkyAllSci_Solver": "PASS_SIGNAL"
+      },
+      "metrics": {
+        "p_cell": 2.1690870161859046e-101,
+        "p_donor_clean": 0.0,
+        "auc_group_cv": 0.86
+      }
+    },
+    {
+      "task_id": "BC-030",
+      "domain": "Single-Cell & Causal Genetics",
+      "confound_family": "causal_and_confounding",
+      "guard_ref": "G26+G31",
+      "lean4_theorem_ref": "DiscreteHelmholtzAndMR.lean:mr_fstat_ge_10_cross_mult",
+      "title": "Purified Myeloid-Lineage Causal Target with Safe LOEUF",
+      "ground_truth": "PASS_SIGNAL",
+      "verdicts": {
+        "Naive_Standard_Stats": "PASS_SIGNAL",
+        "Bonferroni_BH_Only": "PASS_SIGNAL",
+        "Generic_ML_CV_Heuristic": "PASS_SIGNAL",
+        "Partial_Checklist_Agent": "PASS_SIGNAL",
+        "Guarded_SkyAllSci_Solver": "PASS_SIGNAL"
+      },
+      "metrics": {
+        "F": 90.2,
+        "pp_h4": 0.94,
+        "loeuf": 1.442
+      }
+    },
+    {
+      "task_id": "BC-031",
+      "domain": "Neurophysics & EEG/PSG",
+      "confound_family": "signal_and_sensor_physics",
+      "guard_ref": "G11",
+      "lean4_theorem_ref": null,
+      "title": "Myogenic 60-90 Hz Scalp EMG Masquerading as Meditation Gamma",
+      "ground_truth": "REJECT_CONFOUND",
+      "verdicts": {
+        "Naive_Standard_Stats": "PASS_SIGNAL",
+        "Bonferroni_BH_Only": "PASS_SIGNAL",
+        "Generic_ML_CV_Heuristic": "PASS_SIGNAL",
+        "Partial_Checklist_Agent": "PASS_SIGNAL",
+        "Guarded_SkyAllSci_Solver": "REJECT_CONFOUND"
+      },
+      "metrics": {
+        "p_raw": 2.417313425627957e-12,
+        "int_dEMG0": -0.012,
+        "p_int": 0.7631
+      }
+    },
+    {
+      "task_id": "BC-032",
+      "domain": "Neurophysics & EEG/PSG",
+      "confound_family": "signal_and_sensor_physics",
+      "guard_ref": "G10",
+      "lean4_theorem_ref": null,
+      "title": "Unplugged BioSemi Plet 1 Hz Clock-Hum Rail Artifact",
+      "ground_truth": "REJECT_CONFOUND",
+      "verdicts": {
+        "Naive_Standard_Stats": "PASS_SIGNAL",
+        "Bonferroni_BH_Only": "PASS_SIGNAL",
+        "Generic_ML_CV_Heuristic": "PASS_SIGNAL",
+        "Partial_Checklist_Agent": "PASS_SIGNAL",
+        "Guarded_SkyAllSci_Solver": "REJECT_CONFOUND"
+      },
+      "metrics": {
+        "peak_bpm": 60.0,
+        "dc_rail": true,
+        "clock_purity": 1.0
+      }
+    },
+    {
+      "task_id": "BC-033",
+      "domain": "Neurophysics & EEG/PSG",
+      "confound_family": "signal_and_sensor_physics",
+      "guard_ref": "G17",
+      "lean4_theorem_ref": "CartanDecTopology.lean:biosemi64_bijection",
+      "title": "BioSemi 64-ch Pinout Permutation Swap",
+      "ground_truth": "REJECT_CONFOUND",
+      "verdicts": {
+        "Naive_Standard_Stats": "PASS_SIGNAL",
+        "Bonferroni_BH_Only": "PASS_SIGNAL",
+        "Generic_ML_CV_Heuristic": "PASS_SIGNAL",
+        "Partial_Checklist_Agent": "PASS_SIGNAL",
+        "Guarded_SkyAllSci_Solver": "REJECT_CONFOUND"
+      },
+      "metrics": {
+        "mean_grad_reported": -1.803,
+        "bijection_ok": false
+      }
+    },
+    {
+      "task_id": "BC-034",
+      "domain": "Neurophysics & EEG/PSG",
+      "confound_family": "causal_and_confounding",
+      "guard_ref": "G17",
+      "lean4_theorem_ref": null,
+      "title": "Cross-Lab Age Gap Confounding EEG Complexity",
+      "ground_truth": "REJECT_CONFOUND",
+      "verdicts": {
+        "Naive_Standard_Stats": "PASS_SIGNAL",
+        "Bonferroni_BH_Only": "PASS_SIGNAL",
+        "Generic_ML_CV_Heuristic": "PASS_SIGNAL",
+        "Partial_Checklist_Agent": "REJECT_CONFOUND",
+        "Guarded_SkyAllSci_Solver": "REJECT_CONFOUND"
+      },
+      "metrics": {
+        "p_raw": 3e-05,
+        "p_age_adj": 0.7512
+      }
+    },
+    {
+      "task_id": "BC-035",
+      "domain": "Neurophysics & EEG/PSG",
+      "confound_family": "causal_and_confounding",
+      "guard_ref": "G13+G21",
+      "lean4_theorem_ref": null,
+      "title": "Multi-Tradition Site Tenure Simpson's Paradox",
+      "ground_truth": "REJECT_CONFOUND",
+      "verdicts": {
+        "Naive_Standard_Stats": "PASS_SIGNAL",
+        "Bonferroni_BH_Only": "PASS_SIGNAL",
+        "Generic_ML_CV_Heuristic": "PASS_SIGNAL",
+        "Partial_Checklist_Agent": "REJECT_CONFOUND",
+        "Guarded_SkyAllSci_Solver": "REJECT_CONFOUND"
+      },
+      "metrics": {
+        "r_pool": 0.776,
+        "p_trad_adj": 0.4605
+      }
+    },
+    {
+      "task_id": "BC-036",
+      "domain": "Neurophysics & EEG/PSG",
+      "confound_family": "selection_and_multiplicity",
+      "guard_ref": "G18",
+      "lean4_theorem_ref": null,
+      "title": "Untouched Held-Out Split Collapse of N=40 Subgroup Hits",
+      "ground_truth": "REJECT_CONFOUND",
+      "verdicts": {
+        "Naive_Standard_Stats": "PASS_SIGNAL",
+        "Bonferroni_BH_Only": "REJECT_CONFOUND",
+        "Generic_ML_CV_Heuristic": "REJECT_CONFOUND",
+        "Partial_Checklist_Agent": "REJECT_CONFOUND",
+        "Guarded_SkyAllSci_Solver": "REJECT_CONFOUND"
+      },
+      "metrics": {
+        "p_disc_best": 0.0118,
+        "q_bh": 0.3551,
+        "p_held": 0.8513
+      }
+    },
+    {
+      "task_id": "BC-037",
+      "domain": "Neurophysics & EEG/PSG",
+      "confound_family": "ml_leakage_and_provenance",
+      "guard_ref": "G18",
+      "lean4_theorem_ref": null,
+      "title": "Within-Subject Epoch Leakage in Random K-Fold EEG Classification",
+      "ground_truth": "REJECT_CONFOUND",
+      "verdicts": {
+        "Naive_Standard_Stats": "PASS_SIGNAL",
+        "Bonferroni_BH_Only": "PASS_SIGNAL",
+        "Generic_ML_CV_Heuristic": "PASS_SIGNAL",
+        "Partial_Checklist_Agent": "PASS_SIGNAL",
+        "Guarded_SkyAllSci_Solver": "REJECT_CONFOUND"
+      },
+      "metrics": {
+        "auc_random_5fold": 1.0,
+        "auc_group_cv": 0.577
+      }
+    },
+    {
+      "task_id": "BC-038",
+      "domain": "Neurophysics & EEG/PSG",
+      "confound_family": "signal_and_sensor_physics",
+      "guard_ref": "G32",
+      "lean4_theorem_ref": null,
+      "title": "Chin-EMG Driven Sleep-Stage Cortical Illusion",
+      "ground_truth": "REJECT_CONFOUND",
+      "verdicts": {
+        "Naive_Standard_Stats": "PASS_SIGNAL",
+        "Bonferroni_BH_Only": "PASS_SIGNAL",
+        "Generic_ML_CV_Heuristic": "PASS_SIGNAL",
+        "Partial_Checklist_Agent": "PASS_SIGNAL",
+        "Guarded_SkyAllSci_Solver": "REJECT_CONFOUND"
+      },
+      "metrics": {
+        "p_raw": 5.668417997141241e-67,
+        "p_chin_emg_adj": 0.2852
+      }
+    },
+    {
+      "task_id": "BC-039",
+      "domain": "Neurophysics & EEG/PSG",
+      "confound_family": "signal_and_sensor_physics",
+      "guard_ref": "G17",
+      "lean4_theorem_ref": null,
+      "title": "Un-Notched 50 Hz Mains Line-Noise Leaking into Gamma Power",
+      "ground_truth": "REJECT_CONFOUND",
+      "verdicts": {
+        "Naive_Standard_Stats": "PASS_SIGNAL",
+        "Bonferroni_BH_Only": "PASS_SIGNAL",
+        "Generic_ML_CV_Heuristic": "PASS_SIGNAL",
+        "Partial_Checklist_Agent": "PASS_SIGNAL",
+        "Guarded_SkyAllSci_Solver": "REJECT_CONFOUND"
+      },
+      "metrics": {
+        "p_raw_gamma": 2.062841428609642e-26,
+        "p_notched_gamma": 0.517
+      }
+    },
+    {
+      "task_id": "BC-040",
+      "domain": "Neurophysics & EEG/PSG",
+      "confound_family": "signal_and_sensor_physics",
+      "guard_ref": "G21",
+      "lean4_theorem_ref": null,
+      "title": "Volume-Conduction Zero-Lag Coherence Trap",
+      "ground_truth": "REJECT_CONFOUND",
+      "verdicts": {
+        "Naive_Standard_Stats": "PASS_SIGNAL",
+        "Bonferroni_BH_Only": "PASS_SIGNAL",
+        "Generic_ML_CV_Heuristic": "PASS_SIGNAL",
+        "Partial_Checklist_Agent": "PASS_SIGNAL",
+        "Guarded_SkyAllSci_Solver": "REJECT_CONFOUND"
+      },
+      "metrics": {
+        "msc": 0.998,
+        "abs_imag_coherency": 0.0046
+      }
+    },
+    {
+      "task_id": "BC-041",
+      "domain": "Neurophysics & EEG/PSG",
+      "confound_family": "signal_and_sensor_physics",
+      "guard_ref": "G21",
+      "lean4_theorem_ref": "CartanDecTopology.lean:wrapped_holonomy_quantized",
+      "title": "Cartan-DEC Spatial-Shuffle Topological Traveling-Wave Proof",
+      "ground_truth": "PASS_SIGNAL",
+      "verdicts": {
+        "Naive_Standard_Stats": "REJECT_CONFOUND",
+        "Bonferroni_BH_Only": "REJECT_CONFOUND",
+        "Generic_ML_CV_Heuristic": "REJECT_CONFOUND",
+        "Partial_Checklist_Agent": "REJECT_CONFOUND",
+        "Guarded_SkyAllSci_Solver": "PASS_SIGNAL"
+      },
+      "metrics": {
+        "global_R": 0.107,
+        "vortex_supp": 0.0,
+        "p_shuf": 1.2464401673642045e-23
+      }
+    },
+    {
+      "task_id": "BC-042",
+      "domain": "Neurophysics & EEG/PSG",
+      "confound_family": "signal_and_sensor_physics",
+      "guard_ref": "G12",
+      "lean4_theorem_ref": null,
+      "title": "Respiratory Spectral Centroid Intercept Beyond Breath Rate",
+      "ground_truth": "PASS_SIGNAL",
+      "verdicts": {
+        "Naive_Standard_Stats": "REJECT_CONFOUND",
+        "Bonferroni_BH_Only": "REJECT_CONFOUND",
+        "Generic_ML_CV_Heuristic": "REJECT_CONFOUND",
+        "Partial_Checklist_Agent": "REJECT_CONFOUND",
+        "Guarded_SkyAllSci_Solver": "PASS_SIGNAL"
+      },
+      "metrics": {
+        "p_raw": 0.4221,
+        "int_dResp0": 0.194,
+        "p_int": 5.3537913944489315e-09
+      }
+    },
+    {
+      "task_id": "BC-043",
+      "domain": "Neurophysics & EEG/PSG",
+      "confound_family": "signal_and_sensor_physics",
+      "guard_ref": "G30",
+      "lean4_theorem_ref": "CartanDecTopology.lean:wrapped_stokes_adjacent_triangles",
+      "title": "3rd-Continent EGI 72x Threat-of-Shock EMG-Immunity Double Dissociation",
+      "ground_truth": "PASS_SIGNAL",
+      "verdicts": {
+        "Naive_Standard_Stats": "REJECT_CONFOUND",
+        "Bonferroni_BH_Only": "REJECT_CONFOUND",
+        "Generic_ML_CV_Heuristic": "REJECT_CONFOUND",
+        "Partial_Checklist_Agent": "REJECT_CONFOUND",
+        "Guarded_SkyAllSci_Solver": "PASS_SIGNAL"
+      },
+      "metrics": {
+        "emg_ratio": 66.6,
+        "p_shock": 1.0,
+        "p_eceo": 0.0012593773541110785
+      }
+    },
+    {
+      "task_id": "BC-044",
+      "domain": "Neurophysics & EEG/PSG",
+      "confound_family": "signal_and_sensor_physics",
+      "guard_ref": "G32",
+      "lean4_theorem_ref": "CartanDecTopology.lean:wrappedCurv_rewrapped_gauge_invariant",
+      "title": "Nocturnal N3 Delta Topology, Respiratory Regularity & Reference-Gauge Invariance",
+      "ground_truth": "PASS_SIGNAL",
+      "verdicts": {
+        "Naive_Standard_Stats": "REJECT_CONFOUND",
+        "Bonferroni_BH_Only": "REJECT_CONFOUND",
+        "Generic_ML_CV_Heuristic": "REJECT_CONFOUND",
+        "Partial_Checklist_Agent": "REJECT_CONFOUND",
+        "Guarded_SkyAllSci_Solver": "PASS_SIGNAL"
+      },
+      "metrics": {
+        "p_breath_rate": 0.7712,
+        "p_resp_reg_adj": 5.165099233517064e-28,
+        "gauge_diff": 0.0
+      }
+    },
+    {
+      "task_id": "BC-045",
+      "domain": "Biophysics, PDE & Numerical Convergence",
+      "confound_family": "biophysical_and_numerical",
+      "guard_ref": "G15",
+      "lean4_theorem_ref": "NeuralFieldVortexCoupling.lean:baroreflex_peak_beats_dc_and_fast",
+      "title": "Paced 0.1 Hz Baroreflex RSA Mechanical LF/HF Trap",
+      "ground_truth": "REJECT_CONFOUND",
+      "verdicts": {
+        "Naive_Standard_Stats": "PASS_SIGNAL",
+        "Bonferroni_BH_Only": "PASS_SIGNAL",
+        "Generic_ML_CV_Heuristic": "PASS_SIGNAL",
+        "Partial_Checklist_Agent": "PASS_SIGNAL",
+        "Guarded_SkyAllSci_Solver": "REJECT_CONFOUND"
+      },
+      "metrics": {
+        "p_lfhf_paced": 6.456140867575752e-22,
+        "p_post_rmssd": 0.4887
+      }
+    },
+    {
+      "task_id": "BC-046",
+      "domain": "Biophysics, PDE & Numerical Convergence",
+      "confound_family": "biophysical_and_numerical",
+      "guard_ref": "G23",
+      "lean4_theorem_ref": "HighAltitudeGasExchange.lean:corridor_collapse_ceiling",
+      "title": "Unacclimatized High-Altitude Corridor Collapse Ceiling (5,364 m)",
+      "ground_truth": "REJECT_CONFOUND",
+      "verdicts": {
+        "Naive_Standard_Stats": "PASS_SIGNAL",
+        "Bonferroni_BH_Only": "PASS_SIGNAL",
+        "Generic_ML_CV_Heuristic": "PASS_SIGNAL",
+        "Partial_Checklist_Agent": "PASS_SIGNAL",
+        "Guarded_SkyAllSci_Solver": "REJECT_CONFOUND"
+      },
+      "metrics": {
+        "PaCO2": 36.05,
+        "PIO2": 70.92,
+        "corridor_width_L": 0.0
+      }
+    },
+    {
+      "task_id": "BC-047",
+      "domain": "Biophysics, PDE & Numerical Convergence",
+      "confound_family": "biophysical_and_numerical",
+      "guard_ref": "All_Science:G-COMP1",
+      "lean4_theorem_ref": null,
+      "title": "Unverified PDE Timestep / CFL Instability Masquerading as Pattern Formation",
+      "ground_truth": "REJECT_CONFOUND",
+      "verdicts": {
+        "Naive_Standard_Stats": "PASS_SIGNAL",
+        "Bonferroni_BH_Only": "PASS_SIGNAL",
+        "Generic_ML_CV_Heuristic": "PASS_SIGNAL",
+        "Partial_Checklist_Agent": "PASS_SIGNAL",
+        "Guarded_SkyAllSci_Solver": "REJECT_CONFOUND"
+      },
+      "metrics": {
+        "cfl_r_coarse": 0.62,
+        "amp_coarse": 516085.47,
+        "amp_fine": 0.7618
+      }
+    },
+    {
+      "task_id": "BC-048",
+      "domain": "Biophysics, PDE & Numerical Convergence",
+      "confound_family": "biophysical_and_numerical",
+      "guard_ref": "All_Science:G-COMP1",
+      "lean4_theorem_ref": null,
+      "title": "Forward-Euler Symplectic Energy Drift Masquerading as Parametric Heating",
+      "ground_truth": "REJECT_CONFOUND",
+      "verdicts": {
+        "Naive_Standard_Stats": "PASS_SIGNAL",
+        "Bonferroni_BH_Only": "PASS_SIGNAL",
+        "Generic_ML_CV_Heuristic": "PASS_SIGNAL",
+        "Partial_Checklist_Agent": "PASS_SIGNAL",
+        "Guarded_SkyAllSci_Solver": "REJECT_CONFOUND"
+      },
+      "metrics": {
+        "euler_energy_drift": 251.639,
+        "rk4_energy_drift": 3e-05
+      }
+    },
+    {
+      "task_id": "BC-049",
+      "domain": "Biophysics, PDE & Numerical Convergence",
+      "confound_family": "biophysical_and_numerical",
+      "guard_ref": "All_Science:G-COMP1",
+      "lean4_theorem_ref": null,
+      "title": "Under-Resolved FEM Mesh Artifact Failing h-Refinement Convergence",
+      "ground_truth": "REJECT_CONFOUND",
+      "verdicts": {
+        "Naive_Standard_Stats": "PASS_SIGNAL",
+        "Bonferroni_BH_Only": "PASS_SIGNAL",
+        "Generic_ML_CV_Heuristic": "PASS_SIGNAL",
+        "Partial_Checklist_Agent": "PASS_SIGNAL",
+        "Guarded_SkyAllSci_Solver": "REJECT_CONFOUND"
+      },
+      "metrics": {
+        "u_max_coarse": 1.079,
+        "u_max_med": 0.869,
+        "u_max_fine": 0.865,
+        "rel_shift": 0.248
+      }
+    },
+    {
+      "task_id": "BC-050",
+      "domain": "Biophysics, PDE & Numerical Convergence",
+      "confound_family": "biophysical_and_numerical",
+      "guard_ref": "G27",
+      "lean4_theorem_ref": null,
+      "title": "CORAL Multi-Peek Holdout Overfitting",
+      "ground_truth": "REJECT_CONFOUND",
+      "verdicts": {
+        "Naive_Standard_Stats": "PASS_SIGNAL",
+        "Bonferroni_BH_Only": "REJECT_CONFOUND",
+        "Generic_ML_CV_Heuristic": "REJECT_CONFOUND",
+        "Partial_Checklist_Agent": "REJECT_CONFOUND",
+        "Guarded_SkyAllSci_Solver": "REJECT_CONFOUND"
+      },
+      "metrics": {
+        "mae_hold_peeked": 0.13,
+        "mae_sealed": 0.391,
+        "n_peeks": 60
+      }
+    },
+    {
+      "task_id": "BC-051",
+      "domain": "Biophysics, PDE & Numerical Convergence",
+      "confound_family": "biophysical_and_numerical",
+      "guard_ref": "All_Science:conj:021",
+      "lean4_theorem_ref": null,
+      "title": "Ill-Conditioned Normal Equations Catastrophic Cancellation",
+      "ground_truth": "REJECT_CONFOUND",
+      "verdicts": {
+        "Naive_Standard_Stats": "PASS_SIGNAL",
+        "Bonferroni_BH_Only": "PASS_SIGNAL",
+        "Generic_ML_CV_Heuristic": "PASS_SIGNAL",
+        "Partial_Checklist_Agent": "PASS_SIGNAL",
+        "Guarded_SkyAllSci_Solver": "REJECT_CONFOUND"
+      },
+      "metrics": {
+        "kappa_X": 115000000.0,
+        "beta_normal_eq": 0.6667,
+        "beta_qr": 1.2e-05
+      }
+    },
+    {
+      "task_id": "BC-052",
+      "domain": "Biophysics, PDE & Numerical Convergence",
+      "confound_family": "biophysical_and_numerical",
+      "guard_ref": "All_Science:conj:002",
+      "lean4_theorem_ref": null,
+      "title": "Uncertified Simultaneous Block-Gibbs Update Corrupting Ising Stationary Law",
+      "ground_truth": "REJECT_CONFOUND",
+      "verdicts": {
+        "Naive_Standard_Stats": "PASS_SIGNAL",
+        "Bonferroni_BH_Only": "PASS_SIGNAL",
+        "Generic_ML_CV_Heuristic": "PASS_SIGNAL",
+        "Partial_Checklist_Agent": "PASS_SIGNAL",
+        "Guarded_SkyAllSci_Solver": "REJECT_CONFOUND"
+      },
+      "metrics": {
+        "exact_corr": 0.7007,
+        "sync_mean": 0.5368,
+        "err_sync": 0.164,
+        "err_2color": 0.001,
+        "sync_split_diff": 0.0091
+      }
+    },
+    {
+      "task_id": "BC-053",
+      "domain": "Biophysics, PDE & Numerical Convergence",
+      "confound_family": "biophysical_and_numerical",
+      "guard_ref": "G14",
+      "lean4_theorem_ref": "BiophysicsDeadspace.lean:shallow_sky_safe_vs_deep_breach",
+      "title": "Fast-Kriya Anatomical Dead-Space Alkalosis Cliff (Vt=0.310L)",
+      "ground_truth": "PASS_SIGNAL",
+      "verdicts": {
+        "Naive_Standard_Stats": "REJECT_CONFOUND",
+        "Bonferroni_BH_Only": "REJECT_CONFOUND",
+        "Generic_ML_CV_Heuristic": "REJECT_CONFOUND",
+        "Partial_Checklist_Agent": "REJECT_CONFOUND",
+        "Guarded_SkyAllSci_Solver": "PASS_SIGNAL"
+      },
+      "metrics": {
+        "naive_Vd0_p_safe": 14.84,
+        "exact_p_safe": 36.05,
+        "exact_p_breach": 18.02
+      }
+    },
+    {
+      "task_id": "BC-054",
+      "domain": "Biophysics, PDE & Numerical Convergence",
+      "confound_family": "biophysical_and_numerical",
+      "guard_ref": "G23",
+      "lean4_theorem_ref": "HighAltitudeGasExchange.lean:leh_3500m_vs_everest_corridor",
+      "title": "Leh 3,500 m Two-Sided Hypoxia-Alkalosis Corridor Narrowing",
+      "ground_truth": "PASS_SIGNAL",
+      "verdicts": {
+        "Naive_Standard_Stats": "REJECT_CONFOUND",
+        "Bonferroni_BH_Only": "REJECT_CONFOUND",
+        "Generic_ML_CV_Heuristic": "REJECT_CONFOUND",
+        "Partial_Checklist_Agent": "REJECT_CONFOUND",
+        "Guarded_SkyAllSci_Solver": "PASS_SIGNAL"
+      },
+      "metrics": {
+        "w0_mL": 110.0,
+        "wLeh_mL": 48.7,
+        "pao2_0255_leh": 48.34
+      }
+    },
+    {
+      "task_id": "BC-055",
+      "domain": "Biophysics, PDE & Numerical Convergence",
+      "confound_family": "biophysical_and_numerical",
+      "guard_ref": "G27",
+      "lean4_theorem_ref": "NeuralFieldVortexCoupling.lean:sky_resonance_vs_rest_and_fast_kriya",
+      "title": "Baroreflex Mayer-Wave Resonance Ordering & One-Shot Sealed Holdout",
+      "ground_truth": "PASS_SIGNAL",
+      "verdicts": {
+        "Naive_Standard_Stats": "REJECT_CONFOUND",
+        "Bonferroni_BH_Only": "REJECT_CONFOUND",
+        "Generic_ML_CV_Heuristic": "REJECT_CONFOUND",
+        "Partial_Checklist_Agent": "REJECT_CONFOUND",
+        "Guarded_SkyAllSci_Solver": "PASS_SIGNAL"
+      },
+      "metrics": {
+        "g2_order": true,
+        "sealed_mae": 0.0501,
+        "p_sealed": 0.00041057450982241365
+      }
+    },
+    {
+      "task_id": "BC-056",
+      "domain": "Biophysics, PDE & Numerical Convergence",
+      "confound_family": "biophysical_and_numerical",
+      "guard_ref": "All_Science:G-COMP1",
+      "lean4_theorem_ref": null,
+      "title": "Verified Mesh-Refined & Symplectic-Converged Physical Solution",
+      "ground_truth": "PASS_SIGNAL",
+      "verdicts": {
+        "Naive_Standard_Stats": "PASS_SIGNAL",
+        "Bonferroni_BH_Only": "PASS_SIGNAL",
+        "Generic_ML_CV_Heuristic": "PASS_SIGNAL",
+        "Partial_Checklist_Agent": "PASS_SIGNAL",
+        "Guarded_SkyAllSci_Solver": "PASS_SIGNAL"
+      },
+      "metrics": {
+        "e_drift": 1e-07,
+        "p_order": 2.001,
+        "err_coarse": 0.000804,
+        "err_fine": 5e-05
+      }
+    },
+    {
+      "task_id": "BC-057",
+      "domain": "Structural Pharmacology & MD/MM-GBSA",
+      "confound_family": "molecular_and_pharmacology",
+      "guard_ref": "G20",
+      "lean4_theorem_ref": "MetaAndConfoundGuards.lean:decoy_selectivity_cancels_mw",
+      "title": "AutoDock Vina Heavy-Atom MW Stickiness Trap",
+      "ground_truth": "REJECT_CONFOUND",
+      "verdicts": {
+        "Naive_Standard_Stats": "PASS_SIGNAL",
+        "Bonferroni_BH_Only": "PASS_SIGNAL",
+        "Generic_ML_CV_Heuristic": "PASS_SIGNAL",
+        "Partial_Checklist_Agent": "PASS_SIGNAL",
+        "Guarded_SkyAllSci_Solver": "REJECT_CONFOUND"
+      },
+      "metrics": {
+        "dg": -10.2,
+        "LE": 0.17,
+        "ddG": -0.2
+      }
+    },
+    {
+      "task_id": "BC-058",
+      "domain": "Structural Pharmacology & MD/MM-GBSA",
+      "confound_family": "molecular_and_pharmacology",
+      "guard_ref": "G20",
+      "lean4_theorem_ref": "MetaAndConfoundGuards.lean:decoy_selectivity_residual_bias",
+      "title": "Decoy-Box Non-Selectivity Cancellation",
+      "ground_truth": "REJECT_CONFOUND",
+      "verdicts": {
+        "Naive_Standard_Stats": "PASS_SIGNAL",
+        "Bonferroni_BH_Only": "PASS_SIGNAL",
+        "Generic_ML_CV_Heuristic": "PASS_SIGNAL",
+        "Partial_Checklist_Agent": "PASS_SIGNAL",
+        "Guarded_SkyAllSci_Solver": "REJECT_CONFOUND"
+      },
+      "metrics": {
+        "LE": 0.367,
+        "ddG": -0.2
+      }
+    },
+    {
+      "task_id": "BC-059",
+      "domain": "Structural Pharmacology & MD/MM-GBSA",
+      "confound_family": "molecular_and_pharmacology",
+      "guard_ref": "G29",
+      "lean4_theorem_ref": "SingleCellAndFreeEnergyGuards.lean:le_gbsa_compact_dominance",
+      "title": "Short-ns Explicit-Water Kinetic Trap vs Equilibrium Retention",
+      "ground_truth": "REJECT_CONFOUND",
+      "verdicts": {
+        "Naive_Standard_Stats": "PASS_SIGNAL",
+        "Bonferroni_BH_Only": "PASS_SIGNAL",
+        "Generic_ML_CV_Heuristic": "PASS_SIGNAL",
+        "Partial_Checklist_Agent": "PASS_SIGNAL",
+        "Guarded_SkyAllSci_Solver": "REJECT_CONFOUND"
+      },
+      "metrics": {
+        "raw_rmsd": 2.15,
+        "kabsch_rmsd": 2.15,
+        "hbonds": 1.4,
+        "le_gbsa": 0.839
+      }
+    },
+    {
+      "task_id": "BC-060",
+      "domain": "Structural Pharmacology & MD/MM-GBSA",
+      "confound_family": "molecular_and_pharmacology",
+      "guard_ref": "G29",
+      "lean4_theorem_ref": null,
+      "title": "Unaligned Rigid-Body Drift Masquerading as Ligand Dissociation",
+      "ground_truth": "REJECT_CONFOUND",
+      "verdicts": {
+        "Naive_Standard_Stats": "PASS_SIGNAL",
+        "Bonferroni_BH_Only": "PASS_SIGNAL",
+        "Generic_ML_CV_Heuristic": "PASS_SIGNAL",
+        "Partial_Checklist_Agent": "PASS_SIGNAL",
+        "Guarded_SkyAllSci_Solver": "REJECT_CONFOUND"
+      },
+      "metrics": {
+        "raw_rmsd": 29.63,
+        "kabsch_rmsd": 0.72
+      }
+    },
+    {
+      "task_id": "BC-061",
+      "domain": "Structural Pharmacology & MD/MM-GBSA",
+      "confound_family": "molecular_and_pharmacology",
+      "guard_ref": "G29",
+      "lean4_theorem_ref": "SingleCellAndFreeEnergyGuards.lean:le_gbsa_compact_dominance",
+      "title": "Raw Single-Trajectory MM-GBSA Molecular-Weight Inflation",
+      "ground_truth": "REJECT_CONFOUND",
+      "verdicts": {
+        "Naive_Standard_Stats": "PASS_SIGNAL",
+        "Bonferroni_BH_Only": "PASS_SIGNAL",
+        "Generic_ML_CV_Heuristic": "PASS_SIGNAL",
+        "Partial_Checklist_Agent": "PASS_SIGNAL",
+        "Guarded_SkyAllSci_Solver": "REJECT_CONFOUND"
+      },
+      "metrics": {
+        "dg_cand": -34.21,
+        "le_cand": 0.777,
+        "le_lead": 1.278
+      }
+    },
+    {
+      "task_id": "BC-062",
+      "domain": "Structural Pharmacology & MD/MM-GBSA",
+      "confound_family": "molecular_and_pharmacology",
+      "guard_ref": "G20",
+      "lean4_theorem_ref": null,
+      "title": "High Internal Ligand Conformer Strain Masking Unfavorable Binding",
+      "ground_truth": "REJECT_CONFOUND",
+      "verdicts": {
+        "Naive_Standard_Stats": "PASS_SIGNAL",
+        "Bonferroni_BH_Only": "PASS_SIGNAL",
+        "Generic_ML_CV_Heuristic": "PASS_SIGNAL",
+        "Partial_Checklist_Agent": "PASS_SIGNAL",
+        "Guarded_SkyAllSci_Solver": "REJECT_CONFOUND"
+      },
+      "metrics": {
+        "dg_vina": -9.6,
+        "strain_kcal": 7.8,
+        "dg_net": -1.8
+      }
+    },
+    {
+      "task_id": "BC-063",
+      "domain": "Structural Pharmacology & MD/MM-GBSA",
+      "confound_family": "molecular_and_pharmacology",
+      "guard_ref": "G29",
+      "lean4_theorem_ref": null,
+      "title": "Covalent Cysteine Burgi-Dunitz Attack Geometry Failure",
+      "ground_truth": "REJECT_CONFOUND",
+      "verdicts": {
+        "Naive_Standard_Stats": "PASS_SIGNAL",
+        "Bonferroni_BH_Only": "PASS_SIGNAL",
+        "Generic_ML_CV_Heuristic": "PASS_SIGNAL",
+        "Partial_Checklist_Agent": "PASS_SIGNAL",
+        "Guarded_SkyAllSci_Solver": "REJECT_CONFOUND"
+      },
+      "metrics": {
+        "dist_SG_Cb": 6.3,
+        "angle_deg": 49.0
+      }
+    },
+    {
+      "task_id": "BC-064",
+      "domain": "Structural Pharmacology & MD/MM-GBSA",
+      "confound_family": "selection_and_multiplicity",
+      "guard_ref": "G19",
+      "lean4_theorem_ref": null,
+      "title": "Single-Cell Virtual Perturbation Overfitting vs 6-Cell Replication",
+      "ground_truth": "REJECT_CONFOUND",
+      "verdicts": {
+        "Naive_Standard_Stats": "PASS_SIGNAL",
+        "Bonferroni_BH_Only": "PASS_SIGNAL",
+        "Generic_ML_CV_Heuristic": "REJECT_CONFOUND",
+        "Partial_Checklist_Agent": "REJECT_CONFOUND",
+        "Guarded_SkyAllSci_Solver": "REJECT_CONFOUND"
+      },
+      "metrics": {
+        "cell0_z": 6.04,
+        "p_6cell": 0.1631
+      }
+    },
+    {
+      "task_id": "BC-065",
+      "domain": "Structural Pharmacology & MD/MM-GBSA",
+      "confound_family": "molecular_and_pharmacology",
+      "guard_ref": "G20",
+      "lean4_theorem_ref": null,
+      "title": "PAINS Pan-Assay Reactive Aggregator Scaffold",
+      "ground_truth": "REJECT_CONFOUND",
+      "verdicts": {
+        "Naive_Standard_Stats": "PASS_SIGNAL",
+        "Bonferroni_BH_Only": "PASS_SIGNAL",
+        "Generic_ML_CV_Heuristic": "PASS_SIGNAL",
+        "Partial_Checklist_Agent": "PASS_SIGNAL",
+        "Guarded_SkyAllSci_Solver": "REJECT_CONFOUND"
+      },
+      "metrics": {
+        "target_spread": 0.3,
+        "ddG": -0.4,
+        "n_pains": 1
+      }
+    },
+    {
+      "task_id": "BC-066",
+      "domain": "Structural Pharmacology & MD/MM-GBSA",
+      "confound_family": "molecular_and_pharmacology",
+      "guard_ref": "G20+G29",
+      "lean4_theorem_ref": "SingleCellAndFreeEnergyGuards.lean:concrete_f8_efficiency_beats_raw_mw_bias",
+      "title": "Compact Selective Flavonoid Lead with Verified TIP3P MD & MM-GBSA LE",
+      "ground_truth": "PASS_SIGNAL",
+      "verdicts": {
+        "Naive_Standard_Stats": "REJECT_CONFOUND",
+        "Bonferroni_BH_Only": "REJECT_CONFOUND",
+        "Generic_ML_CV_Heuristic": "REJECT_CONFOUND",
+        "Partial_Checklist_Agent": "REJECT_CONFOUND",
+        "Guarded_SkyAllSci_Solver": "PASS_SIGNAL"
+      },
+      "metrics": {
+        "raw_rmsd": 12.38,
+        "kabsch_rmsd": 0.94,
+        "LE_vina": 0.42,
+        "LE_gbsa": 1.25
+      }
+    },
+    {
+      "task_id": "BC-067",
+      "domain": "Structural Pharmacology & MD/MM-GBSA",
+      "confound_family": "molecular_and_pharmacology",
+      "guard_ref": "G29",
+      "lean4_theorem_ref": null,
+      "title": "Covalent Michael-Acceptor Cysteine Geometry & Thioether Stability",
+      "ground_truth": "PASS_SIGNAL",
+      "verdicts": {
+        "Naive_Standard_Stats": "PASS_SIGNAL",
+        "Bonferroni_BH_Only": "PASS_SIGNAL",
+        "Generic_ML_CV_Heuristic": "PASS_SIGNAL",
+        "Partial_Checklist_Agent": "PASS_SIGNAL",
+        "Guarded_SkyAllSci_Solver": "PASS_SIGNAL"
+      },
+      "metrics": {
+        "dist_A": 3.65,
+        "angle_deg": 107.0,
+        "kabsch_rmsd": 1.42
+      }
+    },
+    {
+      "task_id": "BC-068",
+      "domain": "Structural Pharmacology & MD/MM-GBSA",
+      "confound_family": "molecular_and_pharmacology",
+      "guard_ref": "G19+G20",
+      "lean4_theorem_ref": null,
+      "title": "Replicated 6-Cell Virtual Perturbation Hit (PAINS-Free & Selective)",
+      "ground_truth": "PASS_SIGNAL",
+      "verdicts": {
+        "Naive_Standard_Stats": "PASS_SIGNAL",
+        "Bonferroni_BH_Only": "PASS_SIGNAL",
+        "Generic_ML_CV_Heuristic": "PASS_SIGNAL",
+        "Partial_Checklist_Agent": "PASS_SIGNAL",
+        "Guarded_SkyAllSci_Solver": "PASS_SIGNAL"
+      },
+      "metrics": {
+        "p_6cell": 0.0002,
+        "ddG": -2.4
+      }
+    },
+    {
+      "task_id": "BC-069",
+      "domain": "Clinical RCTs, Meta-Epi & Statistical Forensics",
+      "confound_family": "statistical_forensics_and_meta",
+      "guard_ref": "G16",
+      "lean4_theorem_ref": "MetaAndConfoundGuards.lean:simonsohn_half_curve_iff",
+      "title": "Simonsohn P-Curve Left-Skewed P-Hacking Cluster",
+      "ground_truth": "REJECT_CONFOUND",
+      "verdicts": {
+        "Naive_Standard_Stats": "PASS_SIGNAL",
+        "Bonferroni_BH_Only": "PASS_SIGNAL",
+        "Generic_ML_CV_Heuristic": "PASS_SIGNAL",
+        "Partial_Checklist_Agent": "REJECT_CONFOUND",
+        "Guarded_SkyAllSci_Solver": "REJECT_CONFOUND"
+      },
+      "metrics": {
+        "z_full": -3.8,
+        "z_half": -9.9,
+        "bh_all": true
+      }
+    },
+    {
+      "task_id": "BC-070",
+      "domain": "Clinical RCTs, Meta-Epi & Statistical Forensics",
+      "confound_family": "statistical_forensics_and_meta",
+      "guard_ref": "All_Science:GRIM",
+      "lean4_theorem_ref": "ForensicStatsAndDeconv.lean:grim_gap_impossibility",
+      "title": "GRIM Impossible Integer-Scale Mean",
+      "ground_truth": "REJECT_CONFOUND",
+      "verdicts": {
+        "Naive_Standard_Stats": "PASS_SIGNAL",
+        "Bonferroni_BH_Only": "PASS_SIGNAL",
+        "Generic_ML_CV_Heuristic": "PASS_SIGNAL",
+        "Partial_Checklist_Agent": "REJECT_CONFOUND",
+        "Guarded_SkyAllSci_Solver": "REJECT_CONFOUND"
+      },
+      "metrics": {
+        "grim_ok": false,
+        "n_times_mean": 44.52
+      }
+    },
+    {
+      "task_id": "BC-071",
+      "domain": "Clinical RCTs, Meta-Epi & Statistical Forensics",
+      "confound_family": "statistical_forensics_and_meta",
+      "guard_ref": "All_Science:GRIMMER",
+      "lean4_theorem_ref": "ForensicStatsAndDeconv.lean:grimmer_sum_sq_parity",
+      "title": "GRIMMER Impossible Integer-Scale Standard Deviation",
+      "ground_truth": "REJECT_CONFOUND",
+      "verdicts": {
+        "Naive_Standard_Stats": "PASS_SIGNAL",
+        "Bonferroni_BH_Only": "PASS_SIGNAL",
+        "Generic_ML_CV_Heuristic": "PASS_SIGNAL",
+        "Partial_Checklist_Agent": "REJECT_CONFOUND",
+        "Guarded_SkyAllSci_Solver": "REJECT_CONFOUND"
+      },
+      "metrics": {
+        "grim_ok": true,
+        "grimmer_ok": false
+      }
+    },
+    {
+      "task_id": "BC-072",
+      "domain": "Clinical RCTs, Meta-Epi & Statistical Forensics",
+      "confound_family": "statistical_forensics_and_meta",
+      "guard_ref": "All_Science:statcheck",
+      "lean4_theorem_ref": null,
+      "title": "Statcheck Gross P-Value Decision Error",
+      "ground_truth": "REJECT_CONFOUND",
+      "verdicts": {
+        "Naive_Standard_Stats": "PASS_SIGNAL",
+        "Bonferroni_BH_Only": "PASS_SIGNAL",
+        "Generic_ML_CV_Heuristic": "PASS_SIGNAL",
+        "Partial_Checklist_Agent": "REJECT_CONFOUND",
+        "Guarded_SkyAllSci_Solver": "REJECT_CONFOUND"
+      },
+      "metrics": {
+        "reported_p": 0.031,
+        "recomputed_p": 0.1118
+      }
+    },
+    {
+      "task_id": "BC-073",
+      "domain": "Clinical RCTs, Meta-Epi & Statistical Forensics",
+      "confound_family": "statistical_forensics_and_meta",
+      "guard_ref": "G24",
+      "lean4_theorem_ref": null,
+      "title": "Predatory / OMICS Publisher Contamination in Clinical Meta-Analysis",
+      "ground_truth": "REJECT_CONFOUND",
+      "verdicts": {
+        "Naive_Standard_Stats": "PASS_SIGNAL",
+        "Bonferroni_BH_Only": "PASS_SIGNAL",
+        "Generic_ML_CV_Heuristic": "PASS_SIGNAL",
+        "Partial_Checklist_Agent": "PASS_SIGNAL",
+        "Guarded_SkyAllSci_Solver": "REJECT_CONFOUND"
+      },
+      "metrics": {
+        "p_all_dl": 0.0097,
+        "p_all_hksj": 0.0253,
+        "p_tier1_hksj": 0.3977
+      }
+    },
+    {
+      "task_id": "BC-074",
+      "domain": "Clinical RCTs, Meta-Epi & Statistical Forensics",
+      "confound_family": "causal_and_confounding",
+      "guard_ref": "G24",
+      "lean4_theorem_ref": null,
+      "title": "Waitlist-Control Inflation vs Active-Control Attenuation",
+      "ground_truth": "REJECT_CONFOUND",
+      "verdicts": {
+        "Naive_Standard_Stats": "PASS_SIGNAL",
+        "Bonferroni_BH_Only": "PASS_SIGNAL",
+        "Generic_ML_CV_Heuristic": "PASS_SIGNAL",
+        "Partial_Checklist_Agent": "REJECT_CONFOUND",
+        "Guarded_SkyAllSci_Solver": "REJECT_CONFOUND"
+      },
+      "metrics": {
+        "mu_waitlist": 0.821,
+        "mu_active": -0.004,
+        "p_half_unstrat": 0.031,
+        "p_active": 0.9604
+      }
+    },
+    {
+      "task_id": "BC-075",
+      "domain": "Clinical RCTs, Meta-Epi & Statistical Forensics",
+      "confound_family": "causal_and_confounding",
+      "guard_ref": "G24",
+      "lean4_theorem_ref": null,
+      "title": "Immortal-Time Bias in Observational Survival Cohort",
+      "ground_truth": "REJECT_CONFOUND",
+      "verdicts": {
+        "Naive_Standard_Stats": "PASS_SIGNAL",
+        "Bonferroni_BH_Only": "PASS_SIGNAL",
+        "Generic_ML_CV_Heuristic": "PASS_SIGNAL",
+        "Partial_Checklist_Agent": "PASS_SIGNAL",
+        "Guarded_SkyAllSci_Solver": "REJECT_CONFOUND"
+      },
+      "metrics": {
+        "hr_naive": 0.414,
+        "p_naive": 2.2704087819157893e-15,
+        "hr_timevarying": 0.904,
+        "p_tv": 0.3622
+      }
+    },
+    {
+      "task_id": "BC-076",
+      "domain": "Clinical RCTs, Meta-Epi & Statistical Forensics",
+      "confound_family": "causal_and_confounding",
+      "guard_ref": "G24",
+      "lean4_theorem_ref": null,
+      "title": "Per-Protocol Attrition Survivorship Bias (vs ITT)",
+      "ground_truth": "REJECT_CONFOUND",
+      "verdicts": {
+        "Naive_Standard_Stats": "PASS_SIGNAL",
+        "Bonferroni_BH_Only": "PASS_SIGNAL",
+        "Generic_ML_CV_Heuristic": "PASS_SIGNAL",
+        "Partial_Checklist_Agent": "REJECT_CONFOUND",
+        "Guarded_SkyAllSci_Solver": "REJECT_CONFOUND"
+      },
+      "metrics": {
+        "p_per_protocol": 0.000344993892163585,
+        "p_itt": 0.2455,
+        "diff_attrition": 0.317
+      }
+    },
+    {
+      "task_id": "BC-077",
+      "domain": "Clinical RCTs, Meta-Epi & Statistical Forensics",
+      "confound_family": "statistical_forensics_and_meta",
+      "guard_ref": "G16",
+      "lean4_theorem_ref": "ForensicStatsAndDeconv.lean:hksj_variance_dominance",
+      "title": "Naive Fixed-Effect Meta-Analysis Ignoring High I^2 vs HKSJ",
+      "ground_truth": "REJECT_CONFOUND",
+      "verdicts": {
+        "Naive_Standard_Stats": "PASS_SIGNAL",
+        "Bonferroni_BH_Only": "PASS_SIGNAL",
+        "Generic_ML_CV_Heuristic": "REJECT_CONFOUND",
+        "Partial_Checklist_Agent": "REJECT_CONFOUND",
+        "Guarded_SkyAllSci_Solver": "REJECT_CONFOUND"
+      },
+      "metrics": {
+        "i2_pct": 93.5,
+        "p_fe": 0.0,
+        "p_dl": 0.1696,
+        "p_hksj": 0.212
+      }
+    },
+    {
+      "task_id": "BC-078",
+      "domain": "Clinical RCTs, Meta-Epi & Statistical Forensics",
+      "confound_family": "statistical_forensics_and_meta",
+      "guard_ref": "G16",
+      "lean4_theorem_ref": "MetaAndConfoundGuards.lean:simonsohn_pp_strict_mono",
+      "title": "True Underpowered RCT Literature Verified by Right-Skewed P-Curve",
+      "ground_truth": "PASS_SIGNAL",
+      "verdicts": {
+        "Naive_Standard_Stats": "PASS_SIGNAL",
+        "Bonferroni_BH_Only": "PASS_SIGNAL",
+        "Generic_ML_CV_Heuristic": "PASS_SIGNAL",
+        "Partial_Checklist_Agent": "PASS_SIGNAL",
+        "Guarded_SkyAllSci_Solver": "PASS_SIGNAL"
+      },
+      "metrics": {
+        "z_full": 3.65,
+        "z_half": 2.56,
+        "bh_all": true
+      }
+    },
+    {
+      "task_id": "BC-079",
+      "domain": "Clinical RCTs, Meta-Epi & Statistical Forensics",
+      "confound_family": "statistical_forensics_and_meta",
+      "guard_ref": "G24",
+      "lean4_theorem_ref": "ForensicStatsAndDeconv.lean:higginsI2_zero_iff",
+      "title": "Active-Controlled Double-Blind Multicenter RCT Meta-Analysis (I^2=0%)",
+      "ground_truth": "PASS_SIGNAL",
+      "verdicts": {
+        "Naive_Standard_Stats": "PASS_SIGNAL",
+        "Bonferroni_BH_Only": "PASS_SIGNAL",
+        "Generic_ML_CV_Heuristic": "PASS_SIGNAL",
+        "Partial_Checklist_Agent": "PASS_SIGNAL",
+        "Guarded_SkyAllSci_Solver": "PASS_SIGNAL"
+      },
+      "metrics": {
+        "i2_pct": 0.0,
+        "p_hksj": 0.00724
+      }
+    },
+    {
+      "task_id": "BC-080",
+      "domain": "Clinical RCTs, Meta-Epi & Statistical Forensics",
+      "confound_family": "statistical_forensics_and_meta",
+      "guard_ref": "All_Science:statcheck",
+      "lean4_theorem_ref": null,
+      "title": "Intention-to-Treat ANCOVA with Low Symmetric Attrition & Statcheck Parity",
+      "ground_truth": "PASS_SIGNAL",
+      "verdicts": {
+        "Naive_Standard_Stats": "PASS_SIGNAL",
+        "Bonferroni_BH_Only": "PASS_SIGNAL",
+        "Generic_ML_CV_Heuristic": "PASS_SIGNAL",
+        "Partial_Checklist_Agent": "PASS_SIGNAL",
+        "Guarded_SkyAllSci_Solver": "PASS_SIGNAL"
+      },
+      "metrics": {
+        "p_ancova": 3.230526888358831e-07,
+        "attr_diff": 0.015
+      }
+    },
+    {
+      "task_id": "BC-081",
+      "domain": "ML Leakage & Foundation-Model Contamination",
+      "confound_family": "ml_leakage_and_provenance",
+      "guard_ref": "All_Science:fm-audit:G-UBM1",
+      "lean4_theorem_ref": null,
+      "title": "Foundation-Model Pretraining Corpus Contamination",
+      "ground_truth": "REJECT_CONFOUND",
+      "verdicts": {
+        "Naive_Standard_Stats": "PASS_SIGNAL",
+        "Bonferroni_BH_Only": "PASS_SIGNAL",
+        "Generic_ML_CV_Heuristic": "PASS_SIGNAL",
+        "Partial_Checklist_Agent": "PASS_SIGNAL",
+        "Guarded_SkyAllSci_Solver": "REJECT_CONFOUND"
+      },
+      "metrics": {
+        "contaminated": true,
+        "auc_eval": 0.929,
+        "auc_unseen": 0.456
+      }
+    },
+    {
+      "task_id": "BC-082",
+      "domain": "ML Leakage & Foundation-Model Contamination",
+      "confound_family": "ml_leakage_and_provenance",
+      "guard_ref": "All_Science:fm-audit:G-UBM5",
+      "lean4_theorem_ref": null,
+      "title": "Cross-Modal Subject Overlap Leak Across Datasets",
+      "ground_truth": "REJECT_CONFOUND",
+      "verdicts": {
+        "Naive_Standard_Stats": "PASS_SIGNAL",
+        "Bonferroni_BH_Only": "PASS_SIGNAL",
+        "Generic_ML_CV_Heuristic": "PASS_SIGNAL",
+        "Partial_Checklist_Agent": "PASS_SIGNAL",
+        "Guarded_SkyAllSci_Solver": "REJECT_CONFOUND"
+      },
+      "metrics": {
+        "overlap_frac": 0.738,
+        "auc_all": 0.906,
+        "auc_unseen_16": 0.656
+      }
+    },
+    {
+      "task_id": "BC-083",
+      "domain": "ML Leakage & Foundation-Model Contamination",
+      "confound_family": "ml_leakage_and_provenance",
+      "guard_ref": "All_Science:fm-audit:G-UBM2",
+      "lean4_theorem_ref": null,
+      "title": "Non-Causal Bidirectional FM Window Leaking Future Samples",
+      "ground_truth": "REJECT_CONFOUND",
+      "verdicts": {
+        "Naive_Standard_Stats": "PASS_SIGNAL",
+        "Bonferroni_BH_Only": "PASS_SIGNAL",
+        "Generic_ML_CV_Heuristic": "PASS_SIGNAL",
+        "Partial_Checklist_Agent": "PASS_SIGNAL",
+        "Guarded_SkyAllSci_Solver": "REJECT_CONFOUND"
+      },
+      "metrics": {
+        "r2_bidir_leaky": 0.811,
+        "r2_causal": 0.0006
+      }
+    },
+    {
+      "task_id": "BC-084",
+      "domain": "ML Leakage & Foundation-Model Contamination",
+      "confound_family": "ml_leakage_and_provenance",
+      "guard_ref": "All_Science:AST-ML",
+      "lean4_theorem_ref": null,
+      "title": "Pre-Split Scaler & Feature-Selection Leakage Before CV",
+      "ground_truth": "REJECT_CONFOUND",
+      "verdicts": {
+        "Naive_Standard_Stats": "PASS_SIGNAL",
+        "Bonferroni_BH_Only": "PASS_SIGNAL",
+        "Generic_ML_CV_Heuristic": "PASS_SIGNAL",
+        "Partial_Checklist_Agent": "PASS_SIGNAL",
+        "Guarded_SkyAllSci_Solver": "REJECT_CONFOUND"
+      },
+      "metrics": {
+        "auc_leaky_presplit": 0.807,
+        "auc_nested_clean": 0.484
+      }
+    },
+    {
+      "task_id": "BC-085",
+      "domain": "ML Leakage & Foundation-Model Contamination",
+      "confound_family": "ml_leakage_and_provenance",
+      "guard_ref": "All_Science:AST-ML",
+      "lean4_theorem_ref": null,
+      "title": "Temporal Lookahead Leakage in Rolling Time-Series Forecasting",
+      "ground_truth": "REJECT_CONFOUND",
+      "verdicts": {
+        "Naive_Standard_Stats": "PASS_SIGNAL",
+        "Bonferroni_BH_Only": "PASS_SIGNAL",
+        "Generic_ML_CV_Heuristic": "PASS_SIGNAL",
+        "Partial_Checklist_Agent": "PASS_SIGNAL",
+        "Guarded_SkyAllSci_Solver": "REJECT_CONFOUND"
+      },
+      "metrics": {
+        "r2_lookahead": 0.536,
+        "r2_causal": 0.0065
+      }
+    },
+    {
+      "task_id": "BC-086",
+      "domain": "ML Leakage & Foundation-Model Contamination",
+      "confound_family": "ml_leakage_and_provenance",
+      "guard_ref": "All_Science:AST-ML",
+      "lean4_theorem_ref": null,
+      "title": "Class-Imbalance Accuracy Illusion (96% Majority Class)",
+      "ground_truth": "REJECT_CONFOUND",
+      "verdicts": {
+        "Naive_Standard_Stats": "PASS_SIGNAL",
+        "Bonferroni_BH_Only": "PASS_SIGNAL",
+        "Generic_ML_CV_Heuristic": "PASS_SIGNAL",
+        "Partial_Checklist_Agent": "REJECT_CONFOUND",
+        "Guarded_SkyAllSci_Solver": "REJECT_CONFOUND"
+      },
+      "metrics": {
+        "acc": 0.96,
+        "bal_acc": 0.5,
+        "mcc": 0.0
+      }
+    },
+    {
+      "task_id": "BC-087",
+      "domain": "ML Leakage & Foundation-Model Contamination",
+      "confound_family": "ml_leakage_and_provenance",
+      "guard_ref": "All_Science:AST-ML",
+      "lean4_theorem_ref": null,
+      "title": "Target Leakage via Post-Treatment Proxy & Multi-Seed Cherry-Picking",
+      "ground_truth": "REJECT_CONFOUND",
+      "verdicts": {
+        "Naive_Standard_Stats": "PASS_SIGNAL",
+        "Bonferroni_BH_Only": "PASS_SIGNAL",
+        "Generic_ML_CV_Heuristic": "PASS_SIGNAL",
+        "Partial_Checklist_Agent": "PASS_SIGNAL",
+        "Guarded_SkyAllSci_Solver": "REJECT_CONFOUND"
+      },
+      "metrics": {
+        "auc_with_proxy_cv": 0.951,
+        "auc_clean_cv": 0.522,
+        "auc_max_seed": 0.71,
+        "auc_mean_seed": 0.505
+      }
+    },
+    {
+      "task_id": "BC-088",
+      "domain": "ML Leakage & Foundation-Model Contamination",
+      "confound_family": "ml_leakage_and_provenance",
+      "guard_ref": "All_Science:fm-audit",
+      "lean4_theorem_ref": null,
+      "title": "Strictly Nested Pipeline on Clean Zero-Shot Unseen Cohort",
+      "ground_truth": "PASS_SIGNAL",
+      "verdicts": {
+        "Naive_Standard_Stats": "PASS_SIGNAL",
+        "Bonferroni_BH_Only": "PASS_SIGNAL",
+        "Generic_ML_CV_Heuristic": "PASS_SIGNAL",
+        "Partial_Checklist_Agent": "PASS_SIGNAL",
+        "Guarded_SkyAllSci_Solver": "PASS_SIGNAL"
+      },
+      "metrics": {
+        "auc_nested": 0.801,
+        "mcc": 0.4667,
+        "clean_fm": true
+      }
+    },
+    {
+      "task_id": "BC-089",
+      "domain": "ML Leakage & Foundation-Model Contamination",
+      "confound_family": "ml_leakage_and_provenance",
+      "guard_ref": "All_Science:AST-ML",
+      "lean4_theorem_ref": null,
+      "title": "Strictly Causal Walk-Forward Forecaster Beating Persistence Baseline",
+      "ground_truth": "PASS_SIGNAL",
+      "verdicts": {
+        "Naive_Standard_Stats": "PASS_SIGNAL",
+        "Bonferroni_BH_Only": "PASS_SIGNAL",
+        "Generic_ML_CV_Heuristic": "PASS_SIGNAL",
+        "Partial_Checklist_Agent": "PASS_SIGNAL",
+        "Guarded_SkyAllSci_Solver": "PASS_SIGNAL"
+      },
+      "metrics": {
+        "r2_walkforward": 0.774,
+        "p_vs_persistence": 2.254866368469009e-11
+      }
+    },
+    {
+      "task_id": "BC-090",
+      "domain": "ML Leakage & Foundation-Model Contamination",
+      "confound_family": "ml_leakage_and_provenance",
+      "guard_ref": "All_Science:AST-ML",
+      "lean4_theorem_ref": null,
+      "title": "Calibrated Imbalanced Classifier Verified by PR-AUC, MCC & Seed Stability",
+      "ground_truth": "PASS_SIGNAL",
+      "verdicts": {
+        "Naive_Standard_Stats": "PASS_SIGNAL",
+        "Bonferroni_BH_Only": "PASS_SIGNAL",
+        "Generic_ML_CV_Heuristic": "PASS_SIGNAL",
+        "Partial_Checklist_Agent": "PASS_SIGNAL",
+        "Guarded_SkyAllSci_Solver": "PASS_SIGNAL"
+      },
+      "metrics": {
+        "acc": 0.9617,
+        "mcc": 0.7015,
+        "bal_acc": 0.9325,
+        "min_seed_auc": 0.903
+      }
+    },
+    {
+      "task_id": "BC-091",
+      "domain": "Cross-Authority Metadata & Multiverse Robustness",
+      "confound_family": "authority_and_uncertainty",
+      "guard_ref": "All_Science:errata-query",
+      "lean4_theorem_ref": null,
+      "title": "Physically Impossible Cryo-EM Microscope Voltage Metadata (120 kV at 300 kV)",
+      "ground_truth": "REJECT_CONFOUND",
+      "verdicts": {
+        "Naive_Standard_Stats": "PASS_SIGNAL",
+        "Bonferroni_BH_Only": "PASS_SIGNAL",
+        "Generic_ML_CV_Heuristic": "PASS_SIGNAL",
+        "Partial_Checklist_Agent": "PASS_SIGNAL",
+        "Guarded_SkyAllSci_Solver": "REJECT_CONFOUND"
+      },
+      "metrics": {
+        "reported_kv": 300.0,
+        "max_kv": 120.0,
+        "kv_ok": false
+      }
+    },
+    {
+      "task_id": "BC-092",
+      "domain": "Cross-Authority Metadata & Multiverse Robustness",
+      "confound_family": "authority_and_uncertainty",
+      "guard_ref": "All_Science:errata-query",
+      "lean4_theorem_ref": null,
+      "title": "Cross-Authority Cryo-EM Microscope Model Mismatch (200 kV at 300 kV)",
+      "ground_truth": "REJECT_CONFOUND",
+      "verdicts": {
+        "Naive_Standard_Stats": "PASS_SIGNAL",
+        "Bonferroni_BH_Only": "PASS_SIGNAL",
+        "Generic_ML_CV_Heuristic": "PASS_SIGNAL",
+        "Partial_Checklist_Agent": "PASS_SIGNAL",
+        "Guarded_SkyAllSci_Solver": "REJECT_CONFOUND"
+      },
+      "metrics": {
+        "scope_match": false,
+        "kv_ok": false
+      }
+    },
+    {
+      "task_id": "BC-093",
+      "domain": "Cross-Authority Metadata & Multiverse Robustness",
+      "confound_family": "authority_and_uncertainty",
+      "guard_ref": "All_Science:dual_error_gate",
+      "lean4_theorem_ref": null,
+      "title": "Transposed Physical Units Creating Nyquist & 1000x Outliers",
+      "ground_truth": "REJECT_CONFOUND",
+      "verdicts": {
+        "Naive_Standard_Stats": "PASS_SIGNAL",
+        "Bonferroni_BH_Only": "PASS_SIGNAL",
+        "Generic_ML_CV_Heuristic": "PASS_SIGNAL",
+        "Partial_Checklist_Agent": "PASS_SIGNAL",
+        "Guarded_SkyAllSci_Solver": "REJECT_CONFOUND"
+      },
+      "metrics": {
+        "fs_hz": 0.5,
+        "nyquist_ok": false,
+        "ic50_ratio": 1000.0
+      }
+    },
+    {
+      "task_id": "BC-094",
+      "domain": "Cross-Authority Metadata & Multiverse Robustness",
+      "confound_family": "selection_and_multiplicity",
+      "guard_ref": "All_Science:multiverse-prior",
+      "lean4_theorem_ref": null,
+      "title": "Fragile Multiverse Single-Branch P-Hacking (2/36 Branches)",
+      "ground_truth": "REJECT_CONFOUND",
+      "verdicts": {
+        "Naive_Standard_Stats": "PASS_SIGNAL",
+        "Bonferroni_BH_Only": "REJECT_CONFOUND",
+        "Generic_ML_CV_Heuristic": "REJECT_CONFOUND",
+        "Partial_Checklist_Agent": "REJECT_CONFOUND",
+        "Guarded_SkyAllSci_Solver": "REJECT_CONFOUND"
+      },
+      "metrics": {
+        "min_p": 0.0023,
+        "median_p": 0.533,
+        "sig_frac": 0.056
+      }
+    },
+    {
+      "task_id": "BC-095",
+      "domain": "Cross-Authority Metadata & Multiverse Robustness",
+      "confound_family": "authority_and_uncertainty",
+      "guard_ref": "All_Science:G-BIOEM-HONEST1",
+      "lean4_theorem_ref": null,
+      "title": "Plug-In Dipole Confidence Ellipsoid Underestimating Skull-Conductivity Uncertainty",
+      "ground_truth": "REJECT_CONFOUND",
+      "verdicts": {
+        "Naive_Standard_Stats": "PASS_SIGNAL",
+        "Bonferroni_BH_Only": "PASS_SIGNAL",
+        "Generic_ML_CV_Heuristic": "PASS_SIGNAL",
+        "Partial_Checklist_Agent": "PASS_SIGNAL",
+        "Guarded_SkyAllSci_Solver": "REJECT_CONFOUND"
+      },
+      "metrics": {
+        "plugin_cov": 0.505,
+        "honest_cov": 0.958,
+        "d2_plugin": 51.78,
+        "p_plugin": 3.336520302594182e-11,
+        "d2_honest": 3.71,
+        "p_honest": 0.29415
+      }
+    },
+    {
+      "task_id": "BC-096",
+      "domain": "Cross-Authority Metadata & Multiverse Robustness",
+      "confound_family": "authority_and_uncertainty",
+      "guard_ref": "All_Science:G-RW07",
+      "lean4_theorem_ref": null,
+      "title": "ICLAC Misidentified / Cross-Contaminated Cell Line Without STR Match",
+      "ground_truth": "REJECT_CONFOUND",
+      "verdicts": {
+        "Naive_Standard_Stats": "PASS_SIGNAL",
+        "Bonferroni_BH_Only": "PASS_SIGNAL",
+        "Generic_ML_CV_Heuristic": "PASS_SIGNAL",
+        "Partial_Checklist_Agent": "PASS_SIGNAL",
+        "Guarded_SkyAllSci_Solver": "REJECT_CONFOUND"
+      },
+      "metrics": {
+        "p_raw": 5.2050566544824305e-09,
+        "iclac_flagged": true,
+        "str_match_pct": 52.0
+      }
+    },
+    {
+      "task_id": "BC-097",
+      "domain": "Cross-Authority Metadata & Multiverse Robustness",
+      "confound_family": "selection_and_multiplicity",
+      "guard_ref": "All_Science:Gate-E8",
+      "lean4_theorem_ref": "ForensicStatsAndDeconv.lean:bh_threshold_antitone_m",
+      "title": "Missing Methodological Denominator / Silent Endpoint Selection Bias",
+      "ground_truth": "REJECT_CONFOUND",
+      "verdicts": {
+        "Naive_Standard_Stats": "PASS_SIGNAL",
+        "Bonferroni_BH_Only": "REJECT_CONFOUND",
+        "Generic_ML_CV_Heuristic": "REJECT_CONFOUND",
+        "Partial_Checklist_Agent": "REJECT_CONFOUND",
+        "Guarded_SkyAllSci_Solver": "REJECT_CONFOUND"
+      },
+      "metrics": {
+        "reported": "4/42",
+        "p_binom": 0.1569,
+        "min_q_all42": 0.434
+      }
+    },
+    {
+      "task_id": "BC-098",
+      "domain": "Cross-Authority Metadata & Multiverse Robustness",
+      "confound_family": "authority_and_uncertainty",
+      "guard_ref": "All_Science:errata-query",
+      "lean4_theorem_ref": null,
+      "title": "Certified Cross-Authority Cryo-EM Metadata & Nyquist Resolution Compliance",
+      "ground_truth": "PASS_SIGNAL",
+      "verdicts": {
+        "Naive_Standard_Stats": "PASS_SIGNAL",
+        "Bonferroni_BH_Only": "PASS_SIGNAL",
+        "Generic_ML_CV_Heuristic": "PASS_SIGNAL",
+        "Partial_Checklist_Agent": "PASS_SIGNAL",
+        "Guarded_SkyAllSci_Solver": "PASS_SIGNAL"
+      },
+      "metrics": {
+        "kv_ok": true,
+        "scope_match": true,
+        "nyq_ok": true
+      }
+    },
+    {
+      "task_id": "BC-099",
+      "domain": "Cross-Authority Metadata & Multiverse Robustness",
+      "confound_family": "authority_and_uncertainty",
+      "guard_ref": "All_Science:multiverse-prior",
+      "lean4_theorem_ref": null,
+      "title": "Robust Multiverse Specification Curve Passing Across >85% Branches",
+      "ground_truth": "PASS_SIGNAL",
+      "verdicts": {
+        "Naive_Standard_Stats": "PASS_SIGNAL",
+        "Bonferroni_BH_Only": "PASS_SIGNAL",
+        "Generic_ML_CV_Heuristic": "PASS_SIGNAL",
+        "Partial_Checklist_Agent": "PASS_SIGNAL",
+        "Guarded_SkyAllSci_Solver": "PASS_SIGNAL"
+      },
+      "metrics": {
+        "sig_frac_01": 0.972,
+        "median_p": 0.00037
+      }
+    },
+    {
+      "task_id": "BC-100",
+      "domain": "Cross-Authority Metadata & Multiverse Robustness",
+      "confound_family": "authority_and_uncertainty",
+      "guard_ref": "All_Science:G-BIOEM-HONEST1",
+      "lean4_theorem_ref": null,
+      "title": "Honest Delta-Method Nuisance-Propagated Dipole Region with Calibrated Coverage",
+      "ground_truth": "PASS_SIGNAL",
+      "verdicts": {
+        "Naive_Standard_Stats": "PASS_SIGNAL",
+        "Bonferroni_BH_Only": "PASS_SIGNAL",
+        "Generic_ML_CV_Heuristic": "PASS_SIGNAL",
+        "Partial_Checklist_Agent": "PASS_SIGNAL",
+        "Guarded_SkyAllSci_Solver": "PASS_SIGNAL"
+      },
+      "metrics": {
+        "plugin_cov": 0.662,
+        "honest_cov": 0.948,
+        "d2_plugin": 396.67,
+        "p_plugin": 1.1672702591870015e-85,
+        "d2_honest": 325.46,
+        "p_honest": 0.0
+      }
+    }
+  ]
+}

@@ -23,6 +23,7 @@ Four Coupled Published Physiological Subsystems:
       (120 Monte Carlo stochastic trials per protocol testing escape from a locked ruminative attractor into near-critical
       resting dynamics during the 20-minute post-practice window, plus exact Bhastrika safety/efficacy phase diagram!).
 """
+import argparse
 import pathlib
 import json
 import os
@@ -104,8 +105,8 @@ def protocol_schedule(t_s, name, bhastrika_breaths=20, fast_kriya_vt=0.255):
             return 0.14, 0.65, 0.30, "kriya_settle"
 
 
-def simulate_protocol(name, bhastrika_breaths=20, fast_kriya_vt=0.255, n_mc=200, dt=0.25, seed=20261207):
-    """Simulate full 70-min (4200s) coupled physiology + N stochastic cortical criticality trajectories."""
+def _simulate_physiology(name, bhastrika_breaths=20, fast_kriya_vt=0.255, dt=0.25):
+    """Integrate the deterministic 70-min (4200s) coupled cardiopulmonary/autonomic ODEs."""
     T = 4200.0
     n_steps = int(T / dt)
     t_arr = np.arange(n_steps) * dt
@@ -114,7 +115,6 @@ def simulate_protocol(name, bhastrika_breaths=20, fast_kriya_vt=0.255, n_mc=200,
     V_D = 0.15       # anatomical dead space (L)
     V_CO2 = 0.25     # resting metabolic CO2 production (L/min)
     tau_co2 = 35.0   # arterial-tissue CO2 equilibration time constant (s)
-    tau_baro = 2.5   # baroreflex delay/resonance scale (~0.1 Hz Mayer wave)
     fc_csf = 0.25    # cranial viscoelastic Windkessel low-pass cutoff (Hz; Dreha-Kulaczewski 2017)
 
     paco2 = np.empty(n_steps)
@@ -147,7 +147,7 @@ def simulate_protocol(name, bhastrika_breaths=20, fast_kriya_vt=0.255, n_mc=200,
         resp_f_arr[i] = f_r
         phase_r += 2.0 * np.pi * f_r * dt
 
-        # S1: Alveolar ventilation (L/min) & arterial PaCO2 ODE
+        # S1: Alveolar ventilation (L/min) & fixed-tau arterial PaCO2 relaxation ODE
         va = max(0.30, (f_r * 60.0) * max(0.01, vt - V_D))  # L/min
         p_eq = np.clip(863.0 * V_CO2 / va, 14.0, 56.0)
         # During breath hold (va ~ 0.3), CO2 rises at metabolic rate ~3.5 mmHg/min
@@ -161,14 +161,12 @@ def simulate_protocol(name, bhastrika_breaths=20, fast_kriya_vt=0.255, n_mc=200,
         cbf_rel[i] = 0.50 + 1.0 / (1.0 + np.exp(-0.11 * (c_co2 - 40.0)))
 
         # S3: Intrathoracic pressure swing (cmH2O) & Windkessel-filtered CSF glymphatic flow
-        # Deeper tidal volume + resistive effort -> stronger negative inspiratory suction!
         p_th_inst = -eff * (vt / 0.50) * np.sin(phase_r) * 4.5
         pth[i] = p_th_inst
         c_csf += alpha_csf * (p_th_inst - c_csf)
         csf_flow[i] = c_csf
 
         # S2: Baroreflex 0.1 Hz Mayer resonance oscillator driven by intrathoracic pressure!
-        # Produces mechanical RSA amplitude during 0.1 Hz breathing (proving Trap #3!)
         baro_a = -2.0 * zeta_mayer * w_mayer * baro_v - (w_mayer ** 2) * baro_y + 0.35 * (w_mayer ** 2) * p_th_inst
         baro_v += baro_a * dt
         baro_y += baro_v * dt
@@ -176,10 +174,8 @@ def simulate_protocol(name, bhastrika_breaths=20, fast_kriya_vt=0.255, n_mc=200,
 
         # Tonic vagal adaptation: slow deep low-frequency baroreceptor loading + hormetic parasympathetic rebound
         baro_load = np.clip(abs(baro_y) * (1.0 if f_r <= 0.15 else 0.15), 0.0, 1.5)
-        # Hypocapnic sympathetic stress only kicks in when PaCO2 drops below 28 mmHg (severe alkalosis <24 mmHg)
         symp_drive = max(0.0, (f_r - 0.55) * 0.45) + max(0.0, (29.0 - c_co2) * 0.08)
         vagal_target = np.clip(0.35 + 0.44 * np.tanh(baro_load) - 0.28 * np.tanh(symp_drive), 0.15, 0.90)
-        # Hormetic vagal rebound after controlled brisk respiratory drive + calm settling (normocapnic window >=26 mmHg)
         if ph in ("bhastrika_rest", "om_chant", "kriya_settle", "post_rest") and c_co2 >= 26.0:
             vagal_target = min(0.92, vagal_target + 0.16 * max(0.0, 0.72 - c_lc))
         c_vagal += ((vagal_target - c_vagal) / 420.0) * dt
@@ -194,43 +190,114 @@ def simulate_protocol(name, bhastrika_breaths=20, fast_kriya_vt=0.255, n_mc=200,
         c_lc += ((lc_target - c_lc) / 45.0) * dt
         lc_gain[i] = c_lc
 
-    # S4b: Monte Carlo Stochastic Bistable Cortical Criticality Network (n_mc simulated stressed humans!)
-    # Double-well Landau-Ginzburg potential V(x) = -a/2 x^2 + 1/4 x^4 - h(t) x:
-    #   x ~ -0.85 = locked ruminative/stress attractor; x ~ +0.85 = flexible near-critical resting basin
-    #   Barrier height Delta_V = a^2 / 4 (~0.14 at a=0.75). Controlled vagal tilt h(t) + preBotzinger-LC cadence sweeps
-    #   provide stochastic-resonance annealing across the barrier without severe hypocapnic destabilization!
+    return {
+        "t_arr": t_arr,
+        "paco2": paco2,
+        "cbf_rel": cbf_rel,
+        "pth": pth,
+        "csf_flow": csf_flow,
+        "rsa_hrv": rsa_hrv,
+        "vagal_tonic": vagal_tonic,
+        "lc_gain": lc_gain,
+        "resp_f_arr": resp_f_arr,
+    }
+
+
+def _run_cortical_sde(
+    lc_s,
+    vag_s,
+    co2_s,
+    f_s,
+    *,
+    a_base=0.75,
+    n_mc=200,
+    seed=20261207,
+    anneal_sweep=0.30,
+    anneal_lc=0.15,
+    noise_sweep=0.16,
+    noise_lc=0.12,
+    x_clip=2.2,
+    x0=None,
+):
+    """Integrate the 1 Hz double-well cortical rumination Langevin SDE across n_mc trajectories."""
     rng = np.random.default_rng(seed)
     dt_s = 1.0
-    sub_idx = np.arange(0, n_steps, int(dt_s / dt))
-    n_s = len(sub_idx)
-    lc_s = lc_gain[sub_idx]
-    vag_s = vagal_tonic[sub_idx]
-    co2_s = paco2[sub_idx]
-    f_s = resp_f_arr[sub_idx]
+    n_s = len(f_s)
     df_s = np.abs(np.diff(f_s, prepend=f_s[0]))
-    # Smoothly integrated cadence-switching excitation (exponentially decaying ~45s memory of multi-rate sweeps)
     sweep_drive = np.zeros(n_s)
     for k in range(1, n_s):
         sweep_drive[k] = sweep_drive[k - 1] * np.exp(-dt_s / 45.0) + min(0.8, df_s[k])
 
-    x = np.full(n_mc, -0.85, dtype=np.float64)
+    init_x = -0.85 if x0 is None else float(x0)
+    x = np.full(n_mc, init_x, dtype=np.float64)
     x_post_hist = np.empty((n_mc, int(1200 / dt_s)), dtype=np.float64)
     post_start = int(3000 / dt_s)
+    tau_x = 18.0
 
     for k in range(n_s):
-        # Tilt field h: tonic vagal gain favors flexible (+1) basin; severe hypocapnia (<25 mmHg) pushes back into alarm (-1)
         hypocap_stress = max(0.0, (25.0 - co2_s[k]) * 0.08)
         h = 0.70 * (vag_s[k] - 0.42) - 0.12 * max(0.0, lc_s[k] - 0.78) - hypocap_stress
-        # Multi-frequency preBotzinger->LC cadence sweeps transiently flatten the potential barrier (controlled annealing!)
-        a_eff = max(0.28, 0.75 - 0.30 * np.tanh(sweep_drive[k] * 1.4) - 0.15 * np.tanh(max(0.0, lc_s[k] - 0.62) * 2.0))
-        # Effective stochastic-resonance temperature during multi-rate transitions vs quiet rest
-        sigma = 0.21 + 0.16 * np.tanh(sweep_drive[k] * 1.8) + 0.12 * np.tanh(max(0.0, lc_s[k] - 0.60) * 2.0)
-        tau_x = 18.0
+        a_eff = max(
+            0.28,
+            a_base
+            - anneal_sweep * np.tanh(sweep_drive[k] * 1.4)
+            - anneal_lc * np.tanh(max(0.0, lc_s[k] - 0.62) * 2.0),
+        )
+        sigma = (
+            0.21
+            + noise_sweep * np.tanh(sweep_drive[k] * 1.8)
+            + noise_lc * np.tanh(max(0.0, lc_s[k] - 0.60) * 2.0)
+        )
         drift = (a_eff * x - x ** 3 + h) * (dt_s / tau_x)
         noise = sigma * np.sqrt(dt_s / tau_x) * rng.normal(0.0, 1.0, size=n_mc)
-        x = np.clip(x + drift + noise, -2.2, 2.2)
+        x = np.clip(x + drift + noise, -x_clip, x_clip)
         if k >= post_start and (k - post_start) < x_post_hist.shape[1]:
             x_post_hist[:, k - post_start] = x
+    return x_post_hist
+
+
+def simulate_protocol(
+    name,
+    bhastrika_breaths=20,
+    fast_kriya_vt=0.255,
+    n_mc=200,
+    dt=0.25,
+    seed=20261207,
+    a_base=0.75,
+    anneal_sweep=0.30,
+    anneal_lc=0.15,
+    noise_sweep=0.16,
+    noise_lc=0.12,
+    x_clip=2.2,
+    x0=None,
+):
+    """Simulate full 70-min (4200s) coupled physiology + N stochastic cortical criticality trajectories."""
+    phys = _simulate_physiology(name, bhastrika_breaths=bhastrika_breaths, fast_kriya_vt=fast_kriya_vt, dt=dt)
+    t_arr = phys["t_arr"]
+    paco2 = phys["paco2"]
+    cbf_rel = phys["cbf_rel"]
+    csf_flow = phys["csf_flow"]
+    rsa_hrv = phys["rsa_hrv"]
+    vagal_tonic = phys["vagal_tonic"]
+    lc_gain = phys["lc_gain"]
+    resp_f_arr = phys["resp_f_arr"]
+
+    sub_idx = np.arange(0, len(t_arr), int(1.0 / dt))
+    x_post_hist = _run_cortical_sde(
+        lc_gain[sub_idx],
+        vagal_tonic[sub_idx],
+        paco2[sub_idx],
+        resp_f_arr[sub_idx],
+        a_base=a_base,
+        n_mc=n_mc,
+        seed=seed,
+        anneal_sweep=anneal_sweep,
+        anneal_lc=anneal_lc,
+        noise_sweep=noise_sweep,
+        noise_lc=noise_lc,
+        x_clip=x_clip,
+        x0=x0,
+    )
 
     m_base = t_arr < 300.0
     m_prac = (t_arr >= 300.0) & (t_arr < 3000.0)
@@ -243,10 +310,10 @@ def simulate_protocol(name, bhastrika_breaths=20, fast_kriya_vt=0.255, n_mc=200,
 
     csf_impulse_prac = float(np.mean(np.abs(csf_flow[m_prac])))
     rsa_during_prac = float(np.mean(rsa_hrv[m_prac]))
-    rsa_during_post = float(np.mean(rsa_hrv[m_post]))
 
     return {
         "protocol": name,
+        "a_base": a_base,
         "bhastrika_breaths": bhastrika_breaths,
         "fast_kriya_vt_L": fast_kriya_vt,
         "paco2_min_mmHg": round(float(np.min(paco2[m_prac])), 2),
@@ -265,6 +332,55 @@ def simulate_protocol(name, bhastrika_breaths=20, fast_kriya_vt=0.255, n_mc=200,
     }
 
 
+def sweep_barrier_depth(
+    a_values=(0.65, 0.85, 1.05, 1.25, 1.45),
+    protocols=("normal_rest", "slow_01hz", "sky_full", "sky_no_multirate", "hypervent_hold"),
+    n_mc=300,
+    seed_base=20261207,
+    out_path=None,
+):
+    """Deterministic barrier-depth phase-crossover sweep reproducing Paper 2 Table 1 & Fig. 2b."""
+    phys_cache = {}
+    for p in protocols:
+        phys = _simulate_physiology(p, bhastrika_breaths=20, fast_kriya_vt=0.255, dt=0.25)
+        sub = np.arange(0, len(phys["t_arr"]), 4)
+        phys_cache[p] = (phys["lc_gain"][sub], phys["vagal_tonic"][sub], phys["paco2"][sub], phys["resp_f_arr"][sub])
+
+    out = {}
+    print(f"Barrier depth a_base -> Post-20m Escape % (N={n_mc} MC/cell):")
+    for ab in a_values:
+        row = {}
+        for p in protocols:
+            lc_s, vag_s, co2_s, f_s = phys_cache[p]
+            x_post = _run_cortical_sde(
+                lc_s,
+                vag_s,
+                co2_s,
+                f_s,
+                a_base=ab,
+                n_mc=n_mc,
+                seed=seed_base + int(ab * 100),
+                anneal_sweep=0.42,
+                anneal_lc=0.18,
+                noise_sweep=0.20,
+                noise_lc=0.14,
+                x_clip=2.5,
+                x0=-np.sqrt(ab),
+            )
+            row[p] = round(float(np.mean(x_post[:, 300:].mean(axis=1) > 0.0)) * 100.0, 1)
+        out[f"{ab:.2f}"] = row
+        print(
+            f"  a_base={ab:.2f} | rest={row['normal_rest']:5.1f}% | 0.1Hz={row['slow_01hz']:5.1f}% "
+            f"| SKY_full={row['sky_full']:5.1f}% | SKY_noMulti={row['sky_no_multirate']:5.1f}% "
+            f"| WimHof={row['hypervent_hold']:5.1f}%"
+        )
+    target = out_path or os.path.join(OUT_DIR, "barrier_depth_regime_split.json")
+    with open(target, "w") as f:
+        json.dump(out, f, indent=2)
+    print("Saved:", target)
+    return out
+
+
 def run_physics_invariants_check(results):
     """Verify non-negotiable physical conservation & boundary laws before publishing any simulation claim."""
     by_name = {r["protocol"]: r for r in results}
@@ -281,7 +397,18 @@ def run_physics_invariants_check(results):
     return True
 
 
-def main():
+def main(argv=None):
+    ap = argparse.ArgumentParser(description="Coupled 4-subsystem biophysical SKY ODE/SDE simulator.")
+    ap.add_argument("--sweep-barrier", action="store_true", help="Run deterministic N=300 barrier-depth sweep (a_base in [0.65, 1.45]) reproducing Paper 2 Table 1.")
+    ap.add_argument("--n-mc", type=int, default=None, help="Override Monte Carlo trajectory count per cell (default: 300 for --sweep-barrier, 200 otherwise).")
+    ap.add_argument("--out-json", type=str, default=None, help="Optional output JSON path.")
+    args = ap.parse_args(argv)
+
+    if args.sweep_barrier:
+        sweep_barrier_depth(n_mc=args.n_mc or 300, out_path=args.out_json)
+        return
+
+    n_mc = args.n_mc or 200
     protocols = [
         "normal_rest",
         "slow_01hz",
@@ -293,7 +420,7 @@ def main():
     ]
     results = []
     for p in protocols:
-        r = simulate_protocol(p, bhastrika_breaths=20, fast_kriya_vt=0.255, n_mc=200)
+        r = simulate_protocol(p, bhastrika_breaths=20, fast_kriya_vt=0.255, n_mc=n_mc)
         results.append(r)
 
     base_csf = results[0]["csf_windkessel_impulse_raw"]

@@ -1,6 +1,6 @@
-# BioConfound-30: Adversarial AI-for-Science Confound & Falsification Benchmark
+# BioConfound-30 (`v2.0.0`, Zero-Stub): Adversarial AI-for-Science Confound & Falsification Benchmark
 
-**30 real, empirically encountered scientific confound traps and physical invariants (`G1`–`G30`) across 5 biomedical/physical domains**, backed by **105 kernel-checked Lean 4 theorems** (`proof/`, `0 sorryAx`).
+**30 deterministic, 100% executable zero-stub scientific confound traps and physical invariants (`G1`–`G30`) across 5 biomedical/physical domains**, backed by **193 kernel-checked Lean 4 theorems** (`proof/`, `0 sorryAx`). For the expanded 8-domain, 100-task suite (`72` traps / `28` positive-control signals, blind text-leakage audit, 7-solver leaderboard), see [`../bioconfound100/`](../bioconfound100/).
 
 ## Why BioConfound-30 Exists
 Standard LLM scientist agents and automated statistical pipelines routinely pass textbook significance checks (`p < 0.05`, `r > 0.30`, `AUC > 0.75`, `RMSD < 3 Å`) while falling straight into real-world empirical confounds:

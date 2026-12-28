@@ -1,0 +1,247 @@
+{
+  "report_id": "T4_HOSTILE_REVIEWER2_REDTEAM_VERDICT",
+  "generated_utc": "2026-12-26T19:14:51Z",
+  "executive_verdict": "CONDITIONAL_ACCEPT_WITH_MAJOR_DISCLOSURES",
+  "executive_summary": {
+    "n_robust_claims": 7,
+    "n_conditional_claims": 5,
+    "n_falsified_or_honest_nulls": 8,
+    "gcomp1_numerical_convergence_passed": true,
+    "structural_guard_mutation_kill_rate_combined_pct": 95.45,
+    "structural_guard_mutation_kill_rate_existing_repo_oracles_pct": 94.12,
+    "structural_guard_mutation_kill_rate_inline_oracles_pct": 100.0,
+    "boundary_mutation_gaps_discovered": [
+      "B01_G28_relax_pph4_075_to_055",
+      "B02_G28_relax_F_10_to_5",
+      "B03_G14_relax_tetany_floor_flag_24_to_22",
+      "B04_G16_relax_pcurve_alpha_005_to_006"
+    ],
+    "allsci_ml_code_zero_llm_alerts": []
+  },
+  "ROBUST_CLAIMS_GT_90PCT_SURVIVAL": [
+    {
+      "claim_id": "R1_CARTAN_DEC_4LAB_ALPHA_PGD_AND_VORTEX",
+      "frontier": "F4 / F7 / F10",
+      "verdict": "ROBUST",
+      "multiverse_survival": "100.0% across 20 4-lab LOLO specs on alpha PGD excess (worst LOLO REML p=2.44e-59)",
+      "evidence": "Cortical alpha traveling-wave PGD excess (+0.1749 to +0.2206) and sub-null vortex suppression replicate across 4 laboratories on 3 continents and 3 EEG hardware systems (India BioSemi-64 N=98, France BioSemi-64 N=24, USA EGI-65 N=16, Spain Micromed 6-ch PSG N=16). Analytical distribution-free Samuelson worst-case LOSO on ds006466 guarantees |t| >= 131.5908 (two-sided t(14) p <= 4.705e-23)."
+    },
+    {
+      "claim_id": "R2_SLEEP_N3_DELTA_PGD_AND_RESP_REGULARITY_CHIN_EMG_ADJ",
+      "frontier": "F10",
+      "verdict": "ROBUST",
+      "multiverse_survival": "100.0% LOSO (n=14) & 100.0% L2SO (91 pairs) on N3 vs Wake chin-EMG-adjusted delta PGD (worst LOSO p=3.399e-06)",
+      "evidence": "Overnight N3 slow-wave sleep delta PGD elevation over Wake (n=14, exact 2^14=16,384 sign-flip p=0.0001221, Wilcoxon p=0.0001221) & REM, and within-night respiratory-regularity coupling (n=16, exact 2^16=65,536 sign-flip p=0.0002136, LOSO pass 100.0%, worst LOSO p=0.002075) survive chin-EMG adjustment, Wilcoxon, exact sign-flip permutation, LOSO, and L2SO."
+    },
+    {
+      "claim_id": "R3_APIGENIN_TLR2_DUAL_THERMODYNAMIC_DOMINANCE",
+      "frontier": "F8",
+      "verdict": "ROBUST",
+      "multiverse_survival": "100.0% of 18 same-replica & pooled specs; 100.0% of all 20 LE/composite specs incl. hostile cross-replica",
+      "evidence": "Apigenin-TLR2 (dG=-33.436 kcal/mol, LE_GBSA=1.6718) beats Echitamine negative control (dG=-31.589 kcal/mol, LE_GBSA=1.1282) on BOTH raw dG (Welch p=0.005547) and LE_GBSA (Welch p=1.406e-40; 100.0% snapshot bootstrap and 100.0% hierarchical replica bootstrap)."
+    },
+    {
+      "claim_id": "R4_BLOOD_CORE_HUBS_ISG15_TLR2_AND_TYPE1_IFN_LONGITUDINAL",
+      "frontier": "F1",
+      "verdict": "ROBUST",
+      "multiverse_survival": "PARP10 100.0%, ISG15 81.48%, & TLR2 77.78% (non-HKSJ 27 specs); 5-cohort NNLS cell-adjusted TLR2 Z=-4.530 (p=5.896e-06), ISG15 Z=+4.124 (p=3.727e-05), Type-I IFN cell-adj perm p=0.0001",
+      "evidence": "Core antiviral upregulation (ISG15, PARP10, IFI6, RSAD2, HERC5, MX1) and innate TLR2 suppression survive uncentered NNLS leukocyte deconvolution (Guard G25) and longitudinal REML/DL/PM/LOCO sweeps."
+    },
+    {
+      "claim_id": "R5_CAUSAL_GENETICS_MR_TOP_HUBS_AT_EXTREME_STRINGENCY",
+      "frontier": "F5 / F9",
+      "verdict": "ROBUST",
+      "multiverse_survival": "F5: 4/10 hubs survive even at PP.H4>=0.95 & F>=100 & exact-lead MR (APOBEC3A, MX1, OAS1, PARP10); F9 single-cell/purified: 5/10 hubs at PP.H4>=0.95 & F>=100 & exact-lead (APOBEC3A, MX1, NFKBIA, OAS1, PARP10)",
+      "evidence": "Base 24-cell PP.H4 x F grids retain 5-9 hubs (F5) and 6-9 hubs (F9) while rejecting 179 (F5) + 269 (F9) LD-confounded PP.H3 pairs."
+    },
+    {
+      "claim_id": "R6_GCOMP1_ODE_AND_KURAMOTO_PDE_NUMERICAL_CONVERGENCE",
+      "frontier": "F4 / Biophysics / Lean 4",
+      "verdict": "ROBUST",
+      "multiverse_survival": "100% invariant across 4 ODE timesteps (0.2..0.025 s), 3 PDE timesteps (0.02..0.005 s), 4 spherical meshes (64..192 nodes), and 6 coupling perturbations",
+      "evidence": "SKY ODE exhibits ~1st-order Richardson convergence (fine orders: PaCO2=0.9998, vagal=1.0835, CSF=0.9771), strict companion-matrix spectral stability (<1), and conserves Lean 4 exact V_crit=8419/27360 L to <= 2.487e-12 mmHg (<< 1e-4 mmHg). F4 0.10 Hz resonant vortex annihilation strictly beats 0.25 Hz rest and uncoupled null across every dt (paired p <= 0.0005723), mesh, and coupling perturbation."
+    },
+    {
+      "claim_id": "R7_STRUCTURAL_GUARD_MUTATION_KILL_RATE",
+      "frontier": "G1-G32 Verification",
+      "verdict": "ROBUST_WITH_1_EXPOSED_FIXTURE_GAP",
+      "multiverse_survival": "Existing engine/test_discovery_guards.py oracles: 16/17 (94.12%); Inline reconstructed oracles (G9/G20/G22/G24/G29): 5/5 (100.0%); Combined structural suite: 21/22 (95.45%; 100.0% with hardened F=8 oracle)",
+      "evidence": "All 17 existing-repo-test mutants + 5 inline-reconstructed mutants pass baseline (True); mutation testing genuinely exposed 1 real test-fixture masking weakness in engine/test_discovery_guards.py (M18_G28_drop_stock_yogo_F_filter: weak_F4 already fails 2nd-order delta p_mr=0.0633 because z_Wald < sqrt(F)=2.0, masking deletion of F>=10). Hardened F=8.0 oracle kills M18 deterministically."
+    }
+  ],
+  "CONDITIONAL_OR_NUANCED_CLAIMS": [
+    {
+      "claim_id": "C1_APIGENIN_MPRO_REQUIRES_LE_GBSA_NORMALIZATION",
+      "frontier": "F6 / F8",
+      "condition": "Wins 100.0% of LE/composite specs (LE_GBSA 1.4742 vs 1.1282, Welch p=5.693e-24) & explicit TIP3P RMSD (0.934 vs 2.098 A, 100.0% boot), but LOSES on raw unnormalized MM-GBSA dG (-29.485 vs -31.589 kcal/mol, Welch p=0.001907 in Echitamine's favor).",
+      "reviewer2_mandate": "Never report Apigenin-Mpro as stronger than Echitamine on raw dG; frame strictly as higher ligand efficiency + tighter explicit-solvent H-bond/RMSD lock, pending wet-lab Mpro FRET IC50."
+    },
+    {
+      "claim_id": "C2_BLOOD_SMALL_K_HKSJ_AND_CHRONIC_IFN_SIGN_FLIP",
+      "frontier": "F1",
+      "condition": "At k=4..5 cohorts, truncated HKSJ (df=3..4) is markedly conservative (e.g. ISG15 HKSJ pass=22.22% vs REML 77.78%), and chronic cross-sectional GSE348248 flips Type-I IFN sign (adj mean=-1.3144, adj perm p=0.0073) while upregulating OOS NF-kB brakes (adj perm p=0.0211).",
+      "reviewer2_mandate": "Distinguish acute/longitudinal antiviral surge (5 cohorts) from chronic homeostatic baseline adaptation (GSE348248); never pool acute and chronic IFN as a single homogeneous direction."
+    },
+    {
+      "claim_id": "C3_SIMONSOHN_PCURVE_DEPENDS_ON_STRENGTH_OF_TOP_RCT",
+      "frontier": "Wave A2 / Meta-Epi",
+      "condition": "Full-curve p<0.05 holds in 100.0% of k=9 LOSO drops, but dropping the single lowest-p RCT (PMID 32881710, p=0.0001) moves half-curve p to 0.1558 (verdict=MODERATE_EVIDENTIAL_VALUE); all-26 RCT p-values (p_full=2.194e-05) and expanded clean SSIAR k=10 (p_full=0.000106, p_half=0.003514) remain strong.",
+      "reviewer2_mandate": "Report k=9 primary P-curve alongside its LOSO sensitivity and median SKY RCT power=47.1% (median N=57.0); do not overclaim immunity to single-trial leverage."
+    },
+    {
+      "claim_id": "C4_NAOQ19_CLINICAL_META_ONLY_K2_TRIALS",
+      "frontier": "Wave C",
+      "condition": "Pooled MD=-0.66903 days (p=0.001114, I2=0.0%) across 2 clean CTRI DB-RCTs (N=274) passes FE/REML/DL/PM and both leave-one-trial-out checks, but fails strict HKSJ (df=1, p=0.1915).",
+      "reviewer2_mandate": "Classify NAOQ19 as promising Phase-II signal requiring a 3rd independent multicenter DB-RCT (k>=3) for random-effects HKSJ confirmation."
+    },
+    {
+      "claim_id": "C5_CARTAN_VORTEX_SUPPRESSION_MONTAGE_DENSITY_HETEROGENEITY",
+      "frontier": "F7 / F10",
+      "condition": "On alpha vortex suppression, 6-ch clinical PSG (Spain 0.5786x) differs sharply from 64/65-ch HD-EEG (0.0957x-0.1314x), yielding 4-lab I2=99.05% (HKSJ p=0.006876), whereas alpha PGD excess is hardware-invariant (I2=48.59%).",
+      "reviewer2_mandate": "Never compare raw vortex-suppression magnitudes across 6-ch vs 64-ch montages without mesh-density calibration; use PGD excess for cross-montage effect-size pooling."
+    }
+  ],
+  "FALSIFIED_OR_COLLAPSED_CLAIMS_HONEST_NULLS": [
+    {
+      "item_id": "N1_APIGENIN_MPRO_RAW_DG_LOSS",
+      "detail": "Apigenin-Mpro (-29.485 kcal/mol) is significantly LESS negative on raw MM-GBSA dG than negative control Echitamine (-31.589 kcal/mol, ddG=+2.105 kcal/mol, Welch p=0.001907)."
+    },
+    {
+      "item_id": "N2_GSE66824_IBS_NFKB_LEUKOCYTE_COMPOSITION_COLLAPSE",
+      "detail": "Clinical IBS/IBD GSE66824 NF-kB/TLR pathway shifts completely vanish after NNLS leukocyte deconvolution (F1 12-gene panel raw perm p=0.17358 -> adj perm p=0.9735; neutrophil shift drives bulk signal)."
+    },
+    {
+      "item_id": "N3_GSE44777_2H_SKY_IFN_ATTENUATES_POST_DECONV",
+      "detail": "Acute 2h SKY GSE44777 Type-I IFN attenuates from raw perm p=0.02 to NNLS cell-adjusted perm p=0.18168 (underpowered n=10 crossover)."
+    },
+    {
+      "item_id": "N4_DS003969_N40_TO_N58_REPLICATION_COLLAPSE",
+      "detail": "All 3 ds003969 N=40 discovery EEG hits (H1 theta coh vs yrs p=0.04769, H2 theta DFA p=0.02536, H3 Shoonya midline gamma dEMG0 p=0.03511) collapsed on untouched held-out N=58 / full N=98 (full98 p=0.123-0.6158; H1 flipped sign)."
+    },
+    {
+      "item_id": "N5_APIGENIN_IKKB_EXPLICIT_SOLVENT_MOBILITY",
+      "detail": "Apigenin in open IKKbeta (4KIK) drifts to 3.484 A RMSD in explicit TIP3P water (0.1% bootstrap probability of tighter retention than Echitamine 2.098 A)."
+    },
+    {
+      "item_id": "N6_DECONVOLVED_NON_SURVIVING_F1_HUBS",
+      "detail": "6/13 F1 blood hubs do NOT survive p<0.05 after 5-cohort NNLS leukocyte adjustment: IFI44L (Z: +1.014 [p=0.3107] -> +0.244 [p=0.8072]), IFIT1 (Z: +1.397 [p=0.1625] -> +0.964 [p=0.3353]), OAS1 (Z: +2.032 [p=0.04218] -> +0.843 [p=0.3993]), TNFAIP3 (Z: +0.669 [p=0.5035] -> +0.738 [p=0.4602]), NFKBIA (Z: -0.141 [p=0.8878] -> -0.572 [p=0.5672]), STAT1 (Z: +2.574 [p=0.01005] -> +1.494 [p=0.1352]) (note STAT1 collapses from raw-significant p=0.01005 to cell-adjusted null p=0.1352)."
+    },
+    {
+      "item_id": "N7_HERC5_ZERO_COLOCALIZED_MR_HITS",
+      "detail": "HERC5 has 0 colocalized cis-eQTL MR hits in both bulk F5 (9/10 hubs hit) and single-cell/purified F9 (9/10 hubs hit) Open Targets scans."
+    },
+    {
+      "item_id": "N8_BETWEEN_SUBJECT_RESP_RATE_NULLS",
+      "detail": "Between-subject respiratory centroid frequency does NOT correlate with alpha vortex suppression (F7 India N=74, r=0.0332, p=0.7786), and within-night breath rate vs delta PGD in Spain F10 is marginal (r=-0.0587, t=-2.0396, p=0.0594) while mean N3-vs-Wake breath rate is null (p=0.859); coupling is within-subject & rhythmicity-driven."
+    }
+  ],
+  "HONEST_LIMITATIONS_WET_LAB_BOUNDARIES_AND_CHECKLIST_GAPS": [
+    {
+      "area": "MM-GBSA_replica_count_and_wetlab_IC50",
+      "detail": "F8 uses n_rep=2 independent explicit-solvent MD seeds (1.44 ns total/complex) without conformational entropy (-TdS); hierarchical inter-replica CI is wide on raw dG. Wet-lab FRET Mpro/TLR2 IC50 and SPR/ITC Kd assays remain mandatory before biochemical potency claims."
+    },
+    {
+      "area": "Archived_MR_record_scope",
+      "detail": "F5 and F9 JSON files archive top-20 global + top-5 per-hub records (54 F5 / 51 F9) rather than all 116 / 410 full-scan pairs; hub-level survival is exact lower bound, pair counts reflect archived slice."
+    },
+    {
+      "area": "ds006466_individual_subject_export",
+      "detail": "Per-subject metrics for USA ds006466 (N=16) are not stored as CSV in data/eeg_topology/; Track T4 proved exact distribution-free Samuelson LOSO bounds analytically, and recommends exporting ds006466_subject_metrics.csv in v3.1."
+    },
+    {
+      "area": "ds003969_surrogate_block_pseudoreplication",
+      "detail": "ds003969 surrogate_topology_proof computed p=1.582e-230 across 392 block recordings (4 per subject) rather than 98 subject averages; conservative subject-level SE doubles from 0.00289 to 0.00578 (exact subject-level t(97)=36.6436, two-sided p=1.27e-58; paper text must state N=98 subject-level inference)."
+    },
+    {
+      "area": "Guard_structural_and_boundary_mutation_test_gaps",
+      "detail": "Executable mutation testing uncovered 1 REAL structural test-masking weakness in engine/test_discovery_guards.py (['M18_G28_drop_stock_yogo_F_filter']: weak_F4 fails 2nd-order Wald p_mr=0.0633 independently of F>=10; existing repo oracles kill 16/17=94.12%, while G20 and G24 lack unit tests in engine/test_discovery_guards.py) AND 4/4 boundary-threshold gaps (['B01_G28_relax_pph4_075_to_055', 'B02_G28_relax_F_10_to_5', 'B03_G14_relax_tetany_floor_flag_24_to_22', 'B04_G16_relax_pcurve_alpha_005_to_006']); add exact boundary cases (PP.H4=0.65, F=8.0, Vt=0.32 L, p=0.055) plus G20/G24 tests in engine/test_discovery_guards.py."
+    },
+    {
+      "area": "Stale_DL_vs_REML_gene_level_CSV_artifact",
+      "detail": "gene_level_5cohort_REML_meta.csv.gz reproduces DerSimonian-Laird (DL) to <=0.004 g across all hubs (e.g. XAF1 DL g=+0.3891 vs CSV +0.3893), whereas true REML fixed-point yields tau2=0.0072 on XAF1 (g=+0.3654, Z=3.94, p=8.2e-5 vs CSV Z=4.89). The CSV was generated before the code switched default from DL to REML and should be regenerated in v3.0.1; statistical significance of core hubs is unchanged."
+    },
+    {
+      "area": "All_Science_reporting_checklist_gaps",
+      "detail": "Automated All_Science review-audit flags incomplete structured slot disclosures in current LaTeX drafts (Paper1_scrna_minseqe: 16.7%, Paper2_eeg_cobidas: 25.0%, Paper3_rct_consort: 66.7%, Paper4_eeg_cobidas: 25.0%, Paper4_scrna_minseqe: 33.3%); T4's G-COMP1 convergence proof explicitly resolves Paper 4's G-COMP1 warning.",
+      "per_paper_checklists": {
+        "Paper1_scrna_minseqe": {
+          "checklist_ref": "MINSEQE / STAR Methods",
+          "completeness_pct": 16.7,
+          "not_reported_slots": [
+            "alignment_quantification",
+            "analysis_software",
+            "clustering_algorithm",
+            "normalization_batch_correction",
+            "sequencing_platform"
+          ],
+          "warnings": [
+            "G-AOL-G25",
+            "G-RW07"
+          ]
+        },
+        "Paper2_eeg_cobidas": {
+          "checklist_ref": "COBIDAS-MEEG (Pernet et al. 2020)",
+          "completeness_pct": 25.0,
+          "not_reported_slots": [
+            "analysis_software",
+            "artifact_rejection",
+            "bandpass_filter",
+            "head_model",
+            "inverse_solver",
+            "sampling_rate"
+          ],
+          "warnings": [
+            "G-AOL-HRV"
+          ]
+        },
+        "Paper3_rct_consort": {
+          "checklist_ref": "CONSORT 2025 / ClinicalTrials.gov",
+          "completeness_pct": 66.7,
+          "not_reported_slots": [
+            "missing_data_handling",
+            "statistical_software"
+          ],
+          "warnings": []
+        },
+        "Paper4_eeg_cobidas": {
+          "checklist_ref": "COBIDAS-MEEG (Pernet et al. 2020)",
+          "completeness_pct": 25.0,
+          "not_reported_slots": [
+            "artifact_rejection",
+            "bandpass_filter",
+            "head_model",
+            "inverse_solver",
+            "sampling_rate",
+            "statistical_inference"
+          ],
+          "warnings": [
+            "G-COMP1",
+            "G-RW01"
+          ]
+        },
+        "Paper4_scrna_minseqe": {
+          "checklist_ref": "MINSEQE / STAR Methods",
+          "completeness_pct": 33.3,
+          "not_reported_slots": [
+            "alignment_quantification",
+            "analysis_software",
+            "clustering_algorithm",
+            "sequencing_platform"
+          ],
+          "warnings": [
+            "G-COMP1",
+            "G-RW01"
+          ]
+        }
+      }
+    },
+    {
+      "area": "Live_Lean4_axiom_audit_status",
+      "detail": "Live allsci lean-axiom-audit passed 10/10 files (1005 checked theorem/info items) with 0 sorryAx."
+    },
+    {
+      "area": "Wet_lab_and_prospective_clinical_falsifiers_required",
+      "detail": "1) Prospective 3-arm SKY vs 0.10 Hz Paced vs Active-Control RCT (N>=150) with simultaneous 64-ch EEG + respiratory belt + end-tidal CO2 capnography + single-cell PBMC RNA-seq (0h/2h/8wk); 2) Wet-lab Mpro FRET IC50 & TLR2/NF-kB reporter dose-response for Apigenin vs Echitamine; 3) 3rd multicenter double-blind RCT of NAOQ19 (N>=200) to satisfy k>=3 HKSJ random-effects inference."
+    }
+  ]
+}

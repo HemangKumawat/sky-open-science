@@ -1,6 +1,6 @@
 {
-  "version": "5.2",
-  "updated_utc": "2026-12-26",
+  "version": "6.0",
+  "updated_utc": "2026-12-28",
   "guards_learned": [
     {
       "id": "G1_GLOBIN_DEPLETION",
@@ -180,6 +180,30 @@
       "origin": "Frontier F10 4th-Lab Spain Clinical PSG (OpenNeuro ds005555 BOAS, N=16 nights, 120.3 h, 14,437 epochs)",
       "rule": "Verify scalp EEG Cartan-DEC topology across overnight clinical sleep stages while adjusting within-night chin EMG (PSG_EMG drops 1.49 log-units from Wake to N3, p=8.59e-5) and separating respiratory rhythmicity from mean breath rate: on OpenNeuro ds005555 (Micromed 6-ch PSG), delta Cartan-DEC replicated (0.511x, p=1.52e-11), rose monotonically from Wake (+0.177) through N1/N2 to N3 Slow-Wave Sleep (+0.247; EMG-adj N3 vs Wake t=8.77, p=8.04e-7; N3 vs REM t=4.47, p=0.00063), and coupled within-night to EMG-partialed thoracic/abdominal respiratory regularity (r=+0.145, t=4.15, p=0.000855) even when mean breath rate was flat (p=0.859).",
       "added_utc": "2026-12-26T09:53:00Z"
+    },
+    {
+      "id": "G33_FULLTEXT_FORENSIC_MODALITY_AND_ROB2_GUARD",
+      "origin": "Track T1 Full-Text Forensic Audit (231 Clean Union, 72 OA XMLs, 50 Completed RCTs)",
+      "rule": "Never pool open-label waitlist/TAU trials or oral herbal formulations unstratified with breathwork active-control RCTs, and always audit full-text XML tables with GRIM/GRIMMER, Nuijten statcheck (with Methods-level one-tailed awareness), Cochrane RoB-2, and adverse-event completeness: across 231 clean studies (72 OA full-text XMLs), GRIM/GRIMMER passed 124/126 cells (0 strict failures), statcheck flagged 7/78 (8.97%, 4 both-tail gross decision errors), 78.0% of completed RCTs omitted adverse events (39/50), and modality-stratified active-control SKY/contemplative REML (k=4, g=+0.134, HKSJ 95% CI [-0.405, +0.673]) was +0.501 SD smaller than waitlist/TAU (g=+0.758, Q_b=11.46, p=0.00071).",
+      "added_utc": "2026-12-28T16:45:00Z"
+    },
+    {
+      "id": "G34_MULTIVERSE_GCOMP1_CONVERGENCE_AND_MUTATION_GUARD",
+      "origin": "Track T4 Hostile Red-Team, All_Science Multiverse Prior, G-COMP1 Convergence & 27-Mutant Suite",
+      "rule": "Stress-test every headline empirical claim across lab-defensible multiverse specifications (All_Science 24,218-card priors), prove ODE/PDE timestep and mesh-refinement convergence (closing All_Science G-COMP1), and run programmatic guard mutation testing: exposed weak-F test masking (M18, fixed with F=8.0 sig-Wald oracle) and separated >90%-robust findings from normalization-conditional claims and 8 honest nulls.",
+      "added_utc": "2026-12-28T16:45:00Z"
+    },
+    {
+      "id": "G35_FM_CLEAN_MULTILAB_OUT_OF_SAMPLE_REPLICATION_GUARD",
+      "origin": "Track T5 Frontiers F11 & F12 (6-Lab N=204 EEG, GSE108215 Blood, PhysioNet Fantasia N=40)",
+      "rule": "Pre-screen every unseen EEG cohort against All_Science fm-audit for zero pretraining contamination (15/15 screened), freeze all parameters prior to streaming, and enforce subject-level (never gene-label) permutation: scalp Cartan-DEC replicated across 6 labs/6 countries/4 hardware families (N=204; ds005385 0.113x p=6.5e-40, ds003775 0.125x p=5.4e-33), while unseen elderly-MCI blood RCT GSE108215 adjudicated HONEST_NULL under valid subject-level permutation after Guard G25.",
+      "added_utc": "2026-12-28T16:45:00Z"
+    },
+    {
+      "id": "G36_BIOCONFOUND100_ZERO_LEAKAGE_BENCHMARK_GUARD",
+      "origin": "Track T2 BioConfound-100 Zero-Stub Adversarial AI-for-Science Benchmark (8 Domains)",
+      "rule": "AI-for-Science confound benchmarks must eliminate hardcoded stubs (100/100 quantitative simulations), balance traps (72) against positive physical invariants (28), enforce symmetric baseline rules, and prove zero text leakage on blind prompt_claim strings (5-fold TF-IDF text-only adversary BalAcc=0.416, MCC=-0.165 vs Guarded Solver MCC=+1.000).",
+      "added_utc": "2026-12-28T16:45:00Z"
     }
   ],
   "graded_verdicts": {

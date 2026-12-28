@@ -1,0 +1,356 @@
+{
+  "suite_id": "T4_EXECUTABLE_GUARD_MUTATION_TESTING",
+  "generated_utc": "2026-12-26T19:14:11Z",
+  "all_baselines_passed": true,
+  "structural_bypass_suite": {
+    "n_mutants": 22,
+    "n_killed": 21,
+    "n_survived": 1,
+    "kill_rate_pct": 95.45,
+    "existing_repo_test_oracles": {
+      "n_mutants": 17,
+      "n_killed": 16,
+      "n_survived": 1,
+      "kill_rate_pct": 94.12,
+      "surviving": [
+        "M18_G28_drop_stock_yogo_F_filter"
+      ]
+    },
+    "inline_reconstructed_oracles": {
+      "n_mutants": 5,
+      "n_killed": 5,
+      "n_survived": 0,
+      "kill_rate_pct": 100.0,
+      "mutants": [
+        "M02_G9_permute_genes_instead_of_samples",
+        "M09_G20_drop_le_and_decoy_box_selectivity",
+        "M11_G22_allow_circular_top2_genes_in_panel",
+        "M13_G24_allow_predatory_journals",
+        "M19_G29_disable_kabsch_alignment"
+      ],
+      "attribution_note": "G20 and G24 are not present in engine/test_discovery_guards.py; G9, G22, and G29 mirror engine/test_discovery_guards.py test logic via an inline toggle oracle because the repo test embeds their logic inline rather than calling a monkeypatchable helper."
+    },
+    "surviving_structural_mutants_flagged": [
+      "M18_G28_drop_stock_yogo_F_filter"
+    ],
+    "real_weakness_discovered_and_remediation_proof": {
+      "mutant": "M18_G28_drop_stock_yogo_F_filter",
+      "mathematical_root_cause": "In run_f5_twosample_cis_mr.py guard_g28_synthetic_mr_check(), the weak_F4 fixture (F=4, z_out=5) yields 2nd-order delta-method Wald z = 1/sqrt(1/z_out^2 + 1/F) = 1.857 < sqrt(4)=2.0 (p_mr=0.0633 >= 0.05). Thus p_mr<0.05 already rejects weak_F4 even if F>=10 is deleted! Using an F=8.0 fixture (p_mr=0.0138) isolates and kills drop_F deterministically.",
+      "hardened_F8_oracle_proof": {
+        "mutant_id": "M18_HARDENED_ORACLE_F8_VERIFICATION",
+        "guard_id": "G28",
+        "category": "hardened_oracle_remediation_proof",
+        "oracle_source": "inline_reconstructed_oracle",
+        "mutation": "Verify that a hardened F=8.0 weak-instrument fixture (p_mr=0.0138 < 0.05) deterministically kills M18_G28_drop_stock_yogo_F_filter",
+        "baseline_oracle_passed": true,
+        "baseline_err": null,
+        "status": "KILLED",
+        "kill_signal": "AssertionError: G28 failed to reject weak F=8.0 instrument (p_mr=0.0138) once F>=10 gate was removed!"
+      },
+      "kill_rate_with_hardened_F8_oracle_pct": 100.0
+    },
+    "mutants": [
+      {
+        "mutant_id": "M01_G1_disable_globin_depletion",
+        "guard_id": "G1",
+        "category": "structural_bypass",
+        "oracle_source": "existing_repo_test",
+        "mutation": "Include globin reads in library-size denominator inside tmm_like_log2cpm",
+        "baseline_oracle_passed": true,
+        "baseline_err": null,
+        "status": "KILLED",
+        "kill_signal": "AssertionError: G1 failed: mean_t=-28.788"
+      },
+      {
+        "mutant_id": "M02_G9_permute_genes_instead_of_samples",
+        "guard_id": "G9",
+        "category": "structural_bypass",
+        "oracle_source": "inline_reconstructed_oracle",
+        "mutation": "Permute gene indices instead of sample labels (misses shared whole-blood PC1 variance)",
+        "baseline_oracle_passed": true,
+        "baseline_err": null,
+        "status": "KILLED",
+        "kill_signal": "AssertionError: G9 null SD collapsed (0.0215), hiding shared-PC1 inflation"
+      },
+      {
+        "mutant_id": "M03_G10_disable_plet_rail_guard",
+        "guard_id": "G10",
+        "category": "structural_bypass",
+        "oracle_source": "existing_repo_test",
+        "mutation": "Bypass BioSemi Plet rail/clock check and emit spurious 120 bpm HR",
+        "baseline_oracle_passed": true,
+        "baseline_err": null,
+        "status": "KILLED",
+        "kill_signal": "AssertionError: G10 failed to reject railed 2Hz clock Plet"
+      },
+      {
+        "mutant_id": "M04_G11_disable_emg_intercept_adjustment",
+        "guard_id": "G11",
+        "category": "structural_bypass",
+        "oracle_source": "existing_repo_test",
+        "mutation": "Replace confound_adjusted_intercept with unadjusted paired t-test (myogenic gamma leaks)",
+        "baseline_oracle_passed": true,
+        "baseline_err": null,
+        "status": "KILLED",
+        "kill_signal": "AssertionError: G11 failed to catch myogenic artifact: {'intercept_at_zero_cov': -0.16835482426827553, 't_intercept': -7.196352964912164, 'p_intercept': 1.1537724992536977e-08}"
+      },
+      {
+        "mutant_id": "M05_G14_ignore_anatomical_deadspace",
+        "guard_id": "G14",
+        "category": "structural_bypass",
+        "oracle_source": "existing_repo_test",
+        "mutation": "Set anatomical dead space V_D=0 (shallow SKY 0.255 L falsely collapses to hypocapnic alkalosis)",
+        "baseline_oracle_passed": true,
+        "baseline_err": null,
+        "status": "KILLED",
+        "kill_signal": "AssertionError: G14 failed: shallow SKY PaCO2=18.44"
+      },
+      {
+        "mutant_id": "M06_G15_disable_baroreflex_resonance",
+        "guard_id": "G15",
+        "category": "structural_bypass",
+        "oracle_source": "existing_repo_test",
+        "mutation": "Flatten mechanical 0.1 Hz Mayer-wave RSA resonance across protocols",
+        "baseline_oracle_passed": true,
+        "baseline_err": null,
+        "status": "KILLED",
+        "kill_signal": "AssertionError: "
+      },
+      {
+        "mutant_id": "M07_G16_bypass_simonsohn_pcurve_phack_gate",
+        "guard_id": "G16",
+        "category": "structural_bypass",
+        "oracle_source": "existing_repo_test",
+        "mutation": "Force simonsohn_pcurve to classify p-hacked [0.036..0.049] as STRONG_EVIDENTIAL_VALUE",
+        "baseline_oracle_passed": true,
+        "baseline_err": null,
+        "status": "KILLED",
+        "kill_signal": "AssertionError: "
+      },
+      {
+        "mutant_id": "M08_G17_corrupt_biosemi64_pinout",
+        "guard_id": "G17",
+        "category": "structural_bypass",
+        "oracle_source": "existing_repo_test",
+        "mutation": "Break BioSemi-64 pinout bijection (map A1 -> Cz duplicate)",
+        "baseline_oracle_passed": true,
+        "baseline_err": null,
+        "status": "KILLED",
+        "kill_signal": "AssertionError: "
+      },
+      {
+        "mutant_id": "M09_G20_drop_le_and_decoy_box_selectivity",
+        "guard_id": "G20",
+        "category": "structural_bypass",
+        "oracle_source": "inline_reconstructed_oracle",
+        "mutation": "Rank AutoDock Vina docking hits by raw DeltaG alone, dropping LE and decoy-box ddG guard",
+        "baseline_oracle_passed": true,
+        "baseline_err": null,
+        "status": "KILLED",
+        "kill_signal": "AssertionError: G20 failed: bloated Glycyrrhizic acid beat compact Apigenin (8.180 >= 7.596)"
+      },
+      {
+        "mutant_id": "M10_G21_disable_cartan_phase_wrap",
+        "guard_id": "G21",
+        "category": "structural_bypass",
+        "oracle_source": "existing_repo_test",
+        "mutation": "Remove (-pi, pi] phase wrapping in cartan_dec_eeg_engine.wrap_angle",
+        "baseline_oracle_passed": true,
+        "baseline_err": null,
+        "status": "KILLED",
+        "kill_signal": "AssertionError: "
+      },
+      {
+        "mutant_id": "M11_G22_allow_circular_top2_genes_in_panel",
+        "guard_id": "G22",
+        "category": "structural_bypass",
+        "oracle_source": "inline_reconstructed_oracle",
+        "mutation": "Retain previously discovered top-2 genome-wide hits inside pathway validation panel",
+        "baseline_oracle_passed": true,
+        "baseline_err": null,
+        "status": "KILLED",
+        "kill_signal": "AssertionError: G22 circular double-dipping produced false positive p=0.0013"
+      },
+      {
+        "mutant_id": "M12_G23_ignore_altitude_barometric_drop",
+        "guard_id": "G23",
+        "category": "structural_bypass",
+        "oracle_source": "existing_repo_test",
+        "mutation": "Freeze barometric pressure at sea level (alt=0 m) inside high-altitude corridor calculation",
+        "baseline_oracle_passed": true,
+        "baseline_err": null,
+        "status": "KILLED",
+        "kill_signal": "AssertionError: "
+      },
+      {
+        "mutant_id": "M13_G24_allow_predatory_journals",
+        "guard_id": "G24",
+        "category": "structural_bypass",
+        "oracle_source": "inline_reconstructed_oracle",
+        "mutation": "Disable PREDATORY_RE publisher quarantine regex (allows Fortune Journals & SciTechnol)",
+        "baseline_oracle_passed": true,
+        "baseline_err": null,
+        "status": "KILLED",
+        "kill_signal": "AssertionError: G24 failed to quarantine predatory URL: https://www.fortunejournals.com/articles/randomized-double-blind-naoq19.pdf"
+      },
+      {
+        "mutant_id": "M14_G25_center_cell_fraction_covariate",
+        "guard_id": "G25",
+        "category": "structural_bypass",
+        "oracle_source": "existing_repo_test",
+        "mutation": "Center delta cell-fraction covariates before OLS (leaves systematic demargination shift in intercept)",
+        "baseline_oracle_passed": true,
+        "baseline_err": null,
+        "status": "KILLED",
+        "kill_signal": "AssertionError: Guard G25 failed: {'guard': 'G25_LEUKOCYTE_DEMARGINATION_CONFOUND', 'planted_monocyte_shift': '+15% (true intracellular delta = 0.0)', 'naive_paired_mean_t_monocyte_genes': 19.309,"
+      },
+      {
+        "mutant_id": "M15_G26_allow_europepmc_textmining",
+        "guard_id": "G26",
+        "category": "structural_bypass",
+        "oracle_source": "existing_repo_test",
+        "mutation": "Add 'europepmc' literature-mining source to HARD_GENETIC_SOURCES",
+        "baseline_oracle_passed": true,
+        "baseline_err": null,
+        "status": "KILLED",
+        "kill_signal": "AssertionError: "
+      },
+      {
+        "mutant_id": "M16_G27_disable_coral_sealed_oneshot_lock",
+        "guard_id": "G27",
+        "category": "structural_bypass",
+        "oracle_source": "existing_repo_test",
+        "mutation": "Reset call counter inside SealedToulouseGrader.grade_sealed allowing repeated holdout peeking",
+        "baseline_oracle_passed": true,
+        "baseline_err": null,
+        "status": "KILLED",
+        "kill_signal": "AssertionError: CORAL SealedGrader MUST block >1 sealed holdout evaluation!"
+      },
+      {
+        "mutant_id": "M17_G28_drop_pph4_coloc_filter",
+        "guard_id": "G28",
+        "category": "structural_bypass",
+        "oracle_source": "existing_repo_test",
+        "mutation": "Remove Bayesian colocalization PP.H4 >= 0.75 gate (allows LD-confounded PP.H3=0.85 false causal hit)",
+        "baseline_oracle_passed": true,
+        "baseline_err": null,
+        "status": "KILLED",
+        "kill_signal": "AssertionError: Guard G28 synthetic MR check failed: {'guard': 'G28_MR_WEAK_INSTRUMENT_STEIGER_AND_COLOC', 'passed': False, 'cases': [{'case': 'weak_F4', 'F': 4.0, 'steiger_pass': True, 'h4': 0.9,"
+      },
+      {
+        "mutant_id": "M18_G28_drop_stock_yogo_F_filter",
+        "guard_id": "G28",
+        "category": "structural_bypass",
+        "oracle_source": "existing_repo_test",
+        "mutation": "Remove Stock-Yogo F >= 10 filter against existing weak_F4 synthetic fixture (REAL WEAKNESS: 2nd-order delta SE caps z_Wald < sqrt(F)=2.0 so p_mr=0.063 masks F>=10 removal!)",
+        "baseline_oracle_passed": true,
+        "baseline_err": null,
+        "status": "SURVIVED",
+        "kill_signal": null
+      },
+      {
+        "mutant_id": "M18b_G28_drop_steiger_reverse_causation",
+        "guard_id": "G28",
+        "category": "structural_bypass",
+        "oracle_source": "existing_repo_test",
+        "mutation": "Remove Steiger R2_exp > R2_out directionality gate (allows reverse-causation locus)",
+        "baseline_oracle_passed": true,
+        "baseline_err": null,
+        "status": "KILLED",
+        "kill_signal": "AssertionError: Guard G28 synthetic MR check failed: {'guard': 'G28_MR_WEAK_INSTRUMENT_STEIGER_AND_COLOC', 'passed': False, 'cases': [{'case': 'weak_F4', 'F': 4.0, 'steiger_pass': True, 'h4': 0.9,"
+      },
+      {
+        "mutant_id": "M19_G29_disable_kabsch_alignment",
+        "guard_id": "G29",
+        "category": "structural_bypass",
+        "oracle_source": "inline_reconstructed_oracle",
+        "mutation": "Skip C-alpha Kabsch rotation alignment before computing ligand RMSD",
+        "baseline_oracle_passed": true,
+        "baseline_err": null,
+        "status": "KILLED",
+        "kill_signal": "AssertionError: G29 Kabsch alignment leaked rigid drift: RMSD=57.857 A"
+      },
+      {
+        "mutant_id": "M20_G31_collapse_immune_compartments_to_bulk",
+        "guard_id": "G31",
+        "category": "structural_bypass",
+        "oracle_source": "existing_repo_test",
+        "mutation": "Collapse single-cell immune compartment classifier to uniform 'BULK_BLOOD'",
+        "baseline_oracle_passed": true,
+        "baseline_err": null,
+        "status": "KILLED",
+        "kill_signal": "AssertionError: "
+      },
+      {
+        "mutant_id": "M21_G32_disable_chin_emg_partial_corr",
+        "guard_id": "G32",
+        "category": "structural_bypass",
+        "oracle_source": "existing_repo_test",
+        "mutation": "Replace chin-EMG partial_corr with raw unadjusted Pearson correlation (EMG artifact leaks)",
+        "baseline_oracle_passed": true,
+        "baseline_err": null,
+        "status": "KILLED",
+        "kill_signal": "AssertionError: Guard G32 failed to kill pure chin-EMG artifact: r=0.8475621309663615, p=2.205669829673244e-56"
+      }
+    ]
+  },
+  "boundary_threshold_stress_suite": {
+    "n_mutants": 4,
+    "n_killed": 0,
+    "n_survived": 4,
+    "kill_rate_pct": 0.0,
+    "surviving_boundary_gaps_flagged": [
+      "B01_G28_relax_pph4_075_to_055",
+      "B02_G28_relax_F_10_to_5",
+      "B03_G14_relax_tetany_floor_flag_24_to_22",
+      "B04_G16_relax_pcurve_alpha_005_to_006"
+    ],
+    "actionable_recommendation": "Add exact boundary unit fixtures (PP.H4=0.65, F=8.0, fast-Kriya Vt=0.32 L -> PaCO2~22.8 mmHg, and p=0.055) in engine/test_discovery_guards.py to close all structural and boundary mutation gaps.",
+    "mutants": [
+      {
+        "mutant_id": "B01_G28_relax_pph4_075_to_055",
+        "guard_id": "G28",
+        "category": "boundary_threshold_stress",
+        "oracle_source": "existing_repo_test",
+        "mutation": "Relax PP.H4 cutoff from 0.75 to 0.55 (tests whether synthetic fixture probes the [0.55, 0.75) boundary)",
+        "baseline_oracle_passed": true,
+        "baseline_err": null,
+        "status": "SURVIVED",
+        "kill_signal": null
+      },
+      {
+        "mutant_id": "B02_G28_relax_F_10_to_5",
+        "guard_id": "G28",
+        "category": "boundary_threshold_stress",
+        "oracle_source": "existing_repo_test",
+        "mutation": "Relax Stock-Yogo F cutoff from 10.0 to 5.0 (tests whether synthetic fixture probes F in [5, 10))",
+        "baseline_oracle_passed": true,
+        "baseline_err": null,
+        "status": "SURVIVED",
+        "kill_signal": null
+      },
+      {
+        "mutant_id": "B03_G14_relax_tetany_floor_flag_24_to_22",
+        "guard_id": "G14",
+        "category": "boundary_threshold_stress",
+        "oracle_source": "existing_repo_test",
+        "mutation": "Relax safe_above_24mmHg_tetany_floor boolean from 24.0 to 22.0 mmHg (tests whether test_g14 probes borderline Vt=0.32 L)",
+        "baseline_oracle_passed": true,
+        "baseline_err": null,
+        "status": "SURVIVED",
+        "kill_signal": null
+      },
+      {
+        "mutant_id": "B04_G16_relax_pcurve_alpha_005_to_006",
+        "guard_id": "G16",
+        "category": "boundary_threshold_stress",
+        "oracle_source": "existing_repo_test",
+        "mutation": "Rescale p-curve cutoff from 0.05 to 0.06 (tests whether test_g16 probes marginal p in (0.05, 0.06))",
+        "baseline_oracle_passed": true,
+        "baseline_err": null,
+        "status": "SURVIVED",
+        "kill_signal": null
+      }
+    ]
+  }
+}

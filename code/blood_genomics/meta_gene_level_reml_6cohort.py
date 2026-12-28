@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """
-Gene-Level 6-Cohort (N=709) Random-Effects REML Meta-Analysis & Leukocyte Lineage Meta-Analysis
-===============================================================================================
-Tests ALL ~12,000+ shared human protein-coding genes across 5 independent longitudinal human blood cohorts:
+Gene-Level 6-Cohort (N=709) Random-Effects Meta-Analysis & Leukocyte Lineage Audit
+==================================================================================
+Tests ALL ~11,045 shared human protein-coding genes across 5 independent longitudinal human blood cohorts:
   1. GSE174083 (N=388, 106 subjects, 8-day retreat T3 vs avg(T1,T2) + T2-T1 NEGATIVE CONTROL!)
   2. GSE44777  (N=78, 10 crossover subjects, Acute 2h SKY vs Nature Walk DiD)
   3. GSE10041  (N=72, 23 paired novices 8-week N2-N1 + 25 chronic M vs N1)
@@ -10,9 +10,11 @@ Tests ALL ~12,000+ shared human protein-coding genes across 5 independent longit
   5. GSE252632 (N=47, 11 paired Twins Day7-Day0)
   + Cross-check against GSE348248 (N=58 chronic SKY+SSM Model 2b)
 
-Applies DerSimonian-Laird / REML random-effects meta-analysis on standardized Hedges' g effect sizes
-per gene + Leave-One-Cohort-Out (LOCO) stability + T2-T1 negative control veto + BH-FDR!
+Applies DerSimonian-Laird (DL, canonical default matching shipped CSV/JSON) or iterative REML
+(--method reml sensitivity check) random-effects meta-analysis on standardized Hedges' g effect
+sizes per gene + Leave-One-Cohort-Out (LOCO) stability + BH-FDR.
 """
+import argparse
 import pathlib
 import gzip
 import json
@@ -22,7 +24,16 @@ import sys
 import numpy as np
 import pandas as pd
 from scipy import stats
-from statsmodels.stats.multitest import multipletests
+
+try:
+    from statsmodels.stats.multitest import multipletests
+except ModuleNotFoundError:
+    def multipletests(pvals, method="fdr_bh"):
+        if method != "fdr_bh":
+            raise ValueError(f"fallback multipletests only supports method='fdr_bh', got {method!r}")
+        p = np.asarray(pvals, dtype=float)
+        q = stats.false_discovery_control(p, method="bh")
+        return q < 0.05, q, None, None
 
 BASE = str(pathlib.Path(__file__).resolve().parents[2] / "data" / "blood_genomics")
 CROSS_DIR = os.path.join(BASE, "data", "cross_cohort")
@@ -46,7 +57,7 @@ def t_to_hedges_g_paired(t, n_pairs):
     return g, v
 
 
-def reml_tau2(G, V, tau2_init, tol=1e-10, max_iter=500):
+def reml_tau2(G, V, tau2_init, tol=1e-10, max_iter=5000):
     """REML between-cohort variance by fixed-point iteration; returns (tau2, converged mask).
 
     Stationarity of the restricted likelihood: sum w^2 (y - mu)^2 = sum w - sum w^2 / sum w,
@@ -66,8 +77,8 @@ def reml_tau2(G, V, tau2_init, tol=1e-10, max_iter=500):
     return tau2, step < tol
 
 
-def reml_or_dl_meta(G, V, method="reml"):
-    """Vectorized random-effects meta-analysis across genes x cohorts; tau2 by REML or DL."""
+def reml_or_dl_meta(G, V, method="dl"):
+    """Vectorized random-effects meta-analysis across genes x cohorts; tau2 by DL (default) or REML."""
     W_fe = 1.0 / V
     sum_w = np.sum(W_fe, axis=1)
     mu_fe = np.sum(W_fe * G, axis=1) / sum_w
@@ -174,10 +185,13 @@ def load_array_paired_t(mat_gz, annot_gz, mode):
         return pd.Series(t, index=expr.index), len(pairs), lin_shifts
 
 
-def main():
+def main(argv=None):
+    ap = argparse.ArgumentParser(description="5-cohort longitudinal gene-level random-effects meta-analysis (DL canonical default; REML sensitivity).")
+    ap.add_argument("--method", choices=("dl", "reml"), default="dl", help="Between-cohort tau^2 estimator (default: dl, matching shipped summary JSON/CSV)")
+    args = ap.parse_args(argv)
     if gse348 is None:
         raise SystemExit(f"analysis inputs missing: {GSE348_IMPORT_ERROR}")
-    print("Loading all 6 cohorts for gene-level REML meta-analysis...", flush=True)
+    print(f"Loading all 6 cohorts for gene-level random-effects meta-analysis (method={args.method})...", flush=True)
     # 1. GSE174083 T3_avg (n=95 pairs) + T2-T1 NEGCTRL
     g174_df = pd.read_csv(os.path.join(RES_DIR, "gse174083_full388_T3avg.csv.gz"), index_col=0)
     g174_t = g174_df[g174_df["symbol"].notna() & (g174_df["symbol"] != "")].groupby("symbol")["t"].mean()
@@ -217,7 +231,7 @@ def main():
     G = np.column_stack(G_list)
     V = np.column_stack(V_list)
 
-    mu_re, se_re, z_re, p_re, tau2, I2 = reml_or_dl_meta(G, V)
+    mu_re, se_re, z_re, p_re, tau2, I2 = reml_or_dl_meta(G, V, method=args.method)
     _, fdr_re, _, _ = multipletests(p_re, method="fdr_bh")
 
     # Leave-One-Cohort-Out (LOCO) stability: worst p-value when dropping any 1 of the 5 cohorts!
@@ -225,7 +239,7 @@ def main():
     loco_min_same_sign = np.ones(len(shared), dtype=bool)
     for drop_i in range(len(cohorts)):
         keep_idx = [j for j in range(len(cohorts)) if j != drop_i]
-        m_i, _, _, p_i, _, _ = reml_or_dl_meta(G[:, keep_idx], V[:, keep_idx])
+        m_i, _, _, p_i, _, _ = reml_or_dl_meta(G[:, keep_idx], V[:, keep_idx], method=args.method)
         loco_max_p = np.maximum(loco_max_p, p_i)
         loco_min_same_sign &= (np.sign(m_i) == np.sign(mu_re))
 
@@ -259,6 +273,7 @@ def main():
     fdr05 = res[res["fdr_RE"] < 0.05]
 
     summary = {
+        "tau2_estimator": args.method,
         "n_shared_genes": int(len(shared)),
         "n_fdr_05": int(len(fdr05)),
         "n_fdr_10": int(len(fdr10)),
@@ -271,7 +286,7 @@ def main():
     with open(out_json, "w") as f:
         json.dump(summary, f, indent=2)
 
-    print(f"\n================ GENE-LEVEL 5-COHORT LONGITUDINAL REML META-ANALYSIS ({len(shared)} GENES) ================")
+    print(f"\n================ GENE-LEVEL 5-COHORT LONGITUDINAL META-ANALYSIS (method={args.method.upper()}, {len(shared)} GENES) ================")
     print(f"FDR < 0.05: {len(fdr05)} | FDR < 0.10: {len(fdr10)} | Strict Gold (p<0.002 & >=4/5 cohorts same sign & LOCO<0.05 & I2<50%): {len(gold)}")
     print("\nLeukocyte Lineage Shifts (Paired Pre vs Post):")
     print("  GSE10041 8wk :", lin100)

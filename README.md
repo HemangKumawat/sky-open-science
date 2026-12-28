@@ -1,21 +1,21 @@
-# SKY Open Science (`v2.2.0`)
+# SKY Open Science (`v3.0.0`)
 
-**Confound-Audited Multi-Omics (`N=711` Deconvolution & Single-Cell Immune Cis-eQTL MR), Explicit-Water TIP3P MM-GBSA GPU MD, 4-Lab Cross-Hardware EEG & Sleep PSG, Browser-Local Rust/WASM Analyzer, `BioConfound-30` Benchmark & 105 Lean 4 Formal Proofs**
+**Full-Text Forensic Meta-Epidemiology (`231` Clean / `72` OA XMLs), Multiverse Red-Teaming & `G-COMP1` Convergence, 6-Lab FM-Clean EEG (`N=204`), Zero-Leakage `BioConfound-100`, 7-Module Rust/WASM Workbench (`95 KB`, `51` Exports) & `193` Lean 4 Formal Proofs**
 
 [![Zenodo DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25654335-0F5257)](https://doi.org/10.5281/zenodo.25654335)
 [![Integrity Audit](https://img.shields.io/badge/Integrity%20Audit-4%2F4%20PASS-0F5257)](engine/integrity_audit_report.json)
-[![Lean 4 Proofs](https://img.shields.io/badge/Lean%204-105%20Theorems%20%C2%B7%200%20sorryAx-0F5257)](proof/README.md)
-[![Adversarial Guards](https://img.shields.io/badge/Guards%20G1--G32-19%2F19%20Tests%20PASS-1D4ED8)](engine/test_discovery_guards.py)
-[![BioConfound-30](https://img.shields.io/badge/BioConfound--30-30%2F30%20vs%20Naive%200%2F30-0F5257)](benchmarks/bioconfound30/README.md)
-[![Rust/WASM](https://img.shields.io/badge/Rust%2FWASM-51%20KB%20Zero--Unsafe-1D4ED8)](rust/sky-core)
+[![Lean 4 Proofs](https://img.shields.io/badge/Lean%204-193%20Theorems%20%C2%B7%2010%20Modules-0F5257)](proof/README.md)
+[![Adversarial Guards](https://img.shields.io/badge/Guards%20G1--G36-23%2F23%20Tests%20PASS-1D4ED8)](engine/test_discovery_guards.py)
+[![BioConfound-100](https://img.shields.io/badge/BioConfound--100-MCC%20%2B1.00%20vs%20Naive%20--0.56-0F5257)](benchmarks/bioconfound100/README.md)
+[![Rust/WASM](https://img.shields.io/badge/Rust%2FWASM-95%20KB%20%C2%B7%2051%20Exports-1D4ED8)](rust/sky-core)
 [![Croissant 1.0](https://img.shields.io/badge/MLCommons-Croissant%201.0-1D4ED8)](croissant.json)
 [![License: MIT / CC-BY-4.0](https://img.shields.io/badge/License-MIT%20%2F%20CC--BY--4.0-475569)](LICENSE)
 
-![Coupled SKY biophysics dead-space cliff, barrier-depth crossover, and PhysioNet HRV validation](papers/figures/fig2_biophysics_hrv.png)
+![Release v3.0.0 synthesis: Full-text modality-stratified forest plot, BioConfound-100 leaderboard, and 6-lab N=204 EEG replication](papers/figures/fig5_v3_forensic_multiverse_6lab.png)
 
-- **Living Interactive Data Explorer, 11,045-Gene Search & Zero-Upload Rust/WASM Analyzer:** https://hemang.science/sky-open-science/ (jump straight to [`#wasm-lab`](https://hemang.science/sky-open-science/#wasm-lab) or embed via `?embed=blood|biophysics|eeg|pharma|meta|wasm-lab`)
+- **Living Interactive Data Explorer, 11,045-Gene Search & 7-Module Rust/WASM Workbench:** https://hemang.science/sky-open-science/ (jump straight to [`#wasm-lab`](https://hemang.science/sky-open-science/#wasm-lab) or embed via `?embed=blood|biophysics|eeg|pharma|meta|wasm-lab`)
 - **Permanent CERN Zenodo DOI:** https://doi.org/10.5281/zenodo.25654335 (`https://zenodo.org/records/25654335`)
-- **Hugging Face Datasets:** [`Menace6699/sky-open-science`](https://huggingface.co/datasets/Menace6699/sky-open-science) · [`Menace6699/bioconfound-30`](https://huggingface.co/datasets/Menace6699/bioconfound-30)
+- **Hugging Face Datasets:** [`Menace6699/sky-open-science`](https://huggingface.co/datasets/Menace6699/sky-open-science) · [`Menace6699/bioconfound-30`](https://huggingface.co/datasets/Menace6699/bioconfound-30) · [`Menace6699/bioconfound-100`](https://huggingface.co/datasets/Menace6699/bioconfound-100)
 - **AI Agent Manifests:** [`docs/llms.txt`](docs/llms.txt) · [`docs/llms-full.txt`](docs/llms-full.txt) · [`croissant.json`](croissant.json) · [`engine/claims.json`](engine/claims.json)
 - **Challenge a Claim / Propose an Edit:** [Open a Correction or Peer-Review Issue](https://github.com/HemangKumawat/sky-open-science/issues/new?template=correction-or-review.yml)
 
@@ -23,17 +23,29 @@
 
 | Surface / Standard | Status | Artifact |
 |---|---|---|
-| Automated 4-Pillar Integrity Audit | `4/4 PASS` (30/30 numeric, 0 silent catches) | [`engine/integrity_audit.py`](engine/integrity_audit.py) |
-| Lean 4 Kernel-Checked Formal Proofs | `105 Theorems` (`8` modules, `0 sorryAx`, pure `Init`, CI-gated) | [`proof/README.md`](proof/README.md) · [`proof/`](proof/) |
-| Adversarial Guard Unit Tests (`G1`–`G32`) | `19/19 PASS` + `4/4` Lean-parity Python regressions | [`engine/test_discovery_guards.py`](engine/test_discovery_guards.py) · [`tests/test_sky_regressions.py`](tests/test_sky_regressions.py) |
-| `BioConfound-30` Adversarial AI Benchmark | `Guarded 30/30` vs `Naive 0/30` (`13/30` Lean-4-backed) | [`benchmarks/bioconfound30/`](benchmarks/bioconfound30/README.md) |
-| Zero-Unsafe Rust/WASM Browser Kernel | `51 KB` (`8/8` fuzz tests, `clippy -D warnings` clean) | [`rust/sky-core/`](rust/sky-core) · [`docs/assets/sky_core.wasm`](docs/assets/sky_core.wasm) |
-| Immutable Falsification Ledger (`F1`–`F10`) | `10/10 SUPPORTED` (SHA-256 pre-registered, CORAL-sealed holdouts) | [`engine/frontier_v2_falsification_ledger.json`](engine/frontier_v2_falsification_ledger.json) |
+| Automated 4-Pillar Integrity Audit | `4/4 PASS` (35/35 numeric, 0 silent catches) | [`engine/integrity_audit.py`](engine/integrity_audit.py) |
+| Lean 4 Kernel-Checked Formal Proofs | `193 Theorems` (`10` modules, `0 sorryAx`, `10/10` `allsci lean-axiom-audit`) | [`proof/README.md`](proof/README.md) · [`proof/`](proof/) |
+| Adversarial Guard Unit Tests (`G1`–`G36`) | `23/23 PASS` + `11/11` Lean/WASM parity pytests | [`engine/test_discovery_guards.py`](engine/test_discovery_guards.py) · [`tests/test_v3_lean_rust_parity.py`](tests/test_v3_lean_rust_parity.py) |
+| `BioConfound-100` & `BioConfound-30` Benchmarks | `100/100` zero-stub (`MCC +1.000` vs Naive `-0.564`; TF-IDF text-leakage `-0.165`) | [`benchmarks/bioconfound100/`](benchmarks/bioconfound100/README.md) · [`benchmarks/bioconfound30/`](benchmarks/bioconfound30/README.md) |
+| Zero-Unsafe 7-Module Rust/WASM Workbench | `95 KB`, `51` exports (`clippy -D warnings` clean, `<1e-10` SciPy parity) | [`rust/sky-core/`](rust/sky-core) · [`docs/assets/sky_core.wasm`](docs/assets/sky_core.wasm) |
+| Immutable Falsification Ledger (`F1`–`F12`) | `12/12` SHA-256 pre-registered contracts adjudicated (incl. honest null `F12A`) | [`engine/frontier_v2_falsification_ledger.json`](engine/frontier_v2_falsification_ledger.json) |
+| Full-Text Forensic Audit & Multiverse Red-Team | `72` OA XMLs (`GRIM 124/126`, `statcheck 8.97%`), `G-COMP1` PASS, `26` mutants | [`code/meta_epidemiology/run_t1_fulltext_forensic_audit.py`](code/meta_epidemiology/run_t1_fulltext_forensic_audit.py) · [`code/audit/run_t4_multiverse_redteam.py`](code/audit/run_t4_multiverse_redteam.py) |
 | Turnkey OSF Stage-1 Registered Reports | Trials 1–4 JSON templates ready for partner registration | [`protocols/osf-trials/README.md`](protocols/osf-trials/README.md) |
 | MLCommons Croissant 1.0 & Schema.org JSON-LD | Validated | [`croissant.json`](croissant.json) |
 | Zenodo Archive & GitHub Citation Metadata | Live DOI `10.5281/zenodo.25654335` | [Zenodo Record](https://doi.org/10.5281/zenodo.25654335) · [`.zenodo.json`](.zenodo.json) · [`CITATION.cff`](CITATION.cff) |
-| Hugging Face Datasets Cards | Live on HF Hub | [`DATASET_CARD.md`](DATASET_CARD.md) · [`Menace6699/bioconfound-30`](https://huggingface.co/datasets/Menace6699/bioconfound-30) |
+| Hugging Face Datasets Cards | Live on HF Hub | [`DATASET_CARD.md`](DATASET_CARD.md) · [`Menace6699/bioconfound-100`](https://huggingface.co/datasets/Menace6699/bioconfound-100) |
 | AI Agent Discovery (`llms.txt` / `llms-full.txt`) | Live on Pages | [`docs/llms.txt`](docs/llms.txt) · [`docs/llms-full.txt`](docs/llms-full.txt) |
+
+---
+
+## Release `v3.0.0` Holistic Scientific Upgrades (`T1–T5`, Paper 5)
+
+- **[Paper 5 (`v3.0.0`, PDF, 4 pp)](papers/Paper5_v3_Forensic_Multiverse_BioConfound100_WASM_Lean4.pdf)** ([LaTeX](papers/Paper5_v3_Forensic_Multiverse_BioConfound100_WASM_Lean4.tex)) — Synthesizes Tracks `T1–T5` guided by `All_Science` provenance priors (COBIDAS-MEEG, CONSORT 2025, MINSEQE, `G-COMP1`, `fm-audit`, `lean-axiom-audit`, `audit-ml-code`) and fresh zero-history adversarial evaluators:
+  - **T1 Full-Text Forensic Audit (`G33`):** Live Europe PMC/NCBI audit of `231` clean studies (`72` OA XMLs, `212` tables, `50` completed RCTs): `GRIM/GRIMMER 124/126` pass (`0` strict fail), `statcheck 7/78 (8.97%)` inconsistent (`4` both-tail gross decision errors; `5` declared one-tailed tests in `PMC13610385` classified consistent), CONSORT 2025 `56.3%`, `78.0%` (`39/50`) AE omission, and modality-stratified HKSJ meta-analysis separating waitlist/TAU (`k=9, g=+0.758`) from pure SKY/contemplative active controls (`k=4, g=+0.134, HKSJ 95% CI [-0.405, +0.673]`, `Q_b=11.46, p=0.00071`).
+  - **T2 `BioConfound-100` (`G36`):** Eliminated all 20 stubs from `BioConfound-30` and shipped `100` zero-stub quantitative confound tasks across 8 domains (`72` traps / `28` positive invariants; `33` Lean-4-backed; Guarded `MCC +1.000` vs Naive `-0.564` & 5-fold TF-IDF zero-data text-leakage adversary `BalAcc 0.416, MCC -0.165`).
+  - **T3 `193` Lean 4 Proofs & 7-Module Rust/WASM Workbench:** Added `88` standalone zero-sorry theorems (`ForensicStatsAndDeconv.lean`, `DiscreteHelmholtzAndMR.lean`; `10/10` `allsci lean-axiom-audit`) and expanded `#![forbid(unsafe_code)]` `sky-core` to 7 modules (`95 KB`, `51` WASM exports).
+  - **T4 Hostile Multiverse Red-Team, `G-COMP1` & Mutation Testing (`G34`):** Live `allsci multiverse-prior` curves across `M1–M5`, explicit ODE/PDE timestep/mesh convergence closing `G-COMP1`, and 26 guard mutants exposing weak-`F` masking (`M18`, hardened with `weak_F8_sig_wald`).
+  - **T5 FM-Clean 6-Lab EEG (`F11`) & Out-of-Sample `F12` (`G35`):** Screened `15/15` OpenNeuro datasets with `allsci fm-audit`, replicated frozen Cartan-DEC across **6 labs / 6 countries / 4 hardware families (`N=204`)** (`ds005385` Germany `0.113× p=6.5e-40`; `ds003775` Norway `0.125× p=5.4e-33`), reported **`HONEST_NULL`** on unseen elderly-MCI blood cohort `GSE108215` (`N=86`, subject-level permutation), and `PARTIALLY_SUPPORTED` on PhysioNet `fantasia` (`N=40`, `935` windows).
 
 ---
 
@@ -90,20 +102,21 @@ cd sky-open-science
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 
-# 1. Run all 19 planted-confound, MR, TIP3P/MM-GBSA, EGI/PSG DEC & physics-conservation unit tests
+# 1. Run all 23 planted-confound, MR, TIP3P/MM-GBSA, EGI/PSG DEC, forensic & physics-conservation unit tests
 python engine/test_discovery_guards.py
 
-# 2. Run Lean-parity Python physics & REML regressions + BioConfound-30 benchmark (30/30 vs 0/30)
-pytest tests/test_sky_regressions.py
+# 2. Run all 11 Lean-parity Python & live-WASM regressions + BioConfound-30 & BioConfound-100
+pytest tests/
 python benchmarks/bioconfound30/grade_agent.py
+python benchmarks/bioconfound100/run_agent_leaderboard.py
 
-# 3. Run the full 4/4 automated scientific integrity & Lean 4 axiom audit
+# 3. Run the full 4/4 automated scientific integrity (35/35) & 193 Lean 4 axiom audit
 python engine/integrity_audit.py --require-lean
 
-# 4. Kernel-verify all 105 Lean 4 theorems across 8 modules (Lean 4.36.0-rc2, zero Mathlib)
+# 4. Kernel-verify all 193 Lean 4 theorems across 10 modules (Lean 4.36.0-rc2, zero Mathlib)
 for f in proof/*.lean; do lean "$f"; done
 
-# 5. Regenerate all 4 publication-grade 300-DPI PNG + vector PDF figures from ./data/
+# 5. Regenerate Figures 1-4 (300-DPI PNG + vector PDF) from ./data/
 python code/generate_figures.py
 ```
 
@@ -111,26 +124,26 @@ python code/generate_figures.py
 
 ```text
 sky-open-science/
-├── papers/                 # 4 compiled PDFs, LaTeX sources, verified BibTeX, 300-DPI figures
-├── proof/                  # 105 kernel-checked Lean 4 theorems (8 modules, 0 sorryAx) + Non-Goals ledger
-├── rust/                   # #![forbid(unsafe_code)] sky-core + sky-wasm -> 51 KB browser WASM kernel
-├── benchmarks/             # BioConfound-30 executable adversarial AI-scientist benchmark (Naive 0/30 vs 30/30)
+├── papers/                 # 5 compiled PDFs (Paper 1-5), LaTeX sources, verified BibTeX, 5 300-DPI figures
+├── proof/                  # 193 kernel-checked Lean 4 theorems (10 core-Init modules, 0 sorryAx) + Non-Goals ledger
+├── rust/                   # #![forbid(unsafe_code)] 7-module sky-core + sky-wasm -> 95 KB browser WASM (51 exports)
+├── benchmarks/             # BioConfound-100 (100 zero-stub tasks, 8 domains) & zero-stub BioConfound-30 (v2.0.0)
 ├── protocols/              # Turnkey OSF Registered Report Stage-1 JSON templates (Trials 1-4)
-├── data/                   # Curated JSON/CSV results across Waves A-D & Frontiers F1-F10
-├── code/                   # Portable Python analysis, OpenMM MD/MM-GBSA, PDE & docking scripts
-├── tests/                  # Lean-parity Python physics & REML regression suite
-├── engine/                 # 32 anti-confound guards (G1-G32), sealed falsification loop, claims, 4/4 audit
-├── docs/                   # Living GitHub Pages portal, zero-upload WASM lab, llms.txt & downloadable assets
+├── data/                   # Curated JSON/CSV results across Waves A-D, Frontiers F1-F12 & Tracks T1-T5
+├── code/                   # Portable Python analysis, forensic XML, multiverse, OpenMM MD/MM-GBSA, PDE & docking scripts
+├── tests/                  # 11 Lean-parity Python & live-WASM (<1e-10 vs SciPy) regression tests
+├── engine/                 # 36 anti-confound guards (G1-G36), 12/12 sealed falsification contracts, claims, 4/4 audit
+├── docs/                   # Living GitHub Pages portal, 7-module zero-upload WASM lab, llms.txt & downloadable assets
 ├── croissant.json          # MLCommons Croissant 1.0 JSON-LD metadata
 ├── DATASET_CARD.md         # Hugging Face Datasets card
 ├── CITATION.cff            # Standardized repository citation
 ├── .zenodo.json            # Zenodo DOI minting metadata
-└── .github/                # Continuous integrity + Lean 4 + BioConfound-30 CI workflow & issue form
+└── .github/                # Continuous integrity + 193 Lean 4 + BioConfound-30/100 CI workflow & issue form
 ```
 
 ## Living Self-Correction Governance
 
-Every scientific claim is versioned and falsifiable. If you identify an error, confound, typo, or new replication dataset, please follow [CONTRIBUTING.md](CONTRIBUTING.md) or open a [Correction / Peer-Review Issue](https://github.com/HemangKumawat/sky-open-science/issues/new?template=correction-or-review.yml). Every revision must pass `.github/workflows/ci-integrity.yml` (`105` Lean 4 theorems + `19/19` guard tests + `4/4` pytest regressions + `BioConfound-30` `30/30` + `docs/*.js` syntax check + `4/4` integrity audit) and is documented in [CHANGELOG.md](CHANGELOG.md).
+Every scientific claim is versioned and falsifiable. If you identify an error, confound, typo, or new replication dataset, please follow [CONTRIBUTING.md](CONTRIBUTING.md) or open a [Correction / Peer-Review Issue](https://github.com/HemangKumawat/sky-open-science/issues/new?template=correction-or-review.yml). Every revision must pass `.github/workflows/ci-integrity.yml` (`193` Lean 4 theorems + `23/23` guard tests + `11/11` pytest regressions + `BioConfound-30` `30/30` + `BioConfound-100` anti-triviality + `docs/*.js` syntax check + `4/4` integrity audit) and is documented in [CHANGELOG.md](CHANGELOG.md).
 
 ## Licenses
 - **Code & Formal Proofs (`code/`, `engine/`, `proof/`, `docs/`):** MIT License ([LICENSE](LICENSE))
